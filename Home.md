@@ -1,1 +1,77 @@
-Welcome to the KM-Editor wiki!
+# KM Editor
+
+KM Editor is a desktop editor for Pokemon Sword and Pokemon Shield mod projects. The goal is simple: make serious data editing feel understandable, reviewable, and a lot less like poking a mystery binary with a stick and hoping the save button was in a good mood.
+
+It edits through a safer LayeredFS workflow. You pick Sword or Shield, validate your clean RomFS and ExeFS, inspect the records, stage edits, review the changes, validate them, and then apply the final output. Your base dump stays clean. The editor tells you where records came from. It shows diagnostics when something looks wrong. Wild idea, apparently.
+
+## What KM Editor Is Good At
+
+- Editing Pokemon Sword and Pokemon Shield projects from one app.
+- Verifying that the selected game actually matches the base ExeFS before editors appear.
+- Remembering validated paths separately for Sword and Shield, while still requiring validation after a game switch.
+- Writing to a LayeredFS output root instead of touching the clean base files.
+- Showing source provenance so you can see the file, layer, and state behind a record.
+- Staging edits into a reviewable session before anything gets written.
+- Letting you remove one pending change without throwing away the whole session.
+- Validating edits before apply, because silent bad output is not a feature.
+- Searching large tables for Pokemon, moves, items, trainers, encounters, raids, shops, placement objects, and behavior profiles.
+- Using smart option inputs for Pokemon, forms, moves, items, abilities, natures, and similar indexed values.
+- Showing nature stat effects directly in dropdowns, like `Adamant (+Atk/-Sp.Atk)`.
+- Showing Pokemon sprites with sensible fallback behavior for forms and gendered labels.
+- Handling Sword and Shield aware encounter, raid, gift, trade, rental, and adventure data.
+- Checking for native app updates from Settings on updater-enabled builds.
+
+## The Normal Flow
+
+1. Open KM Editor and choose Pokemon Sword or Pokemon Shield.
+2. Go to [[Project Setup]] and select your base RomFS, base ExeFS, and output root.
+3. Validate paths. If the selected game and files do not match, the editors stay hidden.
+4. Open an editor or viewer from the sidebar.
+5. Press Edit, make changes, and save those changes into the active session.
+6. Go to [[Changes and Apply]], remove anything you do not want, validate the session, review the plan, and apply it.
+
+That sounds like a few steps because it is. The point is to know what is going to happen before it happens.
+
+## Editors And Viewers
+
+### Viewers
+
+- [[Text Viewer]]
+- [[Flagwork and Save Viewers]]
+
+### Core Editors
+
+- [[Pokemon Editor]]
+- [[Trainers Editor]]
+- [[Moves Editor]]
+- [[Items Editor]]
+- [[Placement Editor]]
+- [[Behavior Editor]]
+
+### Encounters And Pokemon Sources
+
+- [[Wild Encounters Editor]]
+- [[Static Encounters Editor]]
+- [[Gift Pokemon Editor]]
+- [[Trade Pokemon Editor]]
+- [[Rental Pokemon Editor]]
+- [[Raid Battles Editor]]
+- [[Dynamax Adventures Editor]]
+
+### Economy
+
+- [[Shops Editor]]
+- [[Raid Rewards Editor]]
+- [[Raid Bonus Rewards Editor]]
+
+### Tools And Advanced Editors
+
+- [[Spreadsheet Import]]
+- [[ExeFS Patches]]
+- [[Royal Candy]]
+
+## Why The Extra Review Step Exists
+
+Old-style editors love to make every page its own little cliff edge. KM Editor tries not to do that. Editors save into an edit session, and the Changes page is where the session gets reviewed and applied. That gives you room to make several related edits, remove the one bad idea, validate the rest, and only then write output.
+
+See [[Editing Workflow]] for the full version.

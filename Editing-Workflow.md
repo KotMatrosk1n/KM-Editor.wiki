@@ -1,0 +1,35 @@
+# Editing Workflow
+
+KM Editor uses edit sessions instead of writing records the instant a field changes. That is on purpose. Instant writes are exciting in the same way a trapdoor is exciting.
+
+## Basic Flow
+
+1. Open a validated project.
+2. Open an editor.
+3. Press Edit.
+4. Change one or more fields.
+5. Save the editor's local changes into the active edit session.
+6. Open [[Changes and Apply]].
+7. Validate the session.
+8. Create a change plan.
+9. Apply the plan to the output root.
+
+## Pending Changes
+
+Saved editor edits appear as pending changes. Each pending change includes the editor, target record, field, value, and source context where available. Individual changes can be removed without canceling the whole session.
+
+## Moving Between Editors
+
+When an edit session or unsaved local draft is active, KM Editor prompts before leaving an editor. This prevents accidental loss of local edits that have not been saved into the session.
+
+## Validation
+
+Validation checks whether the pending changes make sense for the loaded project and selected workflow. Examples include range checks, editable-field checks, probability or level consistency checks, and domain-specific rules.
+
+## Applying
+
+Applying writes the reviewed change plan into the output root. The base RomFS and ExeFS are not edited directly.
+
+## Why This Is Worth It
+
+The session flow makes KM Editor slower to mess up and faster to recover from. You can edit a trainer, a shop, and a wild table, then review the whole set together before writing output. If one change looks wrong, remove that one change. No dramatic full-session bonfire required.
