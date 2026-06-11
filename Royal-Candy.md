@@ -29,6 +29,8 @@ Royal Candy never writes Starting Items slots 2-20. If Starting Items are alread
 
 If Bag Hook is missing, Royal Candy staging is blocked and KM Editor tells you to install Bag Hook first.
 
+If Bag Hook is present but marked as needing repair, Royal Candy can still be staged. During apply, KM Editor repairs the shared Bag Hook AMX layout first by moving the Bag Hook marker out of executable code and into AMX data, then writes Royal Candy slot 1.
+
 ## RomFS Outputs
 
 Royal Candy can generate or update known Royal Candy outputs, including:

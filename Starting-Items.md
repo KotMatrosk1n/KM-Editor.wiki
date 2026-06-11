@@ -10,6 +10,8 @@ Starting Items requires Bag Hook V2 to be installed first.
 
 If Bag Hook is missing, the editor loads with a blocked state and staging shows a dependency warning. Install Bag Hook from the Hooks section before trying to stage Starting Items.
 
+If Bag Hook is present but marked as needing repair, Starting Items can still be staged. During apply, KM Editor repairs the shared Bag Hook AMX layout first by moving the Bag Hook marker out of executable code and into AMX data, then writes the selected slots 2-20.
+
 ## Slot Range
 
 Starting Items can use:

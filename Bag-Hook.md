@@ -40,7 +40,15 @@ Internally, Bag Hook V2 appends a procedure to the AMX code section. The procedu
 - 20 slots.
 - 5 cells per slot.
 - A two-cell no-op return trailer.
-- A marker block.
+
+That means the executable procedure is 103 AMX cells total:
+
+- `PROC`
+- 100 slot cells
+- `ZERO.pri`
+- `RETN`
+
+The Bag Hook identity marker is not executable code. KM Editor stores it in AMX data at the end of the heap/data region, immediately before `HEA`. This matters because the marker values are signatures, not opcodes; placing them inside the code section would make the script VM read signature data as instructions.
 
 The marker block identifies the structure as Bag Hook V2:
 
@@ -70,12 +78,13 @@ When installing Bag Hook, KM Editor:
 2. Decodes the compact AMX and confirms 64-bit cells.
 3. Verifies the expected vanilla grant call site and original no-op grant procedure.
 4. Appends the empty Bag Hook V2 procedure.
-5. Retargets the Bag-event no-op caller to the new procedure.
-6. Updates the duplicated native entry used by the grant path so the hook can call AddItem.
-7. Rebuilds compact AMX output and verifies the expanded memory round trip.
-8. Writes only the generated LayeredFS output file.
+5. Appends the Bag Hook V2 marker to AMX data, outside the executable code section.
+6. Retargets the Bag-event no-op caller to the new procedure.
+7. Updates the duplicated native entry used by the grant path so the hook can call AddItem.
+8. Rebuilds compact AMX output and verifies the expanded memory round trip.
+9. Writes only the generated LayeredFS output file.
 
-If Bag Hook is already installed as V2, install is idempotent. If KM Editor sees a legacy one-item grant, it identifies it as legacy and asks you to reinstall Bag Hook V2 before managing shared slots.
+If Bag Hook is already installed as V2, install is idempotent. If KM Editor sees Bag Hook V2 with the old code-section marker layout, it reports a repairable state and migrates the marker into AMX data while preserving the slot bank. If KM Editor sees a legacy one-item grant, it identifies it as legacy and asks you to reinstall Bag Hook V2 before managing shared slots.
 
 ## Dependency Behavior
 
@@ -124,6 +133,7 @@ If Bag Hook is blocked:
 - Confirm the project has a readable base RomFS.
 - Confirm `romfs/bin/script/amx/main_event_0020.amx` exists.
 - Check whether another mod already changed the same Bag-event call site.
+- If the editor reports `Repair needed`, stage/apply Bag Hook repair or apply a dependent Royal Candy/Starting Items slot update. KM Editor will move the old code-section marker into AMX data without changing occupied slots.
 - If the editor reports a legacy one-item grant, reinstall Bag Hook V2 so KM Editor can manage the full 20-slot bank.
 
 If a slot is marked conflict, KM Editor is refusing to guess. That means the slot cells are neither a disabled no-op slot nor the known AddItem shape.

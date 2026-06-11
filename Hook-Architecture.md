@@ -35,6 +35,8 @@ Bag Hook installs the shared V2 slot bank. Starting Items and Royal Candy do not
 - Slot 1: Royal Candy only.
 - Slots 2-20: Starting Items only.
 
+The executable Bag Hook procedure contains only executable AMX cells: the procedure header, 20 slot records, and the return trailer. Bag Hook's V2 identity marker is stored in AMX data, not in the code section, so the script VM never interprets marker bytes as instructions.
+
 If Bag Hook is uninstalled, KM Editor removes the Bag Hook output and also removes the dependent Royal Candy and Starting Items outputs that require it.
 
 ### ExeFS main
@@ -77,6 +79,8 @@ Royal Candy and Royal Candy with Story Limits are treated as the same feature fa
 | Starting Items | Yes | Slots 2-20 | No | Yes |
 
 If Royal Candy or Starting Items are staged without Bag Hook installed, KM Editor blocks staging and explains that Bag Hook must be installed first. Catch Cap does not need Bag Hook.
+
+If Bag Hook is installed with an older code-section marker layout, KM Editor treats it as repairable. Bag Hook repair, Royal Candy apply, or Starting Items apply migrates the marker into AMX data before any slot payload is written.
 
 ## Safe Uninstall Principles
 
