@@ -35,11 +35,37 @@ If Bag Hook is present but marked as needing repair, Royal Candy can still be st
 
 Royal Candy can generate or update known Royal Candy outputs, including:
 
-- Item data cloned from Rare Candy to Royal Candy item id `1128`.
+- Item data for Royal Candy item id `1128`, based on Rare Candy item id `50`.
 - Item text/name entries for Royal Candy.
 - Bag-event AMX slot payload through Bag Hook slot 1.
 
 Some acquisition surfaces such as shop, raid reward, and placement targets may be reserved for dedicated workflows rather than written blindly by Royal Candy. The change plan explains which concrete files are being generated before apply.
+
+## Item Data Ownership
+
+Royal Candy's `item.dat` output is intentionally more specific than "copy Rare Candy over item 1128." Sword and Shield item tables contain an item index table and a raw item-row bank. The in-game Royal Candy grant depends on item `1128` resolving to a Royal Candy-shaped raw row, not just on the visible item id existing.
+
+When Royal Candy writes:
+
+`romfs/bin/pml/item/item.dat`
+
+KM Editor:
+
+- Uses Rare Candy item id `50` as the behavior template.
+- Shapes item id `1128` as a key-item-style Royal Candy record.
+- Appends a unique 0x30-byte Royal Candy raw item row.
+- Increments the raw-row count.
+- Redirects item id `1128` to the appended row in the item index table.
+
+The Royal Candy-shaped row uses price `1`, watts `0`, the key item pouch, item type `9`, Pokemon-targetable use behavior, the level-up flag, and Rare Candy-compatible sprite/sort/use metadata. This output is Royal Candy-owned generated RomFS data.
+
+Royal Candy also resolves:
+
+`romfs/bin/pml/item/item_hash_to_index.dat`
+
+This hash table must be preserved byte-for-byte. KM Editor does not treat it as a place to allocate or normalize records. Older KM output could accidentally parse and rewrite a filtered table, shrinking the file and dropping placeholder/duplicate raw entries. Current Royal Candy apply preserves the source bytes, and if it detects that old filtered generated output while the clean full base table is available, it restores the full base hash-table bytes.
+
+A lone `item_hash_to_index.dat` override is not enough to identify Royal Candy as installed. It may be included in a reviewed cleanup/repair only when other Royal Candy signatures identify the install.
 
 ## ExeFS Outputs
 
@@ -81,6 +107,8 @@ The Royal Candy with Story Limits variant adds:
 
 These ranges are recorded in the shared reserved-region ledger. Royal Candy's code-cave allocation skips non-Royal-Candy reserved regions, including Catch Cap caves.
 
+No new `exefs/main` byte ranges were reserved for the 2026-06-11 startup-grant repair. That fix changed Royal Candy's RomFS item-data ownership and hash-table preservation; the existing Royal Candy and Catch Cap ExeFS reserved ranges remain the overlap boundary.
+
 ## Story Limits
 
 Royal Candy with Story Limits uses level-cap milestones tied to story progress. The editor exposes supported cap values through the workflow and validates the selected values before staging.
@@ -111,6 +139,7 @@ Royal Candy uninstall:
 - Preserves Starting Items slots 2-20.
 - Restores only Royal Candy-owned `exefs/main` regions from base.
 - Preserves Catch Cap if Catch Cap is installed in the same generated `exefs/main`.
+- Removes or restores only reviewed Royal Candy-owned RomFS outputs, including Royal Candy item/text output and any repair-only hash-table output.
 - Deletes generated `exefs/main` only when no independent ExeFS hook remains.
 
 If Bag Hook is uninstalled, Royal Candy is removed as a dependent workflow because Royal Candy requires Bag Hook slot 1.

@@ -126,6 +126,8 @@ Bag Hook does not:
 
 It is a routing and reservation layer. Think of it as the shared outlet; Royal Candy and Starting Items are what plug into it.
 
+For Royal Candy specifically, Bag Hook slot 1 only performs the startup AddItem grant. The Royal Candy editor owns the separate `item.dat` work that makes item id `1128` resolve to a usable Royal Candy record, plus the exact-preserve handling for `item_hash_to_index.dat`.
+
 ## Troubleshooting
 
 If Bag Hook is blocked:

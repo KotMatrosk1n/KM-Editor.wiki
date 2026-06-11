@@ -3,6 +3,8 @@
 KM Editor's hook editors are built around one rule: every editor must know which bytes or slots it owns before it writes, updates, or uninstalls anything. This matters because the hook stack touches two high-risk surfaces:
 
 - `romfs/bin/script/amx/main_event_0020.amx`, the Bag-event AMX script used for startup item grants.
+- `romfs/bin/pml/item/item.dat`, the item table Royal Candy must extend for item id `1128`.
+- `romfs/bin/pml/item/item_hash_to_index.dat`, the item hash lookup table Royal Candy must preserve exactly.
 - `exefs/main`, the main executable NSO used by Catch Cap and Royal Candy executable hooks.
 
 The hook editors are:
@@ -39,6 +41,28 @@ The executable Bag Hook procedure contains only executable AMX cells: the proced
 
 If Bag Hook is uninstalled, KM Editor removes the Bag Hook output and also removes the dependent Royal Candy and Starting Items outputs that require it.
 
+### RomFS item tables
+
+Royal Candy owns item-data output for item id `1128` in:
+
+`romfs/bin/pml/item/item.dat`
+
+Royal Candy uses Rare Candy item id `50` as the template, but the final output is not a simple in-place clone. The writer:
+
+- Shapes the existing item `1128` raw row when that row is not shared.
+- Appends a unique 0x30-byte Royal Candy raw item row.
+- Increments the raw-row count in `item.dat`.
+- Redirects item id `1128` to the appended row through the item index table.
+- Sets Royal Candy's row as a key-item-style Rare Candy derivative: price `1`, watts `0`, key item pouch, item type `9`, Pokemon-targetable use behavior, level-up behavior, and Rare Candy sprite/sort/use metadata.
+
+The appended raw row and the item id `1128` index redirect are Royal Candy-owned generated output. They are treated as part of the Royal Candy feature family, not as shared Bag Hook payload.
+
+Royal Candy also resolves:
+
+`romfs/bin/pml/item/item_hash_to_index.dat`
+
+That file is a preservation surface, not an allocation surface. KM Editor must not parse, filter, normalize, or shrink it while installing Royal Candy. If older generated output contains a filtered hash table and the clean base table is available, Royal Candy repair/apply restores the full base hash-table bytes. A lone hash-table override is not treated as a Royal Candy install signature by itself.
+
 ### ExeFS main
 
 Catch Cap and Royal Candy share the same file path:
@@ -56,8 +80,18 @@ The ledger is the internal map KM Editor uses to prevent accidental overlap. It 
 
 - `owns-file`: Bag Hook owns the generated AMX hook file.
 - `payload-only`: another editor may change payload inside a known owned structure.
+- `owns-record`: an editor owns a generated table record, pointer, or slot rather than a fixed executable byte range.
+- `preserve-exact`: an editor may require a file for validation or repair, but must preserve its bytes unless it is restoring known-bad generated output back to base.
 - `do-not-overwrite`: the region identifies or controls a hook and must not be overwritten by other editors.
 - `do-not-allocate`: the region is reserved as code cave space and must not be used by another hook allocator.
+
+Important RomFS ownership:
+
+| Owner | Path | Ownership | Rule |
+| --- | --- | --- | --- |
+| Bag Hook | `romfs/bin/script/amx/main_event_0020.amx` | Shared hook file and V2 marker | Owns the grant route and slot bank. |
+| Royal Candy | `romfs/bin/pml/item/item.dat` | Item id `1128` index redirect plus appended 0x30-byte Royal Candy raw row | Must append/redirect the row instead of only overwriting the existing target row. |
+| Royal Candy | `romfs/bin/pml/item/item_hash_to_index.dat` | Preservation/repair surface | Preserve exact source bytes; restore full base bytes if old KM output filtered the table. |
 
 Important `exefs/main` families:
 
@@ -68,6 +102,8 @@ Important `exefs/main` families:
 | Royal Candy with Story Limits | Story-cap gates and quantity clamp branches | additional `0x007B....` anchors |
 
 Royal Candy and Royal Candy with Story Limits are treated as the same feature family because the story-limit variant extends the base Royal Candy behavior. Catch Cap is a separate feature family and must not overlap Royal Candy ranges.
+
+The 2026-06-11 Royal Candy startup-grant fix did not reserve any new `exefs/main` ranges. It corrected Royal Candy's RomFS item-data ownership and hash-table preservation so Bag Hook can grant item `1128` and the game can resolve it correctly.
 
 ## Dependency Rules
 
