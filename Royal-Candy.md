@@ -1,27 +1,126 @@
 # Royal Candy
 
-Royal Candy is an advanced workflow for Royal Candy readiness, compatibility checks, output previews, and supported level-cap style configuration. It bundles several serious checks into one place so the output does not become an archaeological dig.
+Royal Candy is an Advanced Editor workflow that prepares Royal Candy item behavior for Pokemon Sword and Pokemon Shield projects. It combines RomFS item/text output, [[Bag Hook]] slot 1, and reserved `exefs/main` executable patches.
 
-## What It Shows
+Royal Candy depends on Bag Hook. Install [[Bag Hook]] first.
 
-- Royal Candy workflows and checks.
-- Output files that would be produced.
-- ExeFS and RomFS readiness diagnostics.
-- Story limit or level-cap configuration when available.
+## Workflow Variants
 
-## What It Can Do
+KM Editor exposes two Royal Candy variants:
 
-- Stage supported Royal Candy workflows.
-- Review generated output before applying.
-- Configure supported level-cap values.
-- Create and apply a change plan through KM Editor's standard workflow.
+| Workflow | Behavior |
+| --- | --- |
+| Unlimited Royal Candy | Adds Royal Candy behavior with unlimited use/decrement handling. |
+| Royal Candy with Story Limits | Adds Royal Candy behavior and gates level gains by story progress. |
 
-## Good For
+Both variants use Royal Candy item id `1128` and are based on Rare Candy item id `50`.
 
-- Preparing Royal Candy output safely.
-- Checking whether required source files and patch points are available.
-- Reviewing output file provenance before writing.
+## Bag Hook Dependency
 
-## Notes
+Royal Candy no longer installs Bag Hook as part of its own workflow. Bag Hook is a separate dependency so multiple editors can share the startup grant route safely.
 
-Royal Candy is listed under Advanced Editors because it can combine data and executable-output readiness checks. Use the diagnostics and review steps before applying.
+Royal Candy uses:
+
+- Bag Hook slot 1 only.
+- Item id `1128`.
+- Quantity `1`.
+
+Royal Candy never writes Starting Items slots 2-20. If Starting Items are already installed, installing or uninstalling Royal Candy preserves them.
+
+If Bag Hook is missing, Royal Candy staging is blocked and KM Editor tells you to install Bag Hook first.
+
+## RomFS Outputs
+
+Royal Candy can generate or update known Royal Candy outputs, including:
+
+- Item data cloned from Rare Candy to Royal Candy item id `1128`.
+- Item text/name entries for Royal Candy.
+- Bag-event AMX slot payload through Bag Hook slot 1.
+
+Some acquisition surfaces such as shop, raid reward, and placement targets may be reserved for dedicated workflows rather than written blindly by Royal Candy. The change plan explains which concrete files are being generated before apply.
+
+## ExeFS Outputs
+
+Royal Candy patches:
+
+`exefs/main`
+
+The editor uses reserved anchors rather than loose immediate scanning. This lets KM Editor distinguish:
+
+- Not installed.
+- Unlimited Royal Candy installed.
+- Royal Candy with Story Limits installed.
+- Foreign or partial patch state.
+
+Royal Candy ExeFS patches are separate from [[Catch Cap Editor]] ranges. They can live in the same generated `exefs/main`, but they do not own the same bytes.
+
+## Reserved Royal Candy Regions
+
+Royal Candy base behavior owns these `main.text` region families:
+
+- Medicine UI route checks.
+- Alternate medicine UI route checks.
+- Party target route checks.
+- Medicine capability route checks.
+- Quantity state route checks.
+- Bag use gate and quantity routes.
+- Bag UI route.
+- Equal-branch route checks.
+- EXP candy fixed-amount upper-bound edits.
+- Infinite-use consume quantity branch.
+- Allowed consumable upper-bound edit.
+
+The Royal Candy with Story Limits variant adds:
+
+- Story-cap use gate branch.
+- Story-cap quantity branch.
+- Quantity clamp compare.
+- Inventory clamp bypass.
+
+These ranges are recorded in the shared reserved-region ledger. Royal Candy's code-cave allocation skips non-Royal-Candy reserved regions, including Catch Cap caves.
+
+## Story Limits
+
+Royal Candy with Story Limits uses level-cap milestones tied to story progress. The editor exposes supported cap values through the workflow and validates the selected values before staging.
+
+The story-limit variant extends the base Royal Candy ExeFS signature rather than acting as an unrelated hook. That is why Royal Candy and Royal Candy with Story Limits are treated as the same feature family for overlap checks.
+
+## Install Flow
+
+The normal flow is:
+
+1. Install [[Bag Hook]].
+2. Open Royal Candy.
+3. Choose Unlimited Royal Candy or Royal Candy with Story Limits.
+4. Configure story cap values if using the story-limit variant.
+5. Stage the workflow.
+6. Review the change plan.
+7. Apply.
+
+KM Editor writes only reviewed LayeredFS output. Base RomFS and ExeFS files are not edited directly.
+
+## Uninstall Flow
+
+Use Remove Royal Candy to uninstall Royal Candy output safely.
+
+Royal Candy uninstall:
+
+- Clears only Bag Hook slot 1.
+- Preserves Starting Items slots 2-20.
+- Restores only Royal Candy-owned `exefs/main` regions from base.
+- Preserves Catch Cap if Catch Cap is installed in the same generated `exefs/main`.
+- Deletes generated `exefs/main` only when no independent ExeFS hook remains.
+
+If Bag Hook is uninstalled, Royal Candy is removed as a dependent workflow because Royal Candy requires Bag Hook slot 1.
+
+## Conflict Rules
+
+Royal Candy staging is blocked when:
+
+- Bag Hook is missing.
+- Bag Hook slot 1 is occupied by anything other than Royal Candy item `1128`.
+- Royal Candy reserved ExeFS anchors are partially patched or do not match a known KM signature.
+- Required source files cannot be decoded or resolved.
+- The selected game/project paths fail validation.
+
+The point is not to be fussy for sport. Royal Candy touches executable code, item data, text, and the shared Bag Hook route. The editor refuses ambiguous states so uninstall and reinstall remain predictable.

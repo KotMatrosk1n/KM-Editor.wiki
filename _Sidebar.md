@@ -35,8 +35,11 @@
 - [[Raid Rewards Editor]]
 - [[Raid Bonus Rewards Editor]]
 
-## Tools And Advanced
+## Tools, Hooks, And Advanced
 
 - [[Spreadsheet Import]]
-- [[ExeFS Patches]]
+- [[Hook Architecture]]
+- [[Bag Hook]]
+- [[Catch Cap Editor]]
 - [[Royal Candy]]
+- [[Starting Items]]

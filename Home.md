@@ -19,6 +19,9 @@ It edits through a safer LayeredFS workflow. You pick Sword or Shield, validate 
 - Showing nature stat effects directly in dropdowns, like `Adamant (+Atk/-Sp.Atk)`.
 - Showing Pokemon sprites with sensible fallback behavior for forms and gendered labels.
 - Handling Sword and Shield aware encounter, raid, gift, trade, rental, and adventure data.
+- Managing advanced hook workflows through reserved ownership rules so Bag Hook, Catch Cap, Royal Candy, and Starting Items do not overwrite each other.
+- Installing Bag Hook as a shared startup item grant surface with 20 tracked slots.
+- Customizing badge-level catch caps, Royal Candy behavior, and startup items from reviewed Advanced Editor flows.
 - Checking for native app updates from Settings on updater-enabled builds.
 
 ## The Normal Flow
@@ -64,11 +67,14 @@ That sounds like a few steps because it is. The point is to know what is going t
 - [[Raid Rewards Editor]]
 - [[Raid Bonus Rewards Editor]]
 
-### Tools And Advanced Editors
+### Tools, Hooks, And Advanced Editors
 
 - [[Spreadsheet Import]]
-- [[ExeFS Patches]]
+- [[Hook Architecture]]
+- [[Bag Hook]]
+- [[Catch Cap Editor]]
 - [[Royal Candy]]
+- [[Starting Items]]
 
 ## Why The Extra Review Step Exists
 

@@ -1,25 +1,22 @@
 # ExeFS Patches
 
-ExeFS Patches is an advanced workflow for validating ExeFS `main` compatibility and staging mapped executable patches. It is deliberately picky, because executable patches are not the place for vibes-based editing.
+This page is kept for older links. The old generic ExeFS Patch Manager surface has been replaced in the normal navigation by dedicated hook-aware editors.
 
-## What It Shows
+Use these pages instead:
 
-- ExeFS segment hashes and validation status.
-- Patch list with names, status, checks, offsets, expected values, actual values, notes, and source information.
-- Compatibility diagnostics for the selected game.
+- [[Hook Architecture]] for the shared reserved-region model.
+- [[Bag Hook]] for the shared startup item AMX hook.
+- [[Catch Cap Editor]] for badge-level catch cap ExeFS edits.
+- [[Royal Candy]] for Royal Candy ExeFS and Bag Hook slot 1 behavior.
+- [[Starting Items]] for Bag Hook slots 2-20.
 
-## What It Can Do
+## Why The Generic Page Was Retired From Navigation
 
-- Validate that the selected ExeFS matches expected patch anchors.
-- Stage mapped ExeFS patches.
-- Show why a patch is unavailable or unsafe.
+Executable patching is safest when each feature owns a documented region and has a feature-specific install and uninstall flow. The current hook editors do that:
 
-## Good For
+- Catch Cap restores only Catch Cap-owned bytes.
+- Royal Candy restores only Royal Candy-owned bytes.
+- Bag Hook owns the AMX grant route and cascades dependent cleanup.
+- Starting Items only writes Bag Hook slot payload.
 
-- Applying supported executable patches.
-- Checking whether the selected game version can accept a patch.
-- Diagnosing ExeFS mismatch problems.
-
-## Notes
-
-ExeFS patching is intentionally guarded. Patches only stage when validation says the loaded executable data matches the expected anchors.
+The generic ExeFS concept still exists technically, but the user-facing workflow now favors named editors with explicit ownership and dependency rules.

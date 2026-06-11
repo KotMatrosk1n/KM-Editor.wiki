@@ -2,6 +2,20 @@
 
 Project Setup is where KM Editor learns what game you are working on and where your files live. It is not glamorous, but it is the guardrail that keeps Sword edits from wandering into Shield files and making everyone sad.
 
+## Runtime Requirements
+
+Regular users do not need the development toolchain. The Windows app installer includes the desktop executable and the self-contained backend bridge used by the editors.
+
+For normal use, you need:
+
+- Windows 10 or Windows 11.
+- Microsoft Edge WebView2 Runtime if it is not already installed by Windows or Microsoft Edge.
+- A clean Pokemon Sword or Pokemon Shield base RomFS dump.
+- A clean matching base ExeFS dump.
+- A LayeredFS output folder where KM Editor can write generated mod files.
+
+You do not need to install .NET, Node.js, pnpm/npm, Rust, Visual Studio Build Tools, Git, Python, or any separate KM command-line backend just to use the app.
+
 ## Required Paths
 
 - Base RomFS: the clean RomFS directory for the selected game.

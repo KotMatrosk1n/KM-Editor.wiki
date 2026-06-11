@@ -1,0 +1,129 @@
+# Bag Hook
+
+Bag Hook is the shared startup item hook for Sword and Shield projects. It is listed under Hooks because it is not a normal data-table editor. It modifies the Bag-event AMX script so other editors can safely claim startup item grant slots without each one installing its own incompatible hook.
+
+Bag Hook grants nothing by itself. Installing it creates an empty, disabled 20-slot grant bank. Royal Candy and Starting Items then write payload into specific slots.
+
+## Target File
+
+Bag Hook edits:
+
+`romfs/bin/script/amx/main_event_0020.amx`
+
+This is a compact Pawn AMX script in the RomFS. KM Editor decodes the compact AMX, validates the expected vanilla shape, inserts a new procedure, retargets the known Bag-event grant call site, and then writes a compact AMX back out to the LayeredFS output root.
+
+The base RomFS file is not modified.
+
+## Slot Layout
+
+Bag Hook V2 creates 20 slots.
+
+| Slot range | Reserved for | Rule |
+| --- | --- | --- |
+| Slot 1 | Royal Candy | Only Royal Candy item 1128 may claim it. |
+| Slots 2-20 | Starting Items | Starting Items can use these slots for user-selected startup grants. |
+
+Each slot has a status:
+
+- `empty`: disabled no-op slot.
+- `occupied`: active grant slot with item id and quantity.
+- `conflict`: cells do not match a known empty or active Bag Hook V2 slot shape.
+- `unavailable`: Bag Hook is not installed or a legacy hook is present.
+
+The UI shows the slot number, status, item id/name, quantity, owner, reservation, and source provenance.
+
+## AMX Procedure Shape
+
+Internally, Bag Hook V2 appends a procedure to the AMX code section. The procedure is intentionally regular so KM Editor can recognize it later:
+
+- One procedure header cell.
+- 20 slots.
+- 5 cells per slot.
+- A two-cell no-op return trailer.
+- A marker block.
+
+The marker block identifies the structure as Bag Hook V2:
+
+- `SWSH_BAG`
+- `_HOOK_V2`
+- slot count: `20`
+- slot width: `5`
+- native index used for AddItem dispatch.
+
+An empty slot is five `zero.pri` cells. This is deliberately inert and makes an installed Bag Hook do nothing until another editor claims a slot.
+
+An active slot has the AddItem shape:
+
+1. Push quantity.
+2. Push item id.
+3. `SYSREQ.N`.
+4. AddItem native index.
+5. Parameter byte count.
+
+KM Editor validates that active slots match this shape before trusting them.
+
+## Install Flow
+
+When installing Bag Hook, KM Editor:
+
+1. Opens the project file graph and resolves `main_event_0020.amx` from the current source layer.
+2. Decodes the compact AMX and confirms 64-bit cells.
+3. Verifies the expected vanilla grant call site and original no-op grant procedure.
+4. Appends the empty Bag Hook V2 procedure.
+5. Retargets the Bag-event no-op caller to the new procedure.
+6. Updates the duplicated native entry used by the grant path so the hook can call AddItem.
+7. Rebuilds compact AMX output and verifies the expanded memory round trip.
+8. Writes only the generated LayeredFS output file.
+
+If Bag Hook is already installed as V2, install is idempotent. If KM Editor sees a legacy one-item grant, it identifies it as legacy and asks you to reinstall Bag Hook V2 before managing shared slots.
+
+## Dependency Behavior
+
+Bag Hook is required before:
+
+- [[Royal Candy]] can stage or install.
+- [[Starting Items]] can stage or install.
+
+It is not required by [[Catch Cap Editor]].
+
+Royal Candy and Starting Items do not install Bag Hook automatically. That separation is important: Bag Hook is the shared dependency, and the dependent editors only write their reserved payload.
+
+## Uninstall Flow
+
+Bag Hook uninstall is a cascading dependency removal because Royal Candy and Starting Items cannot function without the Bag Hook slot bank.
+
+When uninstalling Bag Hook, KM Editor removes:
+
+- The generated Bag Hook AMX output.
+- Starting Items grants that depend on Bag Hook slots 2-20.
+- Royal Candy output that depends on Bag Hook slot 1.
+
+For `exefs/main`, Bag Hook uninstall is careful:
+
+- Royal Candy-owned ExeFS regions are restored from base.
+- If [[Catch Cap Editor]] is installed in the same generated `exefs/main`, the file is kept and Catch Cap remains installed.
+- If Royal Candy was the only generated ExeFS hook, the generated `exefs/main` is deleted and the project falls back to base ExeFS.
+
+## What Bag Hook Does Not Do
+
+Bag Hook does not:
+
+- Add Royal Candy.
+- Add Starting Items.
+- Change item data.
+- Change item text.
+- Modify `exefs/main`.
+- Grant any item on its own.
+
+It is a routing and reservation layer. Think of it as the shared outlet; Royal Candy and Starting Items are what plug into it.
+
+## Troubleshooting
+
+If Bag Hook is blocked:
+
+- Confirm the project has a readable base RomFS.
+- Confirm `romfs/bin/script/amx/main_event_0020.amx` exists.
+- Check whether another mod already changed the same Bag-event call site.
+- If the editor reports a legacy one-item grant, reinstall Bag Hook V2 so KM Editor can manage the full 20-slot bank.
+
+If a slot is marked conflict, KM Editor is refusing to guess. That means the slot cells are neither a disabled no-op slot nor the known AddItem shape.
