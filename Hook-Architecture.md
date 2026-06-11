@@ -39,7 +39,7 @@ Bag Hook installs the shared V2 slot bank. Starting Items and Royal Candy do not
 
 The executable Bag Hook procedure contains only executable AMX cells: the procedure header, 20 slot records, and the return trailer. Bag Hook's V2 identity marker is stored in AMX data, not in the code section, so the script VM never interprets marker bytes as instructions.
 
-If Bag Hook is uninstalled, KM Editor removes the Bag Hook output and also removes the dependent Royal Candy and Starting Items outputs that require it.
+If Bag Hook is uninstalled, KM Editor removes the Bag Hook output and clears the dependent slot bank. It may also restore verified Royal Candy-owned ExeFS bytes because Royal Candy depends on Bag Hook slot 1. It does not delete unrelated RomFS files merely because they live at paths Royal Candy can use.
 
 ### RomFS item tables
 
@@ -62,6 +62,8 @@ Royal Candy also resolves:
 `romfs/bin/pml/item/item_hash_to_index.dat`
 
 That file is a preservation surface, not an allocation surface. KM Editor must not parse, filter, normalize, or shrink it while installing Royal Candy. If older generated output contains a filtered hash table and the clean base table is available, Royal Candy repair/apply restores the full base hash-table bytes. A lone hash-table override is not treated as a Royal Candy install signature by itself.
+
+Ownership is more specific than a file path. A LayeredFS file at a Royal Candy-capable path can also contain user edits from another editor. Cleanup therefore needs a proven Royal Candy marker, row, slot, or byte range before changing the file. When the current cleanup code cannot isolate exact Royal Candy-owned data, it preserves the file instead of deleting it.
 
 ### ExeFS main
 
@@ -123,7 +125,8 @@ If Bag Hook is installed with an older code-section marker layout, KM Editor tre
 Uninstall is intentionally specific:
 
 - Bag Hook uninstall removes Bag Hook and dependent Royal Candy/Starting Items output, but preserves Catch Cap ExeFS when present.
-- Royal Candy uninstall clears only Bag Hook slot 1 and restores only Royal Candy-owned ExeFS regions, preserving Starting Items and Catch Cap.
+- Bag Hook uninstall does not delete Royal Candy-capable RomFS files such as item, shop, raid/encounter, or placement data by path.
+- Royal Candy uninstall clears only Bag Hook slot 1, restores only Royal Candy-owned ExeFS regions, and restores only verified Royal Candy item text rows, preserving Starting Items, Catch Cap, and unrelated RomFS edits.
 - Catch Cap uninstall restores only Catch Cap-owned ExeFS regions, preserving Royal Candy, Bag Hook, and Starting Items.
 - Starting Items are removed by clearing selected slots 2-20 and applying the slot update; slot 1 is never touched by Starting Items.
 

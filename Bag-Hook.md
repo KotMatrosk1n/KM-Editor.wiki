@@ -105,13 +105,15 @@ When uninstalling Bag Hook, KM Editor removes:
 
 - The generated Bag Hook AMX output.
 - Starting Items grants that depend on Bag Hook slots 2-20.
-- Royal Candy output that depends on Bag Hook slot 1.
+- Royal Candy's Bag Hook slot 1 dependency.
 
 For `exefs/main`, Bag Hook uninstall is careful:
 
 - Royal Candy-owned ExeFS regions are restored from base.
 - If [[Catch Cap Editor]] is installed in the same generated `exefs/main`, the file is kept and Catch Cap remains installed.
 - If Royal Candy was the only generated ExeFS hook, the generated `exefs/main` is deleted and the project falls back to base ExeFS.
+
+Bag Hook uninstall does not delete Royal Candy-capable RomFS files just because their paths are known to KM Editor. Files such as `item.dat`, `item_hash_to_index.dat`, `shop_data.bin`, `data_table.gfpak`, and `placement.gfpak` can contain unrelated user edits, so Bag Hook cleanup preserves them unless a feature-specific cleanup can prove exactly which row or payload it owns.
 
 ## What Bag Hook Does Not Do
 

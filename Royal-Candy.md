@@ -139,10 +139,13 @@ Royal Candy uninstall:
 - Preserves Starting Items slots 2-20.
 - Restores only Royal Candy-owned `exefs/main` regions from base.
 - Preserves Catch Cap if Catch Cap is installed in the same generated `exefs/main`.
-- Removes or restores only reviewed Royal Candy-owned RomFS outputs, including Royal Candy item/text output and any repair-only hash-table output.
+- Restores only verified Royal Candy item text rows from base, preserving other layered text edits in the same files.
+- Preserves RomFS data files when KM Editor cannot prove exact Royal Candy-owned data inside them.
 - Deletes generated `exefs/main` only when no independent ExeFS hook remains.
 
 If Bag Hook is uninstalled, Royal Candy is removed as a dependent workflow because Royal Candy requires Bag Hook slot 1.
+
+Path names alone are not ownership. Royal Candy cleanup must not delete whole RomFS files such as `item.dat`, `item_hash_to_index.dat`, `shop_data.bin`, `data_table.gfpak`, or `placement.gfpak` merely because Royal Candy can use those paths. If a safe row-level cleanup cannot be proven, KM Editor leaves the file in place and reports a warning instead of risking unrelated mod data.
 
 ## Conflict Rules
 
