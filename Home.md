@@ -19,9 +19,10 @@ It edits through a safer LayeredFS workflow. You pick Sword or Shield, validate 
 - Showing nature stat effects directly in dropdowns, like `Adamant (+Atk/-Sp.Atk)`.
 - Showing Pokemon sprites with sensible fallback behavior for forms and gendered labels.
 - Handling Sword and Shield aware encounter, raid, gift, trade, rental, and adventure data.
-- Managing advanced hook workflows through reserved ownership rules so Bag Hook, Catch Cap, Royal Candy, and Starting Items do not overwrite each other.
+- Managing advanced hook workflows through reserved ownership rules so Bag Hook, Royal Candy, and Starting Items do not overwrite each other.
 - Installing Bag Hook as a shared startup item grant surface with 20 tracked slots.
-- Customizing badge-level catch caps, Royal Candy behavior, and startup items from reviewed Advanced Editor flows.
+- Customizing Royal Candy behavior and startup items from reviewed Advanced Editor flows.
+- Documenting [[Catch Cap Editor]] as work in progress. It is currently hidden in the app because testing showed trainer-card catch-cap text can diverge from actual wild-capture behavior.
 - Checking for native app updates from Settings on updater-enabled builds.
 
 ## The Normal Flow
@@ -72,7 +73,7 @@ That sounds like a few steps because it is. The point is to know what is going t
 - [[Spreadsheet Import]]
 - [[Hook Architecture]]
 - [[Bag Hook]]
-- [[Catch Cap Editor]]
+- [[Catch Cap Editor]] (WIP, currently unavailable)
 - [[Royal Candy]]
 - [[Starting Items]]
 

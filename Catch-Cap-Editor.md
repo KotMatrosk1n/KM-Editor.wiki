@@ -1,6 +1,16 @@
 # Catch Cap Editor
 
-Catch Cap Editor is an independent Advanced Editor for Sword and Shield badge-level catch caps. It patches `exefs/main` and exposes nine editable cap values, one for each badge count from 0 through 8.
+## Current Release Status
+
+Catch Cap Editor is work in progress and is not currently available in KM Editor's release UI. It has been hidden from Advanced Editors while the mechanic is researched further.
+
+Do not rely on Catch Cap output from older experimental builds. Testing showed that the trainer-card catch-cap text can change without matching the game's actual wild-capture behavior. For example, a save after the third gym can show a trainer-card catch limit around Lv.28 while still catching a higher-level Wild Area Pokemon. The obedience message is also a separate game rule and should not be treated as proof that the catch cap hook is working.
+
+The sections below document the experimental implementation kept in the codebase for later investigation. They are not instructions for a supported release feature.
+
+## Experimental Design
+
+Catch Cap Editor was designed as an independent Advanced Editor for Sword and Shield badge-level catch caps. It patches `exefs/main` and attempted to expose cap values for badge counts from 0 through 7, while treating badge count 8 as fixed at Lv.100 because the game treats full badge completion as catch any level.
 
 Although the underlying technique is a hook, the user-facing editor is called Catch Cap Editor.
 
@@ -14,9 +24,9 @@ KM Editor reads the NSO, decompresses the `.text` segment, validates the expecte
 
 The base ExeFS file is not modified.
 
-## Cap Table
+## Experimental Cap Table
 
-There are exactly nine cap values:
+The experimental table shape was:
 
 | Badge count | Default cap |
 | --- | --- |
@@ -30,7 +40,9 @@ There are exactly nine cap values:
 | 7 | 55 |
 | 8 | 100 |
 
-Each value must be between level 1 and level 100. KM Editor normalizes the table into a nine-byte payload and computes a SHA-256 signature over the canonical cap table. That signature is shown so a user can tell exactly which logic table is installed.
+Badge counts 0 through 7 were editable in the experimental model. Badge count 8 is fixed at 100 in current internal validation, but the feature remains disabled because the hooked logic has not been proven to control all real catch-permission paths in-game.
+
+KM Editor normalizes the table into a nine-byte payload and computes a SHA-256 signature over the canonical cap table. That signature was shown so a user could tell exactly which logic table was installed.
 
 ## Reserved ExeFS Regions
 
@@ -69,11 +81,11 @@ If the hook is not installed, KM Editor writes:
 - A branch back into the vanilla return path.
 - The nine-byte cap table and `CCHv1` marker.
 
-If the hook is already installed, changing values edits only the nine cap table bytes and marker payload.
+If the hook is already installed, changing values edits only the table bytes and marker payload. In current internal builds, badge count 8 is normalized to Lv.100 and stale older metadata is reported so it can be rewritten.
 
 ## Status Detection
 
-Catch Cap can report:
+The experimental analyzer can report:
 
 - `available`: vanilla catch-cap formula tail is present and can be patched.
 - `installed`: KM Catch Cap marker is present.
@@ -84,7 +96,7 @@ Foreign and blocked states are intentionally not staged. Executable patches shou
 
 ## Uninstall Logic
 
-Catch Cap has a real uninstall flow:
+The experimental implementation has an uninstall flow:
 
 1. Stage Uninstall.
 2. Review the change plan.
@@ -103,7 +115,7 @@ Catch Cap uninstall does not touch:
 
 ## Relationship To Other Hook Editors
 
-Catch Cap is independent:
+The experimental Catch Cap hook is independent:
 
 - It does not require Bag Hook.
 - It does not use Bag Hook slots.

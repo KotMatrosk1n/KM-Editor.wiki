@@ -40,6 +40,6 @@
 - [[Spreadsheet Import]]
 - [[Hook Architecture]]
 - [[Bag Hook]]
-- [[Catch Cap Editor]]
+- [[Catch Cap Editor]] (WIP, unavailable)
 - [[Royal Candy]]
 - [[Starting Items]]

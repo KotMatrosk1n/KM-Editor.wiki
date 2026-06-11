@@ -80,7 +80,7 @@ The editor uses reserved anchors rather than loose immediate scanning. This lets
 - Royal Candy with Story Limits installed.
 - Foreign or partial patch state.
 
-Royal Candy ExeFS patches are separate from [[Catch Cap Editor]] ranges. They can live in the same generated `exefs/main`, but they do not own the same bytes.
+Royal Candy ExeFS patches are separate from the disabled [[Catch Cap Editor]] experiment ranges. They can live in the same generated `exefs/main`, but they do not own the same bytes.
 
 ## Reserved Royal Candy Regions
 
@@ -107,7 +107,7 @@ The Royal Candy with Story Limits variant adds:
 
 These ranges are recorded in the shared reserved-region ledger. Royal Candy's code-cave allocation skips non-Royal-Candy reserved regions, including Catch Cap caves.
 
-No new `exefs/main` byte ranges were reserved for the 2026-06-11 startup-grant repair. That fix changed Royal Candy's RomFS item-data ownership and hash-table preservation; the existing Royal Candy and Catch Cap ExeFS reserved ranges remain the overlap boundary.
+No new `exefs/main` byte ranges were reserved for the 2026-06-11 startup-grant repair. That fix changed Royal Candy's RomFS item-data ownership and hash-table preservation; the existing Royal Candy and disabled Catch Cap experiment ExeFS reserved ranges remain the overlap boundary.
 
 ## Story Limits
 
@@ -142,7 +142,7 @@ Royal Candy uninstall:
 - Clears only Bag Hook slot 1.
 - Preserves Starting Items slots 2-20.
 - Restores only Royal Candy-owned `exefs/main` regions from base.
-- Preserves Catch Cap if Catch Cap is installed in the same generated `exefs/main`.
+- Preserves the disabled Catch Cap experiment if it is installed in the same generated `exefs/main`.
 - Restores only verified Royal Candy item text rows from base, preserving other layered text edits in the same files.
 - Preserves RomFS data files when KM Editor cannot prove exact Royal Candy-owned data inside them.
 - Deletes generated `exefs/main` only when no independent ExeFS hook remains.
