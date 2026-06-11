@@ -58,6 +58,10 @@ The normal flow is:
 
 The base AMX file is not edited directly.
 
+## Save File Warning
+
+Clearing Starting Items is designed to touch only Starting Items-owned Bag Hook slots. In theory that cleanup is safe, but it is highly recommended that players do not clear or uninstall Starting Items on a current save file that has already received those startup grants. Clearing the slots does not rewind inventory or save progress, so treat Starting Items as install-and-keep for active playthroughs and keep a save backup before removing them.
+
 ## Clearing Starting Items
 
 Starting Items are removed by clearing selected Starting Items slots and applying the slot update. This only changes slots 2-20. It does not remove Bag Hook and does not change Royal Candy slot 1.

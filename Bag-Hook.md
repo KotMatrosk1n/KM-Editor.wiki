@@ -97,6 +97,10 @@ It is not required by [[Catch Cap Editor]].
 
 Royal Candy and Starting Items do not install Bag Hook automatically. That separation is important: Bag Hook is the shared dependency, and the dependent editors only write their reserved payload.
 
+## Save File Warning
+
+Bag Hook uninstall is designed to be ownership-aware and safe for unrelated LayeredFS output. Even so, it is highly recommended that players do not uninstall Bag Hook on a current save file, especially if that save has already loaded Royal Candy or Starting Items grants. Treat Bag Hook as an install-and-keep dependency for active playthroughs, and keep a save backup before any hook cleanup.
+
 ## Uninstall Flow
 
 Bag Hook uninstall is a cascading dependency removal because Royal Candy and Starting Items cannot function without the Bag Hook slot bank.

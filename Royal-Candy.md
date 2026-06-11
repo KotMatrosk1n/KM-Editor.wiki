@@ -129,6 +129,10 @@ The normal flow is:
 
 KM Editor writes only reviewed LayeredFS output. Base RomFS and ExeFS files are not edited directly.
 
+## Save File Warning
+
+Royal Candy uninstall is designed to remove only Royal Candy-owned data where KM Editor can prove ownership. In theory that cleanup is safe, but it is highly recommended that players do not uninstall Royal Candy on a current save file that has already received, used, or depended on Royal Candy. Treat Royal Candy as install-and-keep for active playthroughs, and keep a save backup before removing it.
+
 ## Uninstall Flow
 
 Use Remove Royal Candy to uninstall Royal Candy output safely.
