@@ -5,16 +5,16 @@ KM Editor's hook editors are built around one rule: every editor must know which
 - `romfs/bin/script/amx/main_event_0020.amx`, the Bag-event AMX script used for startup item grants.
 - `romfs/bin/pml/item/item.dat`, the item table Royal Candy must extend for item id `1128`.
 - `romfs/bin/pml/item/item_hash_to_index.dat`, the item hash lookup table Royal Candy must preserve exactly.
-- `exefs/main`, the main executable NSO used by Royal Candy executable hooks and the disabled Catch Cap experiment.
+- `exefs/main`, the main executable NSO used by Royal Candy executable hooks and Catch Cap Editor.
 
 The hook editors are:
 
 - [[Bag Hook]]: shared startup item grant hook and slot bank.
-- [[Catch Cap Editor]]: disabled work-in-progress ExeFS hook experiment for badge-level catch caps.
+- [[Catch Cap Editor]]: independent ExeFS hook for badge-level catch caps.
 - [[Royal Candy]]: Bag Hook slot 1 plus Royal Candy RomFS and ExeFS edits.
 - [[Starting Items]]: Bag Hook slots 2-20.
 
-Catch Cap is documented here because its reserved regions still exist in the codebase for later research. It is not currently available in KM Editor's release UI. In-game testing showed that changing trainer-card catch-cap text does not reliably prove that the actual wild-capture permission logic changed.
+Catch Cap is independent of Bag Hook and Royal Candy. Current Catch Cap output patches both the trainer-card display path and the runtime capture gate; older display-only output can be upgraded by staging and applying Catch Cap values again.
 
 ## Why The Architecture Exists
 
@@ -69,7 +69,7 @@ Ownership is more specific than a file path. A LayeredFS file at a Royal Candy-c
 
 ### ExeFS main
 
-The disabled Catch Cap experiment and Royal Candy share the same file path:
+Catch Cap Editor and Royal Candy share the same file path:
 
 `exefs/main`
 
@@ -101,11 +101,11 @@ Important `exefs/main` families:
 
 | Owner | Purpose | Region family |
 | --- | --- | --- |
-| Catch Cap | Badge catch-cap hook, table, marker, return path, and fixed caves | `main.text+0x013A....` |
+| Catch Cap | Badge catch-cap display hook, runtime capture gate, table, marker, return path, and fixed caves | `main.text+0x013A....` |
 | Royal Candy | Item route, EXP candy route, quantity, bag UI, use/decrement behavior | `main.text+0x0074....`, `0x0075....`, `0x007B....`, `0x007D....` |
 | Royal Candy with Story Limits | Story-cap gates and quantity clamp branches | additional `0x007B....` anchors |
 
-Royal Candy and Royal Candy with Story Limits are treated as the same feature family because the story-limit variant extends the base Royal Candy behavior. The disabled Catch Cap experiment is a separate feature family and must not overlap Royal Candy ranges.
+Royal Candy and Royal Candy with Story Limits are treated as the same feature family because the story-limit variant extends the base Royal Candy behavior. Catch Cap Editor is a separate feature family and must not overlap Royal Candy ranges.
 
 The 2026-06-11 Royal Candy startup-grant fix did not reserve any new `exefs/main` ranges. It corrected Royal Candy's RomFS item-data ownership and hash-table preservation so Bag Hook can grant item `1128` and the game can resolve it correctly.
 
@@ -114,11 +114,11 @@ The 2026-06-11 Royal Candy startup-grant fix did not reserve any new `exefs/main
 | Editor | Requires Bag Hook | Uses AMX | Uses ExeFS | Independent of Royal Candy |
 | --- | --- | --- | --- | --- |
 | Bag Hook | No | Yes | No | Yes |
-| Catch Cap Editor | No | No | Yes | Yes, but currently disabled in the release UI |
+| Catch Cap Editor | No | No | Yes | Yes |
 | Royal Candy | Yes | Slot 1 | Yes | No, it is its own Royal Candy family |
 | Starting Items | Yes | Slots 2-20 | No | Yes |
 
-If Royal Candy or Starting Items are staged without Bag Hook installed, KM Editor blocks staging and explains that Bag Hook must be installed first. The disabled Catch Cap experiment does not need Bag Hook, but it is hidden until its gameplay behavior is verified.
+If Royal Candy or Starting Items are staged without Bag Hook installed, KM Editor blocks staging and explains that Bag Hook must be installed first. Catch Cap Editor does not need Bag Hook.
 
 If Bag Hook is installed with an older code-section marker layout, KM Editor treats it as repairable. Bag Hook repair, Royal Candy apply, or Starting Items apply migrates the marker into AMX data before any slot payload is written.
 
@@ -126,10 +126,10 @@ If Bag Hook is installed with an older code-section marker layout, KM Editor tre
 
 Uninstall is intentionally specific:
 
-- Bag Hook uninstall removes Bag Hook and dependent Royal Candy/Starting Items output, but preserves disabled Catch Cap experiment ExeFS when present.
+- Bag Hook uninstall removes Bag Hook and dependent Royal Candy/Starting Items output, but preserves Catch Cap Editor ExeFS when present.
 - Bag Hook uninstall does not delete Royal Candy-capable RomFS files such as item, shop, raid/encounter, or placement data by path.
-- Royal Candy uninstall clears only Bag Hook slot 1, restores only Royal Candy-owned ExeFS regions, and restores only verified Royal Candy item text rows, preserving Starting Items, disabled Catch Cap experiment output, and unrelated RomFS edits.
-- The disabled Catch Cap experiment uninstall restores only Catch Cap-owned ExeFS regions, preserving Royal Candy, Bag Hook, and Starting Items.
+- Royal Candy uninstall clears only Bag Hook slot 1, restores only Royal Candy-owned ExeFS regions, and restores only verified Royal Candy item text rows, preserving Starting Items, Catch Cap Editor output, and unrelated RomFS edits.
+- Catch Cap Editor uninstall restores only Catch Cap-owned ExeFS regions, preserving Royal Candy, Bag Hook, and Starting Items.
 - Starting Items are removed by clearing selected slots 2-20 and applying the slot update; slot 1 is never touched by Starting Items.
 
 The result is less exciting than a blind delete, which is precisely the point.

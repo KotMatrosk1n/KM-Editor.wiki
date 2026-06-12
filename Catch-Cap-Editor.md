@@ -1,18 +1,20 @@
 # Catch Cap Editor
 
-## Current Release Status
+Catch Cap Editor is an Advanced Editor for Pokemon Sword and Pokemon Shield projects. It changes the badge-level wild-catch caps in `exefs/main` and writes the patched file to the LayeredFS output root.
 
-Catch Cap Editor is work in progress and is not currently available in KM Editor's release UI. It has been hidden from Advanced Editors while the mechanic is researched further.
+The base ExeFS file is not modified.
 
-Do not rely on Catch Cap output from older experimental builds. Testing showed that the trainer-card catch-cap text can change without matching the game's actual wild-capture behavior. For example, a save after the third gym can show a trainer-card catch limit around Lv.28 while still catching a higher-level Wild Area Pokemon. The obedience message is also a separate game rule and should not be treated as proof that the catch cap hook is working.
+## What It Changes
 
-The sections below document the experimental implementation kept in the codebase for later investigation. They are not instructions for a supported release feature.
+Catch Cap Editor controls the level cap used by the game's badge-based catch permission logic:
 
-## Experimental Design
+- Badge counts 0 through 7 are editable.
+- Badge count 8 is locked at Lv.100 because the game treats full badge completion as catch any level.
+- The editor patches both the trainer-card/display cap path and the runtime capture gate.
 
-Catch Cap Editor was designed as an independent Advanced Editor for Sword and Shield badge-level catch caps. It patches `exefs/main` and attempted to expose cap values for badge counts from 0 through 7, while treating badge count 8 as fixed at Lv.100 because the game treats full badge completion as catch any level.
+That last point matters. Older Catch Cap output only changed the display-side formula, which could make the trainer card show the edited level while the real wild-capture check still used the vanilla game logic. Current Catch Cap output upgrades that legacy display-only hook by adding the runtime capture gate patch.
 
-Although the underlying technique is a hook, the user-facing editor is called Catch Cap Editor.
+Obedience is a separate game rule. The trainer-card obedience message is not proof that Catch Cap is installed or working.
 
 ## Target File
 
@@ -22,14 +24,12 @@ Catch Cap edits:
 
 KM Editor reads the NSO, decompresses the `.text` segment, validates the expected vanilla instructions or an existing KM marker, patches only the reserved Catch Cap regions, and writes a generated LayeredFS `exefs/main`.
 
-The base ExeFS file is not modified.
+## Cap Table
 
-## Experimental Cap Table
+The vanilla table shape is:
 
-The experimental table shape was:
-
-| Badge count | Default cap |
-| --- | --- |
+| Badge count | Vanilla cap |
+| --- | ---: |
 | 0 | 20 |
 | 1 | 25 |
 | 2 | 30 |
@@ -40,9 +40,9 @@ The experimental table shape was:
 | 7 | 55 |
 | 8 | 100 |
 
-Badge counts 0 through 7 were editable in the experimental model. Badge count 8 is fixed at 100 in current internal validation, but the feature remains disabled because the hooked logic has not been proven to control all real catch-permission paths in-game.
+KM Editor exposes badge counts 0 through 7 for editing. Badge count 8 stays locked at Lv.100 in the UI and in validation.
 
-KM Editor normalizes the table into a nine-byte payload and computes a SHA-256 signature over the canonical cap table. That signature was shown so a user could tell exactly which logic table was installed.
+The editor normalizes the table into a nine-byte payload and computes a SHA-256 signature over the canonical cap table. That signature lets you tell exactly which cap table is installed.
 
 ## Reserved ExeFS Regions
 
@@ -50,11 +50,12 @@ Catch Cap owns these `main.text` regions:
 
 | Region | Offset | Length | Purpose |
 | --- | ---: | ---: | --- |
-| Hook site | `0x013AE3AC` | `0x04` | Branch from the original catch-cap formula tail into the hook. |
-| Cap table | `0x013AE3B0` | `0x09` | Nine-byte cap payload. |
+| Display hook site | `0x013AE3AC` | `0x04` | Branch from the display-side catch-cap formula tail into the hook. |
+| Cap table | `0x013AE3B0` | `0x09` | Nine-byte cap payload for badge counts 0-8. |
 | Marker/version | `0x013AE3B9` | `0x07` | `CCHv1`, cap count, and version marker. |
 | Reserved metadata | `0x013AE3C0` | `0x08` | Reserved zeroed metadata area. |
-| Return target | `0x013AE3C8` | `0x05` | Vanilla epilogue/return target area. |
+| Display return target | `0x013AE3C8` | `0x05` | Vanilla epilogue/return target area. |
+| Runtime capture gate | `0x013AE3DC` | `0x18` | Inline runtime capture-gate table lookup. |
 | Cave 1 | `0x013AE0B4` | `0x0C` | Badge-count clamp. |
 | Cave 2 | `0x013AEBE4` | `0x0C` | Cap table address load. |
 | Cave 3 | `0x013AD734` | `0x0C` | Cap table byte load and tail restore. |
@@ -67,42 +68,44 @@ These ranges are separate from Royal Candy's `0x007...` ranges. Catch Cap and Ro
 
 On first install, KM Editor checks:
 
-- The hook-site area is readable in the decompressed `.text`.
-- The table location still contains the expected vanilla restore instruction.
-- The final epilogue/return area still matches the expected vanilla instructions.
+- The display hook-site area is readable in the decompressed `.text`.
+- The cap table location still contains the expected vanilla restore instruction.
+- The display return area still matches the expected vanilla instructions.
+- The runtime capture gate is vanilla or already KM-patched.
 - Required cave regions are empty unless the KM Catch Cap marker is already present.
 
 If the hook is not installed, KM Editor writes:
 
-- An unconditional branch from `0x013AE3AC` to the clamp cave.
+- An unconditional branch from `0x013AE3AC` to the display hook cave.
 - A clamp sequence that limits badge index to 0-8.
 - A cap table address load.
 - A byte load from the cap table.
-- A branch back into the vanilla return path.
+- A branch back into the vanilla display return path.
 - The nine-byte cap table and `CCHv1` marker.
+- An inline runtime capture-gate patch at `0x013AE3DC` that uses the same cap table.
 
-If the hook is already installed, changing values edits only the table bytes and marker payload. In current internal builds, badge count 8 is normalized to Lv.100 and stale older metadata is reported so it can be rewritten.
+If a legacy display-only Catch Cap hook is installed, staging and applying Catch Cap values upgrades it by adding the runtime capture gate patch. Changing values after install edits the cap table payload; badge count 8 is still normalized to Lv.100.
 
 ## Status Detection
 
-The experimental analyzer can report:
+The analyzer can report:
 
-- `available`: vanilla catch-cap formula tail is present and can be patched.
-- `installed`: KM Catch Cap marker is present.
+- `available`: the vanilla display formula and runtime capture gate are present and can be patched.
+- `installed`: the KM Catch Cap marker is present and the runtime capture gate is patched.
 - `foreign`: the hook site is branched but KM's marker is missing.
-- `blocked`: the formula tail or reserved area does not match vanilla or a KM marker.
+- `blocked`: the formula tail, runtime gate, or reserved area does not match vanilla or a KM marker.
 
 Foreign and blocked states are intentionally not staged. Executable patches should not guess.
 
 ## Uninstall Logic
 
-The experimental implementation has an uninstall flow:
+The uninstall flow is:
 
 1. Stage Uninstall.
 2. Review the change plan.
 3. Apply.
 
-During apply, KM Editor restores only the Catch Cap-owned reserved regions from the clean base `exefs/main`.
+During apply, KM Editor restores only the Catch Cap-owned reserved regions from the clean base `exefs/main`, including the runtime capture gate.
 
 If Royal Candy is still installed in the generated `exefs/main`, KM Editor keeps the generated file and preserves Royal Candy. If no other independent ExeFS hook remains, KM Editor deletes the generated `exefs/main`, letting LayeredFS fall back to the clean base file.
 
@@ -115,7 +118,7 @@ Catch Cap uninstall does not touch:
 
 ## Relationship To Other Hook Editors
 
-The experimental Catch Cap hook is independent:
+Catch Cap Editor is independent:
 
 - It does not require Bag Hook.
 - It does not use Bag Hook slots.
