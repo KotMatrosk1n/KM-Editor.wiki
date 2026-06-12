@@ -21,6 +21,17 @@ Cancel discards the active edit session. Use this when the whole staged set shou
 
 ## Validate, Review, Apply
 
+```mermaid
+flowchart TB
+    A["Pending edits"] --> B["Validate session"]
+    B -->|Problems found| C["Diagnostics"]
+    C --> A
+    B -->|Looks good| D["Review change plan"]
+    D --> E["Concrete files and writes"]
+    E --> F["Apply"]
+    F --> G["LayeredFS output files"]
+```
+
 Validation checks the current session. Review creates the concrete file plan. Apply writes the reviewed plan to the output root.
 
 The page is intentionally separate from individual editors so users can make several related edits, review them together, and apply them as one output pass.

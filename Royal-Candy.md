@@ -19,6 +19,18 @@ Both variants use Royal Candy item id `1128` and are based on Rare Candy item id
 
 Royal Candy no longer installs Bag Hook as part of its own workflow. Bag Hook is a separate dependency so multiple editors can share the startup grant route safely.
 
+```mermaid
+flowchart TB
+    A["Royal Candy workflow"] --> B["Bag Hook slot 1"]
+    A --> C["item.dat item 1128"]
+    A --> D["item_hash_to_index.dat preservation"]
+    A --> E["Royal Candy text"]
+    A --> F["exefs/main Royal Candy regions"]
+    B --> G["Startup grant"]
+    C --> H["Usable Royal Candy item"]
+    F --> I["Use behavior and story limits"]
+```
+
 Royal Candy uses:
 
 - Bag Hook slot 1 only.

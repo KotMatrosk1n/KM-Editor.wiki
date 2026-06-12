@@ -8,12 +8,26 @@ The Trade Pokemon editor is for in game trades: what the NPC asks for, what the 
 - Selected trade details, provenance, and relearn move information.
 - Pokemon instance edit groups for the received Pokemon.
 
+```mermaid
+flowchart LR
+    A["In game trade"] --> B["Requested Pokemon"]
+    A --> C["Received Pokemon"]
+    C --> D["Moves and relearn moves"]
+    C --> E["Traits and IVs"]
+    C --> F["Shiny behavior"]
+    F --> G["Remove Trade Shiny Lock"]
+```
+
 ## What You Can Edit
 
 - Requested species and received species.
 - Form, level, held item, ability, gender, nature, shiny behavior, and IVs or EVs where mapped.
 - Relearn moves.
 - Trainer or memory related values where available.
+
+## Shiny Lock Removal
+
+Remove Trade Shiny Lock stages shiny lock edits for received trade Pokemon that are not already random. The confirmation popup explains the action before anything is staged.
 
 ## Good For
 

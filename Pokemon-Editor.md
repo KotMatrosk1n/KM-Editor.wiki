@@ -4,11 +4,25 @@ The Pokemon editor is for the big stuff: personal data, forms, base stats, abili
 
 ## What It Shows
 
-- Pokemon records with species, form, types, base stats, evolution count, and learnset count.
+- Pokemon records with ID, name, and types.
 - Source file and layer provenance for the selected record.
 - Base stats, abilities, catch rate, base experience, gender ratio, height, weight, and other personal metadata.
 - Evolutions and level up learnset rows.
 - Compatibility groups.
+
+```mermaid
+flowchart LR
+    A["Pokemon list"] --> B["ID"]
+    A --> C["Name"]
+    A --> D["Types"]
+    A --> E["Selected Pokemon details"]
+    E --> F["Stats, abilities, source file"]
+    E --> G["Evolutions"]
+    E --> H["Learnset"]
+    E --> I["Compatibility"]
+```
+
+The search box filters by Pokemon name only. Typing `Grou` should find Groudon, not every Ground type that happens to be standing nearby with a smug little type label.
 
 ## What You Can Edit
 

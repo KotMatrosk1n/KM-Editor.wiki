@@ -18,6 +18,16 @@ The base RomFS file is not modified.
 
 Bag Hook V2 creates 20 slots.
 
+```mermaid
+flowchart LR
+    A["Bag Hook V2 slot bank"] --> B["Slot 1"]
+    A --> C["Slots 2 through 20"]
+    B --> D["Royal Candy"]
+    C --> E["Starting Items"]
+    D --> F["Startup AddItem payload"]
+    E --> F
+```
+
 | Slot range | Reserved for | Rule |
 | --- | --- | --- |
 | Slot 1 | Royal Candy | Only Royal Candy item 1128 may claim it. |

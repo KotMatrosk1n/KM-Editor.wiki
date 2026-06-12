@@ -18,6 +18,17 @@ You do not need to install .NET, Node.js, pnpm/npm, Rust, Visual Studio Build To
 
 ## Required Paths
 
+```mermaid
+flowchart TB
+    A["Selected game"] --> D["Path validation"]
+    B["Clean base RomFS"] --> D
+    C["Clean base ExeFS"] --> D
+    D -->|Matches| E["Editors unlock"]
+    D -->|Mismatch| F["Editors stay hidden"]
+    G["LayeredFS output root"] --> H["Editable workflows"]
+    E --> H
+```
+
 - Base RomFS: the clean RomFS directory for the selected game.
 - Base ExeFS: the clean ExeFS directory for the selected game.
 - Output Root: the LayeredFS output folder KM Editor will write to.

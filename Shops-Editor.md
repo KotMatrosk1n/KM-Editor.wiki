@@ -17,6 +17,18 @@ The Shops editor is for shop inventories, row order, item prices, stock values, 
 - Row order through move controls.
 - Row removal.
 
+```mermaid
+flowchart TB
+    A["Shop"] --> B["Inventory rows"]
+    B --> C["Item"]
+    B --> D["Shop price"]
+    B --> E["Stock"]
+    C --> F["Open in Items"]
+    F --> G["Item behavior, pouch, effects, base prices"]
+```
+
+Use Open in Items when the shop row is right but the item itself needs work. Shop data decides what appears in the store. Item data decides what that thing actually is.
+
 ## Good For
 
 - Rebuilding marts and specialty shops.

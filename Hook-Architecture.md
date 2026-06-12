@@ -14,6 +14,18 @@ The hook editors are:
 - [[Royal Candy]]: Bag Hook slot 1 plus Royal Candy RomFS and ExeFS edits.
 - [[Starting Items]]: Bag Hook slots 2-20.
 
+```mermaid
+flowchart TB
+    A["Hook Architecture"] --> B["Bag Hook"]
+    A --> C["Catch Cap Editor"]
+    B --> D["Royal Candy"]
+    B --> E["Starting Items"]
+    D --> F["Bag Hook slot 1"]
+    E --> G["Bag Hook slots 2-20"]
+    C --> H["Independent exefs/main regions"]
+    D --> I["Royal Candy RomFS and ExeFS ownership"]
+```
+
 Catch Cap is independent of Bag Hook and Royal Candy. Current Catch Cap output patches both the trainer card display path and the runtime capture gate. Older display only output can be upgraded by staging and applying Catch Cap values again.
 
 ## Why The Architecture Exists

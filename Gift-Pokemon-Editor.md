@@ -8,6 +8,15 @@ The Gift Pokemon editor handles scripted gift Pokemon: eggs, event gifts, fixed 
 - Selected gift details and source provenance.
 - Pokemon instance fields for species, form, level, held item, moves, ability, gender, nature, shiny behavior, IVs, EVs, and related gift metadata.
 
+```mermaid
+flowchart LR
+    A["Gift Pokemon"] --> B["Species and level"]
+    A --> C["Moves and held item"]
+    A --> D["IVs and EVs"]
+    A --> E["Shiny behavior"]
+    E --> F["Remove Gift Shiny Lock"]
+```
+
 ## What You Can Edit
 
 - Gift identity values such as species, form, and level.
@@ -15,6 +24,10 @@ The Gift Pokemon editor handles scripted gift Pokemon: eggs, event gifts, fixed 
 - Ability, gender, nature, and shiny behavior.
 - IV and EV values where mapped.
 - Egg or fixed IV related fields where available.
+
+## Shiny Lock Removal
+
+Remove Gift Shiny Lock stages shiny lock edits for gifts that are not already random. The button asks for confirmation and then sends the edits to [[Changes and Apply]], because surprise permanent changes are not the vibe.
 
 ## Good For
 

@@ -15,6 +15,18 @@ The Items editor handles item records: prices, bag metadata, use effects, medici
 - Medicine effects such as HP, PP, EV, friendship, boosts, status cures, revive behavior, and related flags.
 - TM/TR move relationships where options are available.
 
+```mermaid
+flowchart LR
+    A["Shop row price"] --> B["Shops Editor"]
+    C["Item behavior and base prices"] --> D["Items Editor"]
+    B --> E["What this shop sells"]
+    D --> F["What the item is and does"]
+    E --> G["In game shop result"]
+    F --> G
+```
+
+Shop rows and item records are related, but they are not the same knob. Shops control inventory rows and shop prices. Items control the item's own data and behavior.
+
 ## Good For
 
 - Shop economy work.

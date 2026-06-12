@@ -27,6 +27,17 @@ It edits through a safer LayeredFS workflow. You pick Sword or Shield, validate 
 
 ## The Normal Flow
 
+```mermaid
+flowchart LR
+    A["Choose Sword or Shield"] --> B["Validate clean base RomFS and ExeFS"]
+    B --> C["Pick a LayeredFS output root"]
+    C --> D["Open an editor"]
+    D --> E["Save edits into a session"]
+    E --> F["Changes"]
+    F --> G["Validate and review"]
+    G --> H["Apply LayeredFS output"]
+```
+
 1. Open KM Editor and choose Pokemon Sword or Pokemon Shield.
 2. Go to [[Project Setup]] and select your base RomFS, base ExeFS, and output root.
 3. Validate paths. If the selected game and files do not match, the editors stay hidden.

@@ -4,10 +4,28 @@ The Wild Encounters editor is for the Pokemon players actually run into: route s
 
 ## What It Shows
 
-- Encounter table list with location, encounter type, condition, slot count, and source layer.
+- Encounter table list with location, game, and grouped encounter areas.
 - Selected table details and source file.
 - Slot records with species, form, probability, min level, and max level.
-- Condition and slot tabs when a table has multiple editable sections.
+- Symbol or Hidden toggle for route tables that share the same location.
+- Weather and condition tabs when a table has multiple editable sections.
+
+```mermaid
+flowchart TB
+    A["Location row"] --> B{"Encounter method"}
+    B --> C["Symbol"]
+    B --> D["Hidden"]
+    C --> E{"Condition"}
+    D --> E
+    E --> F["Normal"]
+    E --> G["Weather"]
+    E --> H["Fishing or shaking trees"]
+    F --> I["Slots"]
+    G --> I
+    H --> I
+```
+
+If Symbol and Hidden entries are the same location, KM Editor groups them into one list row and lets you toggle between them in the editor. Locations with labels such as `(Surfing)` or `(Flying)` stay separate because those are different encounter zones.
 
 ## What You Can Edit
 
@@ -15,6 +33,16 @@ The Wild Encounters editor is for the Pokemon players actually run into: route s
 - Slot probability.
 - Min and max levels.
 - Zone wide level changes through Apply to Entire Zone when available.
+- Copying compatible slot values between Symbol and Hidden with Apply to Symbol or Apply to Hidden.
+
+## Symbol And Hidden Copy Buttons
+
+| Button | Visible when | What it copies |
+| --- | --- | --- |
+| Apply to Symbol | Hidden is selected | Pokemon, percentages, and min/max levels into matching Symbol tables. |
+| Apply to Hidden | Symbol is selected | Pokemon, percentages, and min/max levels into matching Hidden tables. |
+
+If a matching Normal, weather, Fishing, or Shaking Trees table does not exist on the other side, KM Editor skips that condition instead of inventing one. Very polite. Very necessary.
 
 ## Good For
 

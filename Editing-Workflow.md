@@ -4,6 +4,17 @@ KM Editor uses edit sessions instead of writing records the instant a field chan
 
 ## Basic Flow
 
+```mermaid
+flowchart LR
+    A["Editor field changes"] --> B["Save Changes"]
+    B --> C["Pending edit session"]
+    C --> D["Changes page"]
+    D --> E["Validate"]
+    E --> F["Review change plan"]
+    F --> G["Apply"]
+    G --> H["LayeredFS output"]
+```
+
 1. Open a validated project.
 2. Open an editor.
 3. Press Edit.
@@ -21,6 +32,13 @@ Saved editor edits appear as pending changes. Each pending change includes the e
 ## Moving Between Editors
 
 When an edit session or unsaved local draft is active, KM Editor prompts before leaving an editor. This prevents accidental loss of local edits that have not been saved into the session.
+
+| State | Where it lives | Can be reviewed in Changes |
+| --- | --- | --- |
+| Unsaved local draft | Current editor only | No |
+| Saved pending edit | Active edit session | Yes |
+| Reviewed change plan | Changes page | Yes |
+| Applied output | LayeredFS output root | Already written |
 
 ## Validation
 

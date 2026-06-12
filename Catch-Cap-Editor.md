@@ -8,6 +8,15 @@ The base ExeFS file is not modified.
 
 Catch Cap Editor controls the level cap used by the game's badge based catch permission logic:
 
+```mermaid
+flowchart LR
+    A["Badge count"] --> B["Catch Cap table"]
+    B --> C["Trainer card display"]
+    B --> D["Runtime capture gate"]
+    C --> E["Displayed cap"]
+    D --> F["Actual wild catch permission"]
+```
+
 - Badge counts 0 through 7 are editable.
 - Badge count 8 is locked at Lv.100 because the game treats full badge completion as catch any level.
 - The editor patches both the trainer card display path and the runtime capture gate.

@@ -1,6 +1,6 @@
 # Raid Battles Editor
 
-The Raid Battles editor works with Max Raid Pokemon slots and tables. It helps make the endless forest of den data look like something a human can reason about.
+The Raid Battles editor works with Max Raid Pokemon slots and tables. It helps make the endless forest of den data look like something people can actually reason about.
 
 ## What It Shows
 

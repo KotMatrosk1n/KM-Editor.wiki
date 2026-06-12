@@ -8,10 +8,24 @@ The Static Encounters editor is for scripted overworld and story encounter Pokem
 - Selected encounter details and source provenance.
 - Grouped Pokemon instance fields for identity, moves, traits, IVs, EVs, Dynamax, and capture or shiny behavior where mapped.
 
+```mermaid
+flowchart LR
+    A["Static encounter"] --> B["Identity"]
+    A --> C["Moves"]
+    A --> D["Traits"]
+    A --> E["IVs and EVs"]
+    A --> F["Capture and shiny rules"]
+    F --> G["Remove Static Shiny Lock"]
+```
+
 ## What You Can Edit
 
 - Species, form, level, held item, moves, ability, gender, nature, shiny behavior, Dynamax values, IVs, and EVs where available.
 - Capture or encounter rule values that are mapped as editable.
+
+## Shiny Lock Removal
+
+Remove Static Shiny Lock stages shiny lock edits for static encounters that are not already random. KM Editor asks for confirmation first, then the edits go through [[Changes and Apply]] like any other staged change.
 
 ## Good For
 

@@ -25,6 +25,21 @@ That gives 19 possible startup grants.
 
 Slot 1 is reserved for Royal Candy and cannot be selected or written by Starting Items.
 
+```mermaid
+flowchart LR
+    A["Slot 1"] --> B["Royal Candy only"]
+    C["Slots 2 to 20"] --> D["Starting Items"]
+    D --> E["Item id"]
+    D --> F["Quantity"]
+    E --> G["Bag Hook AddItem call"]
+    F --> G
+```
+
+| Slot | Owner | Editable here |
+| --- | --- | --- |
+| 1 | Royal Candy | No |
+| 2-20 | Starting Items | Yes |
+
 ## What It Writes
 
 Starting Items writes to:
