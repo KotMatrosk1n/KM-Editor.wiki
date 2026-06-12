@@ -12,7 +12,7 @@ The Raid Rewards editor handles regular Max Raid reward tables. This is the main
 
 - Reward item.
 - Quantity.
-- Star-rank specific reward fields where mapped.
+- Star rank specific reward fields where mapped.
 
 ## Good For
 

@@ -22,7 +22,7 @@ The Shops editor is for shop inventories, row order, item prices, stock values, 
 - Rebuilding marts and specialty shops.
 - Adjusting shop prices without editing item base price.
 - Removing blank inventory rows.
-- Cross-checking item behavior in [[Items Editor]].
+- Checking item behavior in [[Items Editor]].
 
 ## Notes
 

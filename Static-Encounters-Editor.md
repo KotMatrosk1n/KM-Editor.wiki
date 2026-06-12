@@ -6,7 +6,7 @@ The Static Encounters editor is for scripted overworld and story encounter Pokem
 
 - Static encounter list with species, form, level, source, and rule summaries.
 - Selected encounter details and source provenance.
-- Grouped Pokemon-instance fields for identity, moves, traits, IVs, EVs, Dynamax, and capture or shiny behavior where mapped.
+- Grouped Pokemon instance fields for identity, moves, traits, IVs, EVs, Dynamax, and capture or shiny behavior where mapped.
 
 ## What You Can Edit
 
@@ -15,9 +15,9 @@ The Static Encounters editor is for scripted overworld and story encounter Pokem
 
 ## Good For
 
-- Editing one-off overworld encounters.
+- Editing single overworld encounters.
 - Adjusting story encounter Pokemon.
-- Reviewing fixed IV or shiny-rule behavior.
+- Reviewing fixed IV or shiny rule behavior.
 - Keeping scripted encounter edits in the same pending change session as other Pokemon source edits.
 
 ## Notes

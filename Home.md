@@ -22,8 +22,8 @@ It edits through a safer LayeredFS workflow. You pick Sword or Shield, validate 
 - Managing advanced hook workflows through reserved ownership rules so Catch Cap, Bag Hook, Royal Candy, and Starting Items do not overwrite each other.
 - Installing Bag Hook as a shared startup item grant surface with 20 tracked slots.
 - Customizing Royal Candy behavior and startup items from reviewed Advanced Editor flows.
-- Editing Catch Cap values with both trainer-card display and runtime capture-gate patches.
-- Checking for native app updates from Settings on updater-enabled builds.
+- Editing Catch Cap values with both trainer card display and runtime capture gate patches.
+- Checking for native app updates from Settings on builds that include the updater.
 
 ## The Normal Flow
 
@@ -79,6 +79,6 @@ That sounds like a few steps because it is. The point is to know what is going t
 
 ## Why The Extra Review Step Exists
 
-Old-style editors love to make every page its own little cliff edge. KM Editor tries not to do that. Editors save into an edit session, and the Changes page is where the session gets reviewed and applied. That gives you room to make several related edits, remove the one bad idea, validate the rest, and only then write output.
+Old style editors love to make every page its own little cliff edge. KM Editor tries not to do that. Editors save into an edit session, and the Changes page is where the session gets reviewed and applied. That gives you room to make several related edits, remove the one bad idea, validate the rest, and only then write output.
 
 See [[Editing Workflow]] for the full version.

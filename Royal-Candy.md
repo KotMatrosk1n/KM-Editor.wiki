@@ -37,13 +37,13 @@ Royal Candy can generate or update known Royal Candy outputs, including:
 
 - Item data for Royal Candy item id `1128`, based on Rare Candy item id `50`.
 - Item text/name entries for Royal Candy.
-- Bag-event AMX slot payload through Bag Hook slot 1.
+- Bag event AMX slot payload through Bag Hook slot 1.
 
 Some acquisition surfaces such as shop, raid reward, and placement targets may be reserved for dedicated workflows rather than written blindly by Royal Candy. The change plan explains which concrete files are being generated before apply.
 
 ## Item Data Ownership
 
-Royal Candy's `item.dat` output is intentionally more specific than "copy Rare Candy over item 1128." Sword and Shield item tables contain an item index table and a raw item-row bank. The in-game Royal Candy grant depends on item `1128` resolving to a Royal Candy-shaped raw row, not just on the visible item id existing.
+Royal Candy's `item.dat` output is intentionally more specific than "copy Rare Candy over item 1128." Sword and Shield item tables contain an item index table and a raw item row bank. The in game Royal Candy grant depends on item `1128` resolving to a Royal Candy shaped raw row, not just on the visible item id existing.
 
 When Royal Candy writes:
 
@@ -52,18 +52,18 @@ When Royal Candy writes:
 KM Editor:
 
 - Uses Rare Candy item id `50` as the behavior template.
-- Shapes item id `1128` as a key-item-style Royal Candy record.
+- Shapes item id `1128` as a key item style Royal Candy record.
 - Appends a unique 0x30-byte Royal Candy raw item row.
-- Increments the raw-row count.
+- Increments the raw row count.
 - Redirects item id `1128` to the appended row in the item index table.
 
-The Royal Candy-shaped row uses price `1`, watts `0`, the key item pouch, item type `9`, Pokemon-targetable use behavior, the level-up flag, and Rare Candy-compatible sprite/sort/use metadata. This output is Royal Candy-owned generated RomFS data.
+The Royal Candy shaped row uses price `1`, watts `0`, the key item pouch, item type `9`, Pokemon targetable use behavior, the level up flag, and Rare Candy compatible sprite, sort, and use metadata. This output is generated RomFS data owned by Royal Candy.
 
 Royal Candy also resolves:
 
 `romfs/bin/pml/item/item_hash_to_index.dat`
 
-This hash table must be preserved byte-for-byte. KM Editor does not treat it as a place to allocate or normalize records. Older KM output could accidentally parse and rewrite a filtered table, shrinking the file and dropping placeholder/duplicate raw entries. Current Royal Candy apply preserves the source bytes, and if it detects that old filtered generated output while the clean full base table is available, it restores the full base hash-table bytes.
+This hash table must be preserved exactly. KM Editor does not treat it as a place to allocate or normalize records. Older KM output could accidentally parse and rewrite a filtered table, shrinking the file and dropping placeholder or duplicate raw entries. Current Royal Candy apply preserves the source bytes, and if it detects that old filtered generated output while the clean full base table is available, it restores the full base hash table bytes.
 
 A lone `item_hash_to_index.dat` override is not enough to identify Royal Candy as installed. It may be included in a reviewed cleanup/repair only when other Royal Candy signatures identify the install.
 
@@ -93,27 +93,27 @@ Royal Candy base behavior owns these `main.text` region families:
 - Quantity state route checks.
 - Bag use gate and quantity routes.
 - Bag UI route.
-- Equal-branch route checks.
-- EXP candy fixed-amount upper-bound edits.
-- Infinite-use consume quantity branch.
-- Allowed consumable upper-bound edit.
+- Equal branch route checks.
+- EXP candy fixed amount upper bound edits.
+- Infinite use consume quantity branch.
+- Allowed consumable upper bound edit.
 
 The Royal Candy with Story Limits variant adds:
 
-- Story-cap use gate branch.
-- Story-cap quantity branch.
+- Story cap use gate branch.
+- Story cap quantity branch.
 - Quantity clamp compare.
 - Inventory clamp bypass.
 
-These ranges are recorded in the shared reserved-region ledger. Royal Candy's code-cave allocation skips non-Royal-Candy reserved regions, including Catch Cap caves.
+These ranges are recorded in the shared reserved region ledger. Royal Candy's code cave allocation skips regions that belong to other editors, including Catch Cap caves.
 
-No new `exefs/main` byte ranges were reserved for the 2026-06-11 startup-grant repair. That fix changed Royal Candy's RomFS item-data ownership and hash-table preservation; the existing Royal Candy and Catch Cap Editor ExeFS reserved ranges remain the overlap boundary.
+No new `exefs/main` byte ranges were reserved for the June 11, 2026 startup grant repair. That fix changed Royal Candy's RomFS item data ownership and hash table preservation; the existing Royal Candy and Catch Cap Editor ExeFS reserved ranges remain the overlap boundary.
 
 ## Story Limits
 
-Royal Candy with Story Limits uses level-cap milestones tied to story progress. The editor exposes supported cap values through the workflow and validates the selected values before staging.
+Royal Candy with Story Limits uses level cap milestones tied to story progress. The editor exposes supported cap values through the workflow and validates the selected values before staging.
 
-The story-limit variant extends the base Royal Candy ExeFS signature rather than acting as an unrelated hook. That is why Royal Candy and Royal Candy with Story Limits are treated as the same feature family for overlap checks.
+The story limit variant extends the base Royal Candy ExeFS signature rather than acting as an unrelated hook. That is why Royal Candy and Royal Candy with Story Limits are treated as the same feature family for overlap checks.
 
 ## Install Flow
 
@@ -122,7 +122,7 @@ The normal flow is:
 1. Install [[Bag Hook]].
 2. Open Royal Candy.
 3. Choose Unlimited Royal Candy or Royal Candy with Story Limits.
-4. Configure story cap values if using the story-limit variant.
+4. Configure story cap values if using the story limit variant.
 5. Stage the workflow.
 6. Review the change plan.
 7. Apply.
@@ -131,7 +131,7 @@ KM Editor writes only reviewed LayeredFS output. Base RomFS and ExeFS files are 
 
 ## Save File Warning
 
-Royal Candy uninstall is designed to remove only Royal Candy-owned data where KM Editor can prove ownership. In theory that cleanup is safe, but it is highly recommended that players do not uninstall Royal Candy on a current save file that has already received, used, or depended on Royal Candy. Treat Royal Candy as install-and-keep for active playthroughs, and keep a save backup before removing it.
+Royal Candy uninstall is designed to remove only Royal Candy data where KM Editor can prove ownership. In theory that cleanup is safe, but it is highly recommended that players do not uninstall Royal Candy on a current save file that has already received, used, or depended on Royal Candy. Treat Royal Candy as install and keep for active playthroughs, and keep a save backup before removing it.
 
 ## Uninstall Flow
 
@@ -141,15 +141,15 @@ Royal Candy uninstall:
 
 - Clears only Bag Hook slot 1.
 - Preserves Starting Items slots 2-20.
-- Restores only Royal Candy-owned `exefs/main` regions from base.
+- Restores only `exefs/main` regions owned by Royal Candy from base.
 - Preserves Catch Cap Editor if it is installed in the same generated `exefs/main`.
 - Restores only verified Royal Candy item text rows from base, preserving other layered text edits in the same files.
-- Preserves RomFS data files when KM Editor cannot prove exact Royal Candy-owned data inside them.
+- Preserves RomFS data files when KM Editor cannot prove exact Royal Candy data inside them.
 - Deletes generated `exefs/main` only when no independent ExeFS hook remains.
 
 If Bag Hook is uninstalled, Royal Candy is removed as a dependent workflow because Royal Candy requires Bag Hook slot 1.
 
-Path names alone are not ownership. Royal Candy cleanup must not delete whole RomFS files such as `item.dat`, `item_hash_to_index.dat`, `shop_data.bin`, `data_table.gfpak`, or `placement.gfpak` merely because Royal Candy can use those paths. If a safe row-level cleanup cannot be proven, KM Editor leaves the file in place and reports a warning instead of risking unrelated mod data.
+Path names alone are not ownership. Royal Candy cleanup must not delete whole RomFS files such as `item.dat`, `item_hash_to_index.dat`, `shop_data.bin`, `data_table.gfpak`, or `placement.gfpak` merely because Royal Candy can use those paths. If safe row cleanup cannot be proven, KM Editor leaves the file in place and reports a warning instead of risking unrelated mod data.
 
 ## Conflict Rules
 

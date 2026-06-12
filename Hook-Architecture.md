@@ -1,8 +1,8 @@
 # Hook Architecture
 
-KM Editor's hook editors are built around one rule: every editor must know which bytes or slots it owns before it writes, updates, or uninstalls anything. This matters because the hook stack touches two high-risk surfaces:
+KM Editor's hook editors are built around one rule: every editor must know which bytes or slots it owns before it writes, updates, or uninstalls anything. This matters because the hook stack touches two high risk surfaces:
 
-- `romfs/bin/script/amx/main_event_0020.amx`, the Bag-event AMX script used for startup item grants.
+- `romfs/bin/script/amx/main_event_0020.amx`, the Bag event AMX script used for startup item grants.
 - `romfs/bin/pml/item/item.dat`, the item table Royal Candy must extend for item id `1128`.
 - `romfs/bin/pml/item/item_hash_to_index.dat`, the item hash lookup table Royal Candy must preserve exactly.
 - `exefs/main`, the main executable NSO used by Royal Candy executable hooks and Catch Cap Editor.
@@ -10,15 +10,15 @@ KM Editor's hook editors are built around one rule: every editor must know which
 The hook editors are:
 
 - [[Bag Hook]]: shared startup item grant hook and slot bank.
-- [[Catch Cap Editor]]: independent ExeFS hook for badge-level catch caps.
+- [[Catch Cap Editor]]: independent ExeFS hook for badge based catch caps.
 - [[Royal Candy]]: Bag Hook slot 1 plus Royal Candy RomFS and ExeFS edits.
 - [[Starting Items]]: Bag Hook slots 2-20.
 
-Catch Cap is independent of Bag Hook and Royal Candy. Current Catch Cap output patches both the trainer-card display path and the runtime capture gate; older display-only output can be upgraded by staging and applying Catch Cap values again.
+Catch Cap is independent of Bag Hook and Royal Candy. Current Catch Cap output patches both the trainer card display path and the runtime capture gate. Older display only output can be upgraded by staging and applying Catch Cap values again.
 
 ## Why The Architecture Exists
 
-Older single-purpose patches often assume they are the only patch touching a file. That is fragile once multiple mods share `exefs/main` or the same startup script. KM Editor avoids that by separating identity, ownership, and payload:
+Older patches often assume they are the only patch touching a file. That is fragile once multiple mods share `exefs/main` or the same startup script. KM Editor avoids that by separating identity, ownership, and payload:
 
 - Identity tells KM Editor whether a known hook is installed.
 - Ownership tells KM Editor which bytes or slots belong to which feature.
@@ -28,7 +28,7 @@ This lets one editor uninstall itself without deleting another editor's output f
 
 ## File Ownership Model
 
-### Bag-event AMX
+### Bag Event AMX
 
 Bag Hook owns the shared grant route in:
 
@@ -41,31 +41,31 @@ Bag Hook installs the shared V2 slot bank. Starting Items and Royal Candy do not
 
 The executable Bag Hook procedure contains only executable AMX cells: the procedure header, 20 slot records, and the return trailer. Bag Hook's V2 identity marker is stored in AMX data, not in the code section, so the script VM never interprets marker bytes as instructions.
 
-If Bag Hook is uninstalled, KM Editor removes the Bag Hook output and clears the dependent slot bank. It may also restore verified Royal Candy-owned ExeFS bytes because Royal Candy depends on Bag Hook slot 1. It does not delete unrelated RomFS files merely because they live at paths Royal Candy can use.
+If Bag Hook is uninstalled, KM Editor removes the Bag Hook output and clears the dependent slot bank. It may also restore verified ExeFS bytes owned by Royal Candy because Royal Candy depends on Bag Hook slot 1. It does not delete unrelated RomFS files merely because they live at paths Royal Candy can use.
 
 ### RomFS item tables
 
-Royal Candy owns item-data output for item id `1128` in:
+Royal Candy owns item data output for item id `1128` in:
 
 `romfs/bin/pml/item/item.dat`
 
-Royal Candy uses Rare Candy item id `50` as the template, but the final output is not a simple in-place clone. The writer:
+Royal Candy uses Rare Candy item id `50` as the template, but the final output is not a simple in place clone. The writer:
 
 - Shapes the existing item `1128` raw row when that row is not shared.
 - Appends a unique 0x30-byte Royal Candy raw item row.
-- Increments the raw-row count in `item.dat`.
+- Increments the raw row count in `item.dat`.
 - Redirects item id `1128` to the appended row through the item index table.
-- Sets Royal Candy's row as a key-item-style Rare Candy derivative: price `1`, watts `0`, key item pouch, item type `9`, Pokemon-targetable use behavior, level-up behavior, and Rare Candy sprite/sort/use metadata.
+- Sets Royal Candy's row as a key item style Rare Candy derivative: price `1`, watts `0`, key item pouch, item type `9`, Pokemon targetable use behavior, level up behavior, and Rare Candy sprite, sort, and use metadata.
 
-The appended raw row and the item id `1128` index redirect are Royal Candy-owned generated output. They are treated as part of the Royal Candy feature family, not as shared Bag Hook payload.
+The appended raw row and the item id `1128` index redirect are generated output owned by Royal Candy. They are treated as part of the Royal Candy feature family, not as shared Bag Hook payload.
 
 Royal Candy also resolves:
 
 `romfs/bin/pml/item/item_hash_to_index.dat`
 
-That file is a preservation surface, not an allocation surface. KM Editor must not parse, filter, normalize, or shrink it while installing Royal Candy. If older generated output contains a filtered hash table and the clean base table is available, Royal Candy repair/apply restores the full base hash-table bytes. A lone hash-table override is not treated as a Royal Candy install signature by itself.
+That file is a preservation surface, not an allocation surface. KM Editor must not parse, filter, normalize, or shrink it while installing Royal Candy. If older generated output contains a filtered hash table and the clean base table is available, Royal Candy repair or apply restores the full base hash table bytes. A lone hash table override is not treated as a Royal Candy install signature by itself.
 
-Ownership is more specific than a file path. A LayeredFS file at a Royal Candy-capable path can also contain user edits from another editor. Cleanup therefore needs a proven Royal Candy marker, row, slot, or byte range before changing the file. When the current cleanup code cannot isolate exact Royal Candy-owned data, it preserves the file instead of deleting it.
+Ownership is more specific than a file path. A LayeredFS file at a path Royal Candy can use may also contain user edits from another editor. Cleanup therefore needs a proven Royal Candy marker, row, slot, or byte range before changing the file. When the current cleanup code cannot isolate exact Royal Candy data, it preserves the file instead of deleting it.
 
 ### ExeFS main
 
@@ -73,7 +73,7 @@ Catch Cap Editor and Royal Candy share the same file path:
 
 `exefs/main`
 
-They do not share byte ranges. The reserved-region ledger records each known owner and range. Uninstall flows restore only the owner-specific regions from the clean base executable, then decide whether the generated `exefs/main` should remain:
+They do not share byte ranges. The reserved region ledger records each known owner and range. Uninstall flows restore only the regions for that owner from the clean base executable, then decide whether the generated `exefs/main` should remain:
 
 - If another independent ExeFS hook is still installed, keep the generated `exefs/main`.
 - If no independent ExeFS hook remains and the restored file matches base behavior, delete the generated `exefs/main` so LayeredFS falls back to base.
@@ -101,13 +101,13 @@ Important `exefs/main` families:
 
 | Owner | Purpose | Region family |
 | --- | --- | --- |
-| Catch Cap | Badge catch-cap display hook, runtime capture gate, table, marker, return path, and fixed caves | `main.text+0x013A....` |
+| Catch Cap | Badge catch cap display hook, runtime capture gate, table, marker, return path, and fixed caves | `main.text+0x013A....` |
 | Royal Candy | Item route, EXP candy route, quantity, bag UI, use/decrement behavior | `main.text+0x0074....`, `0x0075....`, `0x007B....`, `0x007D....` |
-| Royal Candy with Story Limits | Story-cap gates and quantity clamp branches | additional `0x007B....` anchors |
+| Royal Candy with Story Limits | Story cap gates and quantity clamp branches | additional `0x007B....` anchors |
 
-Royal Candy and Royal Candy with Story Limits are treated as the same feature family because the story-limit variant extends the base Royal Candy behavior. Catch Cap Editor is a separate feature family and must not overlap Royal Candy ranges.
+Royal Candy and Royal Candy with Story Limits are treated as the same feature family because the story limit variant extends the base Royal Candy behavior. Catch Cap Editor is a separate feature family and must not overlap Royal Candy ranges.
 
-The 2026-06-11 Royal Candy startup-grant fix did not reserve any new `exefs/main` ranges. It corrected Royal Candy's RomFS item-data ownership and hash-table preservation so Bag Hook can grant item `1128` and the game can resolve it correctly.
+The June 11, 2026 Royal Candy startup grant fix did not reserve any new `exefs/main` ranges. It corrected Royal Candy's RomFS item data ownership and hash table preservation so Bag Hook can grant item `1128` and the game can resolve it correctly.
 
 ## Dependency Rules
 
@@ -120,16 +120,18 @@ The 2026-06-11 Royal Candy startup-grant fix did not reserve any new `exefs/main
 
 If Royal Candy or Starting Items are staged without Bag Hook installed, KM Editor blocks staging and explains that Bag Hook must be installed first. Catch Cap Editor does not need Bag Hook.
 
-If Bag Hook is installed with an older code-section marker layout, KM Editor treats it as repairable. Bag Hook repair, Royal Candy apply, or Starting Items apply migrates the marker into AMX data before any slot payload is written.
+Catch Cap is safe to install, update, and uninstall throughout the game because it does not grant inventory, touch save data, or depend on startup state. Bag Hook and the workflows that depend on it are different. Royal Candy and Starting Items are best installed at the beginning of a playthrough, ideally on a fresh or early save, and then kept for that save.
+
+If Bag Hook is installed with an older code section marker layout, KM Editor treats it as repairable. Bag Hook repair, Royal Candy apply, or Starting Items apply migrates the marker into AMX data before any slot payload is written.
 
 ## Safe Uninstall Principles
 
 Uninstall is intentionally specific:
 
 - Bag Hook uninstall removes Bag Hook and dependent Royal Candy/Starting Items output, but preserves Catch Cap Editor ExeFS when present.
-- Bag Hook uninstall does not delete Royal Candy-capable RomFS files such as item, shop, raid/encounter, or placement data by path.
-- Royal Candy uninstall clears only Bag Hook slot 1, restores only Royal Candy-owned ExeFS regions, and restores only verified Royal Candy item text rows, preserving Starting Items, Catch Cap Editor output, and unrelated RomFS edits.
-- Catch Cap Editor uninstall restores only Catch Cap-owned ExeFS regions, preserving Royal Candy, Bag Hook, and Starting Items.
+- Bag Hook uninstall does not delete RomFS files such as item, shop, raid/encounter, or placement data by path just because Royal Candy can use them.
+- Royal Candy uninstall clears only Bag Hook slot 1, restores only ExeFS regions owned by Royal Candy, and restores only verified Royal Candy item text rows, preserving Starting Items, Catch Cap Editor output, and unrelated RomFS edits.
+- Catch Cap Editor uninstall restores only ExeFS regions owned by Catch Cap, preserving Royal Candy, Bag Hook, and Starting Items.
 - Starting Items are removed by clearing selected slots 2-20 and applying the slot update; slot 1 is never touched by Starting Items.
 
 The result is less exciting than a blind delete, which is precisely the point.

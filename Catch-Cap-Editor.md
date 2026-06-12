@@ -1,20 +1,20 @@
 # Catch Cap Editor
 
-Catch Cap Editor is an Advanced Editor for Pokemon Sword and Pokemon Shield projects. It changes the badge-level wild-catch caps in `exefs/main` and writes the patched file to the LayeredFS output root.
+Catch Cap Editor is an Advanced Editor for Pokemon Sword and Pokemon Shield projects. It changes the badge based wild catch caps in `exefs/main` and writes the patched file to the LayeredFS output root.
 
 The base ExeFS file is not modified.
 
 ## What It Changes
 
-Catch Cap Editor controls the level cap used by the game's badge-based catch permission logic:
+Catch Cap Editor controls the level cap used by the game's badge based catch permission logic:
 
 - Badge counts 0 through 7 are editable.
 - Badge count 8 is locked at Lv.100 because the game treats full badge completion as catch any level.
-- The editor patches both the trainer-card/display cap path and the runtime capture gate.
+- The editor patches both the trainer card display path and the runtime capture gate.
 
-That last point matters. Older Catch Cap output only changed the display-side formula, which could make the trainer card show the edited level while the real wild-capture check still used the vanilla game logic. Current Catch Cap output upgrades that legacy display-only hook by adding the runtime capture gate patch.
+That last point matters. Older Catch Cap output only changed the display formula. The trainer card could show the edited level while the real wild capture check still used the vanilla game logic. Current Catch Cap output upgrades that older display only hook by adding the runtime capture gate patch.
 
-Obedience is a separate game rule. The trainer-card obedience message is not proof that Catch Cap is installed or working.
+Obedience is a separate game rule. The trainer card obedience message is not proof that Catch Cap is installed or working.
 
 ## Target File
 
@@ -23,6 +23,12 @@ Catch Cap edits:
 `exefs/main`
 
 KM Editor reads the NSO, decompresses the `.text` segment, validates the expected vanilla instructions or an existing KM marker, patches only the reserved Catch Cap regions, and writes a generated LayeredFS `exefs/main`.
+
+## Safe To Add Or Remove Mid Game
+
+Catch Cap can be installed, changed, or uninstalled safely throughout a playthrough. It does not grant items, does not write save data, and does not depend on a fresh start. It only changes the generated ExeFS file that LayeredFS loads.
+
+That makes it different from Bag Hook, Royal Candy, and Starting Items. Those workflows can affect inventory or depend on startup grants, so they are best treated as install and keep changes for a fresh or early save.
 
 ## Cap Table
 
@@ -42,7 +48,7 @@ The vanilla table shape is:
 
 KM Editor exposes badge counts 0 through 7 for editing. Badge count 8 stays locked at Lv.100 in the UI and in validation.
 
-The editor normalizes the table into a nine-byte payload and computes a SHA-256 signature over the canonical cap table. That signature lets you tell exactly which cap table is installed.
+The editor normalizes the table into a nine byte payload and computes a SHA-256 signature over the canonical cap table. That signature lets you tell exactly which cap table is installed.
 
 ## Reserved ExeFS Regions
 
@@ -50,13 +56,13 @@ Catch Cap owns these `main.text` regions:
 
 | Region | Offset | Length | Purpose |
 | --- | ---: | ---: | --- |
-| Display hook site | `0x013AE3AC` | `0x04` | Branch from the display-side catch-cap formula tail into the hook. |
-| Cap table | `0x013AE3B0` | `0x09` | Nine-byte cap payload for badge counts 0-8. |
+| Display hook site | `0x013AE3AC` | `0x04` | Branch from the display catch cap formula tail into the hook. |
+| Cap table | `0x013AE3B0` | `0x09` | Nine byte cap payload for badge counts 0-8. |
 | Marker/version | `0x013AE3B9` | `0x07` | `CCHv1`, cap count, and version marker. |
 | Reserved metadata | `0x013AE3C0` | `0x08` | Reserved zeroed metadata area. |
 | Display return target | `0x013AE3C8` | `0x05` | Vanilla epilogue/return target area. |
-| Runtime capture gate | `0x013AE3DC` | `0x18` | Inline runtime capture-gate table lookup. |
-| Cave 1 | `0x013AE0B4` | `0x0C` | Badge-count clamp. |
+| Runtime capture gate | `0x013AE3DC` | `0x18` | Inline runtime capture gate table lookup. |
+| Cave 1 | `0x013AE0B4` | `0x0C` | Badge count clamp. |
 | Cave 2 | `0x013AEBE4` | `0x0C` | Cap table address load. |
 | Cave 3 | `0x013AD734` | `0x0C` | Cap table byte load and tail restore. |
 | Cave 4 | `0x013AF464` | `0x0C` | Overflow clamp to badge index 8. |
@@ -68,10 +74,10 @@ These ranges are separate from Royal Candy's `0x007...` ranges. Catch Cap and Ro
 
 On first install, KM Editor checks:
 
-- The display hook-site area is readable in the decompressed `.text`.
+- The display hook site area is readable in the decompressed `.text`.
 - The cap table location still contains the expected vanilla restore instruction.
 - The display return area still matches the expected vanilla instructions.
-- The runtime capture gate is vanilla or already KM-patched.
+- The runtime capture gate is vanilla or already patched by KM.
 - Required cave regions are empty unless the KM Catch Cap marker is already present.
 
 If the hook is not installed, KM Editor writes:
@@ -81,10 +87,10 @@ If the hook is not installed, KM Editor writes:
 - A cap table address load.
 - A byte load from the cap table.
 - A branch back into the vanilla display return path.
-- The nine-byte cap table and `CCHv1` marker.
-- An inline runtime capture-gate patch at `0x013AE3DC` that uses the same cap table.
+- The nine byte cap table and `CCHv1` marker.
+- An inline runtime capture gate patch at `0x013AE3DC` that uses the same cap table.
 
-If a legacy display-only Catch Cap hook is installed, staging and applying Catch Cap values upgrades it by adding the runtime capture gate patch. Changing values after install edits the cap table payload; badge count 8 is still normalized to Lv.100.
+If a legacy display only Catch Cap hook is installed, staging and applying Catch Cap values upgrades it by adding the runtime capture gate patch. Changing values after install edits the cap table payload; badge count 8 is still normalized to Lv.100.
 
 ## Status Detection
 
@@ -105,7 +111,7 @@ The uninstall flow is:
 2. Review the change plan.
 3. Apply.
 
-During apply, KM Editor restores only the Catch Cap-owned reserved regions from the clean base `exefs/main`, including the runtime capture gate.
+During apply, KM Editor restores only the regions owned by Catch Cap from the clean base `exefs/main`, including the runtime capture gate.
 
 If Royal Candy is still installed in the generated `exefs/main`, KM Editor keeps the generated file and preserves Royal Candy. If no other independent ExeFS hook remains, KM Editor deletes the generated `exefs/main`, letting LayeredFS fall back to the clean base file.
 
@@ -123,7 +129,8 @@ Catch Cap Editor is independent:
 - It does not require Bag Hook.
 - It does not use Bag Hook slots.
 - It does not depend on Royal Candy.
+- It can be installed, changed, or uninstalled safely at any point in the game.
 - It can be installed before or after Royal Candy.
 - It can be uninstalled without removing Royal Candy, Bag Hook, or Starting Items.
 
-See [[Hook Architecture]] for the shared reserved-region model.
+See [[Hook Architecture]] for the shared reserved region model.

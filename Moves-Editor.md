@@ -11,16 +11,16 @@ The Moves editor is for tuning what moves actually do. Power, typing, PP, target
 ## What You Can Edit
 
 - Type, category, power, accuracy, PP, priority, critical stage, and Max Move power.
-- Targeting and hit-count data.
-- Secondary effects such as infliction data, effect sequence, flinch, recoil, and healing-related fields.
-- Stat-change fields.
+- Targeting and hit count data.
+- Secondary effects such as infliction data, effect sequence, flinch, recoil, and healing related fields.
+- Stat change fields.
 - Boolean move flags and enablement where mapped.
 
 ## Good For
 
 - Rebalancing move power and PP.
 - Changing move typing or category.
-- Adjusting targeting and multi-hit behavior.
+- Adjusting targeting and multi hit behavior.
 - Tuning secondary effects.
 
 ## Notes

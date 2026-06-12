@@ -12,7 +12,7 @@ The Trainers editor is where trainer teams stop being a spreadsheet headache and
 
 ## What You Can Edit
 
-- Trainer class, class ball, battle type, prize money, reward-related fields, and battle items.
+- Trainer class, class ball, battle type, prize money, reward fields, and battle items.
 - Party species, form, level, held item, moves, gender, ability, nature, shiny state, Dynamax, Gigantamax, Dynamax level, EVs, and IVs.
 - AI flags where the app has mapped them as editable.
 

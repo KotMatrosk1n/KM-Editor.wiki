@@ -1,6 +1,6 @@
 # Bag Hook
 
-Bag Hook is the shared startup item hook for Sword and Shield projects. It is listed under Hooks because it is not a normal data-table editor. It modifies the Bag-event AMX script so other editors can safely claim startup item grant slots without each one installing its own incompatible hook.
+Bag Hook is the shared startup item hook for Sword and Shield projects. It is listed under Hooks because it is not a normal data table editor. It modifies the Bag event AMX script so other editors can safely claim startup item grant slots without each one installing its own incompatible hook.
 
 Bag Hook grants nothing by itself. Installing it creates an empty, disabled 20-slot grant bank. Royal Candy and Starting Items then write payload into specific slots.
 
@@ -10,7 +10,7 @@ Bag Hook edits:
 
 `romfs/bin/script/amx/main_event_0020.amx`
 
-This is a compact Pawn AMX script in the RomFS. KM Editor decodes the compact AMX, validates the expected vanilla shape, inserts a new procedure, retargets the known Bag-event grant call site, and then writes a compact AMX back out to the LayeredFS output root.
+This is a compact Pawn AMX script in the RomFS. KM Editor decodes the compact AMX, validates the expected vanilla shape, inserts a new procedure, retargets the known Bag event grant call site, and then writes a compact AMX back out to the LayeredFS output root.
 
 The base RomFS file is not modified.
 
@@ -21,11 +21,11 @@ Bag Hook V2 creates 20 slots.
 | Slot range | Reserved for | Rule |
 | --- | --- | --- |
 | Slot 1 | Royal Candy | Only Royal Candy item 1128 may claim it. |
-| Slots 2-20 | Starting Items | Starting Items can use these slots for user-selected startup grants. |
+| Slots 2-20 | Starting Items | Starting Items can use these slots for startup grants chosen by the user. |
 
 Each slot has a status:
 
-- `empty`: disabled no-op slot.
+- `empty`: disabled no op slot.
 - `occupied`: active grant slot with item id and quantity.
 - `conflict`: cells do not match a known empty or active Bag Hook V2 slot shape.
 - `unavailable`: Bag Hook is not installed or a legacy hook is present.
@@ -39,7 +39,7 @@ Internally, Bag Hook V2 appends a procedure to the AMX code section. The procedu
 - One procedure header cell.
 - 20 slots.
 - 5 cells per slot.
-- A two-cell no-op return trailer.
+- A two cell no op return trailer.
 
 That means the executable procedure is 103 AMX cells total:
 
@@ -76,15 +76,15 @@ When installing Bag Hook, KM Editor:
 
 1. Opens the project file graph and resolves `main_event_0020.amx` from the current source layer.
 2. Decodes the compact AMX and confirms 64-bit cells.
-3. Verifies the expected vanilla grant call site and original no-op grant procedure.
+3. Verifies the expected vanilla grant call site and original no op grant procedure.
 4. Appends the empty Bag Hook V2 procedure.
 5. Appends the Bag Hook V2 marker to AMX data, outside the executable code section.
-6. Retargets the Bag-event no-op caller to the new procedure.
+6. Retargets the Bag event no op caller to the new procedure.
 7. Updates the duplicated native entry used by the grant path so the hook can call AddItem.
 8. Rebuilds compact AMX output and verifies the expanded memory round trip.
 9. Writes only the generated LayeredFS output file.
 
-If Bag Hook is already installed as V2, install is idempotent. If KM Editor sees Bag Hook V2 with the old code-section marker layout, it reports a repairable state and migrates the marker into AMX data while preserving the slot bank. If KM Editor sees a legacy one-item grant, it identifies it as legacy and asks you to reinstall Bag Hook V2 before managing shared slots.
+If Bag Hook is already installed as V2, install is idempotent. If KM Editor sees Bag Hook V2 with the old code section marker layout, it reports a repairable state and migrates the marker into AMX data while preserving the slot bank. If KM Editor sees a legacy one item grant, it identifies it as legacy and asks you to reinstall Bag Hook V2 before managing shared slots.
 
 ## Dependency Behavior
 
@@ -99,7 +99,7 @@ Royal Candy and Starting Items do not install Bag Hook automatically. That separ
 
 ## Save File Warning
 
-Bag Hook uninstall is designed to be ownership-aware and safe for unrelated LayeredFS output. Even so, it is highly recommended that players do not uninstall Bag Hook on a current save file, especially if that save has already loaded Royal Candy or Starting Items grants. Treat Bag Hook as an install-and-keep dependency for active playthroughs, and keep a save backup before any hook cleanup.
+Bag Hook uninstall is designed to understand ownership and stay safe around unrelated LayeredFS output. Even so, it is highly recommended that players do not uninstall Bag Hook on a current save file, especially if that save has already loaded Royal Candy or Starting Items grants. Treat Bag Hook as an install and keep dependency for active playthroughs, and keep a save backup before any hook cleanup.
 
 ## Uninstall Flow
 
@@ -113,11 +113,11 @@ When uninstalling Bag Hook, KM Editor removes:
 
 For `exefs/main`, Bag Hook uninstall is careful:
 
-- Royal Candy-owned ExeFS regions are restored from base.
+- ExeFS regions owned by Royal Candy are restored from base.
 - If [[Catch Cap Editor]] is installed in the same generated `exefs/main`, the file is kept and Catch Cap remains installed.
 - If Royal Candy was the only generated ExeFS hook, the generated `exefs/main` is deleted and the project falls back to base ExeFS.
 
-Bag Hook uninstall does not delete Royal Candy-capable RomFS files just because their paths are known to KM Editor. Files such as `item.dat`, `item_hash_to_index.dat`, `shop_data.bin`, `data_table.gfpak`, and `placement.gfpak` can contain unrelated user edits, so Bag Hook cleanup preserves them unless a feature-specific cleanup can prove exactly which row or payload it owns.
+Bag Hook uninstall does not delete RomFS files just because Royal Candy knows how to use those paths. Files such as `item.dat`, `item_hash_to_index.dat`, `shop_data.bin`, `data_table.gfpak`, and `placement.gfpak` can contain unrelated user edits, so Bag Hook cleanup preserves them unless KM Editor can prove exactly which row or payload it owns.
 
 ## What Bag Hook Does Not Do
 
@@ -132,7 +132,7 @@ Bag Hook does not:
 
 It is a routing and reservation layer. Think of it as the shared outlet; Royal Candy and Starting Items are what plug into it.
 
-For Royal Candy specifically, Bag Hook slot 1 only performs the startup AddItem grant. The Royal Candy editor owns the separate `item.dat` work that makes item id `1128` resolve to a usable Royal Candy record, plus the exact-preserve handling for `item_hash_to_index.dat`.
+For Royal Candy specifically, Bag Hook slot 1 only performs the startup AddItem grant. The Royal Candy editor owns the separate `item.dat` work that makes item id `1128` resolve to a usable Royal Candy record, plus the exact preservation handling for `item_hash_to_index.dat`.
 
 ## Troubleshooting
 
@@ -140,8 +140,8 @@ If Bag Hook is blocked:
 
 - Confirm the project has a readable base RomFS.
 - Confirm `romfs/bin/script/amx/main_event_0020.amx` exists.
-- Check whether another mod already changed the same Bag-event call site.
-- If the editor reports `Repair needed`, stage/apply Bag Hook repair or apply a dependent Royal Candy/Starting Items slot update. KM Editor will move the old code-section marker into AMX data without changing occupied slots.
-- If the editor reports a legacy one-item grant, reinstall Bag Hook V2 so KM Editor can manage the full 20-slot bank.
+- Check whether another mod already changed the same Bag event call site.
+- If the editor reports `Repair needed`, stage/apply Bag Hook repair or apply a dependent Royal Candy/Starting Items slot update. KM Editor will move the old code section marker into AMX data without changing occupied slots.
+- If the editor reports a legacy one item grant, reinstall Bag Hook V2 so KM Editor can manage the full 20 slot bank.
 
-If a slot is marked conflict, KM Editor is refusing to guess. That means the slot cells are neither a disabled no-op slot nor the known AddItem shape.
+If a slot is marked conflict, KM Editor is refusing to guess. That means the slot cells are neither a disabled no op slot nor the known AddItem shape.

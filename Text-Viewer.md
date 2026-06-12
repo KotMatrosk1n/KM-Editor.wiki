@@ -1,6 +1,6 @@
 # Text Viewer
 
-The Text Viewer loads message and dialogue entries with source provenance. It is listed as a viewer because text is often used for inspection and cross-checking, but editable entries can still be staged when KM Editor knows how to write them safely.
+The Text Viewer loads message and dialogue entries with source provenance. It is listed as a viewer because text is often used for inspection and comparison, but editable entries can still be staged when KM Editor knows how to write them safely.
 
 ## What It Shows
 
@@ -16,9 +16,9 @@ The Text Viewer loads message and dialogue entries with source provenance. It is
 ## Good For
 
 - Finding dialogue that corresponds to trades, gifts, shops, or story encounters.
-- Checking move, item, or trainer-related display text.
-- Editing mapped text lines through the same edit-session workflow.
+- Checking move, item, or trainer display text.
+- Editing mapped text lines through the same edit session workflow.
 
 ## Notes
 
-Some text entries may be read-only if the app cannot safely write them yet or if the loaded data marks them as blocked. Text is friendly until encodings get involved; then it earns supervision.
+Some text entries may be read only if the app cannot safely write them yet or if the loaded data marks them as blocked. Text is friendly until encodings get involved; then it earns supervision.

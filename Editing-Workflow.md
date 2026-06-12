@@ -24,7 +24,7 @@ When an edit session or unsaved local draft is active, KM Editor prompts before 
 
 ## Validation
 
-Validation checks whether the pending changes make sense for the loaded project and selected workflow. Examples include range checks, editable-field checks, probability or level consistency checks, and domain-specific rules.
+Validation checks whether the pending changes make sense for the loaded project and selected workflow. Examples include range checks, editable field checks, probability or level consistency checks, and rules for that editor.
 
 ## Applying
 
@@ -32,4 +32,4 @@ Applying writes the reviewed change plan into the output root. The base RomFS an
 
 ## Why This Is Worth It
 
-The session flow makes KM Editor slower to mess up and faster to recover from. You can edit a trainer, a shop, and a wild table, then review the whole set together before writing output. If one change looks wrong, remove that one change. No dramatic full-session bonfire required.
+The session flow makes KM Editor slower to mess up and faster to recover from. You can edit a trainer, a shop, and a wild table, then review the whole set together before writing output. If one change looks wrong, remove that one change. No dramatic full session bonfire required.

@@ -6,7 +6,7 @@ The Dynamax Adventures editor works with adventure encounter Pokemon, ability ro
 
 - Adventure encounter list with Pokemon, form, type or slot context, and source.
 - Selected adventure record details and provenance.
-- Pokemon-instance edit groups for identity, moves, traits, IV behavior, capture rules, shiny behavior, and version-specific values.
+- Pokemon instance edit groups for identity, moves, traits, IV behavior, capture rules, shiny behavior, and version specific values.
 
 ## What You Can Edit
 

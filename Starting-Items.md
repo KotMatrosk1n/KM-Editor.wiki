@@ -37,7 +37,7 @@ It uses Bag Hook's existing V2 slot bank. Each occupied slot stores:
 - Quantity.
 - AddItem call shape.
 
-Unselected slots stay empty. Staging Starting Items does not fill all slots automatically. Empty slots remain disabled no-op cells.
+Unselected slots stay empty. Staging Starting Items does not fill all slots automatically. Empty slots remain disabled no op cells.
 
 ## Key Item Quantities
 
@@ -60,7 +60,7 @@ The base AMX file is not edited directly.
 
 ## Save File Warning
 
-Clearing Starting Items is designed to touch only Starting Items-owned Bag Hook slots. In theory that cleanup is safe, but it is highly recommended that players do not clear or uninstall Starting Items on a current save file that has already received those startup grants. Clearing the slots does not rewind inventory or save progress, so treat Starting Items as install-and-keep for active playthroughs and keep a save backup before removing them.
+Clearing Starting Items is designed to touch only Bag Hook slots owned by Starting Items. In theory that cleanup is safe, but it is highly recommended that players do not clear or uninstall Starting Items on a current save file that has already received those startup grants. Clearing the slots does not rewind inventory or save progress, so treat Starting Items as install and keep for active playthroughs and keep a save backup before removing them.
 
 ## Clearing Starting Items
 
@@ -82,7 +82,7 @@ Royal Candy always uses slot 1. Starting Items always use slots 2-20. This means
 If staging is blocked:
 
 - Install Bag Hook first.
-- Confirm the Bag-event AMX file can be read.
+- Confirm the Bag event AMX file can be read.
 - Resolve any Bag Hook conflict state before trying to edit slots.
 
 If a slot shows a conflict, the slot cells do not match Bag Hook V2's empty or AddItem grant shape. KM Editor will not overwrite a conflict silently; reinstall or clean up the hook state first.

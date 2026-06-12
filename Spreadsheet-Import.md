@@ -1,6 +1,6 @@
 # Spreadsheet Import
 
-Spreadsheet Import loads CSV and TSV import profiles and previews backend edit-session changes before applying them. It is for bulk edits that deserve structure instead of 400 manual clicks and quiet despair.
+Spreadsheet Import loads CSV and TSV import profiles and previews backend edit session changes before applying them. It is for bulk edits that deserve structure instead of 400 manual clicks and quiet despair.
 
 ## What It Shows
 
@@ -23,4 +23,4 @@ Spreadsheet Import loads CSV and TSV import profiles and previews backend edit-s
 
 ## Notes
 
-Spreadsheet Import is intentionally preview-first. Imported data should be validated and reviewed through [[Changes and Apply]] before writing output.
+Spreadsheet Import intentionally starts with preview. Imported data should be validated and reviewed through [[Changes and Apply]] before writing output.

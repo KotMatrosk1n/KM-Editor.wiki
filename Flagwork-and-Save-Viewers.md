@@ -4,7 +4,7 @@ The Flagwork and Save viewers inspect game flags, save blocks, metadata, and sou
 
 ## What It Shows
 
-- Flagwork records and save-related records where available.
+- Flagwork records and save related records where available.
 - Flag identifiers, labels, values, and reserved or unknown status.
 - Source file and layer metadata.
 - Diagnostics about missing or unsupported data.
@@ -16,8 +16,8 @@ These workflows are primarily viewers. Fields that are reserved, unknown, or uns
 ## Good For
 
 - Inspecting flags while planning event or progression edits.
-- Understanding save-related metadata.
-- Cross-checking event assumptions before changing scripts or records elsewhere.
+- Understanding save related metadata.
+- Checking event assumptions before changing scripts or records elsewhere.
 
 ## Notes
 

@@ -14,12 +14,12 @@ The Wild Encounters editor is for the Pokemon players actually run into: route s
 - Species and forms for editable slots.
 - Slot probability.
 - Min and max levels.
-- Zone-wide level changes through Apply to Entire Zone when available.
+- Zone wide level changes through Apply to Entire Zone when available.
 
 ## Good For
 
 - Rebuilding route and Wild Area encounters.
-- Editing weather or condition-specific encounter tables.
+- Editing weather or condition specific encounter tables.
 - Adjusting level curves across an entire zone.
 - Checking source provenance for base and output encounter files.
 

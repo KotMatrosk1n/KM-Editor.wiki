@@ -12,7 +12,7 @@ The Raid Bonus Rewards editor handles the bonus side of Max Raid rewards. Same g
 
 - Bonus reward item.
 - Quantity.
-- Star-rank specific reward fields where mapped.
+- Star rank specific reward fields where mapped.
 
 ## Good For
 

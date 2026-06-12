@@ -1,6 +1,6 @@
 # Behavior Editor
 
-The Behavior editor works with symbol encounter behavior profiles. These records help connect overworld Pokemon to forms, model anchors, collision radii, grass-shake behavior, and other behavior metadata. It is the "what is this Pokemon doing in the overworld?" editor.
+The Behavior editor works with symbol encounter behavior profiles. These records help connect overworld Pokemon to forms, model anchors, collision radii, grass shake behavior, and other behavior metadata. It is the "what is this Pokemon doing in the overworld?" editor.
 
 ## What It Shows
 
@@ -11,7 +11,7 @@ The Behavior editor works with symbol encounter behavior profiles. These records
 
 ## What You Can Edit
 
-- Mapped behavior fields that are not marked read-only.
+- Mapped behavior fields that are not marked read only.
 - Numeric behavior values with range validation.
 - Select fields where options are known.
 
@@ -24,4 +24,4 @@ The Behavior editor works with symbol encounter behavior profiles. These records
 
 ## Notes
 
-Some behavior fields are intentionally read-only. Read-only fields remain visible for research and provenance, but KM Editor prevents editing them until they are mapped safely. The Behavior group is shown first because that is the thing people actually came here for.
+Some behavior fields are intentionally read only. Read only fields remain visible for research and provenance, but KM Editor prevents editing them until they are mapped safely. The Behavior group is shown first because that is the thing people actually came here for.

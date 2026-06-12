@@ -4,7 +4,7 @@ Project Setup is where KM Editor learns what game you are working on and where y
 
 ## Runtime Requirements
 
-Regular users do not need the development toolchain. The Windows app installer includes the desktop executable and the self-contained backend bridge used by the editors.
+Regular users do not need the development toolchain. The Windows app installer includes the desktop executable and the bundled backend bridge used by the editors.
 
 For normal use, you need:
 
@@ -14,20 +14,20 @@ For normal use, you need:
 - A clean matching base ExeFS dump.
 - A LayeredFS output folder where KM Editor can write generated mod files.
 
-You do not need to install .NET, Node.js, pnpm/npm, Rust, Visual Studio Build Tools, Git, Python, or any separate KM command-line backend just to use the app.
+You do not need to install .NET, Node.js, pnpm/npm, Rust, Visual Studio Build Tools, Git, Python, or any separate KM command line backend just to use the app.
 
 ## Required Paths
 
 - Base RomFS: the clean RomFS directory for the selected game.
 - Base ExeFS: the clean ExeFS directory for the selected game.
 - Output Root: the LayeredFS output folder KM Editor will write to.
-- Save File: optional, used by viewers or tools that inspect save-related data.
+- Save File: optional, used by viewers or tools that inspect save related data.
 
 ## Game Validation
 
-KM Editor validates paths against the selected game. If Pokemon Sword is selected, Shield ExeFS data is treated as the wrong game, and vice versa. Wrong-game validation prevents the editor groups from appearing so edits cannot be staged against mismatched base files.
+KM Editor validates paths against the selected game. If Pokemon Sword is selected, Shield ExeFS data is treated as the wrong game, and vice versa. Wrong game validation prevents the editor groups from appearing so edits cannot be staged against mismatched base files.
 
-RomFS files are largely shared between Sword and Shield, but ExeFS validation is still important because game-specific executable data controls which project is actually being edited.
+RomFS files are largely shared between Sword and Shield, but ExeFS validation is still important because game specific executable data controls which project is actually being edited.
 
 ## Output Root Creation
 
@@ -37,9 +37,9 @@ The Create Output Root Folder button can create a blank output folder with the c
 
 After a successful validation, KM Editor remembers paths separately for Sword and Shield. Changing games restores the remembered paths for that game, but validation is still required again before editors appear.
 
-## Read-Only State
+## Read Only State
 
-If only the base paths are valid, KM Editor can still expose view-only workflows. Editable workflows require a valid output root because the apply step needs somewhere safe to write LayeredFS output.
+If only the base paths are valid, KM Editor can still expose view only workflows. Editable workflows require a valid output root because the apply step needs somewhere safe to write LayeredFS output.
 
 ## Practical Advice
 

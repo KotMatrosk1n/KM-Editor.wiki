@@ -1,23 +1,23 @@
 # Trade Pokemon Editor
 
-The Trade Pokemon editor is for in-game trades: what the NPC asks for, what the player receives, and the details attached to that received Pokemon.
+The Trade Pokemon editor is for in game trades: what the NPC asks for, what the player receives, and the details attached to that received Pokemon.
 
 ## What It Shows
 
 - Trade list with requested Pokemon, received Pokemon, level, nickname or trainer context where available, and source.
 - Selected trade details, provenance, and relearn move information.
-- Pokemon-instance edit groups for the received Pokemon.
+- Pokemon instance edit groups for the received Pokemon.
 
 ## What You Can Edit
 
 - Requested species and received species.
 - Form, level, held item, ability, gender, nature, shiny behavior, and IVs or EVs where mapped.
 - Relearn moves.
-- Trainer or memory-related values where available.
+- Trainer or memory related values where available.
 
 ## Good For
 
-- Reworking in-game trade rewards.
+- Reworking in game trade rewards.
 - Adjusting required trade Pokemon.
 - Customizing received Pokemon traits and moves.
 
