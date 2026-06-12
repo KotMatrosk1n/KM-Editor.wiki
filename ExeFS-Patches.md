@@ -7,6 +7,7 @@ Use these pages instead:
 - [[Hook Architecture]] for the shared reserved region model.
 - [[Bag Hook]] for the shared startup item AMX hook.
 - [[Catch Cap Editor]] for badge based catch caps.
+- [[IV Screen]] for raw IV numbers on the Pokemon Summary stats graph.
 - [[Royal Candy]] for Royal Candy ExeFS and Bag Hook slot 1 behavior.
 - [[Starting Items]] for Bag Hook slots 2-20.
 
@@ -16,6 +17,7 @@ Executable patching is safest when each feature owns a documented region and has
 
 - Royal Candy restores only bytes owned by Royal Candy.
 - Catch Cap restores only bytes owned by Catch Cap, including its runtime capture gate.
+- IV Screen restores only bytes owned by IV Screen, including legacy summary graph experiments it can migrate.
 - Bag Hook owns the AMX grant route and cascades dependent cleanup.
 - Starting Items only writes Bag Hook slot payload.
 

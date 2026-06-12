@@ -11,6 +11,7 @@ The hook editors are:
 
 - [[Bag Hook]]: shared startup item grant hook and slot bank.
 - [[Catch Cap Editor]]: independent ExeFS hook for badge based catch caps.
+- [[IV Screen]]: independent ExeFS hook for raw IV numbers on the Pokemon Summary stats graph.
 - [[Royal Candy]]: Bag Hook slot 1 plus Royal Candy RomFS and ExeFS edits.
 - [[Starting Items]]: Bag Hook slots 2-20.
 
@@ -27,6 +28,8 @@ flowchart TB
 ```
 
 Catch Cap is independent of Bag Hook and Royal Candy. Current Catch Cap output patches both the trainer card display path and the runtime capture gate. Older display only output can be upgraded by staging and applying Catch Cap values again.
+
+IV Screen is also independent of Bag Hook, Catch Cap, and Royal Candy. It patches Pokemon Summary stat graph value sources and X toggle pane behavior in its own reserved `exefs/main` ranges.
 
 ## Why The Architecture Exists
 
@@ -114,6 +117,7 @@ Important `exefs/main` families:
 | Owner | Purpose | Region family |
 | --- | --- | --- |
 | Catch Cap | Badge catch cap display hook, runtime capture gate, table, marker, return path, and fixed caves | `main.text+0x013A....` |
+| IV Screen | Pokemon Summary stat text and graph value wrappers, X toggle refresh, EV overlay suppression, marker, and fixed caves | `main.text+0x0138....`, `0x0139....` |
 | Royal Candy | Item route, EXP candy route, quantity, bag UI, use/decrement behavior | `main.text+0x0074....`, `0x0075....`, `0x007B....`, `0x007D....` |
 | Royal Candy with Story Limits | Story cap gates and quantity clamp branches | additional `0x007B....` anchors |
 
@@ -127,6 +131,7 @@ The June 11, 2026 Royal Candy startup grant fix did not reserve any new `exefs/m
 | --- | --- | --- | --- | --- |
 | Bag Hook | No | Yes | No | Yes |
 | Catch Cap Editor | No | No | Yes | Yes |
+| IV Screen | No | No | Yes | Yes |
 | Royal Candy | Yes | Slot 1 | Yes | No, it is its own Royal Candy family |
 | Starting Items | Yes | Slots 2-20 | No | Yes |
 
@@ -144,6 +149,7 @@ Uninstall is intentionally specific:
 - Bag Hook uninstall does not delete RomFS files such as item, shop, raid/encounter, or placement data by path just because Royal Candy can use them.
 - Royal Candy uninstall clears only Bag Hook slot 1, restores only ExeFS regions owned by Royal Candy, and restores only verified Royal Candy item text rows, preserving Starting Items, Catch Cap Editor output, and unrelated RomFS edits.
 - Catch Cap Editor uninstall restores only ExeFS regions owned by Catch Cap, preserving Royal Candy, Bag Hook, and Starting Items.
+- IV Screen uninstall restores only ExeFS regions owned by IV Screen, preserving Catch Cap Editor, Royal Candy, Bag Hook, and Starting Items.
 - Starting Items are removed by clearing selected slots 2-20 and applying the slot update; slot 1 is never touched by Starting Items.
 
 The result is less exciting than a blind delete, which is precisely the point.

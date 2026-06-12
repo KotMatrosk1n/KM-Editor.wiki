@@ -41,5 +41,6 @@
 - [[Hook Architecture]]
 - [[Bag Hook]]
 - [[Catch Cap Editor]]
+- [[IV Screen]]
 - [[Royal Candy]]
 - [[Starting Items]]
