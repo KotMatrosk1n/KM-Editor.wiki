@@ -37,6 +37,7 @@
 ## Tools, Hooks, And Advanced
 
 - [[Spreadsheet Import]]
+- [[Mod Merger]]
 - [[Hook Architecture]]
 - [[Bag Hook]]
 - [[Catch Cap Editor]]
