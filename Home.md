@@ -18,7 +18,7 @@ It edits through a safer LayeredFS workflow. You pick Sword or Shield, validate 
 - Using smart option inputs for Pokemon, forms, moves, items, abilities, natures, and similar indexed values.
 - Showing nature stat effects directly in dropdowns, like `Adamant (+Atk/-Sp.Atk)`.
 - Showing Pokemon sprites with sensible fallback behavior for forms and gendered labels.
-- Handling Sword and Shield aware encounter, raid, gift, trade, rental, and adventure data.
+- Handling Sword and Shield aware encounter, raid, gift, and trade data, with Rental Pokemon and Dynamax Adventures parked as WIP until their runtime safety work is finished.
 - Managing advanced hook workflows through reserved ownership rules so Catch Cap, Bag Hook, Royal Candy, and Starting Items do not overwrite each other.
 - Installing Bag Hook as a shared startup item grant surface with 20 tracked slots.
 - Customizing Royal Candy behavior and startup items from reviewed Advanced Editor flows.
@@ -69,9 +69,9 @@ That sounds like a few steps because it is. The point is to know what is going t
 - [[Static Encounters Editor]]
 - [[Gift Pokemon Editor]]
 - [[Trade Pokemon Editor]]
-- [[Rental Pokemon Editor]]
+- [[Rental Pokemon Editor]] (WIP)
 - [[Raid Battles Editor]]
-- [[Dynamax Adventures Editor]]
+- [[Dynamax Adventures Editor]] (WIP)
 
 ### Economy
 

@@ -25,9 +25,9 @@
 - [[Static Encounters Editor]]
 - [[Gift Pokemon Editor]]
 - [[Trade Pokemon Editor]]
-- [[Rental Pokemon Editor]]
+- [[Rental Pokemon Editor]] (WIP)
 - [[Raid Battles Editor]]
-- [[Dynamax Adventures Editor]]
+- [[Dynamax Adventures Editor]] (WIP)
 
 ## Economy
 
