@@ -14,6 +14,7 @@ It edits through a safer LayeredFS workflow. You pick Sword or Shield, validate 
 - Staging edits into a reviewable session before anything gets written.
 - Letting you remove one pending change without throwing away the whole session.
 - Validating edits before apply, because silent bad output is not a feature.
+- Showing [[Error Codes And Diagnostics]] when something needs user action or a reportable crash code.
 - Searching large tables for Pokemon, moves, items, trainers, encounters, raids, shops, placement objects, and behavior profiles.
 - Using smart option inputs for Pokemon, forms, moves, items, abilities, natures, and similar indexed values.
 - Showing nature stat effects directly in dropdowns, like `Adamant (+Atk/-Sp.Atk)`.

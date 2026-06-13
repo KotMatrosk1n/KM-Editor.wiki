@@ -4,6 +4,7 @@
 - [[Project Setup]]
 - [[Editing Workflow]]
 - [[Changes and Apply]]
+- [[Error Codes And Diagnostics]]
 
 ## Viewers
 
