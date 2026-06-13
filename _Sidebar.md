@@ -27,7 +27,6 @@
 - [[Trade Pokemon Editor]]
 - [[Rental Pokemon Editor]] (WIP)
 - [[Raid Battles Editor]]
-- [[Dynamax Adventures Editor]] (WIP)
 
 ## Economy
 
@@ -42,5 +41,6 @@
 - [[Bag Hook]]
 - [[Catch Cap Editor]]
 - [[IV Screen]]
+- [[Dynamax Adventures Editor]] (WIP)
 - [[Royal Candy]]
 - [[Starting Items]]

@@ -24,11 +24,12 @@ flowchart TB
     A["Royal Candy workflow"] --> B["Bag Hook slot 1"]
     A --> C["item.dat item 1128"]
     A --> D["item_hash_to_index.dat preservation"]
-    A --> E["Royal Candy text"]
-    A --> F["exefs/main Royal Candy regions"]
-    B --> G["Startup grant"]
+    A --> E["Dynite Ore Trader shop cleanup"]
+    A --> F["Royal Candy text"]
+    A --> G["exefs/main Royal Candy regions"]
+    B --> J["Startup grant"]
     C --> H["Usable Royal Candy item"]
-    F --> I["Use behavior and story limits"]
+    G --> I["Use behavior and story limits"]
 ```
 
 Royal Candy uses:
@@ -49,9 +50,10 @@ Royal Candy can generate or update known Royal Candy outputs, including:
 
 - Item data for Royal Candy item id `1128`, based on Rare Candy item id `50`.
 - Item text/name entries for Royal Candy.
+- Max Lair Dynite Ore Trader shop data so the vanilla Exp. Candy XL listing at item id `1128` is removed while Royal Candy owns that item id.
 - Bag event AMX slot payload through Bag Hook slot 1.
 
-Some acquisition surfaces such as shop, raid reward, and placement targets may be reserved for dedicated workflows rather than written blindly by Royal Candy. The change plan explains which concrete files are being generated before apply.
+Other acquisition surfaces such as raid reward and placement targets may be reserved for dedicated workflows rather than written blindly by Royal Candy. The change plan explains which concrete files are being generated before apply.
 
 ## Item Data Ownership
 
@@ -156,6 +158,7 @@ Royal Candy uninstall:
 - Restores only `exefs/main` regions owned by Royal Candy from base.
 - Preserves Catch Cap Editor if it is installed in the same generated `exefs/main`.
 - Restores only verified Royal Candy item text rows from base, preserving other layered text edits in the same files.
+- Restores only the verified base Exp. Candy XL shop slot when cleaning the Dynite Ore Trader output, preserving unrelated shop edits in the same file.
 - Preserves RomFS data files when KM Editor cannot prove exact Royal Candy data inside them.
 - Deletes generated `exefs/main` only when no independent ExeFS hook remains.
 

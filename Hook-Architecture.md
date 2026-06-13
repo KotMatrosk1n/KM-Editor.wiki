@@ -5,7 +5,7 @@ KM Editor's hook editors are built around one rule: every editor must know which
 - `romfs/bin/script/amx/main_event_0020.amx`, the Bag event AMX script used for startup item grants.
 - `romfs/bin/pml/item/item.dat`, the item table Royal Candy must extend for item id `1128`.
 - `romfs/bin/pml/item/item_hash_to_index.dat`, the item hash lookup table Royal Candy must preserve exactly.
-- `exefs/main`, the main executable NSO used by Royal Candy executable hooks and Catch Cap Editor.
+- `exefs/main`, the main executable NSO used by Catch Cap Editor, IV Screen, and Royal Candy executable hooks.
 
 The hook editors are:
 
@@ -23,8 +23,10 @@ flowchart TB
     B --> E["Starting Items"]
     D --> F["Bag Hook slot 1"]
     E --> G["Bag Hook slots 2-20"]
-    C --> H["Independent exefs/main regions"]
-    D --> I["Royal Candy RomFS and ExeFS ownership"]
+    A --> H["IV Screen"]
+    C --> I["Catch Cap exefs/main regions"]
+    H --> J["IV Screen exefs/main regions"]
+    D --> K["Royal Candy RomFS and ExeFS ownership"]
 ```
 
 Catch Cap is independent of Bag Hook and Royal Candy. Current Catch Cap output patches both the trainer card display path and the runtime capture gate. Older display only output can be upgraded by staging and applying Catch Cap values again.
@@ -84,7 +86,7 @@ Ownership is more specific than a file path. A LayeredFS file at a path Royal Ca
 
 ### ExeFS main
 
-Catch Cap Editor and Royal Candy share the same file path:
+Catch Cap Editor, IV Screen, and Royal Candy share the same file path:
 
 `exefs/main`
 
