@@ -5,12 +5,14 @@ KM Editor's hook editors are built around one rule: every editor must know which
 - `romfs/bin/script/amx/main_event_0020.amx`, the Bag event AMX script used for startup item grants.
 - `romfs/bin/pml/item/item.dat`, the item table Royal Candy must extend for item id `1128`.
 - `romfs/bin/pml/item/item_hash_to_index.dat`, the item hash lookup table Royal Candy must preserve exactly.
-- `exefs/main`, the main executable NSO used by Catch Cap Editor, IV Screen, and Royal Candy executable hooks.
+- `exefs/main`, the main executable NSO used by Catch Cap Editor, IV Screen, Royal Candy executable hooks, and Gym Uniform Removal validation.
+- `exefs/<build-id>.ips`, build-ID executable patches used by Gym Uniform Removal.
 
 The hook editors are:
 
 - [[Bag Hook]]: shared startup item grant hook and slot bank.
 - [[Catch Cap Editor]]: independent ExeFS hook for badge based catch caps.
+- [[Gym Uniform Removal]]: independent build-ID IPS32 patch that keeps the player's current outfit during gym challenge and gym leader battle uniform-change calls.
 - [[IV Screen]]: independent ExeFS hook for raw IV numbers on the Pokemon Summary stats graph.
 - [[Royal Candy]]: Bag Hook slot 1 plus Royal Candy RomFS and ExeFS edits.
 - [[Starting Items]]: Bag Hook slots 2-20.
@@ -24,14 +26,18 @@ flowchart TB
     D --> F["Bag Hook slot 1"]
     E --> G["Bag Hook slots 2-20"]
     A --> H["IV Screen"]
+    A --> L["Gym Uniform Removal"]
     C --> I["Catch Cap exefs/main regions"]
     H --> J["IV Screen exefs/main regions"]
     D --> K["Royal Candy RomFS and ExeFS ownership"]
+    L --> M["Build-ID IPS32 patch"]
 ```
 
 Catch Cap is independent of Bag Hook and Royal Candy. Current Catch Cap output patches both the trainer card display path and the runtime capture gate. Older display only output can be upgraded by staging and applying Catch Cap values again.
 
 IV Screen is also independent of Bag Hook, Catch Cap, and Royal Candy. It patches Pokemon Summary stat graph value sources and X toggle pane behavior in its own reserved `exefs/main` ranges.
+
+Gym Uniform Removal is independent too, but it uses a build-ID IPS32 file instead of rewriting generated `exefs/main`. KM Editor still reads and validates `exefs/main` so it can choose the Sword or Shield handler offset safely. During apply, it regenerates `exefs/<build-id>.ips` so the uniform-change handler returns success while other generated main hooks remain untouched.
 
 ## Why The Architecture Exists
 
@@ -125,6 +131,8 @@ Important `exefs/main` families:
 
 Royal Candy and Royal Candy with Story Limits are treated as the same feature family because the story limit variant extends the base Royal Candy behavior. Catch Cap Editor is a separate feature family and must not overlap Royal Candy ranges.
 
+Gym Uniform Removal validates an `exefs/main` handler range but writes its patch as `exefs/<build-id>.ips`. Its reserved handler range is still tracked so KM can block mixed-game projects and unknown handler bytes before generating the IPS file.
+
 The June 11, 2026 Royal Candy startup grant fix did not reserve any new `exefs/main` ranges. It corrected Royal Candy's RomFS item data ownership and hash table preservation so Bag Hook can grant item `1128` and the game can resolve it correctly.
 
 ## Dependency Rules
@@ -133,6 +141,7 @@ The June 11, 2026 Royal Candy startup grant fix did not reserve any new `exefs/m
 | --- | --- | --- | --- | --- |
 | Bag Hook | No | Yes | No | Yes |
 | Catch Cap Editor | No | No | Yes | Yes |
+| Gym Uniform Removal | No | No | IPS32 | Yes |
 | IV Screen | No | No | Yes | Yes |
 | Royal Candy | Yes | Slot 1 | Yes | No, it is its own Royal Candy family |
 | Starting Items | Yes | Slots 2-20 | No | Yes |
@@ -151,7 +160,8 @@ Uninstall is intentionally specific:
 - Bag Hook uninstall does not delete RomFS files such as item, shop, raid/encounter, or placement data by path just because Royal Candy can use them.
 - Royal Candy uninstall clears only Bag Hook slot 1, restores only ExeFS regions owned by Royal Candy, and restores only verified Royal Candy item text rows, preserving Starting Items, Catch Cap Editor output, and unrelated RomFS edits.
 - Catch Cap Editor uninstall restores only ExeFS regions owned by Catch Cap, preserving Royal Candy, Bag Hook, and Starting Items.
-- IV Screen uninstall restores only ExeFS regions owned by IV Screen, preserving Catch Cap Editor, Royal Candy, Bag Hook, and Starting Items.
+- Gym Uniform Removal uninstall removes only its build-ID IPS file, preserving generated `exefs/main` output from other hook editors.
+- IV Screen uninstall restores only ExeFS regions owned by IV Screen, preserving Catch Cap Editor, Gym Uniform Removal, Royal Candy, Bag Hook, and Starting Items.
 - Starting Items are removed by clearing selected slots 2-20 and applying the slot update; slot 1 is never touched by Starting Items.
 
 The result is less exciting than a blind delete, which is precisely the point.

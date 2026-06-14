@@ -4,6 +4,14 @@ IV Screen is an Advanced Editor for Pokemon Sword and Pokemon Shield projects. I
 
 The base ExeFS file is not modified. KM Editor writes a generated LayeredFS `exefs/main` after the change plan is reviewed and applied.
 
+## Sword And Shield Support
+
+KM Editor validates the selected game against the `exefs/main` NSO build ID before staging or applying IV Screen output.
+
+Sword and Shield share the same Summary screen behavior, but several Pokemon Summary hook sites sit at different executable offsets. KM Editor chooses the Sword or Shield layout from the detected build ID and regenerates branch instructions for that layout. Low-level helper targets that are shared between the games remain fixed, while Summary/UI hook sites use the game-specific offsets.
+
+For Shield projects, use KM Editor 1.2.0 or newer. Earlier output could identify the feature but did not fully verify that the Shield hook sites matched the intended Summary screen functions.
+
 ## What It Changes
 
 The patched summary screen keeps two separate modes:
@@ -120,8 +128,9 @@ IV Screen uninstall does not touch:
 1. [[Bag Hook]]
 2. [[Starting Items]]
 3. [[Catch Cap Editor]]
-4. [[Royal Candy]]
-5. RomFS data or message files
+4. [[Gym Uniform Removal]]
+5. [[Royal Candy]]
+6. RomFS data or message files
 
 ## Relationship To Other Hook Editors
 
@@ -132,6 +141,7 @@ IV Screen is independent:
 3. It does not depend on Royal Candy.
 4. It does not depend on Catch Cap.
 5. It can share generated `exefs/main` with Catch Cap Editor and Royal Candy because each editor owns separate regions.
+6. It can coexist with [[Gym Uniform Removal]], which writes a separate build-ID IPS32 patch.
 
 See [[Hook Architecture]] for the shared reserved region model.
 

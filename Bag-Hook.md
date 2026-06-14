@@ -103,7 +103,7 @@ Bag Hook is required before:
 - [[Royal Candy]] can stage or install.
 - [[Starting Items]] can stage or install.
 
-It is not required by [[Catch Cap Editor]].
+It is not required by [[Catch Cap Editor]], [[Gym Uniform Removal]], or [[IV Screen]].
 
 Royal Candy and Starting Items do not install Bag Hook automatically. That separation is important: Bag Hook is the shared dependency, and the dependent editors only write their reserved payload.
 
@@ -124,7 +124,8 @@ When uninstalling Bag Hook, KM Editor removes:
 For `exefs/main`, Bag Hook uninstall is careful:
 
 - ExeFS regions owned by Royal Candy are restored from base.
-- If [[Catch Cap Editor]] is installed in the same generated `exefs/main`, the file is kept and Catch Cap remains installed.
+- If [[Catch Cap Editor]] or [[IV Screen]] is installed in the same generated `exefs/main`, the file is kept and those hooks remain installed.
+- [[Gym Uniform Removal]] uses a separate build-ID IPS32 file and is not removed by Bag Hook cleanup.
 - If Royal Candy was the only generated ExeFS hook, the generated `exefs/main` is deleted and the project falls back to base ExeFS.
 
 Bag Hook uninstall does not delete RomFS files just because Royal Candy knows how to use those paths. Files such as `item.dat`, `item_hash_to_index.dat`, `shop_data.bin`, `data_table.gfpak`, and `placement.gfpak` can contain unrelated user edits, so Bag Hook cleanup preserves them unless KM Editor can prove exactly which row or payload it owns.

@@ -4,6 +4,14 @@ Catch Cap Editor is an Advanced Editor for Pokemon Sword and Pokemon Shield proj
 
 The base ExeFS file is not modified.
 
+## Sword And Shield Support
+
+KM Editor validates the selected game against the `exefs/main` NSO build ID before staging or applying Catch Cap output.
+
+Sword and Shield use the same Catch Cap behavior, but the executable hook sites are not byte-for-byte interchangeable. KM Editor chooses the Sword or Shield layout from the detected build ID, regenerates the branch instructions for that layout, and blocks mixed-game projects instead of patching the wrong executable.
+
+For Shield projects, use KM Editor 1.2.0 or newer. Earlier output could describe a Catch Cap install without using the verified Shield executable layout.
+
 ## What It Changes
 
 Catch Cap Editor controls the level cap used by the game's badge based catch permission logic:
@@ -128,6 +136,7 @@ Catch Cap uninstall does not touch:
 
 - [[Bag Hook]]
 - [[Starting Items]]
+- [[Gym Uniform Removal]]
 - Royal Candy Bag Hook slot 1
 - Royal Candy RomFS item/text outputs
 
@@ -140,6 +149,6 @@ Catch Cap Editor is independent:
 - It does not depend on Royal Candy.
 - It can be installed, changed, or uninstalled safely at any point in the game.
 - It can be installed before or after Royal Candy.
-- It can be uninstalled without removing Royal Candy, Bag Hook, or Starting Items.
+- It can be uninstalled without removing Gym Uniform Removal, Royal Candy, Bag Hook, or Starting Items.
 
 See [[Hook Architecture]] for the shared reserved region model.

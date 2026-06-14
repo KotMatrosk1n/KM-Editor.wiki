@@ -94,7 +94,7 @@ The editor uses reserved anchors rather than loose immediate scanning. This lets
 - Royal Candy with Story Limits installed.
 - Foreign or partial patch state.
 
-Royal Candy ExeFS patches are separate from [[Catch Cap Editor]] ranges. They can live in the same generated `exefs/main`, but they do not own the same bytes.
+Royal Candy ExeFS patches are separate from [[Catch Cap Editor]] and [[IV Screen]] ranges. They can live in the same generated `exefs/main`, but they do not own the same bytes. [[Gym Uniform Removal]] uses a separate build-ID IPS32 file and does not require Royal Candy's generated `exefs/main`.
 
 ## Reserved Royal Candy Regions
 
@@ -156,7 +156,8 @@ Royal Candy uninstall:
 - Clears only Bag Hook slot 1.
 - Preserves Starting Items slots 2-20.
 - Restores only `exefs/main` regions owned by Royal Candy from base.
-- Preserves Catch Cap Editor if it is installed in the same generated `exefs/main`.
+- Preserves Catch Cap Editor and IV Screen if they are installed in the same generated `exefs/main`.
+- Preserves Gym Uniform Removal's build-ID IPS32 patch.
 - Restores only verified Royal Candy item text rows from base, preserving other layered text edits in the same files.
 - Restores only the verified base Exp. Candy XL shop slot when cleaning the Dynite Ore Trader output, preserving unrelated shop edits in the same file.
 - Preserves RomFS data files when KM Editor cannot prove exact Royal Candy data inside them.
