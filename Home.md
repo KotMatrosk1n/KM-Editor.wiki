@@ -24,6 +24,7 @@ It edits through a safer LayeredFS workflow. You pick Sword or Shield, validate 
 - Installing Bag Hook as a shared startup item grant surface with 20 tracked slots.
 - Customizing Royal Candy behavior and startup items from reviewed Advanced Editor flows.
 - Editing Catch Cap values with both trainer card display and runtime capture gate patches.
+- Changing the Battle Tower Hyper Training NPC minimum level cutoff with [[Hyper Training]].
 - Keeping the player's current outfit during gym challenges and gym leader battles with [[Gym Uniform Removal]].
 - Merging compatible RomFS file changes from two mod folders through [[Mod Merger]].
 - Checking for native app updates from Settings on builds that include the updater.
@@ -88,6 +89,7 @@ That sounds like a few steps because it is. The point is to know what is going t
 - [[Hook Architecture]]
 - [[Bag Hook]]
 - [[Catch Cap Editor]]
+- [[Hyper Training]]
 - [[Gym Uniform Removal]]
 - [[IV Screen]]
 - [[Dynamax Adventures Editor]] (WIP)

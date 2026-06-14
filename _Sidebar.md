@@ -42,6 +42,7 @@
 - [[Hook Architecture]]
 - [[Bag Hook]]
 - [[Catch Cap Editor]]
+- [[Hyper Training]]
 - [[Gym Uniform Removal]]
 - [[IV Screen]]
 - [[Dynamax Adventures Editor]] (WIP)
