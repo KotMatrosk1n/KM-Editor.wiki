@@ -35,18 +35,23 @@
 - [[Raid Rewards Editor]]
 - [[Raid Bonus Rewards Editor]]
 
-## Tools, Hooks, And Advanced
+## Tools
 
 - [[Randomizer]]
 - [[Spreadsheet Import]]
 - [[Mod Merger]]
+
+## Hooks
+
 - [[Hook Architecture]]
 - [[Bag Hook]]
+
+## Advanced Editors
+
+- [[Royal Candy]]
+- [[Starting Items]]
 - [[Catch Cap Editor]]
+- [[IV Screen]]
 - [[Hyper Training]]
 - [[Type Chart]]
 - [[Gym Uniform Removal]]
-- [[IV Screen]]
-- [[Dynamax Adventures Editor]] (WIP)
-- [[Royal Candy]]
-- [[Starting Items]]
