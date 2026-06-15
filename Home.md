@@ -104,6 +104,7 @@ That sounds like a few steps because it is. The point is to know what is going t
 - [[Hyper Training]]
 - [[Type Chart]]
 - [[Gym Uniform Removal]]
+- [[Dynamax Adventures Editor]] (WIP)
 
 ## Why The Extra Review Step Exists
 
