@@ -1,78 +1,228 @@
 # Dynamax Adventures Editor (WIP)
 
-The Dynamax Adventures editor is currently WIP and hidden from the KM Editor sidebar. It moved into Advanced Editors during development because it does not behave like a plain RomFS table editor: Dynamax Adventures also has `exefs/main` mirrors and runtime checks that must agree with the loose table data.
+The Dynamax Adventures editor is back in Advanced Editors as a cautious, scalar-first WIP. It can inspect the Adventure Pokemon roster and edit the fields that currently look safe: level and IV-style generation values. It is not a full Pokemon swapper yet, because DA is not a normal "edit one RomFS table and go" workflow.
 
-This one sent us on a proper little treasure hunt. The editor can parse and stage the Adventure Pokemon table, and the backend now knows about the related ExeFS mirror data, but the game still does not reliably enter the Adventure after some replacements. Until that is solved, the visible editor stays disabled.
+That caution is intentional. The game builds DA Pokemon through a route-generation path, then carries selected Pokemon through runtime session objects, command-cache records, route/hash records, launch objects, and nesthole selected-payload messages. Species or form edits can look perfectly sensible in the loose table and still leave the runtime state disagreeing with itself. That is how you get the classic Max Lair special: save prompt, black screen, lobby, regret.
 
 ## Current Status
 
-- Hidden from the desktop UI.
-- Not available from Advanced Editors.
-- Backend research and patching code remains parked for development.
-- The editor no longer clears moves when species changes.
-- All four Adventure move slots are required to be populated. A zero move slot can crash the game, so the backend rejects it.
-- Species dropdowns use the Sword and Shield personal data presence flag.
-- Move dropdowns use move data's `CanUseMove` flag.
+- Available from Advanced Editors when the project has valid Sword/Shield base RomFS and base ExeFS paths.
+- Reads the base or LayeredFS Adventure Pokemon table.
+- Shows Pokemon identity, moves, IV summaries, ability roll, Gigantamax state, source layer, and vanilla restore information.
+- Only scalar generation fields are editable right now.
+- Identity and route/session fields stay hidden until KM Editor can rebuild the matching runtime/session payloads safely.
 
 ## What It Shows
 
 - Adventure Pokemon records from `romfs/bin/appli/chika/data_table/underground_exploration_poke.bin`.
-- Species, form, level, ability roll, Gigantamax state, move set, guaranteed perfect IV behavior, individual IV overrides, version fields, and source provenance where mapped.
+- Species, form, level, ball, ability roll, Gigantamax state, game version, shiny roll, single-capture flag, story-progress gate, OT gender, moves, IV behavior, and source provenance where mapped.
 - Vanilla Pokemon snapshots for restore planning when the base table is available.
+- Source layer and file state so it is clear whether a row comes from the base game or an existing LayeredFS override.
 
-## Known Safe-Or-Required Fields
+## What You Can Edit
 
-These are the fields currently treated as the meaningful Pokemon replacement surface:
+The currently supported edit surface is deliberately narrow:
 
-- Species.
-- Form.
-- Level.
-- Ability roll.
-- Move 1.
-- Move 2.
-- Move 3.
-- Move 4.
-- Gigantamax state, only for species that can actually Gigantamax.
-- Guaranteed perfect IV count.
-- Attack, Defense, Sp. Atk, Sp. Def, and Speed IV overrides.
+| Field | Status | Why |
+| --- | --- | --- |
+| Level | Supported | The known command/session identity checks do not compare level. |
+| Guaranteed perfect IV count | Supported | Treated as scalar generation data. |
+| Attack IV override | Supported | Treated as scalar generation data. |
+| Defense IV override | Supported | Treated as scalar generation data. |
+| Sp. Atk IV override | Supported | Treated as scalar generation data. |
+| Sp. Def IV override | Supported | Treated as scalar generation data. |
+| Speed IV override | Supported | Treated as scalar generation data. |
 
-Fields that are not proven safe should not be shown as disabled controls. They should stay hidden until they are understood. The current goal is fewer buttons and fewer bad surprises.
+These fields still go through the normal staged flow:
 
-## Findings So Far
+1. Open Dynamax Adventures from Advanced Editors.
+2. Pick an Adventure row.
+3. Start an edit session.
+4. Save the scalar field changes.
+5. Review in [[Changes and Apply]].
+6. Apply to LayeredFS output.
 
-The loose Adventure table is only part of the story. Editing `underground_exploration_poke.bin` alone can get the game through the save prompt and then into a black screen or freeze around the Dynamax Lair transition.
+## What Is Not Supported Yet
 
-The game also keeps Adventure Pokemon identity mirrors in `exefs/main`. Patching those mirrors changed the failure mode, which proved the executable data matters. With mirror patches applied, some candidates stopped hard-freezing, but the player was still returned to the lobby instead of entering the Adventure. That means the mirror patch is necessary but not sufficient.
+The following fields are visible as loaded data, but not exposed as editable controls:
 
-The investigated runtime path showed a `RequestSyncDelivery` chain for `gpoke` data and BCAT delivery-cache logic:
+| Field family | Status | Why it is blocked |
+| --- | --- | --- |
+| Species and form | Blocked | They are checked against command/session identity data, not only the loose table. |
+| Gigantamax state | Blocked | It is part of the same identity comparison path as species/form. |
+| Moves | Blocked | All four move slots are required, and moves are carried through built Pokemon wrappers. |
+| Ability roll | Blocked | It is row-derived but not yet proven safe through the full session/save path. |
+| Ball, version, shiny, single-capture, story gate, OT gender | Blocked | These fields overlap session, display, capture, or progression behavior that has not been fully mapped. |
 
-- `gpoke` is requested through sync-delivery code rather than a second obvious loose RomFS table.
-- The delivery-cache scanner has modes for opening one BCAT file, opening a BCAT directory and reading entries, or enumerating delivery-cache directories.
-- Cache records are shaped like named payload entries with a name, payload pointer, and length.
-- The likely directory key is server `dataNo`, not simply a plain file named `gpoke`.
+Zero move slots are invalid for DA Pokemon. Earlier experiments that cleared moves could freeze the game, so any future move editor must keep every move slot populated with a usable move.
 
-That does not prove the final blocker is BCAT, but it explains why the table plus ExeFS mirror patch can still fail. The Adventure transition may also be validating against delivery/session data, cached command payloads, or a runtime-generated Adventure list.
+## Why DA Is Different
 
-## Failure Modes Seen During Testing
+Most encounter editors write one table that the game reads directly. Dynamax Adventures has several more layers.
 
-- Freeze on save before the black screen.
-- Save, black screen, then freeze after returning to the lobby view.
-- Save, black screen, return to the NPC/lobby with no freeze, but no Adventure starts.
-- Save, black screen, return to lobby, then freeze.
+```mermaid
+flowchart TD
+    A["Adventure table row"] --> B["Route generation"]
+    B --> C["Generated route buffer"]
+    C --> D["Selected Pokemon object"]
+    D --> E["Selected Pokemon payload"]
+    E --> F["Launch and nesthole messages"]
 
-That last "no crash but no Adventure" version is the most suspicious one. The game accepts enough data to avoid an immediate crash, then refuses or aborts the Adventure start.
+    G["gpoke / selected-command data"] --> H["Selected-command objects"]
+    H --> I["Object 2 launch blob"]
+    H --> J["Object 4 route/hash blob"]
+    J --> K["Selected-manager route/hash records"]
+    I --> F
+    K --> F
 
-## Why It Is Hidden
+    C -. "must agree with" .- H
+    D -. "must agree with" .- K
+```
 
-The editor is hidden because a successful save is not the same thing as a successful Adventure launch. Exposing this right now would let users create output that looks valid in KM Editor and then silently bounces them back to the lobby in-game. That is not a feature, that is a prank with extra steps.
+The loose table matters, but by the time the player starts an Adventure the game is no longer using only that table. It has already materialized Pokemon wrappers, selected one route/slot object, projected selected payloads, and checked command/session records.
 
-Before this can come back, the remaining runtime chain needs to be mapped well enough that KM Editor can update every required source of truth for any Pokemon replacement, not just one tested slot.
+## File And Data Map
+
+| Surface | What it contains | Current understanding |
+| --- | --- | --- |
+| `romfs/bin/appli/chika/data_table/underground_exploration_poke.bin` | Base DA rental roster rows | Parsed and editable for scalar-safe fields. |
+| `exefs/main` hardcoded DA mirrors | Static summary/mirror data and validator branches | Known to matter for identity edits, but mirror patching alone is not enough. |
+| Runtime generated route buffer | Built Pokemon wrappers for route/slot choices | Confirmed route/slot wrapper storage. |
+| Selected-command object 1 | Pokemon identity bundle | Participates in identity verification. |
+| Selected-command object 2 | `0x110` launch/blob family | Serialized into launch/battle state. |
+| Selected-command object 3 | `0x1C8` object family | Used by selected/battle/UI consumers. |
+| Selected-command object 4 | `0x10A` route/hash/session blob | Parsed into selected-manager route/hash records. |
+| Selected-command object 5 | `0x188` object family | Forwarded into session/matching setup. |
+| BCAT `gpoke` request path | Delivery/cache request for command resources | The game requests it, but table-only edits do not regenerate its command objects. |
+
+The base DA roster is not the same thing as normal raid distribution BCAT. Known split:
+
+- `underground_exploration_poke.bin` is the normal DA rental roster table.
+- BCAT `dai_encount` is an event/crystal raid archive with a distribution wrapper.
+- BCAT `normal_encount*`, `drop_rewards`, and `bonus_rewards` are normal raid distribution archives, not the base DA roster.
+
+## Runtime Findings
+
+The rest of this page is the research map. It is intentionally more technical than the normal editor flow so future DA work starts from the same facts instead of rediscovering them.
+
+The current model is built from static analysis, executable disassembly, and read-only runtime sampling.
+
+### Generation
+
+| Address | Role |
+| --- | --- |
+| `0x15DCED0` | Active route-slot materializer. Allocates a fresh `0xB8` Pokemon wrapper for route slots. |
+| `0x15DC8C0` | Row picker. Chooses rows from `underground_exploration_poke.bin` and records generation-time duplicate guard data. |
+| `0x15DD330` | Complete row-to-wrapper rebuild. Applies species, form, level, ability, Gigantamax state, shiny behavior, IVs, moves, and other row-derived fields. |
+| `0x15D8F30` | Snapshots current selected-command IDs and clears stale generated route slot IDs. It does not rebuild selected-command objects. |
+| `0x110E660` | Current selected-ID snapshot helper used by the clearing path. |
+
+This is why level and IV-style fields are plausible scalar edits: they are consumed by the row-to-wrapper builder but are not the known identity gate. It is also why arbitrary identity edits are harder: changing the loose row does not rebuild every later command/session object.
+
+### Generated Route Buffer
+
+The generated route buffer now has a stable slot formula:
+
+```text
+routeBuffer + route * 0x2850 + slot * 0x158 + 0x60
+```
+
+| Address | Role |
+| --- | --- |
+| `0x1405EA0` | Writes a generated-route Pokemon wrapper. |
+| `0x1405F50` | Reads a generated-route Pokemon wrapper. |
+| `0x14060C0` | Reads and validates a generated-route wrapper. |
+| `0x1407230` | Refreshes or marks a generated-route slot. |
+| `0x13AF910` | Broad generated-route audit/reconciliation pass. |
+| `0x134C6D0` | Reads generated-route wrappers, inserts selected entries into a route manager, then refreshes route slots. |
+
+Route indices are bounded to `< 0x20`; slot indices are bounded to `< 0x1E`.
+
+### Selected Pokemon Projection
+
+| Address | Role |
+| --- | --- |
+| `0x1026D90` | Selected-object setter. Reads the generated route buffer from the DA route manager, uses route/slot coordinates, copies the generated-route wrapper, updates selected metadata, then stores the selected wrapper at `event+0x3A0`. |
+| `0x10B9FE0` | Projects the selected wrapper into `owner+0xB8`, inside the `0x160` SelectPokemon body. |
+| `0x10BAD90` | Sends the `owner+0xB0` SelectPokemon body. This is too late to be the only repair point. |
+| `0x1032240` and `0x1032540` | State-10 validators that consume selected-route/session material. |
+
+A future runtime hook at or just after `0x1026D90` is more promising than a late send hook because it sees the selected route/slot wrapper before the selected payload is projected. It still must keep command/session records coherent.
+
+### Selected-Command Bridge
+
+| Address | Role |
+| --- | --- |
+| `0x10FFBE0` | Resolves selected IDs through the selected-command manager. |
+| `0x10FFEB0` | Installs selected-command object families 1-5 for a selected ID. |
+| `0x1124660` | Parses object 4's `0x10A` blob into selected-manager route/hash records. |
+| `0x1125440` | Object 4 parser. Requires multiple structured sections before publishing records. |
+| `0x10250F0` | Launch object builder. Resolves selected IDs, copies owner route/hash material, and serializes object 2 into launch slots. |
+| `0x11AEDC0` | SHA-256/RSA-style verifier used for signed selected-command payload material. |
+
+Object 2 and object 4 are especially important:
+
+- Object 2 stores a raw `0x110` payload used by launch and battle state.
+- Object 4 stores a raw `0x10A` payload used to rebuild selected-manager route/hash records.
+
+That split explains why patching one visible Pokemon surface can still fail. The selected Pokemon wrapper, command object 1 identity bundle, object 2 launch blob, object 4 route/hash blob, selected-manager records, and launch-owner projections all need to agree.
+
+## What Failed And What It Proved
+
+Several candidate approaches were tested during development:
+
+| Candidate | Result | Lesson |
+| --- | --- | --- |
+| Loose table edit only | Could reach save/transition but fail Adventure launch | The loose table is not the only source of truth. |
+| Loose table plus `exefs/main` mirror updates | Changed the failure mode but still returned to lobby or crashed later | ExeFS mirrors matter, but they are not sufficient. |
+| Validator/branch bypass candidates | Avoided some early failures but failed downstream | Bypassing checks leaves later launch/save/session code with incoherent state. |
+| Late selected-payload send focus | Useful as a diagnostic mirror, not a full fix | `0x10BAD90` happens after route buffer and command/session state already exist. |
+
+The safest interpretation is that DA identity editing is blocked by runtime coherence, not by one missing branch patch.
+
+## Emulator And BCAT Notes
+
+The DA flow requests `gpoke` through the game's sync-delivery path. In emulator testing, this matters because a BCAT sync can appear successful even if no real delivery payload was downloaded or populated.
+
+An Eden source review found:
+
+- The default BCAT backend is a null backend, so sync requests can finish successfully without fetching payloads.
+- Upstream cache-service code has issues around directory state, file-name validation, and root directory enumeration unless patched in the emulator build.
+- This does not make Eden the whole cause of the DA issue. It only means emulator BCAT behavior is a factor to keep in mind when reproducing `gpoke` or selected-command behavior.
+
+No editable loose `gpoke` command payload has been identified as a normal RomFS table. Static resource files can look payload-shaped because they are dense binary data, but they should not be treated as command payloads unless a live runtime capture matches them.
+
+## Current Safety Rules
+
+- Do not expose species, form, Gigantamax, ability, moves, ball, version, shiny, capture flag, story gate, or OT gender as editable fields yet.
+- Do not ship a validator-bypass-only DA identity patch.
+- Do not treat a successful save prompt as proof that the Adventure launch path is safe.
+- Keep ExeFS writes out of scalar-only DA edits unless an identity field is re-enabled later.
+- If identity editing returns, it must update all required runtime surfaces together.
+
+## What Would Make Identity Editing Safe
+
+There are three plausible paths:
+
+| Path | What it would require | Risk |
+| --- | --- | --- |
+| Generation-time hook | Hook the real row-to-wrapper generation path and rebuild selected route/session state from the edited row. | Promising, but must still align selected-command objects and route/hash records. |
+| Post-parse selected-command hook | Rewrite all five selected-command object families after signed payload verification, then rerun or reproduce the object-4 route/hash bridge. | Powerful, but needs a larger runtime hook design. |
+| Existing-runtime swap mode | Swap only among identities already present in the active runtime cache and copy the matching records. | Narrower, but avoids inventing signed command records. |
+
+The current best diagnostic target is the selected-object path around `0x1026D90` and `0x1405F50`, paired with selected-command object2/object4 capture. That should show whether vanilla keeps the generated route wrapper, selected-command records, route/hash records, and launch projections aligned for the same selected IDs.
 
 ## Planned Return Criteria
 
-- Adventure starts successfully after replacing any supported Pokemon with another supported Sword and Shield Pokemon.
-- Species, form, level, ability, and all four moves are calculated from the selected Pokemon and never default to empty slots.
-- Gigantamax is only offered when the selected Pokemon can use it safely.
-- IV controls are shown only if they are proven not to affect the Adventure transition.
-- ExeFS patches use their own reserved bytes and do not overlap Catch Cap, IV Screen, Bag Hook, Royal Candy, or Starting Items.
-- Restore Vanilla Pokemon safely removes generated Adventure table output and restores/removes the DA ExeFS mirror patch without touching unrelated mods.
+Before broader DA identity controls return, KM Editor needs evidence that it can do all of the following:
+
+- Start an Adventure after replacing supported Pokemon identity fields.
+- Preserve or rebuild the generated route buffer for the active route and slot.
+- Preserve or rebuild selected-command object families 1-5 for the selected ID.
+- Keep object 2 launch blobs and object 4 route/hash blobs in sync.
+- Keep selected-manager route/hash records in sync with launch-owner projections.
+- Avoid validator bypasses that leave downstream save or lobby-transition code inconsistent.
+- Restore vanilla DA output without deleting unrelated LayeredFS files.
+- Keep any future ExeFS regions separate from [[Hook Architecture]] owners such as Catch Cap, IV Screen, Royal Candy, Gym Uniform Removal, and Bag Hook.
+
+Until those criteria are met, DA stays scalar-first. That is less flashy than a full Pokemon swapper, but it keeps the editor from producing output that looks good in a table and misbehaves in the Max Lair.
