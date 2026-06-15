@@ -7,8 +7,10 @@ Use these pages instead:
 - [[Hook Architecture]] for the shared reserved region model.
 - [[Bag Hook]] for the shared startup item AMX hook.
 - [[Catch Cap Editor]] for badge based catch caps.
+- [[Hyper Training]] for the Battle Tower NPC level cutoff.
 - [[Gym Uniform Removal]] for keeping the player's current outfit during gym challenges and gym leader battles.
 - [[IV Screen]] for raw IV numbers on the Pokemon Summary stats graph.
+- [[Type Chart]] for type-effectiveness table edits in `main.ro`.
 - [[Royal Candy]] for Royal Candy ExeFS and Bag Hook slot 1 behavior.
 - [[Starting Items]] for Bag Hook slots 2-20.
 
@@ -18,8 +20,10 @@ Executable patching is safest when each feature owns a documented region and has
 
 - Royal Candy restores only bytes owned by Royal Candy.
 - Catch Cap restores only bytes owned by Catch Cap, including its runtime capture gate.
+- Hyper Training restores only its NPC script, dialogue, and runtime cutoff checks.
 - Gym Uniform Removal writes a build-ID IPS32 patch and removes only that generated IPS file on uninstall.
 - IV Screen restores only bytes owned by IV Screen, including legacy summary graph experiments it can migrate.
+- Type Chart restores only the reserved `main.ro` effectiveness table bytes.
 - Bag Hook owns the AMX grant route and cascades dependent cleanup.
 - Starting Items only writes Bag Hook slot payload.
 

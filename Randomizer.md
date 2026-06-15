@@ -1,6 +1,6 @@
 # Randomizer
 
-Randomizer is a Tools workflow for Pokemon Sword and Pokemon Shield projects. It creates deterministic randomized output across Pokemon data, encounters, and raid rewards, then gives you a shareable `KM1` seed for the exact generated result.
+Randomizer is a Tools workflow for Pokemon Sword and Pokemon Shield projects. It creates deterministic randomized output across Pokemon data, encounters, raid rewards, and the type chart, then gives you a shareable `KM1` seed for the exact generated result.
 
 The base RomFS and ExeFS files are not modified. KM Editor writes reviewed LayeredFS output after the Randomize or Apply Randomization Seed flow is confirmed.
 
@@ -13,6 +13,7 @@ Randomizer is split into focused sections so users can choose only the parts the
 | Pokemon | Abilities, evolutions, held items, catch rates, stats, types, move compatibility, learnsets, and expanded learnsets. |
 | Encounters | Wild encounters, static encounters, and gift Pokemon. |
 | Raids | Raid rewards and raid bonus rewards. |
+| Battle mechanics | Type chart effectiveness values. |
 
 Pokemon options expose their child settings only when the parent option is enabled. For example, enabling Pokemon learnsets reveals learnset-specific controls such as STAB-first moves, fixed-damage move filtering, required damaging moves, and expanding learnsets to 25 moves.
 
@@ -62,6 +63,17 @@ Encounter odds are regenerated so the active slots add up to exactly 100 percent
 Raid reward randomization is Royal Candy aware. If Royal Candy is installed, Randomizer avoids adding item `1128` to raid reward and raid bonus reward lists.
 
 This keeps Royal Candy ownership separate from ordinary item reward generation and avoids putting the reserved item into reward tables that should not own it.
+
+## Type Chart
+
+Type chart randomization uses the [[Type Chart]] workflow underneath and writes `exefs/main` through the same reserved `main.ro` table range.
+
+It has two optional immunity modes:
+
+- No immunities: removes vanilla immunities from the randomized output and prevents new immunities from being rolled.
+- No more than one immunity per attacking type: lets each attacking type roll at most one immune matchup.
+
+Those two options are mutually exclusive. If both are present in an imported seed, KM Editor normalizes the seed to the supported single active mode before generating output.
 
 ## Restore Vanilla Values
 

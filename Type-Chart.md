@@ -44,11 +44,12 @@ KM Editor validates the selected game against the `exefs/main` NSO build ID befo
 
 ## Reserved ExeFS Region
 
-Type Chart owns one `main.ro` region:
+Type Chart owns one `main.ro` region in the supported Sword and Shield 1.3.2 executables:
 
-| Region | Offset | Length | Purpose |
-| --- | ---: | ---: | --- |
-| Sword type-effectiveness table | `0x00743600` | `0x144` | 324 effectiveness bytes for the 18 by 18 chart. |
+| Game | Region | Offset | Length | Purpose |
+| --- | --- | ---: | ---: | --- |
+| Sword | Type-effectiveness table | `0x00743600` | `0x144` | 324 effectiveness bytes for the 18 by 18 chart. |
+| Shield | Type-effectiveness table | `0x00743600` | `0x144` | 324 effectiveness bytes for the 18 by 18 chart. |
 
 The patcher verifies that only this table range changes. It preserves:
 
@@ -59,6 +60,8 @@ The patcher verifies that only this table range changes. It preserves:
 - Every `main.ro` byte outside the table.
 
 This allows Type Chart to share `exefs/main` with other supported Advanced Editors without deleting their hooks or payload.
+
+Randomizer can also write this same table when Type Chart randomization is selected. The same build ID checks, legal value checks, and reserved range preservation apply.
 
 ## Restore Vanilla
 
