@@ -37,12 +37,14 @@
 
 ## Tools, Hooks, And Advanced
 
+- [[Randomizer]]
 - [[Spreadsheet Import]]
 - [[Mod Merger]]
 - [[Hook Architecture]]
 - [[Bag Hook]]
 - [[Catch Cap Editor]]
 - [[Hyper Training]]
+- [[Type Chart]]
 - [[Gym Uniform Removal]]
 - [[IV Screen]]
 - [[Dynamax Adventures Editor]] (WIP)
