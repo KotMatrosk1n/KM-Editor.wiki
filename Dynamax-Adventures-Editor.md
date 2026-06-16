@@ -1,32 +1,32 @@
 # Dynamax Adventures Editor (WIP)
 
-Dynamax Adventures is a WIP Advanced Editor for Pokemon Sword and Pokemon Shield projects. It can inspect the Max Lair Adventure Pokemon table, stage row-backed edits, plan rental and route seeds, and write the matching LayeredFS output after review.
+Dynamax Adventures is a WIP Advanced Editor for Pokemon Sword and Pokemon Shield projects. It can inspect the Max Lair Adventure Pokemon table, stage row based edits, plan rental and route seeds, and write the matching LayeredFS output after review.
 
 DA is not a normal "change one table and go have a snack" editor. The game reads the loose Adventure table, mirrors part of that table inside `exefs/main`, builds route Pokemon wrappers, carries selected Pokemon through session objects, and then validates more state during launch. The Max Lair is a tiny bureaucracy with a battle arena attached.
 
 The practical result:
 
-- Normal-route Adventure Pokemon can be edited safely inside the proven rules below.
+- Normal route Adventure Pokemon can be edited safely inside the proven rules below.
 - Species, form, and Gigantamax edits need both the Adventure table and `exefs/main`.
-- Moves, ability roll, level, and IV generation values are table-only edits when the Pokemon identity is otherwise safe.
-- Final boss editing is still blocked. The current boss target patch idea has static proof, but its first live candidate froze on the pre-DA save.
+- Moves, ability roll, level, and IV generation values are table only edits when the Pokemon identity is otherwise safe.
+- Final boss editing is still blocked. The current boss target patch idea has static proof, but its first live candidate froze during the save before DA.
 
 ## Current Status
 
 | Area | Status | Notes |
 | --- | --- | --- |
 | Inspect DA table | Supported | Reads `underground_exploration_poke.bin` from base or LayeredFS output. |
-| Normal-route species and form edits | Supported with limits | Requires safe normal replacement species and `exefs/main` mirror output. |
-| Normal-route Gigantamax edits | Supported with limits | Treated as identity-adjacent, so it uses the same validator mirror patch. |
-| Normal-route moves | Supported with limits | New moves must be legal for the selected species, form, and level. |
-| Normal-route ability roll | Supported | Ability roll values are zero-based `0`, `1`, or `2`. |
-| Normal-route level | Supported | Levels are clamped to `1..100`. Vanilla normal rows are level `65`. |
-| Normal-route IV generation | Supported | Guaranteed-IV count and fixed IV overrides are row-backed generation data. |
+| Normal route species and form edits | Supported with limits | Requires safe normal replacement species and `exefs/main` mirror output. |
+| Normal route Gigantamax edits | Supported with limits | Treated as part of the identity path, so it uses the same validator mirror patch. |
+| Normal route moves | Supported with limits | New moves must be legal for the selected species, form, and level. |
+| Normal route ability roll | Supported | Ability roll values are `0`, `1`, or `2`, with `0` as the first roll. |
+| Normal route level | Supported | Levels are clamped to `1..100`. Vanilla normal rows are level `65`. |
+| Normal route IV generation | Supported | Guaranteed IV count and fixed IV overrides are row based generation data. |
 | Seed planning | Supported for rentals and normal route encounters | The seed selects row indexes. It does not directly encode species. |
 | Save seed writing | Supported when a valid save path is configured | Writes `KMaxLairRentalChoiceSeed` after checksum verification and backup. |
-| Boss species, boss moves, boss level, boss IVs | Blocked | Boss route target and metadata surfaces are not live-proven safe yet. |
+| Boss species, boss moves, boss level, boss IVs | Blocked | Boss route target and metadata surfaces are not proven safe in live testing yet. |
 | Ball, version, shiny, capture flag, story gate, OT gender | Blocked | These overlap progression, capture, display, and session behavior. |
-| Route/session-only data | Blocked | Those fields are runtime projections, not simple row edits. |
+| Route and session data | Blocked | Those fields are runtime projections, not simple row edits. |
 
 ## Quick Safety Matrix
 
@@ -36,11 +36,11 @@ The practical result:
 | Legal custom moves on that Magmortar row | Yes | No extra mirror beyond identity output | Passed | Moves must be legal for the edited Pokemon. |
 | Ability roll change | Yes | No extra mirror beyond identity output | Passed | Values are `0..2`. |
 | Level change | Yes | No extra mirror beyond identity output | Passed | Values are `1..100`. |
-| Guaranteed-IV count change | Yes | No extra mirror beyond identity output | Passed | Stored through the HP IV sentinel. |
+| Guaranteed IV count change | Yes | No extra mirror beyond identity output | Passed | Stored through the HP IV sentinel. |
 | Fixed Attack IV override | Yes | No extra mirror beyond identity output | Passed | Fixed IVs use normal row override fields. |
 | Dusk Mane Necrozma or base Necrozma as a normal route Pokemon | Yes | Yes | Failed | Special, legendary, boss, and fusion classes are not safe normal replacements. |
 | Full table rebuild with changed moves | Yes | Sometimes | Failed or contaminated | Rebuilt FlatBuffers expand omitted defaults and are not accepted as a safe source shape. |
-| Articuno target species remap to Mewtwo | No | Yes | Failed, freeze on pre-DA save | Current boss branch/stub method is unsafe. |
+| Articuno target species remap to Mewtwo | No | Yes | Failed, froze during the save before DA | Current boss branch and stub method is unsafe. |
 
 ## Editing Flow
 
@@ -61,7 +61,7 @@ Identity edits should show two outputs during review:
 | `romfs/bin/appli/chika/data_table/underground_exploration_poke.bin` | The Adventure row itself changed. |
 | `exefs/main` | The hardcoded DA summary and validator mirror branches must agree with the row identity. |
 
-Scalar edits such as moves, ability roll, level, and IVs should not create a new `exefs/main` on their own. If a scalar-only change wants to patch the executable, something is wearing a fake mustache.
+Scalar edits such as moves, ability roll, level, and IVs should not create a new `exefs/main` on their own. If a scalar only change wants to patch the executable, something is wearing a fake mustache.
 
 ## What The Editor Shows
 
@@ -80,7 +80,7 @@ Mapped row fields include:
 - Gigantamax state.
 - Game version gate.
 - Shiny roll.
-- Single-capture flag.
+- Single capture flag.
 - Story progress gate.
 - OT gender.
 - Four move slots.
@@ -120,11 +120,11 @@ flowchart TD
 
 The loose table is necessary, but it is not the whole story. The current safe path works because the game still builds the Pokemon wrapper from the edited row, while the executable mirrors stop the identity checks from rejecting the changed Pokemon.
 
-## Proven Normal-Route Rules
+## Proven Normal Route Rules
 
 Normal route rows are rows `0..225`. Boss rows start at row `226`.
 
-A new normal-route replacement is allowed only when all of these are true:
+A new normal route replacement is allowed only when all of these are true:
 
 - Species is in the verified range `1..898`.
 - Species has its own Sword/Shield personal record and is present in game.
@@ -133,9 +133,9 @@ A new normal-route replacement is allowed only when all of these are true:
 - Species can Dynamax.
 - Species/form is not already used by another normal DA row.
 - Species/form is not used by a vanilla boss row.
-- Species is not legendary, mythical, Ultra Beast, Type: Null family, Cosmog family, Poipole family, Meltan family, battle-fusion family, or other special-category species.
+- Species is not legendary, mythical, Ultra Beast, Type: Null family, Cosmog family, Poipole family, Meltan family, battle fusion family, or other special category species.
 
-The current conservative Sword safe-normal list contains `362` form-0 candidates.
+The current conservative Sword safe normal list contains `362` form 0 candidates.
 
 Examples that are in the safe class:
 
@@ -154,23 +154,23 @@ Examples that are intentionally excluded:
 | Type: Null | Special category. |
 | Cosmog and Cosmoem | Special category. |
 | Necrozma | Boss and special category. |
-| Dusk Mane Necrozma | Battle-fusion category. |
+| Dusk Mane Necrozma | Battle fusion category. |
 | Poipole | Special category. |
 | Meltan and Melmetal | Special category. |
 | Regidrago | Boss and special category. |
 | Palkia | Boss category. |
 
-The safe list checks the replacement species' own personal record. It does not use a hatch-species collapsed list, because that would incorrectly exclude evolved Pokemon such as Magmortar.
+The safe list checks the replacement species' own personal record. It does not use a hatch species collapsed list, because that would incorrectly exclude evolved Pokemon such as Magmortar.
 
 ## Moves
 
-Moves are row-backed generation data, but they still need guardrails.
+Moves are row based generation data, but they still need guardrails.
 
 Current rules:
 
 - All four move slots must stay populated for edited Pokemon.
 - A new move must be usable in Sword/Shield move data.
-- A new move must be learnable by the selected species/form at the edited level through level-up, TM, TR, type tutor, or Armor tutor data.
+- A new move must be learnable by the selected species/form at the edited level through level up, TM, TR, type tutor, or Armor tutor data.
 - Exact vanilla DA exceptions are preserved only when the row keeps the same vanilla species/form, slot, and sufficient level.
 - Exact vanilla zero move slots are preserved only for unchanged vanilla rows such as Ditto's empty slots.
 
@@ -178,11 +178,11 @@ Live proof:
 
 - Row 50 Magmar to Magmortar worked with vanilla moves.
 - The same edited Magmortar row also worked with `Flamethrower`, `Thunderbolt`, `Psychic`, and `Focus Blast`.
-- That move set is legal for Magmortar in Sword/Shield because the needed moves are level-up or TR compatible.
+- That move set is legal for Magmortar in Sword/Shield because the needed moves are level up or TR compatible.
 
 Important caveat:
 
-The old custom-move failure was not clean move evidence. That artifact had a rebuilt table shape and also changed ability roll. The clean in-place custom-move candidate passed live testing.
+The old custom move failure was not clean move evidence. That artifact had a rebuilt table shape and also changed ability roll. The clean in place custom move candidate passed live testing.
 
 Known vanilla move exceptions:
 
@@ -203,11 +203,11 @@ Known vanilla move exceptions:
 
 ## Ability, Level, And IVs
 
-These fields are built by the native row-to-wrapper path at `0x15DD330`.
+These fields are built by the native row to wrapper path at `0x15DD330`.
 
 | Field | Vanilla behavior | Supported edit rule | Live result |
 | --- | --- | --- | --- |
-| Ability roll | Zero-based `0`, `1`, or `2`. Row 50 Magmar uses `2`. | Normal rows accept `0..2`. Boss rows remain blocked. | Passed. |
+| Ability roll | Values are `0`, `1`, or `2`, with `0` as the first roll. Row 50 Magmar uses `2`. | Normal rows accept `0..2`. Boss rows remain blocked. | Passed. |
 | Level | Normal rows are `65`. Boss rows are `70`. | Normal rows accept `1..100`. | Passed. |
 | Guaranteed perfect IV count | Every vanilla row starts at five guaranteed IVs through HP sentinel `-5`. | Normal rows can change the guaranteed count. | Passed with six guaranteed IVs. |
 | Fixed IV overrides | Vanilla Attack, Defense, Sp. Atk, Sp. Def, and Speed overrides are `-1`, meaning random. | Normal rows can set fixed overrides such as Attack IV `31`. | Passed. |
@@ -231,9 +231,9 @@ KM Editor can inspect or write that seed when a valid Sword/Shield save file is 
 3. Reads the old seed.
 4. Writes the new seed to `KMaxLairRentalChoiceSeed`.
 5. Writes a temporary save.
-6. Re-reads the temporary save and verifies checksum plus seed.
+6. Reads the temporary save again and verifies checksum plus seed.
 7. Replaces the original save and keeps a backup.
-8. Re-reads the final save for one more verification pass.
+8. Reads the final save again for one more verification pass.
 
 Seed prediction uses the active Adventure table, so an edited row is predicted as its edited Pokemon. That is why row identity edits and seed planning belong together.
 
@@ -241,7 +241,7 @@ Prediction outline:
 
 ```mermaid
 flowchart TD
-    A["64-bit seed"] --> B["Xoroshiro route RNG"]
+    A["64 bit seed"] --> B["Xoroshiro route RNG"]
     B --> C["Create rental picks"]
     C --> D["Create normal encounter picks"]
     D --> E["Mersenne Twister row pool shuffle"]
@@ -253,7 +253,7 @@ Important seed limits:
 
 - Seed search can require normal route rows.
 - Seed search rejects boss rows because boss rows are not selected by `KMaxLairRentalChoiceSeed`.
-- Prediction warns about out-of-range required rows.
+- Prediction warns about required rows outside the loaded table.
 - If the edited row is not selected by the seed, you will not see the edited Pokemon. The game is not ignoring you; it is selecting a different row.
 
 ## Table Layout And Rebuild Safety
@@ -283,8 +283,8 @@ Current rule:
 - Write row edits in place.
 - Preserve FlatBuffer field presence.
 - Preserve the vanilla table byte length for supported edits.
-- Reject non-restore edits from a layered DA table whose byte length differs from the vanilla table.
-- Allow restore-to-vanilla from a mismatched table so bad generated output can be removed.
+- Reject edits that are not restores when a layered DA table has a byte length different from the vanilla table.
+- Allow restore to vanilla from a mismatched table so bad generated output can be removed.
 
 ## ExeFS Mirror Details
 
@@ -294,7 +294,7 @@ The current Sword 1.3.2 mirror is:
 
 | Surface | Offset | Length | Purpose |
 | --- | ---: | ---: | --- |
-| Hardcoded DA summary | `main.ro+0x00774054` | `entryCount * 0x06` | Mirrors single-capture, species, form, and shiny-roll summary fields. |
+| Hardcoded DA summary | `main.ro+0x00774054` | `entryCount * 0x06` | Mirrors single capture, species, form, and shiny roll summary fields. |
 
 Each summary entry is six bytes:
 
@@ -302,7 +302,7 @@ Each summary entry is six bytes:
 | --- | --- |
 | `+0x00` | `IsSingleCapture`, `1` or `0`. |
 | `+0x01` | Padding, written as `0`. |
-| `+0x02..+0x03` | Species as signed little-endian `i16`. |
+| `+0x02..+0x03` | Species as signed little endian `i16`. |
 | `+0x04` | Form as signed `i8`. |
 | `+0x05` | Shiny roll as signed `i8`. |
 
@@ -312,20 +312,20 @@ Identity edits also NOP the known Local/Nest/Dai species, form, and Gigantamax m
 
 | Validator family | Offset | Vanilla instruction | Meaning |
 | --- | ---: | ---: | --- |
-| Local species present | `main.text+0x00EA52AC` | `0x1400001C` | Species-present mismatch branch. |
-| Local species missing | `main.text+0x00EA52C0` | `0x540002E1` | Species-missing mismatch branch. |
-| Local form present | `main.text+0x00EA52F4` | `0x1400000A` | Form-present mismatch branch. |
-| Local form missing | `main.text+0x00EA5308` | `0x540000A1` | Form-missing mismatch branch. |
+| Local species present | `main.text+0x00EA52AC` | `0x1400001C` | Species present mismatch branch. |
+| Local species missing | `main.text+0x00EA52C0` | `0x540002E1` | Species missing mismatch branch. |
+| Local form present | `main.text+0x00EA52F4` | `0x1400000A` | Form present mismatch branch. |
+| Local form missing | `main.text+0x00EA5308` | `0x540000A1` | Form missing mismatch branch. |
 | Local Gigantamax | `main.text+0x00EA5310` | `0x35000068` | Gigantamax mismatch branch. |
-| Nest species present | `main.text+0x00EA76AC` | `0x1400001C` | Species-present mismatch branch. |
-| Nest species missing | `main.text+0x00EA76C0` | `0x540002E1` | Species-missing mismatch branch. |
-| Nest form present | `main.text+0x00EA76F4` | `0x1400000A` | Form-present mismatch branch. |
-| Nest form missing | `main.text+0x00EA7708` | `0x540000A1` | Form-missing mismatch branch. |
+| Nest species present | `main.text+0x00EA76AC` | `0x1400001C` | Species present mismatch branch. |
+| Nest species missing | `main.text+0x00EA76C0` | `0x540002E1` | Species missing mismatch branch. |
+| Nest form present | `main.text+0x00EA76F4` | `0x1400000A` | Form present mismatch branch. |
+| Nest form missing | `main.text+0x00EA7708` | `0x540000A1` | Form missing mismatch branch. |
 | Nest Gigantamax | `main.text+0x00EA7710` | `0x35000068` | Gigantamax mismatch branch. |
-| Dai species present | `main.text+0x00EA78B4` | `0x1400001C` | Species-present mismatch branch. |
-| Dai species missing | `main.text+0x00EA78C8` | `0x540002E1` | Species-missing mismatch branch. |
-| Dai form present | `main.text+0x00EA78FC` | `0x1400000A` | Form-present mismatch branch. |
-| Dai form missing | `main.text+0x00EA7910` | `0x540000A1` | Form-missing mismatch branch. |
+| Dai species present | `main.text+0x00EA78B4` | `0x1400001C` | Species present mismatch branch. |
+| Dai species missing | `main.text+0x00EA78C8` | `0x540002E1` | Species missing mismatch branch. |
+| Dai form present | `main.text+0x00EA78FC` | `0x1400000A` | Form present mismatch branch. |
+| Dai form missing | `main.text+0x00EA7910` | `0x540000A1` | Form missing mismatch branch. |
 | Dai Gigantamax | `main.text+0x00EA7918` | `0x35000068` | Gigantamax mismatch branch. |
 
 NOPing only the branches is not enough. The summary mirror must also match the edited Adventure table.
@@ -345,10 +345,10 @@ The current implementation is intentionally split so each danger zone has one bo
 | --- | --- | --- |
 | `SwShDynamaxAdventureArchive.WriteEdits` | `src/KM.Formats/SwSh/SwShDynamaxAdventureArchive.cs` | Writes row edits while preserving the existing FlatBuffer layout. |
 | `SwShDynamaxAdventuresMainPatcher` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventuresMainPatcher.cs` | Writes the hardcoded summary mirror and validator branch NOPs for identity edits. |
-| `SwShDynamaxAdventureSafetyRules` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventureSafetyRules.cs` | Owns normal-route replacement rules, special species filters, and move legality helpers. |
+| `SwShDynamaxAdventureSafetyRules` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventureSafetyRules.cs` | Owns normal route replacement rules, special species filters, and move legality helpers. |
 | `SwShDynamaxAdventureSeedPlanner` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventureSeedPlanner.cs` | Predicts rental and normal route rows from `KMaxLairRentalChoiceSeed`. |
 | `SwShDynamaxAdventureSaveSeedService` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventureSaveSeedService.cs` | Reads and writes the save seed with checksum and backup verification. |
-| `SwShDynamaxAdventuresBossTargetPatcher` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventuresBossTargetPatcher.cs` | Experimental boss target remap primitive. Not live-proven safe yet. |
+| `SwShDynamaxAdventuresBossTargetPatcher` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventuresBossTargetPatcher.cs` | Experimental boss target remap primitive. Not proven safe in live testing yet. |
 | `SwShDynamaxAdventuresEditSessionService` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventuresEditSessionService.cs` | Validates pending edits before they enter the review and apply flow. |
 | `SwShDynamaxAdventuresWorkflowService` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventuresWorkflowService.cs` | Loads rows, source state, vanilla snapshots, warnings, and change plans. |
 
@@ -360,9 +360,9 @@ This section is more technical on purpose. It is the part future DA work should 
 
 | Address | Role |
 | --- | --- |
-| `0x15DC8C0` | Random row picker. Shuffles row ordinals and filters by single-capture, story gate, version, and duplicate guards. |
+| `0x15DC8C0` | Random row picker. Shuffles row ordinals and filters by single capture, story gate, version, and duplicate guards. |
 | `0x15DCED0` | Active route slot materializer. Allocates a fresh `0xB8` Pokemon wrapper for route slots. |
-| `0x15DD330` | Complete row-to-wrapper rebuild. Applies species, form, level, ability, Gigantamax state, shiny behavior, IVs, moves, and other row fields. |
+| `0x15DD330` | Complete row to wrapper rebuild. Applies species, form, level, ability, Gigantamax state, shiny behavior, IVs, moves, and other row fields. |
 | `0x15D8F30` | Snapshots current selected command IDs and clears stale generated route slot IDs. It does not rebuild selected command objects. |
 | `0x110E660` | Current selected ID snapshot helper used by the clearing path. |
 
@@ -403,7 +403,7 @@ Route indices are bounded to `< 0x20`; slot indices are bounded to `< 0x1E`.
 | `0x1124660` | Parses object 4's `0x10A` blob into selected manager route/hash records. |
 | `0x1125440` | Object 4 parser. Requires multiple structured sections before publishing records. |
 | `0x10250F0` | Launch object builder. Resolves selected IDs, copies owner route/hash material, and serializes object 2 into launch slots. |
-| `0x11AEDC0` | SHA-256 and RSA style verifier used for signed selected command payload material. |
+| `0x11AEDC0` | SHA 256 and RSA style verifier used for signed selected command payload material. |
 
 Object family notes:
 
@@ -441,7 +441,7 @@ Vanilla boss metadata:
 | Boss rows | `47`, all distinct species/forms. |
 | Adventure indexes | `1001..1048`, with `1046` absent. |
 | Capture flags | `IsSingleCapture` true on every boss row. |
-| Single-capture flag blocks | Unique, with unique low 32-bit save keys. |
+| Single capture flag blocks | Unique, with unique low 32 bit save keys. |
 | UI message ID | Every vanilla Sword boss row shares `0xCBF29CE484222645`. |
 | Level | `70` on every boss row. |
 | Ability roll | `0` on every boss row. |
@@ -451,7 +451,7 @@ Vanilla boss metadata:
 | Shiny roll | `1` on every boss row. |
 | Guaranteed IVs | Five on every boss row. |
 | Version buckets | `31` universal, `8` Sword, `8` Shield. |
-| Story-gated rows | `263..272`, including Necrozma and Ultra Beasts. |
+| Story gated rows | `263..272`, including Necrozma and Ultra Beasts. |
 | Nonzero boss form | Zygarde row `256`, species `718`, form `3`. |
 
 Useful row examples:
@@ -463,7 +463,7 @@ Useful row examples:
 | `244` | Palkia | `1019` | `2` | No |
 | `263` | Necrozma | `1038` | `0` | Yes |
 
-Static boss-selection model:
+Static boss selection model:
 
 ```mermaid
 flowchart LR
@@ -476,7 +476,7 @@ flowchart LR
 Key static findings:
 
 - `0x15DC8C0` is the random row picker for normal selection paths.
-- `0x15DCED0` has a final-mode target-species path.
+- `0x15DCED0` has a final mode target species path.
 - In final mode, if the target species parameter is nonzero and the active slot type is `5`, it scans the DA table by species and materializes that row.
 - `0x15DE4E0` scans DA table metadata by species and form only. It does not compare `AdventureIndex` in that helper.
 - `0x15D615C` passes the target species through `w21` into `w1` before calling `0x15DCED0`.
@@ -499,23 +499,23 @@ Stub allocation used the padded text end:
 
 Live result:
 
-- The DA table stayed byte-identical to vanilla.
-- `.ro` and `.data` stayed byte-identical to vanilla.
-- The game froze on the pre-DA save.
+- The DA table stayed byte identical to vanilla.
+- `.ro` and `.data` stayed byte identical to vanilla.
+- The game froze during the save before DA.
 - Therefore the current boss target branch/stub implementation is unsafe and is not exposed.
 
 Likely next boss research:
 
-- Re-check whether condition flags are live across the original `mov w1, w21` and `mov w1, w20` sites. The current stub uses `cmp`, which changes NZCV flags.
-- Test a direct, non-branch target-species proof only if it can be scoped safely.
-- Rebuild the conditional remap as a flag-preserving stub if the call sites require flags.
-- Only after target-species remap is live-proven should row-copy boss metadata be tested.
+- Check again whether condition flags are live across the original `mov w1, w21` and `mov w1, w20` sites. The current stub uses `cmp`, which changes NZCV flags.
+- Test a direct target species proof without branches only if it can be scoped safely.
+- Rebuild the conditional remap as a stub that preserves flags if the call sites require flags.
+- Only after target species remap is proven in live testing should row copy boss metadata be tested.
 
 Product rule today:
 
 - Boss identity edits stay blocked.
 - Boss moves, ability, level, and IVs stay blocked.
-- Cross-version and story-gate remaps stay blocked.
+- Cross version and story gate remaps stay blocked.
 - Boss seed search is rejected because the rental choice seed does not choose final boss rows.
 
 ## Emulator And BCAT Notes
@@ -527,8 +527,8 @@ Current understanding:
 - The base DA roster is `underground_exploration_poke.bin`.
 - `dai_encount` is an event/crystal raid archive, not the base DA roster.
 - `normal_encount*`, `drop_rewards`, and `bonus_rewards` are normal raid distribution archives.
-- No editable loose `gpoke` selected-command payload has been identified as a normal RomFS table.
-- Dense static files can look like payloads in a scanner. They should not be treated as selected-command payloads unless a live runtime capture matches them.
+- No editable loose `gpoke` selected command payload has been identified as a normal RomFS table.
+- Dense static files can look like payloads in a scanner. They should not be treated as selected command payloads unless a live runtime capture matches them.
 
 This does not mean emulator BCAT behavior is the whole DA problem. It means BCAT behavior is one more thing to keep honest while testing selected command paths.
 
@@ -537,15 +537,15 @@ This does not mean emulator BCAT behavior is the whole DA problem. It means BCAT
 | Failure mode | What it taught us |
 | --- | --- |
 | Save prompt, black screen, return to lobby | The row may parse, but later identity/session state rejected it. |
-| Save prompt freeze | The patch can break pre-DA save or route setup before the visible Adventure starts. |
-| Game starts with no display | Broken executable output can affect unrelated runtime state. Restore the known-good `main` before blaming DA data. |
+| Save prompt freeze | The patch can break the save before DA or route setup before the visible Adventure starts. |
+| Game starts with no display | Broken executable output can affect unrelated runtime state. Restore the known good `main` before blaming DA data. |
 | Magmar remained Magmar after a patch | The route seed did not select the edited row, or the patch hit the wrong surface. |
 | Full table rebuild looked valid but failed | Parsing is not enough. Layout and omitted fields matter. |
 | Boss row swap still resolved Articuno | Final boss path can scan by target species rather than row index. |
 
 ## Current Safety Rules
 
-1. Normal-route identity edits must stay in the conservative safe species class.
+1. Normal route identity edits must stay in the conservative safe species class.
 2. Species, form, and Gigantamax edits must stage the DA table and `exefs/main` together.
 3. The hardcoded summary mirror must use `main.ro+0x00774054`.
 4. Validator branch NOPs are a mirror aid, not a complete fix by themselves.
@@ -556,24 +556,24 @@ This does not mean emulator BCAT behavior is the whole DA problem. It means BCAT
 9. IV edits are normal row generation values.
 10. Full table rebuilds are not safe source material.
 11. Seed planning selects rentals and normal route encounters only.
-12. Boss edits remain blocked until the target-species and metadata paths pass live testing.
-13. Restore flows should restore only DA-owned table, summary, validator, or recognized boss-target bytes.
+12. Boss edits remain blocked until the target species and metadata paths pass live testing.
+13. Restore flows should restore only DA owned table, summary, validator, or recognized boss target bytes.
 14. Do not treat a successful save prompt as proof that the Adventure launch path is safe. The Max Lair has more exits than that.
 
 ## Validation Coverage
 
 The current WIP coverage proves:
 
-- Parsed in-place edits preserve FlatBuffer omitted-field layout.
-- Record-level rebuilds reintroduce omitted defaults.
+- Parsed in place edits preserve FlatBuffer omitted field layout.
+- Record level rebuilds reintroduce omitted defaults.
 - Scalar edits preserve base table length.
 - Identity edits preserve table length and stage `exefs/main`.
-- Bad layered DA table lengths block non-restore edits.
-- Safe normal species options exclude duplicate, boss, special, non-present, non-Dynamax, non-form-0, and out-of-range species.
-- Normal-route species/form validation allows Magmortar-style replacements and rejects Necrozma-style replacements.
+- Bad layered DA table lengths block edits that are not restores.
+- Safe normal species options exclude duplicate, boss, special, absent, unable to Dynamax, non form 0, and out of range species.
+- Normal route species/form validation allows Magmortar style replacements and rejects Necrozma style replacements.
 - Move validation accepts compatible moves and blocks newly introduced incompatible moves.
 - Vanilla DA move exceptions and Ditto zero slots are preserved only in their exact vanilla context.
-- Seed prediction warns on boss rows and out-of-range rows.
+- Seed prediction warns on boss rows and rows outside the loaded table.
 - Save seed writing verifies checksums and backs up before replacement.
 - Boss target patch tests verify static branch/stub shape, but live testing currently marks that primitive unsafe.
 
@@ -582,10 +582,10 @@ The current WIP coverage proves:
 | Research item | Why it matters |
 | --- | --- |
 | Boss target remap without save freeze | Needed before any final boss editor can ship. |
-| Boss metadata copy or target-species only design | Determines whether replacing a boss should patch the target species, copy row metadata, or both. |
-| Version and story-gate boss swaps | Cross-bucket boss swaps may affect availability, capture flags, and progression. |
-| Route/session-only fields | Ball, version, shiny, capture flag, story gate, and OT gender need separate proofs. |
+| Boss metadata copy or target species only design | Determines whether replacing a boss should patch the target species, copy row metadata, or both. |
+| Version and story gate boss swaps | Cross bucket boss swaps may affect availability, capture flags, and progression. |
+| Route and session fields | Ball, version, shiny, capture flag, story gate, and OT gender need separate proofs. |
 | Runtime assist mode | Needed if future edits cannot be represented by table plus executable mirrors. |
 | Selected command object rebuild | Required for anything that changes source payloads after verification. |
 
-Until those are solved, DA stays focused on row-backed normal-route edits plus seed planning. That is less flashy than an "edit literally everything" button, but it also produces fewer surprise trips back to the lobby. A trade worth making.
+Until those are solved, DA stays focused on row based normal route edits plus seed planning. That is less flashy than an "edit literally everything" button, but it also produces fewer surprise trips back to the lobby. A trade worth making.
