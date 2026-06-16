@@ -5,7 +5,7 @@ KM Editor's hook editors are built around one rule: every editor must know which
 - `romfs/bin/script/amx/main_event_0020.amx`, the Bag event AMX script used for startup item grants.
 - `romfs/bin/pml/item/item.dat`, the item table Royal Candy must extend for item id `1128`.
 - `romfs/bin/pml/item/item_hash_to_index.dat`, the item hash lookup table Royal Candy must preserve exactly.
-- `exefs/main`, the main executable NSO used by Catch Cap Editor, Hyper Training, IV Screen, Royal Candy executable hooks, Type Chart, Fashion Unlock, and Gym Uniform Removal validation.
+- `exefs/main`, the main executable NSO used by Catch Cap Editor, Hyper Training, IV Screen, Royal Candy executable hooks, Type Chart, Fashion Unlock, Dynamax Adventures identity mirrors, and Gym Uniform Removal validation.
 - `exefs/<build-id>.ips`, build-ID executable patches used by Gym Uniform Removal.
 
 The hook editors are:
@@ -17,6 +17,7 @@ The hook editors are:
 - [[IV Screen]]: independent ExeFS hook for raw IV numbers on the Pokemon Summary stats graph.
 - [[Type Chart]]: independent `main.ro` table edit for type-effectiveness values.
 - [[Fashion Unlock]]: independent ExeFS getter stubs for fashion ownership checks.
+- [[Dynamax Adventures Editor]]: WIP Max Lair table editor that writes `exefs/main` mirrors only for supported identity edits.
 - [[Royal Candy]]: Bag Hook slot 1 plus Royal Candy RomFS and ExeFS edits.
 - [[Starting Items]]: Bag Hook slots 2-20.
 
@@ -33,11 +34,13 @@ flowchart TB
     A --> L["Gym Uniform Removal"]
     A --> P["Type Chart"]
     A --> R["Fashion Unlock"]
+    A --> T["Dynamax Adventures"]
     C --> I["Catch Cap exefs/main regions"]
     N --> O["Hyper Training exefs/main regions"]
     H --> J["IV Screen exefs/main regions"]
     P --> Q["Type Chart main.ro table"]
     R --> S["Fashion ownership getter stubs"]
+    T --> U["DA summary and validator mirrors"]
     D --> K["Royal Candy RomFS and ExeFS ownership"]
     L --> M["Build-ID IPS32 patch"]
 ```
@@ -51,6 +54,8 @@ IV Screen is also independent of Bag Hook, Catch Cap, Hyper Training, and Royal 
 Type Chart is independent of the executable hook editors. It edits the raw type-effectiveness table in `main.ro`, while Catch Cap Editor, Hyper Training, IV Screen, and Royal Candy executable hooks own separate `main.text` ranges.
 
 Fashion Unlock is independent of the other executable hook editors. It edits two small fashion ownership getter sites in `main.text`, while Type Chart owns a `main.ro` table and the other executable hook editors own separate `main.text` ranges.
+
+Dynamax Adventures is conditional. Scalar Max Lair row edits write only the Adventure table, while species, form, and Gigantamax edits also write the hardcoded DA summary in `main.ro` plus validator mirror branches in `main.text`. Boss target stubs can be recognized and restored by the patcher, but boss editing is not exposed because live testing has not proven it safe.
 
 Gym Uniform Removal is independent too, but it uses a build-ID IPS32 file instead of rewriting generated `exefs/main`. KM Editor still reads and validates `exefs/main` so it can choose the Sword or Shield handler offset safely. During apply, it regenerates `exefs/<build-id>.ips` so the uniform-change handler returns success while other generated main hooks remain untouched.
 
@@ -144,6 +149,7 @@ Important `exefs/main` families:
 | IV Screen | Pokemon Summary stat text and graph value wrappers, X toggle refresh, EV overlay suppression, marker, and fixed caves | `main.text+0x0138....`, `0x0139....` |
 | Type Chart | Type-effectiveness table | `main.ro+0x00743600..0x00743743` |
 | Fashion Unlock | Fashion ownership getter stubs | `main.text+0x0143....` |
+| Dynamax Adventures | Hardcoded Max Lair summary and validator mirror branches for supported identity edits | `main.ro+0x00774054`, `main.text+0x00EA....` |
 | Royal Candy | Item route, EXP candy route, quantity, bag UI, use/decrement behavior | `main.text+0x0074....`, `0x0075....`, `0x007B....`, `0x007D....` |
 | Royal Candy with Story Limits | Story cap gates and quantity clamp branches | additional `0x007B....` anchors |
 
@@ -164,6 +170,7 @@ The June 11, 2026 Royal Candy startup grant fix did not reserve any new `exefs/m
 | IV Screen | No | No | Yes | Yes |
 | Type Chart | No | No | Yes | Yes |
 | Fashion Unlock | No | No | Yes | Yes |
+| Dynamax Adventures | No | No | Conditional for identity edits | Yes |
 | Royal Candy | Yes | Slot 1 | Yes | No, it is its own Royal Candy family |
 | Starting Items | Yes | Slots 2-20 | No | Yes |
 
@@ -184,6 +191,7 @@ Uninstall is intentionally specific:
 - Hyper Training restore writes only Hyper Training-owned script/runtime cutoff checks, preserving Catch Cap Editor, IV Screen, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
 - Type Chart restore writes only Type Chart-owned `main.ro` table bytes, preserving Catch Cap Editor, Hyper Training, IV Screen, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
 - Fashion Unlock uninstall restores only Fashion Unlock-owned getter bytes, preserving Catch Cap Editor, Hyper Training, IV Screen, Royal Candy, Type Chart, Bag Hook, and Starting Items.
+- Dynamax Adventures restore removes only DA owned table output, hardcoded summary bytes, validator mirror NOPs, and recognized boss target stubs, preserving other generated executable edits.
 - Gym Uniform Removal uninstall removes only its build-ID IPS file, preserving generated `exefs/main` output from other hook editors.
 - IV Screen uninstall restores only ExeFS regions owned by IV Screen, preserving Catch Cap Editor, Hyper Training, Fashion Unlock, Gym Uniform Removal, Royal Candy, Bag Hook, and Starting Items.
 - Starting Items are removed by clearing selected slots 2-20 and applying the slot update; slot 1 is never touched by Starting Items.

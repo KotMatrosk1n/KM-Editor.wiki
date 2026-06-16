@@ -29,6 +29,7 @@ It edits through a safer LayeredFS workflow. You pick Sword or Shield, validate 
 - Editing the Sword and Shield type-effectiveness table with [[Type Chart]].
 - Unlocking fashion ownership checks at runtime with [[Fashion Unlock]].
 - Keeping the player's current outfit during gym challenges and gym leader battles with [[Gym Uniform Removal]].
+- Inspecting Dynamax Adventures data, planning rental and route seeds, and safely editing proven normal route Pokemon rows with [[Dynamax Adventures Editor]].
 - Merging compatible RomFS file changes from two mod folders through [[Mod Merger]].
 - Checking for native app updates from Settings on builds that include the updater.
 

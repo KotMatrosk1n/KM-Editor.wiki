@@ -8,6 +8,7 @@ The practical result:
 
 - Normal route Adventure Pokemon can be edited safely inside the proven rules below.
 - Species, form, and Gigantamax edits need both the Adventure table and `exefs/main`.
+- Sword and Shield 1.3.2 are both covered for the supported identity mirror path.
 - Moves, ability roll, level, and IV generation values are table only edits when the Pokemon identity is otherwise safe.
 - Final boss editing is still blocked. The current boss target patch idea has static proof, but its first live candidate froze during the save before DA.
 
@@ -18,6 +19,7 @@ The practical result:
 | Inspect DA table | Supported | Reads `underground_exploration_poke.bin` from base or LayeredFS output. |
 | Normal route species and form edits | Supported with limits | Requires safe normal replacement species and `exefs/main` mirror output. |
 | Normal route Gigantamax edits | Supported with limits | Treated as part of the identity path, so it uses the same validator mirror patch. |
+| Sword and Shield ExeFS mirrors | Supported for 1.3.2 | Shield uses the same DA summary offset and shifted validator sites. |
 | Normal route moves | Supported with limits | New moves must be legal for the selected species, form, and level. |
 | Normal route ability roll | Supported | Ability roll values are `0`, `1`, or `2`, with `0` as the first roll. |
 | Normal route level | Supported | Levels are clamped to `1..100`. Vanilla normal rows are level `65`. |
@@ -290,11 +292,11 @@ Current rule:
 
 Identity edits require `exefs/main` because the game has a hardcoded DA summary and validator branches.
 
-The current Sword 1.3.2 mirror is:
+The supported Sword and Shield 1.3.2 mirror is:
 
-| Surface | Offset | Length | Purpose |
-| --- | ---: | ---: | --- |
-| Hardcoded DA summary | `main.ro+0x00774054` | `entryCount * 0x06` | Mirrors single capture, species, form, and shiny roll summary fields. |
+| Surface | Sword offset | Shield offset | Length | Purpose |
+| --- | ---: | ---: | ---: | --- |
+| Hardcoded DA summary | `main.ro+0x00774054` | `main.ro+0x00774054` | `entryCount * 0x06` | Mirrors single capture, species, form, and shiny roll summary fields. |
 
 Each summary entry is six bytes:
 
@@ -308,25 +310,32 @@ Each summary entry is six bytes:
 
 The earlier bad mirror offset was `main.ro+0x00775054`, which is exactly `0x1000` too far. Both the verifier and patcher were wrong at the same time, a lovely little conspiracy. The corrected offset is `main.ro+0x00774054`.
 
-Identity edits also NOP the known Local/Nest/Dai species, form, and Gigantamax mismatch branches:
+Identity edits also NOP the known Local/Nest/Dai species, form, and Gigantamax mismatch branches. Shield uses the same vanilla instructions at each Sword site plus `0x30`.
 
-| Validator family | Offset | Vanilla instruction | Meaning |
-| --- | ---: | ---: | --- |
-| Local species present | `main.text+0x00EA52AC` | `0x1400001C` | Species present mismatch branch. |
-| Local species missing | `main.text+0x00EA52C0` | `0x540002E1` | Species missing mismatch branch. |
-| Local form present | `main.text+0x00EA52F4` | `0x1400000A` | Form present mismatch branch. |
-| Local form missing | `main.text+0x00EA5308` | `0x540000A1` | Form missing mismatch branch. |
-| Local Gigantamax | `main.text+0x00EA5310` | `0x35000068` | Gigantamax mismatch branch. |
-| Nest species present | `main.text+0x00EA76AC` | `0x1400001C` | Species present mismatch branch. |
-| Nest species missing | `main.text+0x00EA76C0` | `0x540002E1` | Species missing mismatch branch. |
-| Nest form present | `main.text+0x00EA76F4` | `0x1400000A` | Form present mismatch branch. |
-| Nest form missing | `main.text+0x00EA7708` | `0x540000A1` | Form missing mismatch branch. |
-| Nest Gigantamax | `main.text+0x00EA7710` | `0x35000068` | Gigantamax mismatch branch. |
-| Dai species present | `main.text+0x00EA78B4` | `0x1400001C` | Species present mismatch branch. |
-| Dai species missing | `main.text+0x00EA78C8` | `0x540002E1` | Species missing mismatch branch. |
-| Dai form present | `main.text+0x00EA78FC` | `0x1400000A` | Form present mismatch branch. |
-| Dai form missing | `main.text+0x00EA7910` | `0x540000A1` | Form missing mismatch branch. |
-| Dai Gigantamax | `main.text+0x00EA7918` | `0x35000068` | Gigantamax mismatch branch. |
+| Validator family | Sword offset | Shield offset | Vanilla instruction | Meaning |
+| --- | ---: | ---: | ---: | --- |
+| Local species present | `main.text+0x00EA52AC` | `main.text+0x00EA52DC` | `0x1400001C` | Species present mismatch branch. |
+| Local species missing | `main.text+0x00EA52C0` | `main.text+0x00EA52F0` | `0x540002E1` | Species missing mismatch branch. |
+| Local form present | `main.text+0x00EA52F4` | `main.text+0x00EA5324` | `0x1400000A` | Form present mismatch branch. |
+| Local form missing | `main.text+0x00EA5308` | `main.text+0x00EA5338` | `0x540000A1` | Form missing mismatch branch. |
+| Local Gigantamax | `main.text+0x00EA5310` | `main.text+0x00EA5340` | `0x35000068` | Gigantamax mismatch branch. |
+| Nest species present | `main.text+0x00EA76AC` | `main.text+0x00EA76DC` | `0x1400001C` | Species present mismatch branch. |
+| Nest species missing | `main.text+0x00EA76C0` | `main.text+0x00EA76F0` | `0x540002E1` | Species missing mismatch branch. |
+| Nest form present | `main.text+0x00EA76F4` | `main.text+0x00EA7724` | `0x1400000A` | Form present mismatch branch. |
+| Nest form missing | `main.text+0x00EA7708` | `main.text+0x00EA7738` | `0x540000A1` | Form missing mismatch branch. |
+| Nest Gigantamax | `main.text+0x00EA7710` | `main.text+0x00EA7740` | `0x35000068` | Gigantamax mismatch branch. |
+| Dai species present | `main.text+0x00EA78B4` | `main.text+0x00EA78E4` | `0x1400001C` | Species present mismatch branch. |
+| Dai species missing | `main.text+0x00EA78C8` | `main.text+0x00EA78F8` | `0x540002E1` | Species missing mismatch branch. |
+| Dai form present | `main.text+0x00EA78FC` | `main.text+0x00EA792C` | `0x1400000A` | Form present mismatch branch. |
+| Dai form missing | `main.text+0x00EA7910` | `main.text+0x00EA7940` | `0x540000A1` | Form missing mismatch branch. |
+| Dai Gigantamax | `main.text+0x00EA7918` | `main.text+0x00EA7948` | `0x35000068` | Gigantamax mismatch branch. |
+
+Build selection is by NSO build ID:
+
+| Game | Build ID | Validator offset delta | Boss call site delta |
+| --- | --- | ---: | ---: |
+| Sword 1.3.2 | `A3B75BCD3311385AEED67FBEEB79CBB7BF02F471` | `0x00` | `0x00` |
+| Shield 1.3.2 | `A16802625E7826BF83B6F9708E475B912A9AB7DF` | `0x30` | `0x90` |
 
 NOPing only the branches is not enough. The summary mirror must also match the edited Adventure table.
 
@@ -344,11 +353,11 @@ The current implementation is intentionally split so each danger zone has one bo
 | Code area | Source file | Role |
 | --- | --- | --- |
 | `SwShDynamaxAdventureArchive.WriteEdits` | `src/KM.Formats/SwSh/SwShDynamaxAdventureArchive.cs` | Writes row edits while preserving the existing FlatBuffer layout. |
-| `SwShDynamaxAdventuresMainPatcher` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventuresMainPatcher.cs` | Writes the hardcoded summary mirror and validator branch NOPs for identity edits. |
+| `SwShDynamaxAdventuresMainPatcher` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventuresMainPatcher.cs` | Writes the hardcoded summary mirror and Sword or Shield validator branch NOPs for identity edits. |
 | `SwShDynamaxAdventureSafetyRules` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventureSafetyRules.cs` | Owns normal route replacement rules, special species filters, and move legality helpers. |
 | `SwShDynamaxAdventureSeedPlanner` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventureSeedPlanner.cs` | Predicts rental and normal route rows from `KMaxLairRentalChoiceSeed`. |
 | `SwShDynamaxAdventureSaveSeedService` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventureSaveSeedService.cs` | Reads and writes the save seed with checksum and backup verification. |
-| `SwShDynamaxAdventuresBossTargetPatcher` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventuresBossTargetPatcher.cs` | Experimental boss target remap primitive. Not proven safe in live testing yet. |
+| `SwShDynamaxAdventuresBossTargetPatcher` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventuresBossTargetPatcher.cs` | Experimental Sword or Shield boss target remap primitive. Not proven safe in live testing yet. |
 | `SwShDynamaxAdventuresEditSessionService` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventuresEditSessionService.cs` | Validates pending edits before they enter the review and apply flow. |
 | `SwShDynamaxAdventuresWorkflowService` | `src/KM.SwSh/DynamaxAdventures/SwShDynamaxAdventuresWorkflowService.cs` | Loads rows, source state, vanilla snapshots, warnings, and change plans. |
 
@@ -484,25 +493,25 @@ Key static findings:
 
 The first boss target candidate tried to remap Articuno species `144` to Mewtwo species `150` by branching those two call sites into appended stubs:
 
-| Call site | Vanilla instruction | Source register | Stub idea |
-| --- | ---: | --- | --- |
-| `main.text+0x015D615C` | `0x2A1503E1` | `w21` | If target is Articuno, pass Mewtwo. Otherwise pass original target. |
-| `main.text+0x015D68AC` | `0x2A1403E1` | `w20` | If target is Articuno, pass Mewtwo. Otherwise pass original target. |
+| Call site | Sword offset | Shield offset | Vanilla instruction | Source register | Stub idea |
+| --- | ---: | ---: | ---: | --- | --- |
+| Target species call A | `main.text+0x015D615C` | `main.text+0x015D61EC` | `0x2A1503E1` | `w21` | If target is Articuno, pass Mewtwo. Otherwise pass original target. |
+| Target species call B | `main.text+0x015D68AC` | `main.text+0x015D693C` | `0x2A1403E1` | `w20` | If target is Articuno, pass Mewtwo. Otherwise pass original target. |
 
-Stub allocation used the padded text end:
+Stub allocation uses the current decompressed text end and stays inside the padded text area:
 
-| Stub | Offset | Size |
-| --- | ---: | ---: |
-| A | `main.text+0x01900F30` | `0x18` |
-| B | `main.text+0x01900F48` | `0x18` |
-| Padded text end | `main.text+0x01901000` | n/a |
+| Game | Stub A | Stub B | End after stubs | Padded text end |
+| --- | ---: | ---: | ---: | ---: |
+| Sword | `main.text+0x01900F30` | `main.text+0x01900F48` | `main.text+0x01900F60` | `main.text+0x01901000` |
+| Shield | `main.text+0x01900FC0` | `main.text+0x01900FD8` | `main.text+0x01900FF0` | `main.text+0x01901000` |
 
 Live result:
 
 - The DA table stayed byte identical to vanilla.
 - `.ro` and `.data` stayed byte identical to vanilla.
 - The game froze during the save before DA.
-- Therefore the current boss target branch/stub implementation is unsafe and is not exposed.
+- Therefore the current boss target branch and stub implementation is unsafe and is not exposed.
+- The patcher can still recognize and restore owned Sword or Shield boss target stubs during cleanup.
 
 Likely next boss research:
 
@@ -568,6 +577,7 @@ The current WIP coverage proves:
 - Record level rebuilds reintroduce omitted defaults.
 - Scalar edits preserve base table length.
 - Identity edits preserve table length and stage `exefs/main`.
+- Shield identity mirror tests prove the build ID selects the shifted validator sites.
 - Bad layered DA table lengths block edits that are not restores.
 - Safe normal species options exclude duplicate, boss, special, absent, unable to Dynamax, non form 0, and out of range species.
 - Normal route species/form validation allows Magmortar style replacements and rejects Necrozma style replacements.
@@ -575,7 +585,7 @@ The current WIP coverage proves:
 - Vanilla DA move exceptions and Ditto zero slots are preserved only in their exact vanilla context.
 - Seed prediction warns on boss rows and rows outside the loaded table.
 - Save seed writing verifies checksums and backs up before replacement.
-- Boss target patch tests verify static branch/stub shape, but live testing currently marks that primitive unsafe.
+- Boss target patch tests verify static Sword and Shield branch and stub shape, but live testing currently marks that primitive unsafe.
 
 ## What Still Needs Research
 
