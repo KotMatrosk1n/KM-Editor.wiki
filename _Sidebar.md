@@ -56,4 +56,4 @@
 - [[Type Chart]]
 - [[Fashion Unlock]]
 - [[Gym Uniform Removal]]
-- [[Dynamax Adventures Editor]] (WIP)
+- [[Dynamax Adventures]]

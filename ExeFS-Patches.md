@@ -11,7 +11,7 @@ Use these pages instead:
 - [[Gym Uniform Removal]] for keeping the player's current outfit during gym challenges and gym leader battles.
 - [[IV Screen]] for raw IV numbers on the Pokemon Summary stats graph.
 - [[Type Chart]] for type-effectiveness table edits in `main.ro`.
-- [[Dynamax Adventures Editor]] for Max Lair identity mirrors that support proven normal route Pokemon edits.
+- [[Dynamax Adventures]] for Max Lair identity mirrors that support proven normal route Pokemon edits.
 - [[Royal Candy]] for Royal Candy ExeFS and Bag Hook slot 1 behavior.
 - [[Starting Items]] for Bag Hook slots 2-20.
 

@@ -1,6 +1,6 @@
-# Dynamax Adventures Editor (WIP)
+# Dynamax Adventures
 
-Dynamax Adventures is a WIP Advanced Editor for Pokemon Sword and Pokemon Shield projects. It can inspect the Max Lair Adventure Pokemon table, stage row based edits, plan rental and route seeds, and write the matching LayeredFS output after review.
+Dynamax Adventures is an Advanced Editor for Pokemon Sword and Pokemon Shield projects. It can inspect the Max Lair Adventure Pokemon table, stage row based edits, plan rental and route seeds, and write the matching LayeredFS output after review.
 
 DA is not a normal "change one table and go have a snack" editor. The game reads the loose Adventure table, mirrors part of that table inside `exefs/main`, builds route Pokemon wrappers, carries selected Pokemon through session objects, and then validates more state during launch. The Max Lair is a tiny bureaucracy with a battle arena attached.
 

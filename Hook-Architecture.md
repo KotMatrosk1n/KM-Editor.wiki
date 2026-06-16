@@ -17,7 +17,7 @@ The hook editors are:
 - [[IV Screen]]: independent ExeFS hook for raw IV numbers on the Pokemon Summary stats graph.
 - [[Type Chart]]: independent `main.ro` table edit for type-effectiveness values.
 - [[Fashion Unlock]]: independent ExeFS getter stubs for fashion ownership checks.
-- [[Dynamax Adventures Editor]]: WIP Max Lair table editor that writes `exefs/main` mirrors only for supported identity edits.
+- [[Dynamax Adventures]]: Max Lair table editor that writes `exefs/main` mirrors only for supported identity edits.
 - [[Royal Candy]]: Bag Hook slot 1 plus Royal Candy RomFS and ExeFS edits.
 - [[Starting Items]]: Bag Hook slots 2-20.
 
