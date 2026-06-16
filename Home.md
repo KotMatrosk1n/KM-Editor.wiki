@@ -20,13 +20,14 @@ It edits through a safer LayeredFS workflow. You pick Sword or Shield, validate 
 - Showing nature stat effects directly in dropdowns, like `Adamant (+Atk/-Sp.Atk)`.
 - Showing Pokemon sprites with sensible fallback behavior for forms and gendered labels.
 - Handling Sword and Shield aware encounter, raid, gift, and trade data, with Rental Pokemon parked as WIP until its runtime safety work is finished.
-- Managing advanced hook workflows through reserved ownership rules so Catch Cap, Hyper Training, Type Chart, Gym Uniform Removal, IV Screen, Bag Hook, Royal Candy, and Starting Items do not overwrite each other.
+- Managing advanced hook workflows through reserved ownership rules so Catch Cap, Hyper Training, Type Chart, Fashion Unlock, Gym Uniform Removal, IV Screen, Bag Hook, Royal Candy, and Starting Items do not overwrite each other.
 - Installing Bag Hook as a shared startup item grant surface with 20 tracked slots.
 - Customizing Royal Candy behavior and startup items from reviewed Advanced Editor flows.
 - Editing Catch Cap values with both trainer card display and runtime capture gate patches.
 - Changing the Battle Tower Hyper Training NPC minimum level cutoff with [[Hyper Training]].
 - Randomizing Pokemon, encounter, raid reward, and type chart data with reproducible [[Randomizer]] seeds.
 - Editing the Sword and Shield type-effectiveness table with [[Type Chart]].
+- Unlocking fashion ownership checks at runtime with [[Fashion Unlock]].
 - Keeping the player's current outfit during gym challenges and gym leader battles with [[Gym Uniform Removal]].
 - Merging compatible RomFS file changes from two mod folders through [[Mod Merger]].
 - Checking for native app updates from Settings on builds that include the updater.
@@ -103,6 +104,7 @@ That sounds like a few steps because it is. The point is to know what is going t
 - [[IV Screen]]
 - [[Hyper Training]]
 - [[Type Chart]]
+- [[Fashion Unlock]]
 - [[Gym Uniform Removal]]
 - [[Dynamax Adventures Editor]] (WIP)
 

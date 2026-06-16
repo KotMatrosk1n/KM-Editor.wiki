@@ -54,5 +54,6 @@
 - [[IV Screen]]
 - [[Hyper Training]]
 - [[Type Chart]]
+- [[Fashion Unlock]]
 - [[Gym Uniform Removal]]
 - [[Dynamax Adventures Editor]] (WIP)
