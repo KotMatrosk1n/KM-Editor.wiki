@@ -127,6 +127,10 @@ No new `exefs/main` byte ranges were reserved for the June 11, 2026 startup gran
 
 Royal Candy with Story Limits uses level cap milestones tied to story progress. The editor exposes supported cap values through the workflow and validates the selected values before staging.
 
+Sword and Shield share the same fourth gym story milestone, but the editor labels it for the selected game. Sword projects show Bea 077. Shield projects show Allister 078.
+
+When Royal Candy with Story Limits is already installed, KM Editor reads the installed cap ladder from the generated `exefs/main`. This keeps custom story cap values visible after apply instead of showing the default cap list again.
+
 The story limit variant extends the base Royal Candy ExeFS signature rather than acting as an unrelated hook. That is why Royal Candy and Royal Candy with Story Limits are treated as the same feature family for overlap checks.
 
 ## Install Flow
@@ -174,7 +178,10 @@ Royal Candy staging is blocked when:
 - Bag Hook is missing.
 - Bag Hook slot 1 is occupied by anything other than Royal Candy item `1128`.
 - Royal Candy reserved ExeFS anchors are partially patched or do not match a known KM signature.
+- Royal Candy item text and `exefs/main` identify different workflow variants.
 - Required source files cannot be decoded or resolved.
 - The selected game/project paths fail validation.
+
+If item text identifies Story Limits but `exefs/main` identifies Unlimited Royal Candy, or the reverse, KM Editor treats the output as mixed Royal Candy output. Remove or repair the stale output, then install one Royal Candy variant again.
 
 The point is not to be fussy for sport. Royal Candy touches executable code, item data, text, and the shared Bag Hook route. The editor refuses ambiguous states so uninstall and reinstall remain predictable.
