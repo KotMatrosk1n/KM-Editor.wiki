@@ -150,14 +150,14 @@ Important `exefs/main` families:
 | Type Chart | Type-effectiveness table | `main.ro+0x00743600..0x00743743` |
 | Fashion Unlock | Fashion ownership getter stubs | `main.text+0x0143....` |
 | Dynamax Adventures | Hardcoded Max Lair summary and validator mirror branches for supported identity edits | `main.ro+0x00774054`, `main.text+0x00EA....` |
-| Royal Candy | Item route, EXP candy route, quantity, bag UI, use/decrement behavior | `main.text+0x0074....`, `0x0075....`, `0x007B....`, `0x007D....` |
+| Royal Candy | Item route, EXP candy route, quantity, bag UI, use/decrement behavior, consumable route, and virtual inventory helpers | `main.text+0x0074....`, `0x0075....`, `0x007B....`, `0x007D....`, `0x0142....` |
 | Royal Candy with Story Limits | Story cap gates and quantity clamp branches | additional `0x007B....` anchors |
 
 Royal Candy and Royal Candy with Story Limits are treated as the same feature family because the story limit variant extends the base Royal Candy behavior. Catch Cap Editor is a separate feature family and must not overlap Royal Candy ranges.
 
 Gym Uniform Removal validates an `exefs/main` handler range but writes its patch as `exefs/<build-id>.ips`. Its reserved handler range is still tracked so KM can block mixed-game projects and unknown handler bytes before generating the IPS file.
 
-The June 11, 2026 Royal Candy startup grant fix did not reserve any new `exefs/main` ranges. It corrected Royal Candy's RomFS item data ownership and hash table preservation so Bag Hook can grant item `1128` and the game can resolve it correctly.
+The Royal Candy startup grant repair corrected Royal Candy's RomFS item data ownership and hash table preservation so Bag Hook can grant item `1128` and the game can resolve it correctly. The current Royal Candy behavior also reserves virtual ownership and virtual count helper ranges so the bag can show the normal multi use prompt while Royal Candy is active.
 
 ## Dependency Rules
 

@@ -54,6 +54,7 @@
 - [[IV Screen]]
 - [[Hyper Training]]
 - [[Type Chart]]
+- [[Fairy Gym Boosts]]
 - [[Fashion Unlock]]
 - [[Gym Uniform Removal]]
 - [[Dynamax Adventures]]

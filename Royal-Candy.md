@@ -49,7 +49,7 @@ If Bag Hook is present but marked as needing repair, Royal Candy can still be st
 Royal Candy can generate or update known Royal Candy outputs, including:
 
 - Item data for Royal Candy item id `1128`, based on Rare Candy item id `50`.
-- Item text/name entries for Royal Candy.
+- Item text/name entries for Royal Candy across the discovered `itemname*.dat` family.
 - Max Lair Dynite Ore Trader shop data so the vanilla Exp. Candy XL listing at item id `1128` is removed while Royal Candy owns that item id.
 - Bag event AMX slot payload through Bag Hook slot 1.
 
@@ -81,6 +81,12 @@ This hash table must be preserved exactly. KM Editor does not treat it as a plac
 
 A lone `item_hash_to_index.dat` override is not enough to identify Royal Candy as installed. It may be included in a reviewed cleanup/repair only when other Royal Candy signatures identify the install.
 
+## Item Text
+
+Royal Candy writes every discovered item name table for the selected language set. Singular files get `Royal Candy`. Files with `plural` in the filename get `Royal Candies`.
+
+That matters because the bag quantity prompt uses a plural classified item name table. If that file is not updated, the bag can show the correct Royal Candy item header while still asking how many Exp. Candies XL to use. KM Editor treats the singular and plural text rows as Royal Candy owned output and restores only those verified rows during cleanup.
+
 ## ExeFS Outputs
 
 Royal Candy patches:
@@ -95,6 +101,8 @@ The editor uses reserved anchors rather than loose immediate scanning. This lets
 - Foreign or partial patch state.
 
 Royal Candy ExeFS patches are separate from [[Catch Cap Editor]] and [[IV Screen]] ranges. They can live in the same generated `exefs/main`, but they do not own the same bytes. [[Gym Uniform Removal]] uses a separate build-ID IPS32 file and does not require Royal Candy's generated `exefs/main`.
+
+Current Royal Candy executable output includes the bag use route, the shared consumable gate for item `1128`, the virtual item ownership helper, and the virtual item count helper. The virtual helpers make Royal Candy behave like it is owned with enough quantity for the normal multi use prompt without requiring the actual save inventory count to carry that amount.
 
 ## Reserved Royal Candy Regions
 
@@ -111,6 +119,9 @@ Royal Candy base behavior owns these `main.text` region families:
 - EXP candy fixed amount upper bound edits.
 - Infinite use consume quantity branch.
 - Allowed consumable upper bound edit.
+- Allowed consumable Royal Candy route.
+- Virtual item ownership helper.
+- Virtual item count helper.
 
 The Royal Candy with Story Limits variant adds:
 
@@ -181,6 +192,7 @@ Royal Candy staging is blocked when:
 - Bag Hook slot 1 is occupied by anything other than Royal Candy item `1128`.
 - Royal Candy reserved ExeFS anchors are partially patched or do not match a known KM signature.
 - Royal Candy item text and `exefs/main` identify different workflow variants.
+- Royal Candy item text rows are only partially present or do not match the expected singular and plural names.
 - Required source files cannot be decoded or resolved.
 - The selected game/project paths fail validation.
 

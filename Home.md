@@ -27,6 +27,7 @@ It edits through a safer LayeredFS workflow. You pick Sword or Shield, validate 
 - Changing the Battle Tower Hyper Training NPC minimum level cutoff with [[Hyper Training]].
 - Randomizing Pokemon, encounter, raid reward, and type chart data with reproducible [[Randomizer]] seeds.
 - Editing the Sword and Shield type-effectiveness table with [[Type Chart]].
+- Editing Fairy Gym quiz boost and drop outcomes with [[Fairy Gym Boosts]].
 - Unlocking fashion ownership checks at runtime with [[Fashion Unlock]].
 - Keeping the player's current outfit during gym challenges and gym leader battles with [[Gym Uniform Removal]].
 - Inspecting Dynamax Adventures data, planning rental and route seeds, and safely editing proven normal route Pokemon rows with [[Dynamax Adventures]].
@@ -105,6 +106,7 @@ That sounds like a few steps because it is. The point is to know what is going t
 - [[IV Screen]]
 - [[Hyper Training]]
 - [[Type Chart]]
+- [[Fairy Gym Boosts]]
 - [[Fashion Unlock]]
 - [[Gym Uniform Removal]]
 - [[Dynamax Adventures]]
