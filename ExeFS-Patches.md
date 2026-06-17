@@ -30,3 +30,5 @@ Executable patching is safest when each feature owns a documented region and has
 - Starting Items only writes Bag Hook slot payload.
 
 The generic ExeFS concept still exists technically, but the workflow now favors named editors with explicit ownership and dependency rules.
+
+Named ExeFS editors detect the supported Sword and Shield 1.3.2 build IDs before writing. Editors with different Sword and Shield layouts use the detected build ID and the selected project game together. If those disagree, KM Editor blocks the patch rather than applying one game's offsets to the other executable.

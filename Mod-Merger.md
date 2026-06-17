@@ -21,7 +21,7 @@ flowchart LR
     G --> I["Merged RomFS files in Output Root"]
 ```
 
-Only matching selected RomFS files are merged. If a selected file exists on one side but not the other, KM Editor ignores that unmatched file and shows a warning. ExeFS content is ignored by Mod Merger.
+Only selected RomFS files are considered. If a selected file exists in both mod directories, KM Editor merges it. If a selected file exists in only one mod directory, KM Editor copies that file into the output and labels it as a Single source copy. ExeFS content is ignored by Mod Merger.
 
 ## Merge Modes
 

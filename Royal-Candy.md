@@ -131,6 +131,8 @@ Sword and Shield share the same fourth gym story milestone, but the editor label
 
 When Royal Candy with Story Limits is already installed, KM Editor reads the installed cap ladder from the generated `exefs/main`. This keeps custom story cap values visible after apply instead of showing the default cap list again.
 
+For executable story checks, KM Editor uses the `exefs/main` build ID to choose the Sword or Shield story progress accessors. If the executable belongs to the other game, staging is blocked instead of applying the wrong hook layout.
+
 The story limit variant extends the base Royal Candy ExeFS signature rather than acting as an unrelated hook. That is why Royal Candy and Royal Candy with Story Limits are treated as the same feature family for overlap checks.
 
 ## Install Flow
