@@ -21,7 +21,7 @@ The practical result:
 | Normal route Gigantamax edits | Supported with limits | Treated as part of the identity path, so it uses the same validator mirror patch. |
 | Sword and Shield ExeFS mirrors | Supported for 1.3.2 | Shield uses the same DA summary offset and shifted validator sites. |
 | Normal route moves | Supported with limits | New moves must be legal for the selected species, form, and level. |
-| Normal route ability roll | Supported | Ability roll values are `0`, `1`, or `2`, with `0` as the first roll. |
+| Normal route ability roll | Supported with row layout limits | Ability roll values are `0`, `1`, or `2`, with `0` as the first roll. Some rows can only keep `0` because the field is omitted from that FlatBuffer row. |
 | Normal route level | Supported | Levels are clamped to `1..100`. Vanilla normal rows are level `65`. |
 | Normal route IV generation | Supported | Guaranteed IV count and fixed IV overrides are row based generation data. |
 | Seed planning | Supported for rentals and normal route encounters | The seed selects row indexes. It does not directly encode species. |
@@ -36,7 +36,7 @@ The practical result:
 | --- | --- | --- | --- | --- |
 | Magmar row to Magmortar | Yes | Yes | Passed | Replacement must be in the safe normal species class. |
 | Legal custom moves on that Magmortar row | Yes | No extra mirror beyond identity output | Passed | Moves must be legal for the edited Pokemon. |
-| Ability roll change | Yes | No extra mirror beyond identity output | Passed | Values are `0..2`. |
+| Ability roll change | Yes | No extra mirror beyond identity output | Passed | Values are `0..2` when the selected row can store the ability field. Omitted field rows only allow `0`. |
 | Level change | Yes | No extra mirror beyond identity output | Passed | Values are `1..100`. |
 | Guaranteed IV count change | Yes | No extra mirror beyond identity output | Passed | Stored through the HP IV sentinel. |
 | Fixed Attack IV override | Yes | No extra mirror beyond identity output | Passed | Fixed IVs use normal row override fields. |
@@ -50,11 +50,13 @@ The practical result:
 flowchart LR
     A["Open Dynamax Adventures"] --> B["Pick row"]
     B --> C["Edit supported fields"]
-    C --> D["Save to edit session"]
-    D --> E["Validate"]
-    E --> F["Review change plan"]
-    F --> G["Apply LayeredFS output"]
+    C --> D["Stage Install"]
+    D --> E["Review in DA"]
+    E --> F["Apply from DA"]
+    F --> G["Write LayeredFS output"]
 ```
+
+Stage and apply one Pokemon at a time. That keeps the selected row, table layout, and executable mirrors aligned. It is a little fussy, yes, but this is the Max Lair. The paperwork is part of the dungeon.
 
 Identity edits should show two outputs during review:
 
@@ -89,6 +91,8 @@ Mapped row fields include:
 - Guaranteed perfect IV count.
 - Fixed IV overrides.
 - Source provenance and vanilla restore state.
+
+Ability choices are filtered by the selected row's table layout. If a hidden ability or second ability is missing from the dropdown, it does not always mean that the Pokemon cannot have that ability. It can mean that this specific DA row does not store the `Ability` field and KM Editor is hiding choices that would require a FlatBuffer rebuild.
 
 ## Why DA Is Different
 
@@ -209,12 +213,14 @@ These fields are built by the native row to wrapper path at `0x15DD330`.
 
 | Field | Vanilla behavior | Supported edit rule | Live result |
 | --- | --- | --- | --- |
-| Ability roll | Values are `0`, `1`, or `2`, with `0` as the first roll. Row 50 Magmar uses `2`. | Normal rows accept `0..2`. Boss rows remain blocked. | Passed. |
+| Ability roll | Values are `0`, `1`, or `2`, with `0` as the first roll. Row 50 Magmar uses `2`. | Normal rows accept only values that can be written in place for that row. Boss rows remain blocked. | Passed. |
 | Level | Normal rows are `65`. Boss rows are `70`. | Normal rows accept `1..100`. | Passed. |
 | Guaranteed perfect IV count | Every vanilla row starts at five guaranteed IVs through HP sentinel `-5`. | Normal rows can change the guaranteed count. | Passed with six guaranteed IVs. |
 | Fixed IV overrides | Vanilla Attack, Defense, Sp. Atk, Sp. Def, and Speed overrides are `-1`, meaning random. | Normal rows can set fixed overrides such as Attack IV `31`. | Passed. |
 
 Level participates in move legality. If a level edit drops the row below the vanilla level, the row no longer gets to keep a vanilla exception move unless that move is otherwise legal at the new level.
+
+Ability layout is separate from Pokemon ability legality. A Pokemon can legally have a hidden ability while the selected DA row still cannot safely store ability value `2`. In that case the editor hides the unsafe value instead of letting Review fail later. Rows that already materialize the `Ability` field can still expose nondefault slots, including hidden ability value `2`.
 
 ## Seed Planning And Save Writing
 
@@ -285,6 +291,8 @@ Current rule:
 - Write row edits in place.
 - Preserve FlatBuffer field presence.
 - Preserve the vanilla table byte length for supported edits.
+- Keep omitted default fields omitted unless the value stays at the safe default.
+- Hide DA ability choices that would require adding a missing field to the selected row.
 - Reject edits that are not restores when a layered DA table has a byte length different from the vanilla table.
 - Allow restore to vanilla from a mismatched table so bad generated output can be removed.
 
@@ -560,7 +568,7 @@ This does not mean emulator BCAT behavior is the whole DA problem. It means BCAT
 4. Validator branch NOPs are a mirror aid, not a complete fix by themselves.
 5. Move edits must be legal for the edited Pokemon unless preserving an exact vanilla exception.
 6. Empty move slots are not valid for edited Pokemon.
-7. Ability roll edits use `0..2`.
+7. Ability roll edits use `0..2` only when the selected row can store that value in place.
 8. Level edits use `1..100`.
 9. IV edits are normal row generation values.
 10. Full table rebuilds are not safe source material.
@@ -582,6 +590,7 @@ The current WIP coverage proves:
 - Safe normal species options exclude duplicate, boss, special, absent, unable to Dynamax, non form 0, and out of range species.
 - Normal route species/form validation allows Magmortar style replacements and rejects Necrozma style replacements.
 - Move validation accepts compatible moves and blocks newly introduced incompatible moves.
+- Ability option filtering hides values that would require adding an omitted FlatBuffer field.
 - Vanilla DA move exceptions and Ditto zero slots are preserved only in their exact vanilla context.
 - Seed prediction warns on boss rows and rows outside the loaded table.
 - Save seed writing verifies checksums and backs up before replacement.
