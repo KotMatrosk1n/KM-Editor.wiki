@@ -27,6 +27,14 @@ flowchart TB
 
 If Symbol and Hidden entries are the same location, KM Editor groups them into one list row and lets you toggle between them in the editor. Locations with labels such as `(Surfing)` or `(Flying)` stay separate because those are different encounter zones.
 
+## Vanilla Available Sections
+
+Condition tabs are shown only when the matching vanilla Sword or Shield table actually has Pokemon in that section.
+
+Some locations have empty placeholder subtables in the encounter archive. For example, Hidden Glimwood Tangle can have Fishing or Shaking Trees sections with all slots empty even though those encounters are not possible in vanilla. KM Editor hides those empty sections and does not write them during apply.
+
+Sword and Shield are checked separately against their own vanilla encounter data, so a section is available only when it exists for the selected game.
+
 ## What You Can Edit
 
 - Species and forms for editable slots.

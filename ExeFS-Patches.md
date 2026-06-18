@@ -10,6 +10,7 @@ Use these pages instead:
 - [[Hyper Training]] for the Battle Tower NPC level cutoff.
 - [[Gym Uniform Removal]] for keeping the player's current outfit during gym challenges and gym leader battles.
 - [[IV Screen]] for raw IV numbers on the Pokemon Summary stats graph.
+- [[Shiny Rate]] for random shiny reroll odds.
 - [[Type Chart]] for type-effectiveness table edits in `main.ro`.
 - [[Dynamax Adventures]] for Max Lair identity mirrors that support proven normal route Pokemon edits.
 - [[Royal Candy]] for Royal Candy ExeFS and Bag Hook slot 1 behavior.
@@ -24,6 +25,7 @@ Executable patching is safest when each feature owns a documented region and has
 - Hyper Training restores only its NPC script, dialogue, and runtime cutoff checks.
 - Gym Uniform Removal writes a build-ID IPS32 patch and removes only that generated IPS file on uninstall.
 - IV Screen restores only bytes owned by IV Screen, including legacy summary graph experiments it can migrate.
+- Shiny Rate restores only the shiny reroll compare and break branch bytes.
 - Type Chart restores only the reserved `main.ro` effectiveness table bytes.
 - Dynamax Adventures restores only its hardcoded summary mirror, validator mirror branches, and recognized boss target stubs.
 - Bag Hook owns the AMX grant route and cascades dependent cleanup.

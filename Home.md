@@ -24,11 +24,13 @@ Sword and Shield currently have the broadest editor coverage. Scarlet and Violet
 * Showing Pokemon sprites with sensible fallback behavior for forms and gendered labels.
 * Handling Sword and Shield aware encounter, raid, gift, and trade data, with Rental Pokemon parked as WIP until its runtime safety work is finished.
 * Handling Scarlet and Violet Pokemon, Items, Trainers, and Wild Encounters through Scarlet and Violet owned data readers.
-* Managing Sword and Shield advanced hook workflows through reserved ownership rules so Catch Cap, Hyper Training, Type Chart, Fashion Unlock, Gym Uniform Removal, IV Screen, Bag Hook, Royal Candy, and Starting Items do not overwrite each other.
+* Managing Sword and Shield advanced hook workflows through reserved ownership rules so Catch Cap, Hyper Training, Shiny Rate, Type Chart, Fashion Unlock, Gym Uniform Removal, IV Screen, Bag Hook, Royal Candy, and Starting Items do not overwrite each other.
 * Installing Bag Hook as a shared startup item grant surface with 20 tracked slots.
 * Customizing Royal Candy behavior and startup items from reviewed Advanced Editor flows.
+* Editing fixed NPC, story, and trainer item gifts with [[NPC Item Gift]].
 * Editing Catch Cap values with both trainer card display and runtime capture gate patches.
 * Changing the Battle Tower Hyper Training NPC minimum level cutoff with [[Hyper Training]].
+* Changing random shiny odds with [[Shiny Rate]].
 * Randomizing Pokemon, encounter, raid reward, and type chart data with reproducible [[Randomizer]] seeds.
 * Editing the Sword and Shield type effectiveness table with [[Type Chart]].
 * Editing Fairy Gym quiz boost and drop outcomes with [[Fairy Gym Boosts]].
@@ -110,9 +112,11 @@ That sounds like a few steps because it is. The point is to know what is going t
 
 * [[Royal Candy]]
 * [[Starting Items]]
+* [[NPC Item Gift]]
 * [[Catch Cap Editor]]
 * [[IV Screen]]
 * [[Hyper Training]]
+* [[Shiny Rate]]
 * [[Type Chart]]
 * [[Fairy Gym Boosts]]
 * [[Fashion Unlock]]

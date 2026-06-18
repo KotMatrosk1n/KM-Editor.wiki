@@ -17,6 +17,14 @@ Randomizer is split into focused sections so users can choose only the parts the
 
 Pokemon options expose their child settings only when the parent option is enabled. For example, enabling Pokemon learnsets reveals learnset-specific controls such as STAB-first moves, fixed-damage move filtering, required damaging moves, and expanding learnsets to 25 moves.
 
+## Protected Pokemon
+
+Randomizer does not randomize Zacian, Zamazenta, or Eternatus entries.
+
+Those species are protected as source rows and replacement targets across Pokemon data, wild encounters, static encounters, gift Pokemon, and evolution targets. Their alternate forms are protected too because the species id is the thing that matters here.
+
+If one of those Pokemon appears in the loaded data, KM Editor leaves that entry alone instead of trying to be clever with a box legendary. It also keeps those species out of the replacement pool for other randomized entries.
+
 ## Seed Behavior
 
 The seed represents the generated output, not just the checked options.

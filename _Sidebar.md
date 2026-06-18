@@ -53,9 +53,11 @@
 
 * [[Royal Candy]]
 * [[Starting Items]]
+* [[NPC Item Gift]]
 * [[Catch Cap Editor]]
 * [[IV Screen]]
 * [[Hyper Training]]
+* [[Shiny Rate]]
 * [[Type Chart]]
 * [[Fairy Gym Boosts]]
 * [[Fashion Unlock]]

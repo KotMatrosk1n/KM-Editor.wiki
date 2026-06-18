@@ -5,7 +5,7 @@ KM Editor's hook editors are built around one rule: every editor must know which
 - `romfs/bin/script/amx/main_event_0020.amx`, the Bag event AMX script used for startup item grants.
 - `romfs/bin/pml/item/item.dat`, the item table Royal Candy must extend for item id `1128`.
 - `romfs/bin/pml/item/item_hash_to_index.dat`, the item hash lookup table Royal Candy must preserve exactly.
-- `exefs/main`, the main executable NSO used by Catch Cap Editor, Hyper Training, IV Screen, Royal Candy executable hooks, Type Chart, Fashion Unlock, Dynamax Adventures identity mirrors, and Gym Uniform Removal validation.
+- `exefs/main`, the main executable NSO used by Catch Cap Editor, Hyper Training, IV Screen, Royal Candy executable hooks, Shiny Rate, Type Chart, Fashion Unlock, Dynamax Adventures identity mirrors, and Gym Uniform Removal validation.
 - `exefs/<build-id>.ips`, build-ID executable patches used by Gym Uniform Removal.
 
 The hook editors are:
@@ -15,6 +15,7 @@ The hook editors are:
 - [[Hyper Training]]: independent ExeFS cutoff checks for the Battle Tower Hyper Training NPC.
 - [[Gym Uniform Removal]]: independent build-ID IPS32 patch that keeps the player's current outfit during gym challenge and gym leader battle uniform-change calls.
 - [[IV Screen]]: independent ExeFS hook for raw IV numbers on the Pokemon Summary stats graph.
+- [[Shiny Rate]]: independent ExeFS edit for random shiny reroll odds.
 - [[Type Chart]]: independent `main.ro` table edit for type-effectiveness values.
 - [[Fashion Unlock]]: independent ExeFS getter stubs for fashion ownership checks.
 - [[Dynamax Adventures]]: Max Lair table editor that writes `exefs/main` mirrors only for supported identity edits.
@@ -32,12 +33,14 @@ flowchart TB
     E --> G["Bag Hook slots 2-20"]
     A --> H["IV Screen"]
     A --> L["Gym Uniform Removal"]
+    A --> V["Shiny Rate"]
     A --> P["Type Chart"]
     A --> R["Fashion Unlock"]
     A --> T["Dynamax Adventures"]
     C --> I["Catch Cap exefs/main regions"]
     N --> O["Hyper Training exefs/main regions"]
     H --> J["IV Screen exefs/main regions"]
+    V --> W["Shiny Rate reroll loop control"]
     P --> Q["Type Chart main.ro table"]
     R --> S["Fashion ownership getter stubs"]
     T --> U["DA summary and validator mirrors"]
@@ -51,7 +54,9 @@ Hyper Training is independent of Bag Hook, Catch Cap, IV Screen, and Royal Candy
 
 IV Screen is also independent of Bag Hook, Catch Cap, Hyper Training, and Royal Candy. It patches Pokemon Summary stat graph value sources and X toggle pane behavior in its own reserved `exefs/main` ranges.
 
-Type Chart is independent of the executable hook editors. It edits the raw type-effectiveness table in `main.ro`, while Catch Cap Editor, Hyper Training, IV Screen, and Royal Candy executable hooks own separate `main.text` ranges.
+Shiny Rate is independent of the other executable hook editors. It edits the shiny reroll compare and loop break branch in `main.text`, while Type Chart owns a `main.ro` table and the other executable hook editors own separate `main.text` ranges.
+
+Type Chart is independent of the executable hook editors. It edits the raw type-effectiveness table in `main.ro`, while Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Fashion Unlock, and Royal Candy executable hooks own separate `main.text` ranges.
 
 Fashion Unlock is independent of the other executable hook editors. It edits two small fashion ownership getter sites in `main.text`, while Type Chart owns a `main.ro` table and the other executable hook editors own separate `main.text` ranges.
 
@@ -112,7 +117,7 @@ Ownership is more specific than a file path. A LayeredFS file at a path Royal Ca
 
 ### ExeFS main
 
-Catch Cap Editor, Hyper Training, IV Screen, Type Chart, Fashion Unlock, and Royal Candy share the same file path:
+Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Type Chart, Fashion Unlock, and Royal Candy share the same file path:
 
 `exefs/main`
 
@@ -147,6 +152,7 @@ Important `exefs/main` families:
 | Catch Cap | Badge catch cap display hook, runtime capture gate, table, marker, return path, and fixed caves | `main.text+0x013A....` |
 | Hyper Training | Battle Tower NPC picker cutoff compares and branches | `main.text+0x00F9....` |
 | IV Screen | Pokemon Summary stat text and graph value wrappers, X toggle refresh, EV overlay suppression, marker, and fixed caves | `main.text+0x0138....`, `0x0139....` |
+| Shiny Rate | Random shiny reroll compare and loop break branch | `main.text+0x00D31488`, `main.text+0x00D314B8` |
 | Type Chart | Type-effectiveness table | `main.ro+0x00743600..0x00743743` |
 | Fashion Unlock | Fashion ownership getter stubs | `main.text+0x0143....` |
 | Dynamax Adventures | Hardcoded Max Lair summary and validator mirror branches for supported identity edits | `main.ro+0x00774054`, `main.text+0x00EA....` |
@@ -168,6 +174,7 @@ The Royal Candy startup grant repair corrected Royal Candy's RomFS item data own
 | Hyper Training | No | Hyper Training script | Yes | Yes |
 | Gym Uniform Removal | No | No | IPS32 | Yes |
 | IV Screen | No | No | Yes | Yes |
+| Shiny Rate | No | No | Yes | Yes |
 | Type Chart | No | No | Yes | Yes |
 | Fashion Unlock | No | No | Yes | Yes |
 | Dynamax Adventures | No | No | Conditional for identity edits | Yes |
@@ -186,14 +193,15 @@ Uninstall is intentionally specific:
 
 - Bag Hook uninstall removes Bag Hook and dependent Royal Candy/Starting Items output, but preserves independent Catch Cap Editor and Hyper Training ExeFS when present.
 - Bag Hook uninstall does not delete RomFS files such as item, shop, raid/encounter, or placement data by path just because Royal Candy can use them.
-- Royal Candy uninstall clears only Bag Hook slot 1, restores only ExeFS regions owned by Royal Candy, and restores only verified Royal Candy item text rows, preserving Starting Items, Catch Cap Editor output, Hyper Training output, and unrelated RomFS edits.
-- Catch Cap Editor uninstall restores only ExeFS regions owned by Catch Cap, preserving Hyper Training, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
-- Hyper Training restore writes only Hyper Training-owned script/runtime cutoff checks, preserving Catch Cap Editor, IV Screen, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
-- Type Chart restore writes only Type Chart-owned `main.ro` table bytes, preserving Catch Cap Editor, Hyper Training, IV Screen, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
-- Fashion Unlock uninstall restores only Fashion Unlock-owned getter bytes, preserving Catch Cap Editor, Hyper Training, IV Screen, Royal Candy, Type Chart, Bag Hook, and Starting Items.
+- Royal Candy uninstall clears only Bag Hook slot 1, restores only ExeFS regions owned by Royal Candy, and restores only verified Royal Candy item text rows, preserving Starting Items, Catch Cap Editor output, Hyper Training output, Shiny Rate output, and unrelated RomFS edits.
+- Catch Cap Editor uninstall restores only ExeFS regions owned by Catch Cap, preserving Hyper Training, IV Screen, Shiny Rate, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
+- Hyper Training restore writes only Hyper Training-owned script/runtime cutoff checks, preserving Catch Cap Editor, IV Screen, Shiny Rate, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
+- Shiny Rate restore writes only Shiny Rate-owned reroll loop bytes, preserving Catch Cap Editor, Hyper Training, IV Screen, Type Chart, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
+- Type Chart restore writes only Type Chart-owned `main.ro` table bytes, preserving Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
+- Fashion Unlock uninstall restores only Fashion Unlock-owned getter bytes, preserving Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Royal Candy, Type Chart, Bag Hook, and Starting Items.
 - Dynamax Adventures restore removes only DA owned table output, hardcoded summary bytes, validator mirror NOPs, and recognized boss target stubs, preserving other generated executable edits.
 - Gym Uniform Removal uninstall removes only its build-ID IPS file, preserving generated `exefs/main` output from other hook editors.
-- IV Screen uninstall restores only ExeFS regions owned by IV Screen, preserving Catch Cap Editor, Hyper Training, Fashion Unlock, Gym Uniform Removal, Royal Candy, Bag Hook, and Starting Items.
+- IV Screen uninstall restores only ExeFS regions owned by IV Screen, preserving Catch Cap Editor, Hyper Training, Shiny Rate, Fashion Unlock, Gym Uniform Removal, Royal Candy, Bag Hook, and Starting Items.
 - Starting Items are removed by clearing selected slots 2-20 and applying the slot update; slot 1 is never touched by Starting Items.
 
 The result is less exciting than a blind delete, which is precisely the point.
