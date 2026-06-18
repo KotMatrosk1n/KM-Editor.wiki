@@ -1,0 +1,44 @@
+# Scarlet And Violet Items Editor
+
+The Scarlet and Violet Items editor covers item records, prices, bag metadata, field use behavior, medicine values, friendship values, and TM move assignments for Scarlet and Violet projects.
+
+It is separate from [[Items Editor]] because Scarlet and Violet item records are FlatBuffer data and do not share every Sword and Shield field shape.
+
+## What It Shows
+
+* Item list with ID, English name, category, prices, and source layer.
+* Selected item details and source file.
+* Grouped edit fields for prices, bag metadata, item data, use flags, use effects, and TM data.
+* TM group labels based on the actual Scarlet and Violet TM item catalog.
+
+## What You Can Edit
+
+* Buy price, sell price, BP price, and related price fields where present.
+* Bag pocket, sort index, item type, item group, group ID, and field function where mapped.
+* Can use on Pokemon as a field use helper.
+* HP, PP, EV, friendship, heal, and related use effect values.
+* TM move assignment for records that are actual TM items.
+
+```mermaid
+flowchart LR
+    A["Item row"] --> B["Item metadata"]
+    A --> C["Field use"]
+    A --> D["Use effects"]
+    A --> E{"TM item?"}
+    E -->|Yes| F["TM move"]
+    E -->|No| G["TM move disabled"]
+```
+
+## Good For
+
+* Adjusting item prices.
+* Editing medicine and field use behavior.
+* Reviewing item groups and bag placement.
+* Changing Scarlet and Violet TM move assignments on real TM records.
+
+## Notes
+
+The TM move field is enabled only for actual TM items. Non TM records keep the field disabled so an ordinary item cannot accidentally become a partial TM record from the UI alone.
+
+Battle boost and work fields are not exposed yet. Scarlet and Violet store those values differently from the Sword and Shield item panel, so KM Editor keeps them out until they have their own mapped editor behavior.
+

@@ -1,60 +1,71 @@
 ## KM Editor Wiki
 
-- [[Home]]
-- [[Project Setup]]
-- [[Editing Workflow]]
-- [[Changes and Apply]]
-- [[Error Codes And Diagnostics]]
+* [[Home]]
+* [[Project Setup]]
+* [[Editing Workflow]]
+* [[Changes and Apply]]
+* [[Error Codes And Diagnostics]]
 
-## Viewers
+## Sword And Shield
 
-- [[Text Viewer]]
-- [[Flagwork and Save Viewers]]
+### Viewers
 
-## Core Editors
+* [[Text Viewer]]
+* [[Flagwork and Save Viewers]]
 
-- [[Pokemon Editor]]
-- [[Trainers Editor]]
-- [[Moves Editor]]
-- [[Items Editor]]
-- [[Placement Editor]]
-- [[Behavior Editor]]
+### Core Editors
 
-## Encounters And Pokemon Sources
+* [[Pokemon Editor]]
+* [[Trainers Editor]]
+* [[Moves Editor]]
+* [[Items Editor]]
+* [[Placement Editor]]
+* [[Behavior Editor]]
 
-- [[Wild Encounters Editor]]
-- [[Static Encounters Editor]]
-- [[Gift Pokemon Editor]]
-- [[Trade Pokemon Editor]]
-- [[Rental Pokemon Editor]] (WIP)
-- [[Raid Battles Editor]]
+### Encounters And Pokemon Sources
 
-## Economy
+* [[Wild Encounters Editor]]
+* [[Static Encounters Editor]]
+* [[Gift Pokemon Editor]]
+* [[Trade Pokemon Editor]]
+* [[Rental Pokemon Editor]] (WIP)
+* [[Raid Battles Editor]]
 
-- [[Shops Editor]]
-- [[Raid Rewards Editor]]
-- [[Raid Bonus Rewards Editor]]
+### Economy
 
-## Tools
+* [[Shops Editor]]
+* [[Raid Rewards Editor]]
+* [[Raid Bonus Rewards Editor]]
 
-- [[Randomizer]]
-- [[Spreadsheet Import]]
-- [[Mod Merger]]
+### Tools
 
-## Hooks
+* [[Randomizer]]
+* [[Spreadsheet Import]]
+* [[Mod Merger]]
 
-- [[Hook Architecture]]
-- [[Bag Hook]]
+### Hooks
 
-## Advanced Editors
+* [[Hook Architecture]]
+* [[ExeFS Patches]]
+* [[Bag Hook]]
 
-- [[Royal Candy]]
-- [[Starting Items]]
-- [[Catch Cap Editor]]
-- [[IV Screen]]
-- [[Hyper Training]]
-- [[Type Chart]]
-- [[Fairy Gym Boosts]]
-- [[Fashion Unlock]]
-- [[Gym Uniform Removal]]
-- [[Dynamax Adventures]]
+### Advanced Editors
+
+* [[Royal Candy]]
+* [[Starting Items]]
+* [[Catch Cap Editor]]
+* [[IV Screen]]
+* [[Hyper Training]]
+* [[Type Chart]]
+* [[Fairy Gym Boosts]]
+* [[Fashion Unlock]]
+* [[Gym Uniform Removal]]
+* [[Dynamax Adventures]]
+
+## Scarlet And Violet
+
+* [[Scarlet and Violet Pokemon Editor]]
+* [[Scarlet and Violet Items Editor]]
+* [[Scarlet and Violet Trainers Editor]]
+* [[Scarlet and Violet Wild Encounters Editor]]
+* [[Scarlet and Violet Mod Merger]]
