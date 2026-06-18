@@ -1,6 +1,6 @@
-# Scarlet And Violet Pokemon Editor
+# Pokemon Editor
 
-The Scarlet and Violet Pokemon editor covers personal data, forms, base stats, abilities, evolutions, level up learnsets, and TM compatibility for Scarlet and Violet projects.
+This Scarlet and Violet page covers personal data, forms, base stats, abilities, evolutions, level up learnsets, and TM compatibility.
 
 It uses Scarlet and Violet data files directly. The page is separate from [[Pokemon Editor]] because Scarlet and Violet store and group several fields differently from Sword and Shield.
 
@@ -48,4 +48,3 @@ Scarlet and Violet store Base EXP as a formula plus an addend. KM Editor shows t
 The visible Pokemon list uses the Scarlet and Violet present flag. It is not filtered only by regional dex membership, because transfer and DLC available Pokemon can be present even when they are not part of one regional dex.
 
 Empty Egg Moves and Reminder Moves groups are hidden when a record has no entries for those groups. Current compatibility editing focuses on TM toggles. Broader non TM compatibility insertion is still future work.
-

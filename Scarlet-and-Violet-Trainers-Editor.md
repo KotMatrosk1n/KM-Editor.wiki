@@ -1,6 +1,6 @@
-# Scarlet And Violet Trainers Editor
+# Trainers Editor
 
-The Scarlet and Violet Trainers editor covers trainer setup, battle type, money rate, AI flags, trainer flags, and party Pokemon for Scarlet and Violet projects.
+This Scarlet and Violet page covers trainer setup, battle type, money rate, AI flags, trainer flags, and party Pokemon.
 
 It uses Scarlet and Violet trainer data directly, while [[Trainers Editor]] remains the Sword and Shield trainer page.
 
@@ -43,4 +43,3 @@ When Scarlet and Violet use default trainer moves, KM Editor resolves the displa
 Nature value `0` is shown as `Default (game behavior)`. Tera type value `0` is shown as `Default (no override)`. Random remains a separate explicit option where the game data supports it.
 
 Forced shiny is shown only when the loaded trainer row explicitly uses the forced shiny value.
-

@@ -64,8 +64,16 @@
 
 ## Scarlet And Violet
 
-* [[Scarlet and Violet Pokemon Editor]]
-* [[Scarlet and Violet Items Editor]]
-* [[Scarlet and Violet Trainers Editor]]
-* [[Scarlet and Violet Wild Encounters Editor]]
-* [[Scarlet and Violet Mod Merger]]
+### Core Editors
+
+* [[Pokemon Editor|Scarlet-and-Violet-Pokemon-Editor]]
+* [[Trainers Editor|Scarlet-and-Violet-Trainers-Editor]]
+* [[Items Editor|Scarlet-and-Violet-Items-Editor]]
+
+### Encounters And Pokemon Sources
+
+* [[Wild Encounters Editor|Scarlet-and-Violet-Wild-Encounters-Editor]]
+
+### Tools
+
+* [[Mod Merger|Scarlet-and-Violet-Mod-Merger]]

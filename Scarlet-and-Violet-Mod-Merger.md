@@ -1,6 +1,6 @@
-# Scarlet And Violet Mod Merger
+# Mod Merger
 
-Scarlet and Violet Mod Merger is the Scarlet and Violet tool for combining multiple RomFS mods into one LayeredFS output. In the app, the tool appears as `S/V Mod Merger` after selecting Scarlet or Violet.
+This Scarlet and Violet page covers the tool for combining multiple RomFS mods into one LayeredFS output. In the app, the tool appears as `S/V Mod Merger` after selecting Scarlet or Violet.
 
 It is separate from [[Mod Merger]] because Scarlet and Violet mods use Trinity archives and need a patched archive descriptor when loose files override files that normally live inside the archive.
 
@@ -56,4 +56,3 @@ Moving a mod down increases its fallback priority because later sources win unre
 The tool skips package metadata and source archive descriptors. KM Editor writes its own patched descriptor after the merge.
 
 ExeFS content is not merged by this tool.
-
