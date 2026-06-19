@@ -101,7 +101,7 @@ romfs/bin/battle/waza/sequence/ee411.bseq
 romfs/bin/battle/waza/sequence/ee412.bseq
 romfs/bin/battle/waza/sequence/ee502.bseq
 romfs/bin/demo/sequence/d010.bseq
-romfs/bin/demo/sequence/d230.bseq
+romfs/bin/battle/waza/sequence/d230.bseq
 romfs/bin/archive/demo/share/anime/a_pl0110.gfpak
 ```
 

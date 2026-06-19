@@ -6,7 +6,8 @@ KM Editor's hook editors are built around one rule: every editor must know which
 - `romfs/bin/pml/item/item.dat`, the item table Royal Candy must extend for item id `1128`.
 - `romfs/bin/pml/item/item_hash_to_index.dat`, the item hash lookup table Royal Candy must preserve exactly.
 - `romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq`, plus confirmed Dynamax `ee*.bseq` files, the BSEQ timing files managed by 60FPS Patch.
-- `romfs/bin/demo/sequence/d010.bseq` and `d230.bseq`, the opening and Dynamax demo BSEQ files managed by 60FPS Patch.
+- `romfs/bin/demo/sequence/d010.bseq`, the opening demo BSEQ file managed by 60FPS Patch.
+- `romfs/bin/battle/waza/sequence/d230.bseq`, the Dynamax demo BSEQ file managed by 60FPS Patch.
 - `romfs/bin/archive/demo/share/anime/a_pl0110.gfpak`, the opening stadium crowd animation archive managed by 60FPS Patch.
 - `exefs/main`, the main executable NSO used by 60FPS Patch, Catch Cap Editor, Hyper Training, IV Screen, Royal Candy executable hooks, Shiny Rate, Type Chart, Fashion Unlock, Dynamax Adventures identity mirrors, and Gym Uniform Removal validation.
 - `exefs/<build-id>.ips`, build-ID executable patches used by Gym Uniform Removal.
@@ -154,7 +155,7 @@ Important RomFS ownership:
 | Royal Candy | `romfs/bin/pml/item/item.dat` | Item id `1128` index redirect plus appended 0x30-byte Royal Candy raw row | Must append/redirect the row instead of only overwriting the existing target row. |
 | Royal Candy | `romfs/bin/pml/item/item_hash_to_index.dat` | Preservation/repair surface | Preserve exact source bytes; restore full base bytes if old KM output filtered the table. |
 | 60FPS Patch | `romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq` plus confirmed Dynamax `ee*.bseq` files | Generated battle timing output | Owns only deterministic 60FPS output whose bytes still match KM's generated BSEQ conversion. |
-| 60FPS Patch | `romfs/bin/demo/sequence/d010.bseq`, `romfs/bin/demo/sequence/d230.bseq` | Generated demo timing output | Owns only deterministic 60FPS output whose bytes still match KM's generated BSEQ conversion. |
+| 60FPS Patch | `romfs/bin/demo/sequence/d010.bseq`, `romfs/bin/battle/waza/sequence/d230.bseq` | Generated demo timing output | Owns only deterministic 60FPS output whose bytes still match KM's generated BSEQ conversion. |
 | 60FPS Patch | `romfs/bin/archive/demo/share/anime/a_pl0110.gfpak` | Generated opening crowd animation output | Owns only deterministic 60FPS output whose bytes still match KM's generated archive conversion. |
 
 Important `exefs/main` families:

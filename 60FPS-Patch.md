@@ -41,7 +41,7 @@ The tool reads the current output `exefs/main` when one exists, otherwise it sta
 | --- | --- |
 | `exefs/main` | Updates reserved `main.text` timing sites in the NSO. |
 | `romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq` | Updates managed battle move-effect timelines. |
-| `romfs/bin/demo/sequence/d230.bseq` | Updates the long Dynamax capture and battle demo timeline. |
+| `romfs/bin/battle/waza/sequence/d230.bseq` | Updates the long Dynamax capture and battle demo timeline. |
 | `romfs/bin/battle/waza/sequence/ee316.bseq`, `ee326.bseq`, `ee328.bseq`, `ee411.bseq`, `ee412.bseq`, `ee502.bseq` | Updates confirmed Dynamax battle and capture timing sequences. |
 | `romfs/bin/demo/sequence/d010.bseq` | Updates the opening stadium demo timeline and keeps the noone startup object from breaking crowd rendering. |
 | `romfs/bin/archive/demo/share/anime/a_pl0110.gfpak` | Updates the opening stadium crowd material flipbook so it samples cleanly at 60 FPS. |
@@ -123,7 +123,7 @@ romfs/bin/battle/waza/sequence/ee502.bseq
 The Dynamax ball and capture transition sequences use `2.0` instead:
 
 ```text
-romfs/bin/demo/sequence/d230.bseq
+romfs/bin/battle/waza/sequence/d230.bseq
 romfs/bin/battle/waza/sequence/ee411.bseq
 romfs/bin/battle/waza/sequence/ee412.bseq
 romfs/bin/battle/waza/sequence/eg_ball01.bseq
