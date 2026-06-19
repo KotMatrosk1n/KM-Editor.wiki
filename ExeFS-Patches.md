@@ -6,6 +6,7 @@ Use these pages instead:
 
 - [[Hook Architecture]] for the shared reserved region model.
 - [[Bag Hook]] for the shared startup item AMX hook.
+- [[60FPS Patch]] for Sword and Shield frame pacing, battle scheduler, model animation, and move-effect timing.
 - [[Catch Cap Editor]] for badge based catch caps.
 - [[Hyper Training]] for the Battle Tower NPC level cutoff.
 - [[Gym Uniform Removal]] for keeping the player's current outfit during gym challenges and gym leader battles.
@@ -21,6 +22,7 @@ Use these pages instead:
 Executable patching is safest when each feature owns a documented region and has its own install and uninstall flow. The supported release hook editors do that:
 
 - Royal Candy restores only bytes owned by Royal Candy.
+- 60FPS Patch restores only its timing bytes and generated move-effect BSEQ output.
 - Catch Cap restores only bytes owned by Catch Cap, including its runtime capture gate.
 - Hyper Training restores only its NPC script, dialogue, and runtime cutoff checks.
 - Gym Uniform Removal writes a build-ID IPS32 patch and removes only that generated IPS file on uninstall.

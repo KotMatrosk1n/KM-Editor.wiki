@@ -5,12 +5,14 @@ KM Editor's hook editors are built around one rule: every editor must know which
 - `romfs/bin/script/amx/main_event_0020.amx`, the Bag event AMX script used for startup item grants.
 - `romfs/bin/pml/item/item.dat`, the item table Royal Candy must extend for item id `1128`.
 - `romfs/bin/pml/item/item_hash_to_index.dat`, the item hash lookup table Royal Candy must preserve exactly.
-- `exefs/main`, the main executable NSO used by Catch Cap Editor, Hyper Training, IV Screen, Royal Candy executable hooks, Shiny Rate, Type Chart, Fashion Unlock, Dynamax Adventures identity mirrors, and Gym Uniform Removal validation.
+- `romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq`, the move-effect BSEQ files managed by 60FPS Patch.
+- `exefs/main`, the main executable NSO used by 60FPS Patch, Catch Cap Editor, Hyper Training, IV Screen, Royal Candy executable hooks, Shiny Rate, Type Chart, Fashion Unlock, Dynamax Adventures identity mirrors, and Gym Uniform Removal validation.
 - `exefs/<build-id>.ips`, build-ID executable patches used by Gym Uniform Removal.
 
 The hook editors are:
 
 - [[Bag Hook]]: shared startup item grant hook and slot bank.
+- [[60FPS Patch]]: independent frame pacing, battle scheduler, model animation, and move-effect timing patch.
 - [[Catch Cap Editor]]: independent ExeFS hook for badge based catch caps.
 - [[Hyper Training]]: independent ExeFS cutoff checks for the Battle Tower Hyper Training NPC.
 - [[Gym Uniform Removal]]: independent build-ID IPS32 patch that keeps the player's current outfit during gym challenge and gym leader battle uniform-change calls.
@@ -25,10 +27,13 @@ The hook editors are:
 ```mermaid
 flowchart TB
     A["Hook Architecture"] --> B["Bag Hook"]
+    A --> X["60FPS Patch"]
     A --> C["Catch Cap Editor"]
     A --> N["Hyper Training"]
     B --> D["Royal Candy"]
     B --> E["Starting Items"]
+    X --> Y["60FPS exefs/main timing regions"]
+    X --> Z["60FPS move-effect BSEQ output"]
     D --> F["Bag Hook slot 1"]
     E --> G["Bag Hook slots 2-20"]
     A --> H["IV Screen"]
@@ -50,15 +55,17 @@ flowchart TB
 
 Catch Cap is independent of Bag Hook and Royal Candy. Current Catch Cap output patches both the trainer card display path and the runtime capture gate. Older display only output can be upgraded by staging and applying Catch Cap values again.
 
+60FPS Patch is independent of Bag Hook and the Advanced Editors, but it still follows the hook ownership rules. It owns reserved `main.text` timing sites plus deterministic move-effect BSEQ output. Other ExeFS editors treat installed or partial 60FPS bytes as independent generated executable state, so their uninstall flows should preserve `exefs/main` when 60FPS Patch is still present.
+
 Hyper Training is independent of Bag Hook, Catch Cap, IV Screen, and Royal Candy. It patches the Battle Tower Hyper Training NPC script, English dialogue, and a small set of reserved `exefs/main` cutoff checks. It does not own the broader visual tint paths for party or box sprites.
 
 IV Screen is also independent of Bag Hook, Catch Cap, Hyper Training, and Royal Candy. It patches Pokemon Summary stat graph value sources and X toggle pane behavior in its own reserved `exefs/main` ranges.
 
-Shiny Rate is independent of the other executable hook editors. It edits the shiny reroll compare and loop break branch in `main.text`, while Type Chart owns a `main.ro` table and the other executable hook editors own separate `main.text` ranges.
+Shiny Rate is independent of the other executable hook editors. It edits the shiny reroll compare and loop break branch in `main.text`, while Type Chart owns a `main.ro` table and 60FPS Patch plus the other executable hook editors own separate `main.text` ranges.
 
-Type Chart is independent of the executable hook editors. It edits the raw type-effectiveness table in `main.ro`, while Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Fashion Unlock, and Royal Candy executable hooks own separate `main.text` ranges.
+Type Chart is independent of the executable hook editors. It edits the raw type-effectiveness table in `main.ro`, while 60FPS Patch, Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Fashion Unlock, and Royal Candy executable hooks own separate `main.text` ranges.
 
-Fashion Unlock is independent of the other executable hook editors. It edits two small fashion ownership getter sites in `main.text`, while Type Chart owns a `main.ro` table and the other executable hook editors own separate `main.text` ranges.
+Fashion Unlock is independent of the other executable hook editors. It edits two small fashion ownership getter sites in `main.text`, while Type Chart owns a `main.ro` table and 60FPS Patch plus the other executable hook editors own separate `main.text` ranges.
 
 Dynamax Adventures is conditional. Scalar Max Lair row edits write only the Adventure table, while species, form, and Gigantamax edits also write the hardcoded DA summary in `main.ro` plus validator mirror branches in `main.text`. Boss target stubs can be recognized and restored by the patcher, but boss editing is not exposed because live testing has not proven it safe.
 
@@ -117,7 +124,7 @@ Ownership is more specific than a file path. A LayeredFS file at a path Royal Ca
 
 ### ExeFS main
 
-Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Type Chart, Fashion Unlock, and Royal Candy share the same file path:
+60FPS Patch, Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Type Chart, Fashion Unlock, Dynamax Adventures, and Royal Candy share the same file path:
 
 `exefs/main`
 
@@ -144,11 +151,13 @@ Important RomFS ownership:
 | Bag Hook | `romfs/bin/script/amx/main_event_0020.amx` | Shared hook file and V2 marker | Owns the grant route and slot bank. |
 | Royal Candy | `romfs/bin/pml/item/item.dat` | Item id `1128` index redirect plus appended 0x30-byte Royal Candy raw row | Must append/redirect the row instead of only overwriting the existing target row. |
 | Royal Candy | `romfs/bin/pml/item/item_hash_to_index.dat` | Preservation/repair surface | Preserve exact source bytes; restore full base bytes if old KM output filtered the table. |
+| 60FPS Patch | `romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq` | Generated move-effect timing output | Owns only deterministic 60FPS output whose bytes still match KM's generated BSEQ conversion. |
 
 Important `exefs/main` families:
 
 | Owner | Purpose | Region family |
 | --- | --- | --- |
+| 60FPS Patch | Frame pacing, fixed duration sources, battle event scheduler timing, actor model timing, and direct actor speed seeds | `main.text+0x0000....`, `0x005D....`, `0x009D....`, `0x0131....`, `0x018A....` |
 | Catch Cap | Badge catch cap display hook, runtime capture gate, table, marker, return path, and fixed caves | `main.text+0x013A....` |
 | Hyper Training | Battle Tower NPC picker cutoff compares and branches | `main.text+0x00F9....` |
 | IV Screen | Pokemon Summary stat text and graph value wrappers, X toggle refresh, EV overlay suppression, marker, and fixed caves | `main.text+0x0138....`, `0x0139....` |
@@ -170,6 +179,7 @@ The Royal Candy startup grant repair corrected Royal Candy's RomFS item data own
 | Editor | Requires Bag Hook | Uses AMX | Uses ExeFS | Independent of Royal Candy |
 | --- | --- | --- | --- | --- |
 | Bag Hook | No | Yes | No | Yes |
+| 60FPS Patch | No | No | Yes | Yes |
 | Catch Cap Editor | No | No | Yes | Yes |
 | Hyper Training | No | Hyper Training script | Yes | Yes |
 | Gym Uniform Removal | No | No | IPS32 | Yes |
@@ -191,17 +201,18 @@ If Bag Hook is installed with an older code section marker layout, KM Editor tre
 
 Uninstall is intentionally specific:
 
+- 60FPS Patch uninstall restores only 60FPS owned `main.text` timing sites and deletes only generated move-effect BSEQ files that still match KM-owned output, preserving other executable edits and user or modded BSEQ files.
 - Bag Hook uninstall removes Bag Hook and dependent Royal Candy/Starting Items output, but preserves independent Catch Cap Editor and Hyper Training ExeFS when present.
 - Bag Hook uninstall does not delete RomFS files such as item, shop, raid/encounter, or placement data by path just because Royal Candy can use them.
-- Royal Candy uninstall clears only Bag Hook slot 1, restores only ExeFS regions owned by Royal Candy, and restores only verified Royal Candy item text rows, preserving Starting Items, Catch Cap Editor output, Hyper Training output, Shiny Rate output, and unrelated RomFS edits.
-- Catch Cap Editor uninstall restores only ExeFS regions owned by Catch Cap, preserving Hyper Training, IV Screen, Shiny Rate, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
-- Hyper Training restore writes only Hyper Training-owned script/runtime cutoff checks, preserving Catch Cap Editor, IV Screen, Shiny Rate, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
-- Shiny Rate restore writes only Shiny Rate-owned reroll loop bytes, preserving Catch Cap Editor, Hyper Training, IV Screen, Type Chart, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
-- Type Chart restore writes only Type Chart-owned `main.ro` table bytes, preserving Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
-- Fashion Unlock uninstall restores only Fashion Unlock-owned getter bytes, preserving Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Royal Candy, Type Chart, Bag Hook, and Starting Items.
+- Royal Candy uninstall clears only Bag Hook slot 1, restores only ExeFS regions owned by Royal Candy, and restores only verified Royal Candy item text rows, preserving Starting Items, 60FPS Patch, Catch Cap Editor output, Hyper Training output, Shiny Rate output, and unrelated RomFS edits.
+- Catch Cap Editor uninstall restores only ExeFS regions owned by Catch Cap, preserving 60FPS Patch, Hyper Training, IV Screen, Shiny Rate, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
+- Hyper Training restore writes only Hyper Training-owned script/runtime cutoff checks, preserving 60FPS Patch, Catch Cap Editor, IV Screen, Shiny Rate, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
+- Shiny Rate restore writes only Shiny Rate-owned reroll loop bytes, preserving 60FPS Patch, Catch Cap Editor, Hyper Training, IV Screen, Type Chart, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
+- Type Chart restore writes only Type Chart-owned `main.ro` table bytes, preserving 60FPS Patch, Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
+- Fashion Unlock uninstall restores only Fashion Unlock-owned getter bytes, preserving 60FPS Patch, Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Royal Candy, Type Chart, Bag Hook, and Starting Items.
 - Dynamax Adventures restore removes only DA owned table output, hardcoded summary bytes, validator mirror NOPs, and recognized boss target stubs, preserving other generated executable edits.
 - Gym Uniform Removal uninstall removes only its build-ID IPS file, preserving generated `exefs/main` output from other hook editors.
-- IV Screen uninstall restores only ExeFS regions owned by IV Screen, preserving Catch Cap Editor, Hyper Training, Shiny Rate, Fashion Unlock, Gym Uniform Removal, Royal Candy, Bag Hook, and Starting Items.
+- IV Screen uninstall restores only ExeFS regions owned by IV Screen, preserving 60FPS Patch, Catch Cap Editor, Hyper Training, Shiny Rate, Fashion Unlock, Gym Uniform Removal, Royal Candy, Bag Hook, and Starting Items.
 - Starting Items are removed by clearing selected slots 2-20 and applying the slot update; slot 1 is never touched by Starting Items.
 
 The result is less exciting than a blind delete, which is precisely the point.

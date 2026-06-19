@@ -86,6 +86,20 @@ Smart Merge can inspect some Sword and Shield data families well enough to use f
 
 For other RomFS files, KM Editor still compares bytes safely. It just describes unknown files as byte ranges instead of pretending it understands the internal format. A safe byte merge is still useful; it means the two mods changed different places in the file.
 
+## 60FPS Patch Overlaps
+
+Mod Merger ignores ExeFS content. It does not merge another mod's `exefs/main` into KM Editor's generated executable output.
+
+The [[60FPS Patch]] also owns RomFS move-effect timing output in:
+
+```text
+romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq
+```
+
+If selected merge files overlap that managed set, Stage shows a warning. Known byte diffs in those files are labeled as `60FPS move-effect BSEQ diff` so the overlap is visible before Apply.
+
+Applying a merge can replace the 60FPS move-effect timing overlay for those moves. If KM Editor's 60FPS timing should win, apply the merge first and reinstall 60FPS Patch afterward.
+
 ## Replacement Mode Flow
 
 Mod 1 Priority and Mod 2 Priority are intentionally simpler than Smart Merge.

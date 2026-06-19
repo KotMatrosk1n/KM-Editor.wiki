@@ -39,9 +39,10 @@
 
 ### Tools
 
+* [[60FPS Patch]]
 * [[Randomizer]]
-* [[Spreadsheet Import]]
 * [[Mod Merger]]
+* [[Spreadsheet Import]]
 
 ### Hooks
 
