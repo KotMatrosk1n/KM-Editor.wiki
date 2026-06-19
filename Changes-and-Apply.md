@@ -1,15 +1,17 @@
 # Changes And Apply
 
-Changes is the "hold on, what did I just do?" page. Every saved editor edit lands here before it gets written to output.
+Changes is the "hold on, what did I just do?" page. Most saved editor edits land here before they get written to output.
 
 ## What It Shows
 
-- The current edit session.
-- Pending change count.
-- Each pending change with editor, target, field, value, and source context.
-- Validation diagnostics.
-- The change plan after review.
-- Apply results after writing output files.
+* The current edit session.
+* Pending change count.
+* Each pending change with editor, target, field, value, and source context.
+* Validation diagnostics.
+* The change plan after review.
+* Apply results after writing output files.
+
+Some Advanced Editors are intentionally self contained. They show staging, diagnostics, review, output plan, and apply results inside the editor instead of sending diagnostics or staged edits here. [[Hyperspace Bypass]] is one of those editors.
 
 ## Removing Individual Changes
 
@@ -34,7 +36,20 @@ flowchart TB
 
 Validation checks the current session. Review creates the concrete file plan. Apply writes the reviewed plan to the output root.
 
-The page is intentionally separate from individual editors so users can make several related edits, review them together, and apply them as one output pass.
+The page is intentionally separate from normal editors so users can make several related edits, review them together, and apply them as one output pass.
+
+## Output Modes
+
+Sword and Shield output is standalone LayeredFS output.
+
+For normal Scarlet and Violet editors, Changes can build either output mode:
+
+| Button | Result |
+| --- | --- |
+| Output as Standalone | Writes loose LayeredFS files and patches the Scarlet and Violet Trinity descriptor when loose output overrides archive content. |
+| Output for Trinity Mod Manager | Writes RomFS relative files intended for Trinity Mod Manager packaging. |
+
+ExeFS output is standalone. If an editor patches `exefs/main`, use that editor's standalone flow instead of Trinity Mod Manager output.
 
 ## Best Habit
 

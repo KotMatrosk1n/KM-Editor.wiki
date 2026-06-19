@@ -1,6 +1,6 @@
 # Project Setup
 
-Project Setup is where KM Editor learns what game you are working on and where your files live. It is not glamorous, but it is the guardrail that keeps Sword edits from wandering into Shield files and making everyone sad.
+Project Setup is where KM Editor learns what game you are working on and where your files live. It is not glamorous, but it is the guardrail that keeps Sword edits from wandering into Shield files or Scarlet and Violet data from wandering into Sword and Shield workflows.
 
 ## Runtime Requirements
 
@@ -8,11 +8,11 @@ Regular users do not need the development toolchain. The Windows app installer i
 
 For normal use, you need:
 
-- Windows 10 or Windows 11.
-- Microsoft Edge WebView2 Runtime if it is not already installed by Windows or Microsoft Edge.
-- A clean Pokemon Sword or Pokemon Shield base RomFS dump.
-- A clean matching base ExeFS dump.
-- A LayeredFS output folder where KM Editor can write generated mod files.
+* Windows 10 or Windows 11.
+* Microsoft Edge WebView2 Runtime if it is not already installed by Windows or Microsoft Edge.
+* A clean base RomFS dump for the selected game.
+* A clean matching base ExeFS dump for the selected game.
+* A LayeredFS output folder where KM Editor can write generated mod files.
 
 You do not need to install .NET, Node.js, pnpm/npm, Rust, Visual Studio Build Tools, Git, Python, or any separate KM command line backend just to use the app.
 
@@ -29,16 +29,38 @@ flowchart TB
     E --> H
 ```
 
-- Base RomFS: the clean RomFS directory for the selected game.
-- Base ExeFS: the clean ExeFS directory for the selected game.
-- Output Root: the LayeredFS output folder KM Editor will write to.
-- Save File: optional, used by viewers or tools that inspect save related data.
+* Base RomFS: the clean RomFS directory for the selected game.
+* Base ExeFS: the clean ExeFS directory for the selected game.
+* Output Root: the LayeredFS output folder KM Editor will write to.
+* Save File: optional, used by viewers or tools that inspect save related data.
 
 ## Game Validation
 
-KM Editor validates paths against the selected game. If Pokemon Sword is selected, Shield ExeFS data is treated as the wrong game, and vice versa. Wrong game validation prevents the editor groups from appearing so edits cannot be staged against mismatched base files.
+KM Editor validates paths against the selected game. If Pokemon Sword is selected, Shield ExeFS data is treated as the wrong game, and vice versa. Scarlet and Violet also stay in their own game family so Sword and Shield workflows cannot load Scarlet or Violet project state by accident.
 
-RomFS files are largely shared between Sword and Shield, but ExeFS validation is still important because game specific executable data controls which project is actually being edited.
+Sword and Shield validation checks the clean base folders for the selected game. Scarlet and Violet validation expects the clean RomFS to include the Trinity archive pair:
+
+```text
+arc/data.trpfd
+arc/data.trpfs
+```
+
+ExeFS validation is still important because game specific executable data controls executable backed editors. For Scarlet and Violet, [[Hyperspace Bypass]] uses the selected game's 4.0.0 `exefs/main` build ID before it stages or applies anything.
+
+Wrong game validation prevents the editor groups from appearing so edits cannot be staged against mismatched base files.
+
+## Output Modes
+
+Normal Sword and Shield editors write standalone LayeredFS output.
+
+Normal Scarlet and Violet editors can write either standalone LayeredFS output or Trinity Mod Manager output from [[Changes and Apply]]:
+
+| Mode | What KM Editor Writes |
+| --- | --- |
+| Standalone | Loose `romfs` files plus a patched `romfs/arc/data.trpfd` descriptor when needed. |
+| Trinity Mod Manager | RomFS relative output files for Trinity Mod Manager packaging. |
+
+ExeFS editors write standalone output. [[Hyperspace Bypass]] writes `exefs/main`, so Trinity Mod Manager output is not offered for that editor.
 
 ## Output Root Creation
 
@@ -46,7 +68,7 @@ The Create Output Root Folder button can create a blank output folder with the c
 
 ## Remembered Paths
 
-After a successful validation, KM Editor remembers paths separately for Sword and Shield. Changing games restores the remembered paths for that game, but validation is still required again before editors appear.
+After a successful validation, KM Editor remembers paths separately for each supported game. Changing games restores the remembered paths for that game, but validation is still required again before editors appear.
 
 ## Read Only State
 

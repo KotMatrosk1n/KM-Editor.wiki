@@ -4,6 +4,15 @@ KM Editor uses diagnostics for normal validation problems and reportable error c
 
 Diagnostics are the messages shown inside the app when KM Editor can explain what went wrong, such as a missing file, an invalid edit, or a merge conflict. Error codes are for the rougher cases where the app hit something unexpected and needs a screenshot or issue report.
 
+## Where Diagnostics Appear
+
+Diagnostics appear near the workflow that owns the action:
+
+* Project path diagnostics appear in [[Project Setup]].
+* Normal editor validation, review, and apply diagnostics appear in [[Changes and Apply]].
+* Self contained Advanced Editors show their staging, review, apply, and output diagnostics inside the editor panel. [[Hyperspace Bypass]] uses this model.
+* Tool diagnostics appear in the tool page that produced them when the tool owns its own output flow.
+
 ## What To Do With An Error Code
 
 If a popup or error screen shows an error code:

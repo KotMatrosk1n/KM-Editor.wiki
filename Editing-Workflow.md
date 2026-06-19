@@ -15,6 +15,8 @@ flowchart LR
     G --> H["LayeredFS output"]
 ```
 
+This is the normal editor flow used by the shared Changes page.
+
 1. Open a validated project.
 2. Open an editor.
 3. Press Edit.
@@ -24,6 +26,20 @@ flowchart LR
 7. Validate the session.
 8. Create a change plan.
 9. Apply the plan to the output root.
+
+## Advanced Editor Local Flow
+
+Some Advanced Editors keep staging, validation, review, apply, and diagnostics inside their own page. That is used when a patch owns one tight workflow and should not mix its pending edits with the shared Changes queue.
+
+```mermaid
+flowchart LR
+    A["Advanced Editor action"] --> B["Stage inside editor"]
+    B --> C["Review inside editor"]
+    C --> D["Apply inside editor"]
+    D --> E["LayeredFS output"]
+```
+
+[[Hyperspace Bypass]] uses this model for Scarlet and Violet. Leaving that editor with pending Hyperspace edits prompts you to apply them in the editor or discard them first.
 
 ## Pending Changes
 
@@ -37,6 +53,7 @@ When an edit session or unsaved local draft is active, KM Editor prompts before 
 | --- | --- | --- |
 | Unsaved local draft | Current editor only | No |
 | Saved pending edit | Active edit session | Yes |
+| Advanced Editor staged edit | Owning editor panel | No |
 | Reviewed change plan | Changes page | Yes |
 | Applied output | LayeredFS output root | Already written |
 
@@ -47,6 +64,8 @@ Validation checks whether the pending changes make sense for the loaded project 
 ## Applying
 
 Applying writes the reviewed change plan into the output root. The base RomFS and ExeFS are not edited directly.
+
+For Scarlet and Violet normal editors, Changes can apply either standalone LayeredFS output or Trinity Mod Manager output. ExeFS editors such as [[Hyperspace Bypass]] write standalone output from their own page.
 
 ## Why This Is Worth It
 

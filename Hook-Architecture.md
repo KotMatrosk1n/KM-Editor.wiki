@@ -1,6 +1,6 @@
 # Hook Architecture
 
-KM Editor's hook editors are built around one rule: every editor must know which bytes or slots it owns before it writes, updates, or uninstalls anything. This matters because the hook stack touches two high risk surfaces:
+KM Editor's hook editors are built around one rule: every editor must know which bytes or slots it owns before it writes, updates, or uninstalls anything. This matters because the hook stack touches several high risk surfaces:
 
 - `romfs/bin/script/amx/main_event_0020.amx`, the Bag event AMX script used for startup item grants.
 - `romfs/bin/pml/item/item.dat`, the item table Royal Candy must extend for item id `1128`.
@@ -9,7 +9,7 @@ KM Editor's hook editors are built around one rule: every editor must know which
 - `romfs/bin/demo/sequence/d010.bseq`, the opening demo BSEQ file managed by 60FPS Patch.
 - `romfs/bin/battle/waza/sequence/d230.bseq`, the Dynamax demo BSEQ file managed by 60FPS Patch.
 - `romfs/bin/archive/demo/share/anime/a_pl0110.gfpak`, the opening stadium crowd animation archive managed by 60FPS Patch.
-- `exefs/main`, the main executable NSO used by 60FPS Patch, Catch Cap Editor, Hyper Training, IV Screen, Royal Candy executable hooks, Shiny Rate, Type Chart, Fashion Unlock, Dynamax Adventures identity mirrors, and Gym Uniform Removal validation.
+- `exefs/main`, the main executable NSO used by 60FPS Patch, Catch Cap Editor, Hyper Training, IV Screen, Royal Candy executable hooks, Shiny Rate, Type Chart, Fashion Unlock, Dynamax Adventures identity mirrors, Gym Uniform Removal validation, and Scarlet and Violet Hyperspace Bypass.
 - `exefs/<build-id>.ips`, build-ID executable patches used by Gym Uniform Removal.
 
 The hook editors are:
@@ -26,6 +26,7 @@ The hook editors are:
 - [[Dynamax Adventures]]: Max Lair table editor that writes `exefs/main` mirrors only for supported identity edits.
 - [[Royal Candy]]: Bag Hook slot 1 plus Royal Candy RomFS and ExeFS edits.
 - [[Starting Items]]: Bag Hook slots 2-20.
+- [[Hyperspace Bypass]]: Scarlet and Violet ExeFS edit for the Hyperspace Hole and Hyperspace Fury user gate.
 
 ```mermaid
 flowchart TB
@@ -45,6 +46,7 @@ flowchart TB
     A --> P["Type Chart"]
     A --> R["Fashion Unlock"]
     A --> T["Dynamax Adventures"]
+    A --> HB["Hyperspace Bypass"]
     C --> I["Catch Cap exefs/main regions"]
     N --> O["Hyper Training exefs/main regions"]
     H --> J["IV Screen exefs/main regions"]
@@ -52,6 +54,7 @@ flowchart TB
     P --> Q["Type Chart main.ro table"]
     R --> S["Fashion ownership getter stubs"]
     T --> U["DA summary and validator mirrors"]
+    HB --> HG["S/V Hyperspace gate instruction"]
     D --> K["Royal Candy RomFS and ExeFS ownership"]
     L --> M["Build-ID IPS32 patch"]
 ```
@@ -73,6 +76,8 @@ Fashion Unlock is independent of the other executable hook editors. It edits two
 Dynamax Adventures is conditional. Scalar Max Lair row edits write only the Adventure table, while species, form, and Gigantamax edits also write the hardcoded DA summary in `main.ro` plus validator mirror branches in `main.text`. Boss target stubs can be recognized and restored by the patcher, but boss editing is not exposed because live testing has not proven it safe.
 
 Gym Uniform Removal is independent too, but it uses a build-ID IPS32 file instead of rewriting generated `exefs/main`. KM Editor still reads and validates `exefs/main` so it can choose the Sword or Shield handler offset safely. During apply, it regenerates `exefs/<build-id>.ips` so the uniform-change handler returns success while other generated main hooks remain untouched.
+
+Hyperspace Bypass is separate from the Sword and Shield hook stack. It uses a Scarlet and Violet ExeFS ledger, supports the verified 4.0.0 Scarlet and Violet build IDs, and owns only the Hyperspace move user gate instruction. It writes standalone `exefs/main` output from its own editor panel and does not use Trinity Mod Manager output.
 
 ## Why The Architecture Exists
 
@@ -127,7 +132,7 @@ Ownership is more specific than a file path. A LayeredFS file at a path Royal Ca
 
 ### ExeFS main
 
-60FPS Patch, Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Type Chart, Fashion Unlock, Dynamax Adventures, and Royal Candy share the same file path:
+For Sword and Shield, 60FPS Patch, Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Type Chart, Fashion Unlock, Dynamax Adventures, and Royal Candy share the same file path:
 
 `exefs/main`
 
@@ -135,6 +140,8 @@ They do not share byte ranges. The reserved region ledger records each known own
 
 - If another independent ExeFS hook is still installed, keep the generated `exefs/main`.
 - If no independent ExeFS hook remains and the restored file matches base behavior, delete the generated `exefs/main` so LayeredFS falls back to base.
+
+For Scarlet and Violet, Hyperspace Bypass also writes `exefs/main`, but it is tracked by a separate Scarlet and Violet ledger. Sword and Shield ownership rules do not cross into Scarlet and Violet projects, and Scarlet and Violet ownership rules do not cross into Sword and Shield projects.
 
 ## Reserved Region Ledger
 
@@ -172,6 +179,7 @@ Important `exefs/main` families:
 | Dynamax Adventures | Hardcoded Max Lair summary and validator mirror branches for supported identity edits | `main.ro+0x00774054`, `main.text+0x00EA....` |
 | Royal Candy | Item route, EXP candy route, quantity, bag UI, use/decrement behavior, consumable route, and virtual inventory helpers | `main.text+0x0074....`, `0x0075....`, `0x007B....`, `0x007D....`, `0x0142....` |
 | Royal Candy with Story Limits | Story cap gates and quantity clamp branches | additional `0x007B....` anchors |
+| Hyperspace Bypass | Scarlet and Violet Hyperspace move user gate | `main.text+0x02873A50` |
 
 Royal Candy and Royal Candy with Story Limits are treated as the same feature family because the story limit variant extends the base Royal Candy behavior. Catch Cap Editor is a separate feature family and must not overlap Royal Candy ranges.
 
@@ -193,6 +201,7 @@ The Royal Candy startup grant repair corrected Royal Candy's RomFS item data own
 | Type Chart | No | No | Yes | Yes |
 | Fashion Unlock | No | No | Yes | Yes |
 | Dynamax Adventures | No | No | Conditional for identity edits | Yes |
+| Hyperspace Bypass | No | No | Yes | Yes |
 | Royal Candy | Yes | Slot 1 | Yes | No, it is its own Royal Candy family |
 | Starting Items | Yes | Slots 2-20 | No | Yes |
 
@@ -216,6 +225,7 @@ Uninstall is intentionally specific:
 - Type Chart restore writes only Type Chart-owned `main.ro` table bytes, preserving 60FPS Patch, Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Fashion Unlock, Royal Candy, Bag Hook, and Starting Items.
 - Fashion Unlock uninstall restores only Fashion Unlock-owned getter bytes, preserving 60FPS Patch, Catch Cap Editor, Hyper Training, IV Screen, Shiny Rate, Royal Candy, Type Chart, Bag Hook, and Starting Items.
 - Dynamax Adventures restore removes only DA owned table output, hardcoded summary bytes, validator mirror NOPs, and recognized boss target stubs, preserving other generated executable edits.
+- Hyperspace Bypass uninstall restores only its Scarlet and Violet Hyperspace gate instruction from base `exefs/main`, preserving other generated executable edits.
 - Gym Uniform Removal uninstall removes only its build-ID IPS file, preserving generated `exefs/main` output from other hook editors.
 - IV Screen uninstall restores only ExeFS regions owned by IV Screen, preserving 60FPS Patch, Catch Cap Editor, Hyper Training, Shiny Rate, Fashion Unlock, Gym Uniform Removal, Royal Candy, Bag Hook, and Starting Items.
 - Starting Items are removed by clearing selected slots 2-20 and applying the slot update; slot 1 is never touched by Starting Items.

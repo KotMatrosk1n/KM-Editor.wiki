@@ -9,7 +9,7 @@ Sword and Shield currently have the broadest editor coverage. Scarlet and Violet
 ## What KM Editor Is Good At
 
 * Editing Pokemon Sword and Pokemon Shield projects from one app.
-* Editing the first supported Pokemon Scarlet and Pokemon Violet data workflows from the same desktop shell.
+* Editing supported Pokemon Scarlet and Pokemon Violet data workflows from the same desktop shell.
 * Verifying that the selected game matches the selected base files before editors appear.
 * Remembering validated paths separately by game, while still requiring validation after a game switch.
 * Writing to a LayeredFS output root instead of touching the clean base files.
@@ -24,6 +24,7 @@ Sword and Shield currently have the broadest editor coverage. Scarlet and Violet
 * Showing Pokemon sprites with sensible fallback behavior for forms and gendered labels.
 * Handling Sword and Shield aware encounter, raid, gift, and trade data, with Rental Pokemon parked as WIP until its runtime safety work is finished.
 * Handling Scarlet and Violet Pokemon, Moves, Items, Trainers, Placement, and Wild Encounters through Scarlet and Violet owned data readers.
+* Outputting normal Scarlet and Violet editor changes as standalone LayeredFS files or Trinity Mod Manager files.
 * Installing [[Hyperspace Bypass]] for Scarlet and Violet so Hyperspace Hole and Hyperspace Fury can pass their runtime user gate for any Pokemon.
 * Managing Sword and Shield advanced hook workflows through reserved ownership rules so 60FPS Patch, Catch Cap, Hyper Training, Shiny Rate, Type Chart, Fashion Unlock, Gym Uniform Removal, IV Screen, Bag Hook, Royal Candy, and Starting Items do not overwrite each other.
 * Installing Bag Hook as a shared startup item grant surface with 20 tracked slots.
