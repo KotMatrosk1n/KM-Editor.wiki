@@ -73,6 +73,7 @@
 * [[Trainers Editor|Scarlet-and-Violet-Trainers-Editor]]
 * [[Moves Editor|Scarlet-and-Violet-Moves-Editor]]
 * [[Items Editor|Scarlet-and-Violet-Items-Editor]]
+* [[Placement Editor|Scarlet-and-Violet-Placement-Editor]]
 
 ### Encounters And Pokemon Sources
 

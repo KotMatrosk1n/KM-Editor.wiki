@@ -4,7 +4,7 @@ KM Editor is a desktop editor for Pokemon Sword, Pokemon Shield, Pokemon Scarlet
 
 It edits through a safer LayeredFS workflow. You pick a game, validate your clean base files, inspect the records, stage edits, review the changes, validate them, and then apply the final output. Your base dump stays clean. The editor tells you where records came from. It shows diagnostics when something looks wrong. Wild idea, apparently.
 
-Sword and Shield currently have the broadest editor coverage. Scarlet and Violet support currently covers Pokemon Data, Moves, Items, Trainers, Wild Encounters, and S/V Mod Merger.
+Sword and Shield currently have the broadest editor coverage. Scarlet and Violet support currently covers Pokemon Data, Moves, Items, Trainers, Placement, Wild Encounters, and S/V Mod Merger.
 
 ## What KM Editor Is Good At
 
@@ -23,7 +23,7 @@ Sword and Shield currently have the broadest editor coverage. Scarlet and Violet
 * Showing nature stat effects directly in dropdowns, like `Adamant (+Atk/-Sp.Atk)`.
 * Showing Pokemon sprites with sensible fallback behavior for forms and gendered labels.
 * Handling Sword and Shield aware encounter, raid, gift, and trade data, with Rental Pokemon parked as WIP until its runtime safety work is finished.
-* Handling Scarlet and Violet Pokemon, Moves, Items, Trainers, and Wild Encounters through Scarlet and Violet owned data readers.
+* Handling Scarlet and Violet Pokemon, Moves, Items, Trainers, Placement, and Wild Encounters through Scarlet and Violet owned data readers.
 * Managing Sword and Shield advanced hook workflows through reserved ownership rules so 60FPS Patch, Catch Cap, Hyper Training, Shiny Rate, Type Chart, Fashion Unlock, Gym Uniform Removal, IV Screen, Bag Hook, Royal Candy, and Starting Items do not overwrite each other.
 * Installing Bag Hook as a shared startup item grant surface with 20 tracked slots.
 * Customizing Royal Candy behavior and startup items from reviewed Advanced Editor flows.
@@ -133,6 +133,7 @@ That sounds like a few steps because it is. The point is to know what is going t
 * [[Trainers Editor|Scarlet-and-Violet-Trainers-Editor]]
 * [[Moves Editor|Scarlet-and-Violet-Moves-Editor]]
 * [[Items Editor|Scarlet-and-Violet-Items-Editor]]
+* [[Placement Editor|Scarlet-and-Violet-Placement-Editor]]
 
 #### Encounters And Pokemon Sources
 
