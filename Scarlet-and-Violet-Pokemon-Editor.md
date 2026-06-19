@@ -8,6 +8,7 @@ It uses Scarlet and Violet data files directly. The page is separate from [[Poke
 
 * Pokemon records that are present in the Scarlet and Violet personal table.
 * Source file and layer provenance for the selected record.
+* Form-aware sprites with static fallbacks for supported Scarlet and Violet forms when an animated sprite is not available.
 * Base stats, types, abilities, catch rate, base experience, gender ratio, growth, EV yield, height, weight, and related personal metadata.
 * Evolutions with named Scarlet and Violet evolution conditions where they are mapped.
 * Level up learnsets.
