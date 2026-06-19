@@ -90,15 +90,24 @@ For other RomFS files, KM Editor still compares bytes safely. It just describes 
 
 Mod Merger ignores ExeFS content. It does not merge another mod's `exefs/main` into KM Editor's generated executable output.
 
-The [[60FPS Patch]] also owns RomFS move-effect timing output in:
+The [[60FPS Patch]] also owns RomFS timing output in:
 
 ```text
 romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq
+romfs/bin/battle/waza/sequence/ee316.bseq
+romfs/bin/battle/waza/sequence/ee326.bseq
+romfs/bin/battle/waza/sequence/ee328.bseq
+romfs/bin/battle/waza/sequence/ee411.bseq
+romfs/bin/battle/waza/sequence/ee412.bseq
+romfs/bin/battle/waza/sequence/ee502.bseq
+romfs/bin/demo/sequence/d010.bseq
+romfs/bin/demo/sequence/d230.bseq
+romfs/bin/archive/demo/share/anime/a_pl0110.gfpak
 ```
 
-If selected merge files overlap that managed set, Stage shows a warning. Known byte diffs in those files are labeled as `60FPS move-effect BSEQ diff` so the overlap is visible before Apply.
+If selected merge files overlap that managed set, Stage shows a warning. Known byte diffs in those files are labeled as `60FPS Patch ROMFS diff` so the overlap is visible before Apply.
 
-Applying a merge can replace the 60FPS move-effect timing overlay for those moves. If KM Editor's 60FPS timing should win, apply the merge first and reinstall 60FPS Patch afterward.
+Applying a merge can replace the 60FPS timing overlay for those files. If KM Editor's 60FPS timing should win, apply the merge first and reinstall 60FPS Patch afterward.
 
 ## Replacement Mode Flow
 

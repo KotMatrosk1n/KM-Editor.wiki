@@ -2,7 +2,7 @@
 
 60FPS Patch is a Tools workflow for Pokemon Sword and Pokemon Shield projects. It installs KM Editor's Sword and Shield 60 FPS timing patch into a LayeredFS output root.
 
-This is not only an FPS unlock. The patch edits `exefs/main` and selected battle move-effect BSEQ files together so frame pacing, battle event timing, model animation timing, and move-effect timelines stay in the same neighborhood.
+This is not only an FPS unlock. The patch edits `exefs/main`, selected battle move-effect BSEQ files, confirmed Dynamax timing sequences, and confirmed opening cinematic timing assets together so frame pacing, battle event timing, model animation timing, move-effect timelines, Dynamax throws, capture timing, and the opening stadium sequence stay in the same neighborhood.
 
 The base RomFS and ExeFS folders are not modified. KM Editor writes reviewed LayeredFS output after the patch is installed.
 
@@ -25,8 +25,12 @@ flowchart LR
     B --> C["Install"]
     C --> D["Write exefs/main timing sites"]
     C --> E["Write move-effect BSEQ timing overlay"]
+    C --> G["Write Dynamax timing output"]
+    C --> H["Write opening cinematic timing output"]
     D --> F["LayeredFS output"]
     E --> F
+    G --> F
+    H --> F
 ```
 
 The tool reads the current output `exefs/main` when one exists, otherwise it starts from the clean base `exefs/main`. That lets 60FPS Patch install alongside other supported executable editors without throwing away their bytes.
@@ -37,9 +41,15 @@ The tool reads the current output `exefs/main` when one exists, otherwise it sta
 | --- | --- |
 | `exefs/main` | Updates reserved `main.text` timing sites in the NSO. |
 | `romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq` | Updates managed battle move-effect timelines. |
+| `romfs/bin/demo/sequence/d230.bseq` | Updates the long Dynamax capture and battle demo timeline. |
+| `romfs/bin/battle/waza/sequence/ee316.bseq`, `ee326.bseq`, `ee328.bseq`, `ee411.bseq`, `ee412.bseq`, `ee502.bseq` | Updates confirmed Dynamax battle and capture timing sequences. |
+| `romfs/bin/demo/sequence/d010.bseq` | Updates the opening stadium demo timeline and keeps the noone startup object from breaking crowd rendering. |
+| `romfs/bin/archive/demo/share/anime/a_pl0110.gfpak` | Updates the opening stadium crowd material flipbook so it samples cleanly at 60 FPS. |
 | `.km-editor/60fps-patch-manifest.json` | Records KM owned output for cleaner status and uninstall behavior. |
 
 The managed BSEQ set is the move-effect sequence family with file names that start with `eg`, `es`, `et`, or `ew`. A complete supported Sword or Shield base RomFS has `1,010` managed files in that folder.
+
+Together with the confirmed Dynamax files, opening demo BSEQ, and opening audience archive, a complete install manages `1,019` RomFS files.
 
 ## Why ExeFS And RomFS Both Matter
 
@@ -52,6 +62,9 @@ KM Editor's patch treats the battle sequence as a timing package:
 * The battle event scheduler is pointed at the 1/60 timing value.
 * Battle actor model speed is adjusted through the central actor timing path and direct actor speed seeds.
 * Move-effect BSEQ frame fields are expanded so effect events no longer fire as if the old frame budget still applied.
+* Confirmed Dynamax throw, battle, and capture BSEQ files are scaled with their own timing split so the ball, effects, Pokemon, audio, and UI updates land together.
+* The opening stadium demo timeline is scaled so Rose, Cufant, the Pokeball moment, fireworks, and related audio cues stay aligned.
+* The opening stadium crowd material animation is converted from a 30 FPS flipbook to a 60 FPS flipbook so the audience does not flicker in cinematics.
 
 That last part is the big difference from generic FPS patches. Move effects in Sword and Shield are data driven BSEQ files, so a present interval patch can still leave Ember, Tackle hits, Pokeball throws, cries, and stat-drop effects out of sync with the actor animation.
 
@@ -78,7 +91,7 @@ The actor timing values are intentionally not a simple half-speed patch. The shi
 
 ## BSEQ Timing Overlay
 
-The RomFS side converts managed BSEQ files in:
+The RomFS side converts managed move-effect BSEQ files in:
 
 ```text
 romfs/bin/battle/waza/sequence
@@ -94,17 +107,58 @@ The current move-effect timeline scale is `2.25`. Values are rounded away from z
 
 Move effects are stored per BSEQ file. The current tool applies one deterministic scale to the managed move-effect set, but the format means future targeted tuning can be done at individual move-effect file level when a specific move needs its own correction.
 
+## Dynamax Timing
+
+Dynamax uses some of the same move-effect sequence folder, plus specific demo sequences, but not every file in that area wants the same scale.
+
+KM Editor applies the normal `2.25` move-effect scale to the confirmed Dynamax effect sequences that need to stay with 60 FPS battle timing:
+
+```text
+romfs/bin/battle/waza/sequence/ee316.bseq
+romfs/bin/battle/waza/sequence/ee326.bseq
+romfs/bin/battle/waza/sequence/ee328.bseq
+romfs/bin/battle/waza/sequence/ee502.bseq
+```
+
+The Dynamax ball and capture transition sequences use `2.0` instead:
+
+```text
+romfs/bin/demo/sequence/d230.bseq
+romfs/bin/battle/waza/sequence/ee411.bseq
+romfs/bin/battle/waza/sequence/ee412.bseq
+romfs/bin/battle/waza/sequence/eg_ball01.bseq
+romfs/bin/battle/waza/sequence/eg_ball01_crw.bseq
+romfs/bin/battle/waza/sequence/eg_ball02.bseq
+romfs/bin/battle/waza/sequence/eg_ball02_crw.bseq
+romfs/bin/battle/waza/sequence/eg_ball03.bseq
+romfs/bin/battle/waza/sequence/eg_ball03_crw.bseq
+```
+
+That split is intentional. Treating all Dynamax files as one broad multiplier made the throw, ball growth, capture, sound, effects, and UI updates drift in different directions. The tool only manages the confirmed set above instead of every `ee*`, `bk*`, or demo sequence file.
+
+## Opening Cinematic Timing
+
+The opening stadium cinematic needs two extra RomFS fixes.
+
+`romfs/bin/demo/sequence/d010.bseq` is scaled at `2.0`. After that scale, KM Editor also zeros the single noone startup lifetime command that caused unstable crowd rendering when it stayed active for the 60 FPS timeline.
+
+`romfs/bin/archive/demo/share/anime/a_pl0110.gfpak` contains the opening stadium audience animation clips. The visible crowd movement is a material `TranslateV0` flipbook, not a normal model animation. Vanilla stores the relevant clips as 33 keys at 30 FPS. At 60 FPS, fractional sampling can land between atlas rows and show flicker or harsh frame popping. KM Editor expands the two active audience `TranslateV0` vectors to 65 keys and sets those clips to 60 FPS, preserving the vanilla crowd motion while giving the 60 FPS timeline exact samples to read.
+
+This is why the patch does not simply freeze the crowd, lower the clip frame rate, or hand draw a new motion curve. Those approaches can hide the flicker briefly, but they either make the audience disappear, look static, or move in a way that no longer matches the vanilla flipbook.
+
 ## How This Differs From Other 60 FPS Patches
 
 Other Sword and Shield 60 FPS patches commonly focus on emulator-side timing, an IPS patch, or a small executable-only frame pacing edit. Those can be useful for testing, but they do not own the full battle timing package KM Editor is managing here.
 
-KM Editor's 60FPS Patch is different in five practical ways:
+KM Editor's 60FPS Patch is different in seven practical ways:
 
 1. It patches both `exefs/main` and move-effect BSEQ files.
 2. It is build ID gated for Sword and Shield 1.3.2.
 3. It uses the reserved region ledger so other KM executable editors know which bytes belong to 60FPS Patch.
 4. It installs from the current generated `exefs/main` when present, so non-overlapping supported hooks survive.
-5. It uninstalls only KM owned timing bytes and deterministic BSEQ output instead of deleting the whole generated `main` or sequence folder.
+5. It includes confirmed Dynamax timing fixes instead of applying one broad scale to every battle sequence.
+6. It includes the confirmed opening stadium timing and crowd flipbook fixes instead of leaving cinematic assets on vanilla 30 FPS sampling.
+7. It uninstalls only KM owned timing bytes and deterministic RomFS output instead of deleting the whole generated `main` or sequence folder.
 
 The tradeoff is that it should not be mixed casually with another FPS patch that edits the same timing sites. Pick one owner for the timing package.
 
@@ -118,10 +172,11 @@ To avoid that failure mode:
 * Do not copy an older `exefs/main` over the output after installing 60FPS Patch.
 * Do not install only the ExeFS half or only the RomFS BSEQ half.
 * Do not change the actor model timing in isolation. The model timing, battle scheduler, and BSEQ scale are paired.
-* Do not replace the managed `eg`, `es`, `et`, or `ew` BSEQ files with another mod unless that mod's move timing should win.
+* Do not replace the managed `eg`, `es`, `et`, `ew`, confirmed `ee`, or Dynamax demo BSEQ files with another mod unless that mod's move timing should win.
+* Do not replace the opening `d010.bseq` or `a_pl0110.gfpak` output with older 60 FPS test files unless you are intentionally testing the opening cinematic again.
 * Do not try to repair black silhouettes by only halving or restoring model animation speed. That can make battle models, sounds, and move effects disagree even harder.
 
-If black silhouettes appear, remove other FPS patches, restore or remove stale generated `exefs/main` and managed move-effect sequence output, then reinstall KM Editor's 60FPS Patch from a clean supported Sword or Shield 1.3.2 base.
+If black silhouettes appear, remove other FPS patches, restore or remove stale generated `exefs/main` and managed RomFS timing output, then reinstall KM Editor's 60FPS Patch from a clean supported Sword or Shield 1.3.2 base.
 
 ## Compatibility
 
@@ -131,22 +186,22 @@ It can coexist with supported KM edits that own different regions, including [[C
 
 Other executable editors recognize installed or partial 60FPS Patch bytes as independent ExeFS state. Their uninstall and restore flows should preserve generated `exefs/main` when 60FPS Patch is still present.
 
-[[Mod Merger]] does not merge ExeFS files, so it will not combine another mod's `exefs/main` with KM's 60FPS output. It does warn when selected RomFS files overlap the managed move-effect BSEQ set. If a merge overwrites those BSEQ files and KM's timing should win, reinstall 60FPS Patch after the merge.
+[[Mod Merger]] does not merge ExeFS files, so it will not combine another mod's `exefs/main` with KM's 60FPS output. It does warn when selected RomFS files overlap the managed move-effect, Dynamax, or opening cinematic timing set. If a merge overwrites those files and KM's timing should win, reinstall 60FPS Patch after the merge.
 
 ## Uninstall
 
 Uninstall restores only 60FPS Patch owned output:
 
 * `exefs/main` timing sites are restored from the clean base executable.
-* Generated move-effect BSEQ files are deleted only if their bytes still match KM's deterministic 60FPS output.
-* Managed BSEQ files changed by another mod are left in place and reported instead of being deleted.
+* Generated move-effect and opening cinematic RomFS files are deleted only if their bytes still match KM's deterministic 60FPS output.
+* Managed RomFS files changed by another mod are left in place and reported instead of being deleted.
 * Other supported executable edits are preserved in the generated `exefs/main`.
 
 If every generated executable byte returns to the clean base executable, KM Editor removes the generated `exefs/main` so LayeredFS falls back to base.
 
 ## What It Does Not Change
 
-60FPS Patch does not edit save data, `main.npdm`, `main.ro`, `main.data`, non-managed BSEQ files, Pokemon data, move data, trainer data, or raid data.
+60FPS Patch does not edit save data, `main.npdm`, `main.ro`, `main.data`, non-managed BSEQ files, Pokemon data, move data, trainer data, raid data, or battle message UI files.
 
 It also does not make every third party FPS patch compatible. If another mod owns the same executable timing sites or the same move-effect BSEQ files, one timing package has to win.
 

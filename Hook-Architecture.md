@@ -5,7 +5,9 @@ KM Editor's hook editors are built around one rule: every editor must know which
 - `romfs/bin/script/amx/main_event_0020.amx`, the Bag event AMX script used for startup item grants.
 - `romfs/bin/pml/item/item.dat`, the item table Royal Candy must extend for item id `1128`.
 - `romfs/bin/pml/item/item_hash_to_index.dat`, the item hash lookup table Royal Candy must preserve exactly.
-- `romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq`, the move-effect BSEQ files managed by 60FPS Patch.
+- `romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq`, plus confirmed Dynamax `ee*.bseq` files, the BSEQ timing files managed by 60FPS Patch.
+- `romfs/bin/demo/sequence/d010.bseq` and `d230.bseq`, the opening and Dynamax demo BSEQ files managed by 60FPS Patch.
+- `romfs/bin/archive/demo/share/anime/a_pl0110.gfpak`, the opening stadium crowd animation archive managed by 60FPS Patch.
 - `exefs/main`, the main executable NSO used by 60FPS Patch, Catch Cap Editor, Hyper Training, IV Screen, Royal Candy executable hooks, Shiny Rate, Type Chart, Fashion Unlock, Dynamax Adventures identity mirrors, and Gym Uniform Removal validation.
 - `exefs/<build-id>.ips`, build-ID executable patches used by Gym Uniform Removal.
 
@@ -33,7 +35,7 @@ flowchart TB
     B --> D["Royal Candy"]
     B --> E["Starting Items"]
     X --> Y["60FPS exefs/main timing regions"]
-    X --> Z["60FPS move-effect BSEQ output"]
+    X --> Z["60FPS managed RomFS timing output"]
     D --> F["Bag Hook slot 1"]
     E --> G["Bag Hook slots 2-20"]
     A --> H["IV Screen"]
@@ -55,7 +57,7 @@ flowchart TB
 
 Catch Cap is independent of Bag Hook and Royal Candy. Current Catch Cap output patches both the trainer card display path and the runtime capture gate. Older display only output can be upgraded by staging and applying Catch Cap values again.
 
-60FPS Patch is independent of Bag Hook and the Advanced Editors, but it still follows the hook ownership rules. It owns reserved `main.text` timing sites plus deterministic move-effect BSEQ output. Other ExeFS editors treat installed or partial 60FPS bytes as independent generated executable state, so their uninstall flows should preserve `exefs/main` when 60FPS Patch is still present.
+60FPS Patch is independent of Bag Hook and the Advanced Editors, but it still follows the hook ownership rules. It owns reserved `main.text` timing sites plus deterministic move-effect, Dynamax, and opening cinematic RomFS timing output. Other ExeFS editors treat installed or partial 60FPS bytes as independent generated executable state, so their uninstall flows should preserve `exefs/main` when 60FPS Patch is still present.
 
 Hyper Training is independent of Bag Hook, Catch Cap, IV Screen, and Royal Candy. It patches the Battle Tower Hyper Training NPC script, English dialogue, and a small set of reserved `exefs/main` cutoff checks. It does not own the broader visual tint paths for party or box sprites.
 
@@ -151,7 +153,9 @@ Important RomFS ownership:
 | Bag Hook | `romfs/bin/script/amx/main_event_0020.amx` | Shared hook file and V2 marker | Owns the grant route and slot bank. |
 | Royal Candy | `romfs/bin/pml/item/item.dat` | Item id `1128` index redirect plus appended 0x30-byte Royal Candy raw row | Must append/redirect the row instead of only overwriting the existing target row. |
 | Royal Candy | `romfs/bin/pml/item/item_hash_to_index.dat` | Preservation/repair surface | Preserve exact source bytes; restore full base bytes if old KM output filtered the table. |
-| 60FPS Patch | `romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq` | Generated move-effect timing output | Owns only deterministic 60FPS output whose bytes still match KM's generated BSEQ conversion. |
+| 60FPS Patch | `romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq` plus confirmed Dynamax `ee*.bseq` files | Generated battle timing output | Owns only deterministic 60FPS output whose bytes still match KM's generated BSEQ conversion. |
+| 60FPS Patch | `romfs/bin/demo/sequence/d010.bseq`, `romfs/bin/demo/sequence/d230.bseq` | Generated demo timing output | Owns only deterministic 60FPS output whose bytes still match KM's generated BSEQ conversion. |
+| 60FPS Patch | `romfs/bin/archive/demo/share/anime/a_pl0110.gfpak` | Generated opening crowd animation output | Owns only deterministic 60FPS output whose bytes still match KM's generated archive conversion. |
 
 Important `exefs/main` families:
 
@@ -201,7 +205,7 @@ If Bag Hook is installed with an older code section marker layout, KM Editor tre
 
 Uninstall is intentionally specific:
 
-- 60FPS Patch uninstall restores only 60FPS owned `main.text` timing sites and deletes only generated move-effect BSEQ files that still match KM-owned output, preserving other executable edits and user or modded BSEQ files.
+- 60FPS Patch uninstall restores only 60FPS owned `main.text` timing sites and deletes only generated managed RomFS timing files that still match KM-owned output, preserving other executable edits and user or modded RomFS files.
 - Bag Hook uninstall removes Bag Hook and dependent Royal Candy/Starting Items output, but preserves independent Catch Cap Editor and Hyper Training ExeFS when present.
 - Bag Hook uninstall does not delete RomFS files such as item, shop, raid/encounter, or placement data by path just because Royal Candy can use them.
 - Royal Candy uninstall clears only Bag Hook slot 1, restores only ExeFS regions owned by Royal Candy, and restores only verified Royal Candy item text rows, preserving Starting Items, 60FPS Patch, Catch Cap Editor output, Hyper Training output, Shiny Rate output, and unrelated RomFS edits.
