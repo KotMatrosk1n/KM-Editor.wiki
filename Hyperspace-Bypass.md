@@ -16,6 +16,14 @@ Hyperspace Hole and Hyperspace Fury have a runtime user gate in `exefs/main`. Va
 
 Hyperspace Bypass changes the gate branch so the move user continues through the existing success path. It does not edit move data, learnsets, personal data, save data, animations, text, or Pokemon forms.
 
+## Patch Model
+
+KM Editor treats Hyperspace Bypass as a one instruction patch inside the `main.text` segment. It looks for a verified Scarlet or Violet 4.0.0 NSO build ID, checks that the owned location still contains either the vanilla Hoopa species compare or the KM owned bypass branch, and blocks staging if the bytes are unknown.
+
+Install replaces the vanilla compare instruction with a branch to the existing success return. Uninstall copies the original instruction back from the clean base `exefs/main`, but only after the current output is recognized as the KM owned branch.
+
+The patcher verifies the output after writing. The build ID, `main.ro`, `main.data`, `main.text` size, and every `main.text` byte outside the owned range must match the input.
+
 ## Editing Flow
 
 ```mermaid

@@ -28,6 +28,10 @@ flowchart LR
 * IVs, EVs, held item, scale, and other mapped Pokemon fields where present.
 * Alcremie sweet only when the selected species is Alcremie.
 
+## Save Behavior
+
+Saving a placement object stages only field level changes. KM Editor keeps the rest of the row as source data, then writes only the edited values during apply.
+
 ## Good For
 
 * Reviewing fixed overworld Pokemon placement data.

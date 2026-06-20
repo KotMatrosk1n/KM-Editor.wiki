@@ -77,6 +77,7 @@
 
 ### Encounters And Pokemon Sources
 
+* [[Gift Pokemon Editor]]
 * [[Wild Encounters Editor|Scarlet-and-Violet-Wild-Encounters-Editor]]
 
 ### Tools

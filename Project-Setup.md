@@ -33,6 +33,7 @@ flowchart TB
 * Base ExeFS: the clean ExeFS directory for the selected game.
 * Output Root: the LayeredFS output folder KM Editor will write to.
 * Save File: optional, used by viewers or tools that inspect save related data.
+* Optional S/V Project Support: Scarlet and Violet only setup for editors that need expanded archive access. Path validation does not require it. Editors or controls that need it stay disabled with an in app explanation until it is set.
 
 ## Game Validation
 
@@ -48,6 +49,8 @@ arc/data.trpfs
 ExeFS validation is still important because game specific executable data controls executable backed editors. For Scarlet and Violet, [[Hyperspace Bypass]] uses the selected game's 4.0.0 `exefs/main` build ID before it stages or applies anything.
 
 Wrong game validation prevents the editor groups from appearing so edits cannot be staged against mismatched base files.
+
+Optional S/V Project Support is separate from base path validation. A Scarlet or Violet project can still validate and open supported editors without it. When a workflow needs expanded archive access, KM Editor keeps only that workflow or control disabled and shows why.
 
 ## Output Modes
 

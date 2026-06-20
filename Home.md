@@ -4,7 +4,7 @@ KM Editor is a desktop editor for Pokemon Sword, Pokemon Shield, Pokemon Scarlet
 
 It edits through a safer LayeredFS workflow. You pick a game, validate your clean base files, inspect the records, stage edits, review the changes, validate them, and then apply the final output. Your base dump stays clean. The editor tells you where records came from. It shows diagnostics when something looks wrong. Wild idea, apparently.
 
-Sword and Shield currently have the broadest editor coverage. Scarlet and Violet support currently covers Pokemon Data, Moves, Items, Trainers, Placement, Wild Encounters, S/V Mod Merger, and Hyperspace Bypass.
+Sword and Shield currently have the broadest editor coverage. Scarlet and Violet support currently covers Pokemon Data, Moves, Items, Trainers, Gift Pokemon, Placement, Wild Encounters, S/V Mod Merger, and Hyperspace Bypass.
 
 ## What KM Editor Is Good At
 
@@ -23,7 +23,7 @@ Sword and Shield currently have the broadest editor coverage. Scarlet and Violet
 * Showing nature stat effects directly in dropdowns, like `Adamant (+Atk/-Sp.Atk)`.
 * Showing Pokemon sprites with sensible fallback behavior for forms and gendered labels.
 * Handling Sword and Shield aware encounter, raid, gift, and trade data, with Rental Pokemon parked as WIP until its runtime safety work is finished.
-* Handling Scarlet and Violet Pokemon, Moves, Items, Trainers, Placement, and Wild Encounters through Scarlet and Violet owned data readers.
+* Handling Scarlet and Violet Pokemon, Moves, Items, Trainers, Gift Pokemon, Placement, and Wild Encounters through Scarlet and Violet owned data readers.
 * Outputting normal Scarlet and Violet editor changes as standalone LayeredFS files or Trinity Mod Manager files.
 * Installing [[Hyperspace Bypass]] for Scarlet and Violet so Hyperspace Hole and Hyperspace Fury can pass their runtime user gate for any Pokemon.
 * Managing Sword and Shield advanced hook workflows through reserved ownership rules so 60FPS Patch, Catch Cap, Hyper Training, Shiny Rate, Type Chart, Fashion Unlock, Gym Uniform Removal, IV Screen, Bag Hook, Royal Candy, and Starting Items do not overwrite each other.
@@ -141,6 +141,7 @@ Some Advanced Editors keep staging, validation, review, apply, and diagnostics i
 
 #### Encounters And Pokemon Sources
 
+* [[Gift Pokemon Editor]]
 * [[Wild Encounters Editor|Scarlet-and-Violet-Wild-Encounters-Editor]]
 
 #### Tools

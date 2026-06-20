@@ -1,6 +1,6 @@
 # Gift Pokemon Editor
 
-The Gift Pokemon editor handles scripted gift Pokemon: eggs, event gifts, fixed IV gifts, held items, moves, shiny rules, and the other little details that make a gift feel intentional instead of "here is a Bulbasaur shaped shrug."
+The Gift Pokemon editor handles supported Sword and Shield plus Scarlet and Violet scripted gift Pokemon: eggs, event gifts, fixed IV gifts, held items, moves, shiny rules, and the other little details that make a gift feel intentional instead of "here is a Bulbasaur shaped shrug."
 
 ## What It Shows
 
