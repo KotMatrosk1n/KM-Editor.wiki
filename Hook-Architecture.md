@@ -6,9 +6,12 @@ KM Editor's hook editors are built around one rule: every editor must know which
 - `romfs/bin/pml/item/item.dat`, the item table Royal Candy must extend for item id `1128`.
 - `romfs/bin/pml/item/item_hash_to_index.dat`, the item hash lookup table Royal Candy must preserve exactly.
 - `romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq`, plus confirmed Dynamax `ee*.bseq` files, the BSEQ timing files managed by 60FPS Patch.
+- `romfs/bin/battle/waza/camera/**/*.gfbcama`, the battle camera timing files managed by 60FPS Patch, except ball and capture camera folders.
+- `romfs/bin/appli/battle/bin/battle_*.arc`, the battle UI archives where 60FPS Patch manages key select animation timing.
 - `romfs/bin/demo/sequence/d010.bseq`, the opening demo BSEQ file managed by 60FPS Patch.
 - `romfs/bin/battle/waza/sequence/d230.bseq`, the Dynamax demo BSEQ file managed by 60FPS Patch.
 - `romfs/bin/archive/demo/share/anime/a_pl0110.gfpak`, the opening stadium crowd animation archive managed by 60FPS Patch.
+- `romfs/bin/archive/field/model/unit_obj_pc_recovery01.gfpak`, the Pokemon Center recovery archive managed by 60FPS Patch.
 - `exefs/main`, the main executable NSO used by 60FPS Patch, Catch Cap Editor, Hyper Training, IV Screen, Royal Candy executable hooks, Shiny Rate, Type Chart, Fashion Unlock, Dynamax Adventures identity mirrors, Gym Uniform Removal validation, and Scarlet and Violet Hyperspace Bypass.
 - `exefs/<build-id>.ips`, build-ID executable patches used by Gym Uniform Removal.
 
@@ -61,7 +64,7 @@ flowchart TB
 
 Catch Cap is independent of Bag Hook and Royal Candy. Current Catch Cap output patches both the trainer card display path and the runtime capture gate. Older display only output can be upgraded by staging and applying Catch Cap values again.
 
-60FPS Patch is independent of Bag Hook and the Advanced Editors, but it still follows the hook ownership rules. It owns reserved `main.text` timing sites plus deterministic move-effect, Dynamax, and opening cinematic RomFS timing output. Other ExeFS editors treat installed or partial 60FPS bytes as independent generated executable state, so their uninstall flows should preserve `exefs/main` when 60FPS Patch is still present.
+60FPS Patch is independent of Bag Hook and the Advanced Editors, but it still follows the hook ownership rules. It owns reserved `main.text` timing sites plus deterministic move-effect, Dynamax, battle camera, battle selector, demo, opening crowd, and Pokemon Center recovery RomFS timing output. Other ExeFS editors treat installed or partial 60FPS bytes as independent generated executable state, so their uninstall flows should preserve `exefs/main` when 60FPS Patch is still present.
 
 Hyper Training is independent of Bag Hook, Catch Cap, IV Screen, and Royal Candy. It patches the Battle Tower Hyper Training NPC script, English dialogue, and a small set of reserved `exefs/main` cutoff checks. It does not own the broader visual tint paths for party or box sprites.
 
@@ -162,8 +165,11 @@ Important RomFS ownership:
 | Royal Candy | `romfs/bin/pml/item/item.dat` | Item id `1128` index redirect plus appended 0x30-byte Royal Candy raw row | Must append/redirect the row instead of only overwriting the existing target row. |
 | Royal Candy | `romfs/bin/pml/item/item_hash_to_index.dat` | Preservation/repair surface | Preserve exact source bytes; restore full base bytes if old KM output filtered the table. |
 | 60FPS Patch | `romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq` plus confirmed Dynamax `ee*.bseq` files | Generated battle timing output | Owns only deterministic 60FPS output whose bytes still match KM's generated BSEQ conversion. |
+| 60FPS Patch | `romfs/bin/battle/waza/camera/**/*.gfbcama` | Generated battle camera timing output | Owns only deterministic 60FPS output whose bytes still match KM's generated GF camera conversion. Ball and capture camera folders are excluded from the active camera pass. |
+| 60FPS Patch | `romfs/bin/appli/battle/bin/battle_*.arc` | Generated battle selector timing output | Owns only deterministic 60FPS output for supported archives containing key select BFLAN animations. |
 | 60FPS Patch | `romfs/bin/demo/sequence/d010.bseq`, `romfs/bin/battle/waza/sequence/d230.bseq` | Generated demo timing output | Owns only deterministic 60FPS output whose bytes still match KM's generated BSEQ conversion. |
 | 60FPS Patch | `romfs/bin/archive/demo/share/anime/a_pl0110.gfpak` | Generated opening crowd animation output | Owns only deterministic 60FPS output whose bytes still match KM's generated archive conversion. |
+| 60FPS Patch | `romfs/bin/archive/field/model/unit_obj_pc_recovery01.gfpak` | Generated Pokemon Center recovery timing output | Owns only deterministic 60FPS output whose bytes still match KM's generated archive conversion. |
 
 Important `exefs/main` families:
 

@@ -100,10 +100,15 @@ romfs/bin/battle/waza/sequence/ee328.bseq
 romfs/bin/battle/waza/sequence/ee411.bseq
 romfs/bin/battle/waza/sequence/ee412.bseq
 romfs/bin/battle/waza/sequence/ee502.bseq
+romfs/bin/battle/waza/camera/**/*.gfbcama
+romfs/bin/appli/battle/bin/battle_*.arc
 romfs/bin/demo/sequence/d010.bseq
 romfs/bin/battle/waza/sequence/d230.bseq
 romfs/bin/archive/demo/share/anime/a_pl0110.gfpak
+romfs/bin/archive/field/model/unit_obj_pc_recovery01.gfpak
 ```
+
+The battle camera entry excludes the `ballthrow`, `eg_ball`, `eg_hokaku`, `eg_land`, and `hokaku` camera folders. The battle UI entry applies only to supported archives that contain key select BFLAN animations.
 
 If selected merge files overlap that managed set, Stage shows a warning. Known byte diffs in those files are labeled as `60FPS Patch ROMFS diff` so the overlap is visible before Apply.
 

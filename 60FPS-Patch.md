@@ -2,7 +2,7 @@
 
 60FPS Patch is a Tools workflow for Pokemon Sword and Pokemon Shield projects. It installs KM Editor's Sword and Shield 60 FPS timing package into a LayeredFS output root.
 
-This is not only an FPS unlock. The patch edits `exefs/main`, battle move effect BSEQ files, Dynamax timing sequences, supported demo sequence files, the opening stadium crowd archive, and the Pokemon Center recovery archive as one timing package. The goal is to make the game render at 60 FPS without making battle effects, throws, cries, hit events, text boxes, demo cues, and model motion drift apart.
+This is not only an FPS unlock. The patch edits `exefs/main`, battle move effect BSEQ files, Dynamax timing sequences, battle camera animation files, battle menu selector animations, supported demo sequence files, the opening stadium crowd archive, and the Pokemon Center recovery archive as one timing package. The goal is to make the game render at 60 FPS without making battle effects, throws, cries, hit events, text boxes, camera movement, selector movement, demo cues, and model motion drift apart.
 
 The base RomFS and ExeFS folders are not modified. KM Editor writes reviewed LayeredFS output after the patch is installed.
 
@@ -25,12 +25,16 @@ flowchart LR
     B --> C["Install"]
     C --> D["Write exefs/main timing sites"]
     C --> E["Write battle BSEQ timing output"]
+    C --> K["Write battle camera timing output"]
+    C --> L["Write battle selector timing output"]
     C --> G["Write supported demo BSEQ timing output"]
     C --> H["Write opening crowd archive"]
     C --> I["Write Pokemon Center recovery archive"]
     C --> J["Remove exact legacy 1.6.0 trainer ball output"]
     D --> F["LayeredFS output"]
     E --> F
+    K --> F
+    L --> F
     G --> F
     H --> F
     I --> F
@@ -46,6 +50,8 @@ The tool reads the current output `exefs/main` when one exists, otherwise it sta
 | `exefs/main` | Updates reserved `main.text` timing sites in the NSO. |
 | `romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq` | Updates the managed battle move effect timelines. A complete supported base has `1,010` files in this prefix set. |
 | `romfs/bin/battle/waza/sequence/d230.bseq` and required `ee*.bseq` files | Updates confirmed Dynamax, ball, capture, and special battle timing sequences outside the prefix set. |
+| `romfs/bin/battle/waza/camera/**/*.gfbcama` | Slows managed battle camera clips by changing their GF animation frame rate. Ball and capture camera folders are intentionally excluded. |
+| `romfs/bin/appli/battle/bin/battle_*.arc` | Updates battle menu key select BFLAN timelines inside supported battle UI archives. |
 | `romfs/bin/demo/sequence/*.bseq` | Updates supported demo sequence BSEQ files found in the selected Base RomFS. `d010.bseq` has an additional opening crowd startup fix. `sd9010_title.bseq` is intentionally excluded. |
 | `romfs/bin/archive/demo/share/anime/a_pl0110.gfpak` | Updates the opening stadium crowd material flipbook so it samples cleanly at 60 FPS. |
 | `romfs/bin/archive/field/model/unit_obj_pc_recovery01.gfpak` | Slows the Pokemon Center recovery object animation clips so the heal animation stays aligned. |
@@ -64,7 +70,7 @@ ee502 ee630
 
 The `eg_ball01`, `eg_ball01_crw`, `eg_ball02`, `eg_ball02_crw`, `eg_ball03`, and `eg_ball03_crw` files live inside the normal `eg` prefix set, but they use the ball timing scale instead of the general move effect scale.
 
-The total RomFS count depends on how many supported demo BSEQ files exist in the selected Base RomFS. The current complete Sword and Shield 1.3.2 base set used by KM Editor has `45` managed demo BSEQ files after excluding the title screen sequence, so a full install shows `1,106` managed RomFS files.
+The total RomFS count depends on how many supported demo BSEQ files, battle camera files, and battle UI archives exist in the selected Base RomFS. The current complete Sword and Shield 1.3.2 base set used by KM Editor has `45` managed demo BSEQ files after excluding the title screen sequence, `394` managed battle camera files, and `42` managed battle UI archives, so a full install shows `1,542` managed RomFS files.
 
 ## Why ExeFS And RomFS Both Matter
 
@@ -78,6 +84,8 @@ KM Editor's patch treats the battle sequence as a timing package:
 * Battle actor model speed is adjusted through the central actor timing path and direct actor speed seeds.
 * Move effect BSEQ frame fields are expanded so effect events no longer fire as if the old frame budget still applied.
 * Confirmed Dynamax, ball, capture, and special battle BSEQ files use their own timing split so the ball, effects, Pokemon, audio, and UI updates land together.
+* Managed battle camera clips have their GF animation frame rate halved so camera pans and cuts do not run at double speed.
+* Battle menu key select animations have their BFLAN frame ranges and frame keys stretched so selector movement does not feel accelerated at 60 FPS.
 * Supported demo BSEQ files are scaled so cinematic cues, sound, object motion, and text events do not run at double speed.
 * The opening stadium crowd material animation is converted from a 30 FPS flipbook to a 60 FPS flipbook so the audience does not flicker in cinematics.
 * Pokemon Center recovery object clips are slowed to keep the healing machine animation from finishing early.
@@ -124,6 +132,46 @@ The general move effect timeline scale is `2.25`. Values are rounded away from z
 The ball and capture timeline scale is `2.0`. That scale is used by `d230`, most required `ee*` ball or Dynamax transition files, and the six `eg_ball*` files.
 
 Move effects are stored per BSEQ file. The current tool applies deterministic scales to known file groups, but the format means future targeted tuning can be done at individual move effect file level when a specific move needs its own correction.
+
+## Battle Camera Timing
+
+Battle camera clips are GF animation files under:
+
+```text
+romfs/bin/battle/waza/camera
+```
+
+KM Editor changes managed camera clip `FrameRate` values from `60` to `30` and leaves their keyframes intact. This makes the existing camera paths play over the expected duration when the game is rendering at 60 FPS.
+
+The broad camera pass intentionally excludes these folders:
+
+```text
+ballthrow
+eg_ball
+eg_hokaku
+eg_land
+hokaku
+```
+
+Those folders are tied to ball throw and capture timing. They are not part of the active camera timing pass because broad changes there can disturb the carefully tuned ball, capture, and trainer throw behavior.
+
+## Battle Menu Selector Timing
+
+Battle menu selector motion is stored in SARC archives under:
+
+```text
+romfs/bin/appli/battle/bin
+```
+
+KM Editor manages supported battle archives that contain:
+
+```text
+anim/*_key_select.bflan
+```
+
+Inside those BFLAN files, the patch scales `pat1` frame ranges and `FLPA`, `FLVC`, and `FLVI` frame keys by `2.0`. It does not rewrite text, layout geometry, colors, or unrelated battle UI animations.
+
+This is scoped to battle selector motion. It is not a global UI speed patch for every menu in the game.
 
 ## Dynamax And Ball Timing
 
@@ -216,9 +264,11 @@ KM Editor's 60FPS Patch is different in these practical ways:
 4. It installs from the current generated `exefs/main` when present, so non-overlapping supported hooks survive.
 5. It uses separate BSEQ scales for move effects, ball and capture transitions, and supported demos.
 6. It includes the confirmed opening stadium crowd flipbook fix instead of leaving cinematic crowd assets on vanilla 30 FPS sampling.
-7. It includes Pokemon Center recovery object timing.
-8. It treats older trainer ball GF overlays as cleanup only rather than continuing to install them.
-9. It uninstalls only KM owned timing bytes and deterministic RomFS output instead of deleting the whole generated `main` or sequence folder.
+7. It includes battle camera timing so camera movement does not run at double speed.
+8. It includes battle menu selector timing so battle choices do not feel too responsive at 60 FPS.
+9. It includes Pokemon Center recovery object timing.
+10. It treats older trainer ball GF overlays as cleanup only rather than continuing to install them.
+11. It uninstalls only KM owned timing bytes and deterministic RomFS output instead of deleting the whole generated `main` or sequence folder.
 
 The tradeoff is that it should not be mixed casually with another FPS patch that edits the same timing sites. Pick one owner for the timing package.
 
@@ -232,6 +282,7 @@ To avoid that failure mode:
 * Do not copy an older `exefs/main` over the output after installing 60FPS Patch.
 * Do not install only the ExeFS half or only the RomFS BSEQ half.
 * Do not change actor model timing in isolation. The model timing, battle scheduler, and BSEQ scales are paired.
+* Do not globally slow the ball and capture camera folders unless you are intentionally retesting throw and capture timing.
 * Do not broadly slow trainer character archives or loose trainer body clips. Those are not part of the 1.6.2 standard.
 * Do not add the old trainer ball GF camera or object overlays back unless you are intentionally testing them.
 * Do not replace the managed `eg`, `es`, `et`, `ew`, `d230`, required `ee`, or supported demo BSEQ files with another mod unless that mod's timing should win.
@@ -265,7 +316,7 @@ If every generated executable byte returns to the clean base executable, KM Edit
 
 ## What It Does Not Change
 
-60FPS Patch does not edit save data, `main.npdm`, `main.ro`, `main.data`, non-managed BSEQ files, Pokemon data, move data, trainer data, raid data, or battle message UI files.
+60FPS Patch does not edit save data, `main.npdm`, `main.ro`, `main.data`, non-managed BSEQ files, Pokemon data, move data, trainer data, raid data, battle message text, or non managed battle UI content.
 
 It also does not make every third party FPS patch compatible. If another mod owns the same executable timing sites or the same managed timing files, one timing package has to win.
 
@@ -276,5 +327,7 @@ If staging is blocked, confirm that the selected game matches the base ExeFS and
 If the game still runs at 30 FPS, make sure the output root contains the generated `exefs/main` and that the mod loader is loading that output.
 
 If battle effects are early or late after merging other mods, reinstall 60FPS Patch so its managed BSEQ timing overlay is written last.
+
+If battle camera movement or battle selector movement feels too fast after merging other mods, reinstall 60FPS Patch so its managed camera and battle UI timing output is written last.
 
 If black battle models appear, treat it as a mixed timing install first. Remove other FPS patches and stale generated timing output before testing unrelated graphics or model files.
