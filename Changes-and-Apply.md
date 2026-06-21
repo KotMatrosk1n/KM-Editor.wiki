@@ -11,7 +11,7 @@ Changes is the "hold on, what did I just do?" page. Most saved editor edits land
 * The change plan after review.
 * Apply results after writing output files.
 
-Some Advanced Editors are intentionally self contained. They show staging, diagnostics, review, output plan, and apply results inside the editor instead of sending diagnostics or staged edits here. [[Hyperspace Bypass]] is one of those editors.
+Some Advanced Editors are intentionally self contained. They show staging, diagnostics, review, output plan, and apply results inside the editor instead of sending diagnostics or staged edits here. [[Type Chart|Scarlet-and-Violet-Type-Chart]] and [[Hyperspace Bypass]] use this flow for Scarlet and Violet.
 
 ## Removing Individual Changes
 

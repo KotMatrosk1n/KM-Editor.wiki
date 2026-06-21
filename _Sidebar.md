@@ -86,4 +86,5 @@
 
 ### Advanced Editors
 
+* [[Type Chart|Scarlet-and-Violet-Type-Chart]]
 * [[Hyperspace Bypass]]
