@@ -8,6 +8,11 @@ The base ExeFS is not modified. KM Editor writes reviewed LayeredFS output after
 
 Hyperspace Bypass supports the Scarlet and Violet 4.0.0 executables used by the current Scarlet and Violet ExeFS workflow.
 
+| Game | Build ID | Patch site |
+| --- | --- | --- |
+| Pokemon Scarlet 4.0.0 | `421C5411B487EB4D049DD065FEC9547773E8E598` | `main.text+0x02873A50` |
+| Pokemon Violet 4.0.0 | `709BFD66115298640155FCC4979DBA151C7CC79A` | `main.text+0x02873A50` |
+
 If the selected project game does not match the detected executable build, staging is blocked instead of applying offsets for the wrong game.
 
 ## What It Changes
@@ -15,14 +20,6 @@ If the selected project game does not match the detected executable build, stagi
 Hyperspace Hole and Hyperspace Fury have a runtime user gate in `exefs/main`. Vanilla Scarlet and Violet only let the matching Hoopa form pass that gate.
 
 Hyperspace Bypass changes the gate branch so the move user continues through the existing success path. It does not edit move data, learnsets, personal data, save data, animations, text, or Pokemon forms.
-
-## Patch Model
-
-KM Editor treats Hyperspace Bypass as a one instruction patch inside the `main.text` segment. It looks for a verified Scarlet or Violet 4.0.0 NSO build ID, checks that the owned location still contains either the vanilla Hoopa species compare or the KM owned bypass branch, and blocks staging if the bytes are unknown.
-
-Install replaces the vanilla compare instruction with a branch to the existing success return. Uninstall copies the original instruction back from the clean base `exefs/main`, but only after the current output is recognized as the KM owned branch.
-
-The patcher verifies the output after writing. The build ID, `main.ro`, `main.data`, `main.text` size, and every `main.text` byte outside the owned range must match the input.
 
 ## Editing Flow
 
@@ -46,6 +43,55 @@ Hyperspace Bypass writes one output:
 | `exefs/main` | Updates the Hyperspace move user gate in the NSO `main.text` segment. |
 
 KM Editor validates the selected game against the `exefs/main` NSO build ID before staging or applying the edit. If the executable is unsupported, ambiguous, or does not match the selected game, the editor blocks staging instead of patching a guessed site.
+
+## Instruction Details
+
+The patch is a four byte edit in the decompressed NSO `main.text` segment:
+
+| Field | Value |
+| --- | --- |
+| Region ID | `hyperspace-hoopa-runtime-gate` |
+| Segment offset | `main.text+0x02873A50` |
+| Length | `0x04` |
+| Vanilla bytes | `1F 41 0B 71` |
+| Vanilla instruction | `0x710B411F`, the Hoopa species compare |
+| Patched bytes | `1A 00 00 14` |
+| Patched instruction | `0x1400001A`, branch to the existing success path |
+
+The offset is a `main.text` offset after the NSO is parsed and decompressed. It is not a raw file offset in the compressed `main` file. KM Editor handles that mapping automatically when it reads and writes `exefs/main`.
+
+The vanilla instruction compares the move user species against Hoopa's species id. The patched instruction is an unconditional branch that skips that compare path and lands on the same success route the game already uses when the vanilla Hoopa check passes.
+
+## How The Site Was Identified
+
+The useful trail is the move specific battle use logic, not the move data table itself.
+
+Hyperspace Hole and Hyperspace Fury can be found by searching for code that handles those move ids and then following the nearby runtime user checks. Around that logic, the game checks the current battler's species and form before allowing the Hyperspace behavior to continue. The species check uses Hoopa's species id, so the four byte compare at `main.text+0x02873A50` is a stable anchor once the correct 4.0.0 executable build is loaded.
+
+A hex editor can verify the bytes once `main.text` is available from the decompressed NSO. In HxD, the vanilla instruction appears as:
+
+```text
+1F 41 0B 71
+```
+
+KM Editor replaces only those four bytes with:
+
+```text
+1A 00 00 14
+```
+
+## Why The Branch Works
+
+The patch does not invent a new handler. It reuses the game's existing success path.
+
+Vanilla behavior is:
+
+1. The move reaches the Hyperspace runtime gate.
+2. The game compares the user species and form against the allowed Hoopa case.
+3. If the check passes, execution continues to the move's normal success path.
+4. If the check fails, the user is rejected by that runtime gate.
+
+The patched branch sends execution directly to the existing success path at that same gate. Because the rest of the move code is unchanged, PP, move selection, animation, damage handling, and other battle systems still run through the normal game logic.
 
 ## Output Mode
 
@@ -74,6 +120,8 @@ That lets Hyperspace Bypass share `exefs/main` with other supported executable e
 ## Restore Vanilla
 
 Use the uninstall flow inside Hyperspace Bypass, then review and apply. KM Editor restores the owned instruction from the clean base `exefs/main`.
+
+Restore checks that the current output has the installed branch, the base and output files have the same build ID, and the clean base file still has the vanilla Hoopa species compare at `main.text+0x02873A50`.
 
 This is a restore flow, not a broad cleanup tool. It does not delete unrelated generated `exefs/main` output and it does not uninstall other Advanced Editors.
 
