@@ -52,6 +52,12 @@ Wrong game validation prevents the editor groups from appearing so edits cannot 
 
 Optional S/V Project Support is separate from base path validation. A Scarlet or Violet project can still validate and open supported editors without it. When a workflow needs expanded archive access, KM Editor keeps only that workflow or control disabled and shows why.
 
+## Scarlet And Violet Cache Warmup
+
+Scarlet and Violet projects can use [[Data Cache|Scarlet-and-Violet-Data-Cache]] to speed repeated editor loads. After successful Scarlet or Violet validation, KM Editor can warm reusable data and show progress in Project Setup.
+
+Cache warmup does not change output files or pending edits. It prepares reusable read data so later editor loads can avoid repeating the same expensive work.
+
 ## Output Modes
 
 Normal Sword and Shield editors write standalone LayeredFS output.

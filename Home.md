@@ -4,12 +4,13 @@ KM Editor is a desktop editor for Pokemon Sword, Pokemon Shield, Pokemon Scarlet
 
 It edits through a safer LayeredFS workflow. You pick a game, validate your clean base files, inspect the records, stage edits, review the changes, validate them, and then apply the final output. Your base dump stays clean. The editor tells you where records came from. It shows diagnostics when something looks wrong. Wild idea, apparently.
 
-Sword and Shield currently have the broadest editor coverage. Scarlet and Violet support currently covers Pokemon Data, Moves, Items, Trainers, Gift Pokemon, Placement, Wild Encounters, S/V Mod Merger, Type Chart, and Hyperspace Bypass.
+Sword and Shield currently have the broadest editor coverage. Scarlet and Violet support currently covers Pokemon Data, Moves, Items, Trainers, Gift Pokemon, Trade Pokemon, Placement, Wild Encounters, S/V Mod Merger, Type Chart, Data Cache, and Hyperspace Bypass.
 
 ## What KM Editor Is Good At
 
 * Editing Pokemon Sword and Pokemon Shield projects from one app.
 * Editing supported Pokemon Scarlet and Pokemon Violet data workflows from the same desktop shell.
+* Switching the app UI between English and Spanish from Settings.
 * Verifying that the selected game matches the selected base files before editors appear.
 * Remembering validated paths separately by game, while still requiring validation after a game switch.
 * Writing to a LayeredFS output root instead of touching the clean base files.
@@ -23,9 +24,10 @@ Sword and Shield currently have the broadest editor coverage. Scarlet and Violet
 * Showing nature stat effects directly in dropdowns, like `Adamant (+Atk/-Sp.Atk)`.
 * Showing Pokemon sprites with sensible fallback behavior for forms and gendered labels.
 * Handling Sword and Shield aware encounter, raid, gift, and trade data, with Rental Pokemon parked as WIP until its runtime safety work is finished.
-* Handling Scarlet and Violet Pokemon, Moves, Items, Trainers, Gift Pokemon, Placement, and Wild Encounters through Scarlet and Violet owned data readers.
+* Handling Scarlet and Violet Pokemon, Moves, Items, Trainers, Gift Pokemon, Trade Pokemon, Placement, Hidden Items, and Wild Encounters through Scarlet and Violet owned data readers.
 * Outputting normal Scarlet and Violet editor changes as standalone LayeredFS files or Trinity Mod Manager files.
 * Editing the Scarlet and Violet type effectiveness table with [[Type Chart|Scarlet-and-Violet-Type-Chart]].
+* Caching Scarlet and Violet data with [[Data Cache|Scarlet-and-Violet-Data-Cache]] controls for faster repeated editor loads.
 * Installing [[Hyperspace Bypass]] for Scarlet and Violet so Hyperspace Hole and Hyperspace Fury can pass their runtime user gate for any Pokemon.
 * Managing Sword and Shield advanced hook workflows through reserved ownership rules so 60FPS Patch, Catch Cap, Hyper Training, Shiny Rate, Type Chart, Fashion Unlock, Gym Uniform Removal, IV Screen, Bag Hook, Royal Candy, and Starting Items do not overwrite each other.
 * Installing Bag Hook as a shared startup item grant surface with 20 tracked slots.
@@ -36,6 +38,8 @@ Sword and Shield currently have the broadest editor coverage. Scarlet and Violet
 * Changing random shiny odds with [[Shiny Rate]].
 * Installing a battle-safe [[60FPS Patch]] for Sword and Shield that keeps executable timing and move-effect BSEQ timing together.
 * Randomizing Pokemon, encounter, raid reward, and type chart data with reproducible [[Randomizer]] seeds.
+* Exporting supported editor data through [[Game Dump]].
+* Previewing and importing supported Sword and Shield dump files through [[Dump Importer]].
 * Editing the Sword and Shield type effectiveness table with [[Type Chart]].
 * Editing Fairy Gym quiz boost and drop outcomes with [[Fairy Gym Boosts]].
 * Unlocking fashion ownership checks at runtime with [[Fashion Unlock]].
@@ -106,8 +110,9 @@ Some Advanced Editors keep staging, validation, review, apply, and diagnostics i
 
 * [[60FPS Patch]]
 * [[Randomizer]]
+* [[Game Dump]]
+* [[Dump Importer]]
 * [[Mod Merger]]
-* [[Spreadsheet Import]]
 
 #### Hooks
 
@@ -143,11 +148,14 @@ Some Advanced Editors keep staging, validation, review, apply, and diagnostics i
 #### Encounters And Pokemon Sources
 
 * [[Gift Pokemon Editor]]
+* [[Trade Pokemon Editor]]
 * [[Wild Encounters Editor|Scarlet-and-Violet-Wild-Encounters-Editor]]
 
 #### Tools
 
+* [[Game Dump]]
 * [[Mod Merger|Scarlet-and-Violet-Mod-Merger]]
+* [[Data Cache|Scarlet-and-Violet-Data-Cache]]
 
 #### Advanced Editors
 

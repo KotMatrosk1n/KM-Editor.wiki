@@ -13,6 +13,8 @@ Changes is the "hold on, what did I just do?" page. Most saved editor edits land
 
 Some Advanced Editors are intentionally self contained. They show staging, diagnostics, review, output plan, and apply results inside the editor instead of sending diagnostics or staged edits here. [[Type Chart|Scarlet-and-Violet-Type-Chart]] and [[Hyperspace Bypass]] use this flow for Scarlet and Violet.
 
+[[Dump Importer]] stages accepted import rows here after Preview Import. [[Game Dump]] does not use Changes because it only exports files to the selected destination folder.
+
 ## Removing Individual Changes
 
 Each pending change can be removed on its own. This is useful when one edit is wrong but the rest of the session should remain intact.

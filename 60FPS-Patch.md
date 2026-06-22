@@ -2,7 +2,7 @@
 
 60FPS Patch is a Tools workflow for Pokemon Sword and Pokemon Shield projects. It installs KM Editor's Sword and Shield 60 FPS timing package into a LayeredFS output root.
 
-This is not only an FPS unlock. The patch edits `exefs/main`, battle move effect BSEQ files, Dynamax timing sequences, battle camera animation files, battle menu selector animations, supported demo sequence files, the opening stadium crowd archive, and the Pokemon Center recovery archive as one timing package. The goal is to make the game render at 60 FPS without making battle effects, throws, cries, hit events, text boxes, camera movement, selector movement, demo cues, and model motion drift apart.
+This is not only an FPS unlock. The patch edits `exefs/main`, battle move effect BSEQ files, item effect timing, Dynamax timing sequences, battle camera animation files, battle menu selector animations, supported demo sequence files, the opening stadium crowd archive, berry model animation timing, and the Pokemon Center recovery archive as one timing package. The goal is to make the game render at 60 FPS without making battle effects, throws, cries, hit events, text boxes, camera movement, selector movement, demo cues, and model motion drift apart.
 
 The base RomFS and ExeFS folders are not modified. KM Editor writes reviewed LayeredFS output after the patch is installed.
 
@@ -51,8 +51,9 @@ The tool reads the current output `exefs/main` when one exists, otherwise it sta
 | `romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq` | Updates the managed battle move effect timelines. A complete supported base has `1,010` files in this prefix set. |
 | `romfs/bin/battle/waza/sequence/d230.bseq` and required `ee*.bseq` files | Updates confirmed Dynamax, ball, capture, and special battle timing sequences outside the prefix set. |
 | `romfs/bin/battle/waza/camera/**/*.gfbcama` | Slows managed battle camera clips by changing their GF animation frame rate. Ball and capture camera folders are intentionally excluded. |
+| `romfs/bin/battle/waza/model/anm/ee006_kinomi.gfbanm` and `romfs/bin/battle/waza/model/anm/ew752_kinomi.gfbanm` | Slows confirmed berry model animation clips while leaving keyframes intact. |
 | `romfs/bin/appli/battle/bin/battle_*.arc` | Updates battle menu key select BFLAN timelines inside supported battle UI archives. |
-| `romfs/bin/demo/sequence/*.bseq` | Updates supported demo sequence BSEQ files found in the selected Base RomFS. `d010.bseq` has an additional opening crowd startup fix. `sd9010_title.bseq` is intentionally excluded. |
+| `romfs/bin/demo/sequence/*.bseq` | Updates supported demo sequence BSEQ files found in the selected Base RomFS. `d010.bseq` has an additional opening crowd startup fix. `sd9010_title.bseq`, `sd9110_evolution.bseq`, and `sd9111_evolution_after.bseq` are intentionally excluded. |
 | `romfs/bin/archive/demo/share/anime/a_pl0110.gfpak` | Updates the opening stadium crowd material flipbook so it samples cleanly at 60 FPS. |
 | `romfs/bin/archive/field/model/unit_obj_pc_recovery01.gfpak` | Slows the Pokemon Center recovery object animation clips so the heal animation stays aligned. |
 | `.km-editor/60fps-patch-manifest.json` | Records KM owned output for cleaner status and uninstall behavior. |
@@ -68,9 +69,15 @@ ee400 ee401 ee402 ee403 ee404 ee405 ee406 ee407 ee408 ee409 ee411 ee412 ee420
 ee502 ee630
 ```
 
+Confirmed item effect timing files are also managed when present:
+
+```text
+ee004 ee004_g ee005 ee005_g ee006 ee006_g
+```
+
 The `eg_ball01`, `eg_ball01_crw`, `eg_ball02`, `eg_ball02_crw`, `eg_ball03`, and `eg_ball03_crw` files live inside the normal `eg` prefix set, but they use the ball timing scale instead of the general move effect scale.
 
-The total RomFS count depends on how many supported demo BSEQ files, battle camera files, and battle UI archives exist in the selected Base RomFS. The current complete Sword and Shield 1.3.2 base set used by KM Editor has `45` managed demo BSEQ files after excluding the title screen sequence, `394` managed battle camera files, and `42` managed battle UI archives, so a full install shows `1,542` managed RomFS files.
+The total RomFS count depends on how many supported demo BSEQ files, battle camera files, model animation files, and battle UI archives exist in the selected Base RomFS. The current complete Sword and Shield 1.3.2 base set used by KM Editor has `43` managed demo BSEQ files after excluding the title and evolution sequences, `394` managed battle camera files, `2` managed berry model animation files, and `42` managed battle UI archives, so a full install shows `1,548` managed RomFS files.
 
 ## Why ExeFS And RomFS Both Matter
 
@@ -88,6 +95,7 @@ KM Editor's patch treats the battle sequence as a timing package:
 * Battle menu key select animations have their BFLAN frame ranges and frame keys stretched so selector movement does not feel accelerated at 60 FPS.
 * Supported demo BSEQ files are scaled so cinematic cues, sound, object motion, and text events do not run at double speed.
 * The opening stadium crowd material animation is converted from a 30 FPS flipbook to a 60 FPS flipbook so the audience does not flicker in cinematics.
+* Confirmed berry model animation clips are slowed so berry related item effects stay aligned.
 * Pokemon Center recovery object clips are slowed to keep the healing machine animation from finishing early.
 
 That last group is the big difference from generic FPS patches. Move effects and demos in Sword and Shield are data driven BSEQ files, so a present interval patch can still leave Ember, Tackle hits, Pokeball throws, cries, stat drops, stadium crowds, and scripted demo cues out of sync.
@@ -185,9 +193,11 @@ ee316 ee326 ee328 ee502
 
 The ball and capture scale `2.0` is used for the remaining required set listed above, including `d230`, the `ee101` through `ee113` block, the confirmed `ee3xx` and `ee4xx` transition files, `ee630`, and the six `eg_ball*` files.
 
+The confirmed item effect timing files use the move effect scale. They cover item effect sequences that otherwise play too quickly or land early in the 60 FPS timing package.
+
 This split is intentional. Treating all Dynamax files as one broad multiplier made the throw, ball growth, capture, sound, effects, and UI updates drift in different directions.
 
-The 1.6.2 standard does not install trainer model animation slowdowns, trainer character archive slowdowns, loose trainer character clips, or trainer ball GF camera and object animation overlays. Earlier generated 1.6.0 trainer ball files are now legacy cleanup only.
+The 1.7.0 standard does not install trainer model animation slowdowns, trainer character archive slowdowns, loose trainer character clips, or trainer ball GF camera and object animation overlays. Earlier generated 1.6.0 trainer ball files are now legacy cleanup only.
 
 ## Demo And Cinematic Timing
 
@@ -202,6 +212,19 @@ are managed when they exist in the selected Base RomFS. Demo BSEQ files use the 
 `d010.bseq`, the opening stadium demo, has one extra fix. After scaling, KM Editor zeros the single noone startup lifetime command that caused unstable crowd rendering when it stayed active for the 60 FPS timeline.
 
 `sd9010_title.bseq`, the title screen sequence, is not managed by 60FPS Patch. Scaling that file can leave the title sequence waiting in a state where music continues but the game no longer accepts input. KM Editor 1.6.2 and newer remove exact KM generated title screen demo output from older affected installs, but leave custom title screen files alone.
+
+`sd9110_evolution.bseq` and `sd9111_evolution_after.bseq` are not managed by 60FPS Patch. Scaling those evolution sequences can cause evolution scenes to finish in a bad state. KM Editor 1.7.0 and newer remove exact KM generated evolution demo output from older affected installs, but leave custom evolution files alone.
+
+## Berry Model Animation Timing
+
+Some berry related item effects also use loose GF model animation clips:
+
+```text
+romfs/bin/battle/waza/model/anm/ee006_kinomi.gfbanm
+romfs/bin/battle/waza/model/anm/ew752_kinomi.gfbanm
+```
+
+KM Editor changes those confirmed clips from frame rate `60` to `30` and leaves their keyframes intact. The patch is deliberately narrow. It does not globally rewrite every loose model animation file in that folder.
 
 ## Opening Crowd Fix
 
@@ -231,7 +254,7 @@ That slows the recovery object timing enough for the heal animation to stay alig
 
 ## Legacy Cleanup
 
-KM Editor 1.6.0 generated some trainer ball and trainer character timing outputs while the timing package was still being refined. The 1.6.2 standard does not use those files as active patch output.
+KM Editor 1.6.0 generated some trainer ball and trainer character timing outputs while the timing package was still being refined. The 1.7.0 standard does not use those files as active patch output.
 
 Install and uninstall now scan for older KM generated outputs under:
 
@@ -251,6 +274,15 @@ romfs/bin/demo/sequence/sd9010_title.bseq
 ```
 
 That file is cleanup only. It is not part of the active 60FPS Patch timing package.
+
+KM Editor 1.7.0 also removes exact KM generated output for:
+
+```text
+romfs/bin/demo/sequence/sd9110_evolution.bseq
+romfs/bin/demo/sequence/sd9111_evolution_after.bseq
+```
+
+Those files are cleanup only. They are not part of the active 60FPS Patch timing package.
 
 ## How This Differs From Other 60 FPS Patches
 
@@ -283,11 +315,12 @@ To avoid that failure mode:
 * Do not install only the ExeFS half or only the RomFS BSEQ half.
 * Do not change actor model timing in isolation. The model timing, battle scheduler, and BSEQ scales are paired.
 * Do not globally slow the ball and capture camera folders unless you are intentionally retesting throw and capture timing.
-* Do not broadly slow trainer character archives or loose trainer body clips. Those are not part of the 1.6.2 standard.
+* Do not broadly slow trainer character archives or loose trainer body clips. Those are not part of the 1.7.0 standard.
 * Do not add the old trainer ball GF camera or object overlays back unless you are intentionally testing them.
 * Do not replace the managed `eg`, `es`, `et`, `ew`, `d230`, required `ee`, or supported demo BSEQ files with another mod unless that mod's timing should win.
 * Do not replace `d010.bseq` or `a_pl0110.gfpak` with older 60 FPS test files unless you are intentionally testing the opening cinematic again.
 * Do not add a generated `sd9010_title.bseq` output. The title screen demo is excluded because scaling it can hang the title sequence.
+* Do not add generated `sd9110_evolution.bseq` or `sd9111_evolution_after.bseq` output. The evolution demos are excluded because scaling them can break evolution scene completion.
 * Do not try to repair black silhouettes by only halving or restoring model animation speed. That can make battle models, sounds, and move effects disagree even harder.
 
 If black silhouettes appear, remove other FPS patches, restore or remove stale generated `exefs/main` and managed RomFS timing output, then reinstall KM Editor's 60FPS Patch from a clean supported Sword or Shield 1.3.2 base.

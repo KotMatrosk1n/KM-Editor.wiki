@@ -27,6 +27,10 @@ This is the normal editor flow used by the shared Changes page.
 8. Create a change plan.
 9. Apply the plan to the output root.
 
+[[Dump Importer]] joins this same flow after Preview Import. Accepted rows become pending edits, rejected rows stay out of the session, and the final write still goes through Changes.
+
+[[Game Dump]] is different. It exports readable files to a destination folder and does not stage edits or write LayeredFS output.
+
 ## Advanced Editor Local Flow
 
 Some Advanced Editors keep staging, validation, review, apply, and diagnostics inside their own page. That is used when a patch owns one tight workflow and should not mix its pending edits with the shared Changes queue.
@@ -53,6 +57,7 @@ When an edit session or unsaved local draft is active, KM Editor prompts before 
 | --- | --- | --- |
 | Unsaved local draft | Current editor only | No |
 | Saved pending edit | Active edit session | Yes |
+| Dump Importer accepted row | Active edit session | Yes |
 | Advanced Editor staged edit | Owning editor panel | No |
 | Reviewed change plan | Changes page | Yes |
 | Applied output | LayeredFS output root | Already written |

@@ -13,6 +13,8 @@ Diagnostics appear near the workflow that owns the action:
 * Self contained Advanced Editors show their staging, review, apply, and output diagnostics inside the editor panel. [[Hyperspace Bypass]] uses this model.
 * Tool diagnostics appear in the tool page that produced them when the tool owns its own output flow.
 
+KM Editor localizes diagnostics chrome such as panel labels, severity labels, and common frontend messages. Raw backend values, file paths, and record details stay visible so reports keep the useful technical context.
+
 ## What To Do With An Error Code
 
 If a popup or error screen shows an error code:

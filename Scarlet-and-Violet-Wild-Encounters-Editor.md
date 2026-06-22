@@ -10,7 +10,7 @@ Scarlet and Violet encounters are not shaped like Sword and Shield encounters. T
 * Selected table details and source provenance.
 * Scarlet only, Violet only, and shared table filtering based on the selected game.
 * S/V condition rows for the selected location, with area, game, terrain, time, biome, flag, slot count, and total lot weight.
-* Slot cards with form-aware sprites, species ID, species name, level range, and lot weight.
+* Slot cards with form-aware sprites, species ID, species name, form label, level range, and lot weight.
 * Slot condition details such as band group and voice class when those values are present.
 
 ```mermaid
@@ -30,6 +30,8 @@ flowchart LR
 * Lot weight.
 * Minimum level.
 * Maximum level.
+
+Form choices use Scarlet and Violet form metadata where KM Editor can resolve it. This includes known special cases such as Lycanroc forms and seasonal Deerling or Sawsbuck forms, so the sprite and visible form label should match the selected slot.
 
 ## Lot Weight
 

@@ -5,6 +5,7 @@
 * [[Editing Workflow]]
 * [[Changes and Apply]]
 * [[Error Codes And Diagnostics]]
+* [[Language Settings]]
 
 ## Sword And Shield
 
@@ -41,8 +42,9 @@
 
 * [[60FPS Patch]]
 * [[Randomizer]]
+* [[Game Dump]]
+* [[Dump Importer]]
 * [[Mod Merger]]
-* [[Spreadsheet Import]]
 
 ### Hooks
 
@@ -78,11 +80,14 @@
 ### Encounters And Pokemon Sources
 
 * [[Gift Pokemon Editor]]
+* [[Trade Pokemon Editor]]
 * [[Wild Encounters Editor|Scarlet-and-Violet-Wild-Encounters-Editor]]
 
 ### Tools
 
+* [[Game Dump]]
 * [[Mod Merger|Scarlet-and-Violet-Mod-Merger]]
+* [[Data Cache|Scarlet-and-Violet-Data-Cache]]
 
 ### Advanced Editors
 
