@@ -58,6 +58,8 @@ Scarlet and Violet projects can use [[Data Cache|Scarlet-and-Violet-Data-Cache]]
 
 Cache warmup does not change output files or pending edits. It prepares reusable read data so later editor loads can avoid repeating the same expensive work.
 
+See [[Scarlet And Violet Data Cache|Scarlet-and-Violet-Data-Cache]] for the cache modes, warmed data list, invalidation rules, and performance details.
+
 ## Output Modes
 
 Normal Sword and Shield editors write standalone LayeredFS output.

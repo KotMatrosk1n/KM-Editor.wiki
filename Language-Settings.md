@@ -1,15 +1,38 @@
 # Language Settings
 
-Language Settings control KM Editor interface text. They do not translate game data, mod data, file names, paths, hashes, or edit payload values. That boundary matters because a translated UI should not quietly rewrite the thing you are trying to edit.
+Language Settings control KM Editor interface text. This is the app localization system. It changes the labels, buttons, headings, status text, and tooltips that KM Editor owns.
+
+It does not translate game data, mod data, file names, paths, hashes, or edit payload values. That boundary matters because a translated UI should not quietly rewrite the thing you are trying to edit.
 
 ## Supported Languages
 
 | Language | Status |
 | --- | --- |
-| English | Included |
+| English | Included and used as the fallback language |
 | Spanish | Included |
 
 More languages can be added later without changing the save or output format.
+
+## Current Coverage
+
+The current localization pass covers the shared desktop shell and the shipped editor surfaces for both Sword and Shield plus Scarlet and Violet. That includes:
+
+* Main navigation.
+* Project Setup.
+* Workflows.
+* Settings.
+* Changes and Apply.
+* Diagnostics chrome.
+* Shared output panels.
+* Common editor controls.
+* Common buttons and status pills.
+* KM Editor owned tooltips.
+* Game Dump.
+* Dump Importer.
+* Type Chart labels and actions.
+* Scarlet and Violet Data Cache controls.
+
+Some highly specific backend diagnostics can still appear in English when they contain raw file or validation details. Those details stay raw so troubleshooting information remains precise.
 
 ## Where To Change It
 
@@ -51,6 +74,10 @@ flowchart LR
 
 If the game says a thing, KM Editor tries to leave that thing alone. If KM Editor says a thing, the language setting can translate it.
 
+## Why Game Text Stays Raw
+
+Game data is editable data, not interface chrome. Pokemon names, move names, item names, trainer names, message text, file paths, and archive member paths are shown as the project provides them. That keeps English, Spanish, and future app languages from changing what gets written to LayeredFS output.
+
 ## Good For
 
 * Working in Spanish without changing mod data.
@@ -59,4 +86,4 @@ If the game says a thing, KM Editor tries to leave that thing alone. If KM Edito
 
 ## Notes
 
-Some highly specific backend diagnostics can still appear in English when they contain raw file or validation details. That is intentional until the diagnostic can be translated without hiding useful troubleshooting data.
+English is the fallback language. If a future translation is missing a KM Editor owned phrase, the app can fall back to English instead of hiding the control or replacing data with a guessed translation.
