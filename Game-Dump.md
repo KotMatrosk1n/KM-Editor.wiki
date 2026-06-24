@@ -32,7 +32,7 @@ Some categories offer combined output such as TSV plus JSON. The tabular file is
 
 ## Common Categories
 
-Game Dump follows the editor support for the selected game. Categories can include Pokemon, Moves, Items, Text, Trainers, Gift Pokemon, Trade Pokemon, Static Encounters, Rental Pokemon, Wild Encounters, Shops, Raid data, Placement, and other supported editor data.
+Game Dump follows the editor support for the selected game. Categories can include Pokemon, Moves, Items, Text, Trainers, Gift Pokemon, Trade Pokemon, Static Encounters, Rental Pokemon, Wild Encounters, Shops, Tera Raids, Raid data, Placement, and other supported editor data.
 
 Unavailable categories stay visible with a reason when the loaded project does not contain the required data.
 

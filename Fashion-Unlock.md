@@ -4,6 +4,8 @@ Fashion Unlock is an Advanced Editor for Pokemon Sword and Pokemon Shield projec
 
 The base ExeFS file and the user's save file are not modified. KM Editor writes reviewed LayeredFS output after the change is staged, reviewed, and applied.
 
+Scarlet and Violet use a separate page and patch backend: [[Fashion Unlock|Scarlet-and-Violet-Fashion-Unlock]].
+
 ## What It Changes
 
 Sword and Shield normally ask the loaded save whether a fashion item is owned. Fashion Unlock changes the two executable ownership getter paths KM has verified, so those checks return unlocked while the LayeredFS output is active.

@@ -10,6 +10,10 @@ It does not translate game data, mod data, file names, paths, hashes, or edit pa
 | --- | --- |
 | English | Included and used as the fallback language |
 | Spanish | Included |
+| French | Included |
+| German | Included |
+| Russian | Included |
+| Ukrainian | Included |
 
 More languages can be added later without changing the save or output format.
 
@@ -80,7 +84,7 @@ Game data is editable data, not interface chrome. Pokemon names, move names, ite
 
 ## Good For
 
-* Working in Spanish without changing mod data.
+* Working in any shipped interface language without changing mod data.
 * Keeping diagnostics and tool controls readable.
 * Checking translated labels while still seeing raw game names and IDs.
 

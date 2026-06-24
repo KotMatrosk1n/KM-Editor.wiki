@@ -81,7 +81,13 @@
 
 * [[Gift Pokemon Editor]]
 * [[Trade Pokemon Editor]]
+* [[Static Encounters Editor|Scarlet-and-Violet-Static-Encounters-Editor]]
 * [[Wild Encounters Editor|Scarlet-and-Violet-Wild-Encounters-Editor]]
+* [[Tera Raids Editor|Scarlet-and-Violet-Tera-Raids-Editor]]
+
+### Economy
+
+* [[Shops Editor|Scarlet-and-Violet-Shops-Editor]]
 
 ### Tools
 
@@ -92,4 +98,5 @@
 ### Advanced Editors
 
 * [[Type Chart|Scarlet-and-Violet-Type-Chart]]
+* [[Fashion Unlock|Scarlet-and-Violet-Fashion-Unlock]]
 * [[Hyperspace Bypass]]

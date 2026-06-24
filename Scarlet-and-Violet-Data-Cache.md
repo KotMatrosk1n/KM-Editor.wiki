@@ -46,7 +46,9 @@ Warmup focuses on the Scarlet and Violet files that normal editors repeatedly ne
 * Item data.
 * Trainer data.
 * Wild encounter data.
-* Fixed symbol and placement related data.
+* Static encounter and placement related data.
+* Tera raid and reward table data.
+* Shop and TM Machine data.
 * Gift Pokemon data.
 * Trade Pokemon data.
 * Hidden item and rummaging item data.
