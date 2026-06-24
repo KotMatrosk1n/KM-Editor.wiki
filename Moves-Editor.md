@@ -16,7 +16,7 @@ The Moves editor is for tuning what moves actually do. Power, typing, PP, target
 - Stat change fields.
 - Boolean move flags and enablement where mapped.
 
-## Good For
+## When To Use This
 
 - Rebalancing move power and PP.
 - Changing move typing or category.

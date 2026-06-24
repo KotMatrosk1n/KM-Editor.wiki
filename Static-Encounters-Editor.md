@@ -27,7 +27,7 @@ flowchart LR
 
 Remove Static Shiny Lock stages shiny lock edits for static encounters that are not already random. KM Editor asks for confirmation first, then the edits go through [[Changes and Apply]] like any other staged change.
 
-## Good For
+## When To Use This
 
 - Editing single overworld encounters.
 - Adjusting story encounter Pokemon.

@@ -107,7 +107,7 @@ JSON imports can use an array of row objects.
 
 Rejected rows do not write bad data. Fix the file, preview again, and apply only after the preview looks right.
 
-## Good For
+## When To Use This
 
 * Importing item economy passes from [[Game Dump]] output.
 * Reviewing bulk changes before they touch LayeredFS output.

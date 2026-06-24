@@ -59,7 +59,7 @@ Game Dump does not stage edits and does not write to the LayeredFS output root. 
 
 If you want to change game output, use an editor or [[Dump Importer]] where supported, then review through [[Changes and Apply]].
 
-## Good For
+## When To Use This
 
 * Sharing readable data snapshots.
 * Comparing data before and after edits.

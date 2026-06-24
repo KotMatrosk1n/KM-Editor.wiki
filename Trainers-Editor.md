@@ -16,7 +16,7 @@ The Trainers editor is where trainer teams stop being a spreadsheet headache and
 - Party species, form, level, held item, moves, gender, ability, nature, shiny state, Dynamax, Gigantamax, Dynamax level, EVs, and IVs.
 - AI flags where the app has mapped them as editable.
 
-## Good For
+## When To Use This
 
 - Rebuilding trainer teams.
 - Adjusting story or route battle difficulty.

@@ -34,7 +34,7 @@ Remove Trade Shiny Lock stages shiny lock edits for received trade Pokemon that 
 
 For Scarlet and Violet, bulk shiny lock removal uses the Scarlet and Violet batch edit path so related rows share one pending edit session instead of applying one slow single field path at a time.
 
-## Good For
+## When To Use This
 
 * Reworking in game trade rewards.
 * Adjusting required trade Pokemon.

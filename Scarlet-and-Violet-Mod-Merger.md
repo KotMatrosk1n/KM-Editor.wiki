@@ -45,7 +45,7 @@ Moving a mod down increases its fallback priority because later sources win unre
 * A patched Scarlet and Violet Trinity descriptor so the game reads the loose override files.
 * A merger manifest so later apply runs can clean merger owned output safely.
 
-## Good For
+## When To Use This
 
 * Combining multiple Scarlet and Violet RomFS mods.
 * Testing priority order without manually unpacking every mod.

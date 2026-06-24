@@ -13,7 +13,7 @@ The Text Viewer loads message and dialogue entries with source provenance. It is
 
 - Text value for entries that KM Editor marks editable.
 
-## Good For
+## When To Use This
 
 - Finding dialogue that corresponds to trades, gifts, shops, or story encounters.
 - Checking move, item, or trainer display text.

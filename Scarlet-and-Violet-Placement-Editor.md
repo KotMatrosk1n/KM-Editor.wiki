@@ -35,7 +35,7 @@ Saving a placement object stages only field level changes. KM Editor keeps the r
 
 Visible items are written back through the same scene traversal used to load the rows. If a visible item scene point does not expose an editable numeric item or quantity field, KM Editor reports that before writing output.
 
-## Good For
+## When To Use This
 
 * Reviewing visible, hidden, and rummaging item placement data.
 * Editing hidden item pools without changing unrelated placement tables.

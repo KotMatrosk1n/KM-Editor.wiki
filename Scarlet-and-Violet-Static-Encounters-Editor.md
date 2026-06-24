@@ -37,7 +37,7 @@ Saving a static encounter stages only field level changes. KM Editor keeps the r
 
 Static encounter loading uses the Scarlet and Violet data cache when cache support is enabled for the project, so reopening the editor can reuse warmed placement and label data instead of paying the full cold archive load again.
 
-## Good For
+## When To Use This
 
 * Moving fixed overworld Pokemon editing out of Placement.
 * Adjusting scripted encounter Pokemon without touching wild encounter tables.

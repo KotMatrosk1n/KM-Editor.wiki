@@ -34,7 +34,7 @@ flowchart LR
 * Remove or restore EXP yield across Pokemon records.
 * Remove or restore EV yield across Pokemon records.
 
-## Good For
+## When To Use This
 
 * Rebalancing Pokemon stats and abilities.
 * Adjusting level up moves.

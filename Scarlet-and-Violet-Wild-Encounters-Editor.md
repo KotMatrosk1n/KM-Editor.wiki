@@ -39,7 +39,7 @@ Scarlet and Violet slot values are relative lot weights inside the selected filt
 
 KM Editor shows the total lot weight for the selected group and the approximate share for the selected slot. That keeps the raw game value visible while still giving a useful chance estimate.
 
-## Good For
+## When To Use This
 
 * Editing Scarlet and Violet wild Pokemon tables.
 * Reviewing which version, area, terrain, time, and biome a table belongs to.

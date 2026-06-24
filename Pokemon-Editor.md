@@ -31,7 +31,7 @@ The search box filters by Pokemon name only. Typing `Grou` should find Groudon, 
 - Learnset rows, including move and level.
 - Compatibility toggles.
 
-## Good For
+## When To Use This
 
 - Rebalancing Pokemon stats and abilities.
 - Adjusting learnsets.

@@ -22,7 +22,7 @@ The Placement editor is for Sword and Shield overworld object placement: coordin
 
 Saving a Placement object stages only the fields that actually changed. That keeps small edits fast and avoids trying to patch fields that are visible for context but absent from a specific object's binary layout.
 
-## Good For
+## When To Use This
 
 * Inspecting overworld object placement.
 * Adjusting object positions.

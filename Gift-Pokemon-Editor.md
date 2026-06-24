@@ -29,7 +29,7 @@ flowchart LR
 
 Remove Gift Shiny Lock stages shiny lock edits for gifts that are not already random. The button asks for confirmation and then sends the edits to [[Changes and Apply]], because surprise permanent changes are not the vibe.
 
-## Good For
+## When To Use This
 
 - Editing starter style or event gift Pokemon.
 - Fixing gift moves and held items.

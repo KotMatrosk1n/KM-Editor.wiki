@@ -52,7 +52,7 @@ Sword and Shield are checked separately against their own vanilla encounter data
 
 If a matching Normal, weather, Fishing, or Shaking Trees table does not exist on the other side, KM Editor skips that condition instead of inventing one. Very polite. Very necessary.
 
-## Good For
+## When To Use This
 
 - Rebuilding route and Wild Area encounters.
 - Editing weather or condition specific encounter tables.

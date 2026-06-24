@@ -82,7 +82,7 @@ If the game says a thing, KM Editor tries to leave that thing alone. If KM Edito
 
 Game data is editable data, not interface chrome. Pokemon names, move names, item names, trainer names, message text, file paths, and archive member paths are shown as the project provides them. That keeps English, Spanish, and future app languages from changing what gets written to LayeredFS output.
 
-## Good For
+## When To Use This
 
 * Working in any shipped interface language without changing mod data.
 * Keeping diagnostics and tool controls readable.

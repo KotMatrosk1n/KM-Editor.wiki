@@ -14,7 +14,7 @@ The Raid Bonus Rewards editor handles the bonus side of Max Raid rewards. Same g
 - Quantity.
 - Star rank specific reward fields where mapped.
 
-## Good For
+## When To Use This
 
 - Editing bonus raid drops separately from regular raid rewards.
 - Tuning extra item payouts.

@@ -36,7 +36,7 @@ Saving Tera raid edits stages only the changed fields into the active session. R
 
 The editor uses the Scarlet and Violet data cache when cache support is enabled for the project. That matters because raids touch raid rows, reward tables, item labels, move labels, Pokemon labels, and ability labels.
 
-## Good For
+## When To Use This
 
 * Editing Scarlet and Violet raid Pokemon without using Sword and Shield raid assumptions.
 * Adjusting star ratings, Tera types, boss settings, and reward tables together.

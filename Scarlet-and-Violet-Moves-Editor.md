@@ -28,7 +28,7 @@ flowchart LR
 * Up to three stat change entries, including unused signed stat slots where Scarlet and Violet store `-1`.
 * Mapped boolean move flags such as contact, Protect interaction, reflectable, sound, dance, slicing, wind, and related move behavior flags.
 
-## Good For
+## When To Use This
 
 * Rebalancing Scarlet and Violet move power, PP, accuracy, and priority.
 * Changing move type, category, or target behavior.

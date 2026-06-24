@@ -14,7 +14,7 @@ The Raid Rewards editor handles regular Max Raid reward tables. This is the main
 - Quantity.
 - Star rank specific reward fields where mapped.
 
-## Good For
+## When To Use This
 
 - Editing regular raid drops.
 - Comparing reward tables by den and species coverage.

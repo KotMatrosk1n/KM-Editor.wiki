@@ -29,7 +29,7 @@ flowchart LR
     D --> G["EVs and IVs"]
 ```
 
-## Good For
+## When To Use This
 
 * Rebuilding Scarlet and Violet trainer teams.
 * Adjusting trainer difficulty.

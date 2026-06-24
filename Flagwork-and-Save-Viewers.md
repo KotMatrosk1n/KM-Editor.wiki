@@ -13,7 +13,7 @@ The Flagwork and Save viewers inspect game flags, save blocks, metadata, and sou
 
 These workflows are primarily viewers. Fields that are reserved, unknown, or unsafe stay locked.
 
-## Good For
+## When To Use This
 
 - Inspecting flags while planning event or progression edits.
 - Understanding save related metadata.

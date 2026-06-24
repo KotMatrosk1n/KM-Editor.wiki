@@ -27,7 +27,7 @@ flowchart LR
 
 Shop rows and item records are related, but they are not the same knob. Shops control inventory rows and shop prices. Items control the item's own data and behavior.
 
-## Good For
+## When To Use This
 
 - Shop economy work.
 - Medicine and battle item tuning.

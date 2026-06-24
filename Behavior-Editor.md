@@ -15,7 +15,7 @@ The Behavior editor works with symbol encounter behavior profiles. These records
 - Numeric behavior values with range validation.
 - Select fields where options are known.
 
-## Good For
+## When To Use This
 
 - Inspecting symbol encounter behavior setup.
 - Adjusting mapped behavior values.

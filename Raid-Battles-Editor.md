@@ -15,7 +15,7 @@ The Raid Battles editor works with Max Raid Pokemon slots and tables. It helps m
 - Ability roll and guaranteed perfect IV fields.
 - Traits such as gender, nature, shiny behavior, Dynamax, and Gigantamax where mapped.
 
-## Good For
+## When To Use This
 
 - Editing den encounter pools.
 - Adjusting star rank distribution.

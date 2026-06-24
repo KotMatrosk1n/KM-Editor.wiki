@@ -119,7 +119,7 @@ Clear Cache asks for confirmation first. Refresh Cache Size updates the displaye
 
 When the cache exceeds the maximum size, KM Editor prunes older cached project data first and keeps the active project protected during the current session.
 
-## Good For
+## When To Use This
 
 * Faster repeated Scarlet and Violet editor loads.
 * Keeping cache size visible from Settings.

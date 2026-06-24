@@ -29,7 +29,7 @@ flowchart LR
     E -->|No| G["TM move disabled"]
 ```
 
-## Good For
+## When To Use This
 
 * Adjusting item prices.
 * Editing medicine and field use behavior.

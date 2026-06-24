@@ -45,7 +45,7 @@ Fashion Unlock writes `exefs/main`, so it requires standalone LayeredFS output m
 
 Fashion Unlock is independent from [[Type Chart|Scarlet-and-Violet-Type-Chart]] and [[Hyperspace Bypass]]. Each supported Scarlet and Violet executable editor owns its own byte regions and validates the selected game before staging.
 
-## Good For
+## When To Use This
 
 * Unlocking dress-up ownership checks without editing save data.
 * Keeping executable edits in reviewed, owned regions.

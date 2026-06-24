@@ -29,7 +29,7 @@ flowchart TB
 
 Use Open in Items when the shop row is right but the item itself needs work. Shop data decides what appears in the store. Item data decides what that thing actually is.
 
-## Good For
+## When To Use This
 
 - Rebuilding marts and specialty shops.
 - Adjusting shop prices without editing item base price.

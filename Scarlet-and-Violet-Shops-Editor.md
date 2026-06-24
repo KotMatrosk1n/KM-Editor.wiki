@@ -39,7 +39,7 @@ Saving shop edits stages inventory row changes into the active session. Apply st
 
 Shop loading uses the Scarlet and Violet data cache when cache support is enabled for the project. That helps repeated shop work avoid reopening and decoding the same source archive data from scratch.
 
-## Good For
+## When To Use This
 
 * Editing marts and specialty shop inventory rows.
 * Editing TM Machine recipe data in the same shop workflow.
