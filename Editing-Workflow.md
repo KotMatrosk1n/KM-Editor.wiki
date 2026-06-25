@@ -70,7 +70,7 @@ Validation checks whether the pending changes make sense for the loaded project 
 
 Applying writes the reviewed change plan into the output root. The base RomFS and ExeFS are not edited directly.
 
-For Scarlet and Violet normal editors, Changes can apply either standalone LayeredFS output or Trinity Mod Manager output. ExeFS editors such as [[Hyperspace Bypass]] write standalone output from their own page.
+For Scarlet and Violet and Pokemon Legends Z-A normal editors, Changes can apply standalone LayeredFS output, Trinity Mod Manager output, or Trinity Bypass output. ExeFS editors such as [[Hyperspace Bypass]] write standalone output from their own page.
 
 ## Why This Is Worth It
 

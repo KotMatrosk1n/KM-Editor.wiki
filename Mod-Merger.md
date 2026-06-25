@@ -2,6 +2,8 @@
 
 Mod Merger combines two RomFS mod folders into one LayeredFS output root. It is built for the common situation where two mods touch some of the same files, but not always the same data inside those files.
 
+This page covers the Sword and Shield Mod Merger. Scarlet and Violet and Pokemon Legends Z-A use their own folder or archive mod merger flows so Trinity archive behavior stays separate from Sword and Shield byte and table merging.
+
 The short version: pick Mod Directory 1, pick Mod Directory 2, select matching RomFS files, choose a merge mode, Stage Merge, resolve anything that needs a choice, then Apply. KM Editor uses the clean base RomFS as the reference point, so it can tell what each mod changed instead of only comparing the two mod files to each other.
 
 Mod Merger has its own stage and apply flow. It does not edit the clean base RomFS, and it does not write anything until Apply.

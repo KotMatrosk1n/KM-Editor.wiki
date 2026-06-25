@@ -2,7 +2,7 @@
 
 Game Dump exports supported editor data into files you can inspect outside KM Editor. It is useful when you want a readable pass over a project, a spreadsheet friendly view, or a set of JSON files for comparing data between versions.
 
-Game Dump is available for Sword and Shield plus Scarlet and Violet. Each game family uses its own backend service, so export support can grow without making one game's rules bleed into the other.
+Game Dump is available for Sword and Shield, Scarlet and Violet, and Pokemon Legends Z-A. Each game family uses its own backend service, so export support can grow without making one game's rules bleed into the other.
 
 ## What It Does
 
@@ -32,7 +32,7 @@ Some categories offer combined output such as TSV plus JSON. The tabular file is
 
 ## Common Categories
 
-Game Dump follows the editor support for the selected game. Categories can include Pokemon, Moves, Items, Text, Trainers, Gift Pokemon, Trade Pokemon, Static Encounters, Rental Pokemon, Wild Encounters, Shops, Tera Raids, Raid data, Placement, and other supported editor data.
+Game Dump follows the editor support for the selected game. Categories can include Pokemon, Moves, Items, Text, Trainers, Gift Pokemon, Trade Pokemon, Static Encounters, Rental Pokemon, Wild Encounters, Shops, Tera Raids, Raid data, Placement, Type Chart, and other supported editor data.
 
 Unavailable categories stay visible with a reason when the loaded project does not contain the required data.
 

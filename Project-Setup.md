@@ -1,6 +1,6 @@
 # Project Setup
 
-Project Setup is where KM Editor learns what game you are working on and where your files live. It is not glamorous, but it is the guardrail that keeps Sword edits from wandering into Shield files or Scarlet and Violet data from wandering into Sword and Shield workflows.
+Project Setup is where KM Editor learns what game you are working on and where your files live. It is not glamorous, but it is the guardrail that keeps Sword edits from wandering into Shield files, Scarlet and Violet data from wandering into Sword and Shield workflows, or Pokemon Legends Z-A data from using another game's services.
 
 ## Runtime Requirements
 
@@ -37,39 +37,42 @@ flowchart TB
 
 ## Game Validation
 
-KM Editor validates paths against the selected game. If Pokemon Sword is selected, Shield ExeFS data is treated as the wrong game, and vice versa. Scarlet and Violet also stay in their own game family so Sword and Shield workflows cannot load Scarlet or Violet project state by accident.
+KM Editor validates paths against the selected game. If Pokemon Sword is selected, Shield ExeFS data is treated as the wrong game, and vice versa. Scarlet and Violet plus Pokemon Legends Z-A also stay in their own game families so workflows cannot load another game's project state by accident.
 
-Sword and Shield validation checks the clean base folders for the selected game. Scarlet and Violet validation expects the clean RomFS to include the Trinity archive pair:
+Sword and Shield validation checks the clean base folders for the selected game. Scarlet and Violet and Pokemon Legends Z-A validation expect the clean RomFS to include the Trinity archive pair:
 
 ```text
 arc/data.trpfd
 arc/data.trpfs
 ```
 
-ExeFS validation is still important because game specific executable data controls executable backed editors. For Scarlet and Violet, [[Hyperspace Bypass]] uses the selected game's 4.0.0 `exefs/main` build ID before it stages or applies anything.
+ExeFS validation is still important because game specific executable data controls executable backed editors. For Scarlet and Violet, [[Hyperspace Bypass]] checks the selected game's supported `exefs/main` build before it stages or applies anything.
 
 Wrong game validation prevents the editor groups from appearing so edits cannot be staged against mismatched base files.
 
 Optional S/V Project Support is separate from base path validation. A Scarlet or Violet project can still validate and open supported editors without it. When a workflow needs expanded archive access, KM Editor keeps only that workflow or control disabled and shows why.
 
-## Scarlet And Violet Cache Warmup
+## Trinity Cache Warmup
 
-Scarlet and Violet projects can use [[Data Cache|Scarlet-and-Violet-Data-Cache]] to speed repeated editor loads. After successful Scarlet or Violet validation, KM Editor can warm reusable data and show progress in Project Setup.
+Scarlet and Violet projects can use [[Data Cache|Scarlet-and-Violet-Data-Cache]] to speed repeated editor loads. Pokemon Legends Z-A projects can use [[Z-A Data Cache|Pokemon-Legends-Z-A-Data-Cache]] for the same kind of reusable Trinity data, but the caches and size settings are separate.
+
+After successful validation, KM Editor can warm reusable data and show progress in Project Setup. When an existing cache is already complete, validation and game switching check whether project data changed before deciding to rebuild.
 
 Cache warmup does not change output files or pending edits. It prepares reusable read data so later editor loads can avoid repeating the same expensive work.
 
-See [[Scarlet And Violet Data Cache|Scarlet-and-Violet-Data-Cache]] for the cache modes, warmed data list, invalidation rules, and performance details.
+See [[Scarlet And Violet Data Cache|Scarlet-and-Violet-Data-Cache]] and [[Pokemon Legends Z-A Data Cache|Pokemon-Legends-Z-A-Data-Cache]] for cache modes, warmed data lists, invalidation rules, and performance details.
 
 ## Output Modes
 
 Normal Sword and Shield editors write standalone LayeredFS output.
 
-Normal Scarlet and Violet editors can write either standalone LayeredFS output or Trinity Mod Manager output from [[Changes and Apply]]:
+Normal Scarlet and Violet and Pokemon Legends Z-A editors can write standalone LayeredFS output, Trinity Mod Manager output, or Trinity Bypass output from [[Changes and Apply]]:
 
 | Mode | What KM Editor Writes |
 | --- | --- |
 | Standalone | Loose `romfs` files plus a patched `romfs/arc/data.trpfd` descriptor when needed. |
 | Trinity Mod Manager | RomFS relative output files for Trinity Mod Manager packaging. |
+| Trinity Bypass | Trinity Bypass compatible output for normal editor data. |
 
 ExeFS editors write standalone output. [[Hyperspace Bypass]] writes `exefs/main`, so Trinity Mod Manager output is not offered for that editor.
 

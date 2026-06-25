@@ -2,7 +2,7 @@
 
 Scarlet and Violet Data Cache controls how much reusable project data KM Editor keeps between editor loads. It is only visible when the selected project is Pokemon Scarlet or Pokemon Violet.
 
-The cache is for Scarlet and Violet data workflows. Sword and Shield editors keep using their existing load paths.
+The cache is for Scarlet and Violet data workflows. Sword and Shield editors keep using their existing load paths. Pokemon Legends Z-A has a separate [[Z-A Data Cache|Pokemon-Legends-Z-A-Data-Cache]] with its own size setting and cache files.
 
 The short version: Scarlet and Violet data lives behind large Trinity archives. Without a persistent cache, repeated editing can spend a lot of time reopening the same archive metadata and decompressing the same files. The cache moves that repeated work into warmup and reuses the results when you open or reopen supported editors.
 
@@ -58,7 +58,7 @@ That list is intentionally editor focused. KM Editor does not cache every file i
 
 ## Warmup
 
-When Scarlet or Violet paths validate and the project has the required data support, KM Editor starts cache warmup from Project Setup.
+When Scarlet or Violet paths validate and the project has the required data support, KM Editor starts cache warmup from Project Setup. If the cache is already complete, KM Editor checks whether project data changed before rebuilding.
 
 ```mermaid
 flowchart LR
@@ -91,7 +91,7 @@ This is not a promise that every apply will be instant. KM Editor still validate
 
 The cache is keyed by the selected game and source archive state. It also tracks cache schema and reader versions. If any of those no longer match, KM Editor treats the old cache as disposable and rebuilds.
 
-Changing cache mode affects future loads. It does not change pending edits, output format, or the selected game's data.
+Changing cache mode invalidates cache content that no longer matches the selected mode. It does not change pending edits, output format, or the selected game's data.
 
 The cache does not own your LayeredFS output. Clearing it removes reusable read data, not applied mod files.
 
@@ -109,15 +109,15 @@ Controls include:
 
 Maximum cache size choices are:
 
+* 128 MB
+* 256 MB
+* 512 MB
 * 1 GB
-* 5 GB
-* 10 GB
-* 25 GB
-* 50 GB
+* 2 GB
 
-Clear Cache asks for confirmation first. Refresh Cache Size updates the displayed value, including when the number did not change.
+Clear Cache asks for confirmation first, removes active cache content, and refreshes the displayed size. Refresh Cache Size updates the displayed value, including when the number did not change.
 
-When the cache exceeds the maximum size, KM Editor prunes older cached project data first and keeps the active project protected during the current session.
+When the cache exceeds the maximum size, KM Editor prunes older cached project data first and keeps the active project protected during the current session. Scarlet and Violet and Z-A maximum cache sizes are not shared.
 
 ## When To Use This
 

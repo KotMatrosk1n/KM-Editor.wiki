@@ -2,7 +2,7 @@
 
 Dump Importer previews supported dump files and stages accepted rows into the normal edit session. It replaces the old Spreadsheet Import tool name because the source can now be CSV, TSV, or JSON.
 
-Dump Importer currently supports Sword and Shield import profiles. Scarlet and Violet import support is separate future work.
+Dump Importer supports import profiles by selected game family. Sword and Shield, Scarlet and Violet, and Pokemon Legends Z-A can each expose their own profiles without sharing row rules.
 
 ## How It Flows
 
@@ -40,7 +40,7 @@ Supported extensions:
 
 ## Required Fields
 
-The Items price profile needs an item ID and at least one editable price value.
+The Sword and Shield Items price profile needs an item ID and at least one editable price value.
 
 | Field | Required | Value | Notes |
 | --- | --- | --- | --- |
@@ -109,7 +109,7 @@ Rejected rows do not write bad data. Fix the file, preview again, and apply only
 
 ## When To Use This
 
-* Importing item economy passes from [[Game Dump]] output.
+* Importing supported economy or data passes from [[Game Dump]] output.
 * Reviewing bulk changes before they touch LayeredFS output.
 * Catching bad rows with readable diagnostics.
 
