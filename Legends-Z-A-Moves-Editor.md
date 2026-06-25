@@ -1,0 +1,41 @@
+# Moves Editor
+
+This Legends Z-A page covers battle move data from Z-A move records.
+
+It is separate from Sword and Shield plus Scarlet and Violet move editing because Z-A stores its move data in its own table shape.
+
+## What It Shows
+
+* Move list with resolved move names when text is available.
+* Type, category, power, accuracy, PP, priority, target, and flags.
+* Stat change and secondary effect fields where mapped.
+* Source file, source layer, and file state for the selected move.
+
+```mermaid
+flowchart LR
+    A["Move list"] --> B["Selected move"]
+    B --> C["Battle basics"]
+    B --> D["Flags"]
+    B --> E["Effects and stat changes"]
+```
+
+## What You Can Edit
+
+* Type and category.
+* Power, accuracy, PP, priority, and mapped numeric basics.
+* Known flags.
+* Mapped effect and stat change values.
+
+## Names
+
+Move labels come from Z-A text lookup when available. Missing text falls back to a numbered move label instead of a raw hash.
+
+## When To Use This
+
+* Rebalancing Z-A move stats.
+* Reviewing move flags.
+* Editing move behavior fields that KM Editor has mapped.
+
+## Notes
+
+Accuracy values may include game sentinel values. KM Editor keeps the readable field label while preserving the stored value expected by the game.

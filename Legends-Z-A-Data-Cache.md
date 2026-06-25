@@ -1,12 +1,16 @@
-# Pokemon Legends Z-A Data Cache
+# Legends Z-A Data Cache
 
-Pokemon Legends Z-A Data Cache controls reusable Trinity project data for Z-A projects. It is separate from the Scarlet and Violet cache, and its maximum cache size is stored independently.
+Legends Z-A Data Cache controls reusable Trinity project data for Z-A projects. It is separate from the Scarlet and Violet cache, and its maximum cache size is stored independently.
 
 The cache is disposable read data. It never owns your clean base files, pending edits, or applied LayeredFS output.
 
 ## Cache Modes
 
-Minimal keeps the least persistent data. Balanced keeps reusable archive metadata and warmup data. Performance also keeps reusable decompressed payloads for known editor files.
+| Mode | What it keeps | Best for |
+| --- | --- | --- |
+| Minimal | No persistent Z-A data cache. | Lowest disk use. |
+| Balanced | Reusable archive metadata and warmup data. | Normal use. |
+| Performance | Metadata plus reusable decompressed payloads for known editor files. | Fast repeated editor loads. |
 
 Balanced is the default recommendation. Performance uses more disk space but can make repeated editor loads faster after warmup.
 
@@ -40,9 +44,7 @@ flowchart LR
 
 ## Clearing Cache
 
-Clear Cache removes Z-A cache content for the active cache family and refreshes the displayed size. If the size still shows nonzero after clearing, use Refresh Cache Size so the Settings page reads the current disk state again.
-
-Validate Paths can rebuild the cache after clearing when the selected Z-A project is valid and the active cache mode allows warmup.
+Clear Cache removes Z-A cache content for the active cache family and refreshes the displayed size. Validate Paths can rebuild the cache after clearing when the selected Z-A project is valid and the active cache mode allows warmup.
 
 ## Mode Changes
 

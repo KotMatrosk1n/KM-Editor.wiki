@@ -1,6 +1,6 @@
 # Project Setup
 
-Project Setup is where KM Editor learns what game you are working on and where your files live. It is not glamorous, but it is the guardrail that keeps Sword edits from wandering into Shield files, Scarlet and Violet data from wandering into Sword and Shield workflows, or Pokemon Legends Z-A data from using another game's services.
+Project Setup is where KM Editor learns what game you are working on and where your files live. It is not glamorous, but it is the guardrail that keeps Sword edits from wandering into Shield files, Scarlet and Violet data from wandering into Sword and Shield workflows, or Legends Z-A data from using another game's services.
 
 ## Runtime Requirements
 
@@ -37,9 +37,9 @@ flowchart TB
 
 ## Game Validation
 
-KM Editor validates paths against the selected game. If Pokemon Sword is selected, Shield ExeFS data is treated as the wrong game, and vice versa. Scarlet and Violet plus Pokemon Legends Z-A also stay in their own game families so workflows cannot load another game's project state by accident.
+KM Editor validates paths against the selected game. If Pokemon Sword is selected, Shield ExeFS data is treated as the wrong game, and vice versa. Scarlet and Violet plus Legends Z-A also stay in their own game families so workflows cannot load another game's project state by accident.
 
-Sword and Shield validation checks the clean base folders for the selected game. Scarlet and Violet and Pokemon Legends Z-A validation expect the clean RomFS to include the Trinity archive pair:
+Sword and Shield validation checks the clean base folders for the selected game. Scarlet and Violet and Legends Z-A validation expect the clean RomFS to include the Trinity archive pair:
 
 ```text
 arc/data.trpfd
@@ -54,19 +54,19 @@ Optional S/V Project Support is separate from base path validation. A Scarlet or
 
 ## Trinity Cache Warmup
 
-Scarlet and Violet projects can use [[Data Cache|Scarlet-and-Violet-Data-Cache]] to speed repeated editor loads. Pokemon Legends Z-A projects can use [[Z-A Data Cache|Pokemon-Legends-Z-A-Data-Cache]] for the same kind of reusable Trinity data, but the caches and size settings are separate.
+Scarlet and Violet projects can use [[Data Cache|Scarlet-and-Violet-Data-Cache]] to speed repeated editor loads. Legends Z-A projects can use [[Z-A Data Cache|Legends-Z-A-Data-Cache]] for the same kind of reusable Trinity data, but the caches and size settings are separate.
 
 After successful validation, KM Editor can warm reusable data and show progress in Project Setup. When an existing cache is already complete, validation and game switching check whether project data changed before deciding to rebuild.
 
 Cache warmup does not change output files or pending edits. It prepares reusable read data so later editor loads can avoid repeating the same expensive work.
 
-See [[Scarlet And Violet Data Cache|Scarlet-and-Violet-Data-Cache]] and [[Pokemon Legends Z-A Data Cache|Pokemon-Legends-Z-A-Data-Cache]] for cache modes, warmed data lists, invalidation rules, and performance details.
+See [[Scarlet And Violet Data Cache|Scarlet-and-Violet-Data-Cache]] and [[Legends Z-A Data Cache|Legends-Z-A-Data-Cache]] for cache modes, warmed data lists, invalidation rules, and performance details.
 
 ## Output Modes
 
 Normal Sword and Shield editors write standalone LayeredFS output.
 
-Normal Scarlet and Violet and Pokemon Legends Z-A editors can write standalone LayeredFS output, Trinity Mod Manager output, or Trinity Bypass output from [[Changes and Apply]]:
+Normal Scarlet and Violet and Legends Z-A editors can write standalone LayeredFS output, Trinity Mod Manager output, or Trinity Bypass output from [[Changes and Apply]]:
 
 | Mode | What KM Editor Writes |
 | --- | --- |

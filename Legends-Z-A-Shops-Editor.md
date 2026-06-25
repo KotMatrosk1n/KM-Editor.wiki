@@ -1,0 +1,37 @@
+# Shops Editor
+
+This Legends Z-A page covers shop inventories, display order, currencies, and unlock conditions.
+
+It uses the Z-A shop lineup and item data that KM Editor can map. It is separate from [[Shops Editor]] and [[Shops Editor|Scarlet-and-Violet-Shops-Editor]].
+
+## What It Shows
+
+* Shop list with inventory counts.
+* Selected shop provenance.
+* Inventory rows with item names, display order, currency, price context, and unlock condition data.
+* Condition kind, comparison, and argument fields with readable condition labels where mapped.
+
+## What You Can Edit
+
+* Item in an inventory slot.
+* Display order.
+* First condition kind.
+* Condition comparison.
+* Condition arguments.
+* Add item rows where the editor has a selected item.
+* Remove item rows through the staged shop edit flow.
+
+## Conditions
+
+Known condition kinds are displayed by name. Condition arguments remain numeric because the game can use raw flag, phase, work value, or item arguments depending on the condition kind.
+
+## When To Use This
+
+* Editing shop lineups.
+* Reordering inventory display.
+* Adjusting simple unlock conditions.
+* Reviewing shop source files and item price context.
+
+## Notes
+
+Condition editing focuses on the first condition group exposed by the editor. More complex condition rewrites are future work.

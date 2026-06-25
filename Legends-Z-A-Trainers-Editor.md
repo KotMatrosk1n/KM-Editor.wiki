@@ -1,0 +1,44 @@
+# Trainers Editor
+
+This Legends Z-A page covers trainer rows and trainer Pokemon.
+
+It uses Z-A trainer data and Z-A label lookup. It does not share Sword and Shield or Scarlet and Violet trainer services.
+
+## What It Shows
+
+* Trainer list with readable names when game text can resolve them.
+* Trainer class, battle metadata, rank, money, and AI flags.
+* Selected trainer provenance.
+* Trainer Pokemon slots with species, form, level, held item, moves, gender, ability, nature, EVs, IVs, and shiny state where those fields are present.
+
+```mermaid
+flowchart LR
+    A["Trainer"] --> B["Trainer fields"]
+    A --> C["Party Pokemon"]
+    C --> D["Species, form, level"]
+    C --> E["Moves, ability, nature"]
+    C --> F["EVs and IVs"]
+```
+
+## What You Can Edit
+
+* Trainer rank.
+* Money.
+* Mega Evolution flag.
+* Last hand flag.
+* AI flags.
+* Party species, form, level, held item, moves, gender, ability, nature, EVs, IVs, and shiny state.
+
+## Species Choices
+
+Trainer Pokemon species choices are filtered to Pokemon marked present in Z-A Pokemon Data. This prevents trainer teams from being edited to unavailable species through the picker.
+
+## When To Use This
+
+* Editing trainer parties.
+* Adjusting trainer rewards and battle behavior fields.
+* Reviewing trainer labels and source provenance.
+
+## Notes
+
+If a trainer name is still generic, KM Editor did not have a better resolved game text label for that row.

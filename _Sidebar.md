@@ -101,41 +101,39 @@
 * [[Fashion Unlock|Scarlet-and-Violet-Fashion-Unlock]]
 * [[Hyperspace Bypass]]
 
-## Pokemon Legends Z-A
+## Legends Z-A
 
 ### Overview
 
-* [[Pokemon Legends Z-A Overview]]
-* [[Editors And Tools|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Data Cache|Pokemon-Legends-Z-A-Data-Cache]]
+* [[Legends Z-A Overview|Legends-Z-A-Overview]]
+* [[Data Cache|Legends-Z-A-Data-Cache]]
 
 ### Core Editors
 
-* [[Pokemon Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Trainers Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Moves Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Items Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Placement Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
+* [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]]
+* [[Trainers Editor|Legends-Z-A-Trainers-Editor]]
+* [[Moves Editor|Legends-Z-A-Moves-Editor]]
+* [[Items Editor|Legends-Z-A-Items-Editor]]
+* [[Placement Editor|Legends-Z-A-Placement-Editor]]
 
 ### Encounters And Pokemon Sources
 
-* [[Wild Encounters Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Static Encounters Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Gift Pokemon Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Trade Pokemon Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
+* [[Wild Encounters Editor|Legends-Z-A-Wild-Encounters-Editor]]
+* [[Static Encounters Editor|Legends-Z-A-Static-Encounters-Editor]]
+* [[Gift Pokemon Editor|Legends-Z-A-Gift-Pokemon-Editor]]
+* [[Trade Pokemon Editor|Legends-Z-A-Trade-Pokemon-Editor]]
 
 ### Economy
 
-* [[Shops Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
+* [[Shops Editor|Legends-Z-A-Shops-Editor]]
 
 ### Tools
 
-* [[Game Dump]]
-* [[Dump Importer]]
-* [[Mod Merger|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Data Cache|Pokemon-Legends-Z-A-Data-Cache]]
+* [[Game Dump|Legends-Z-A-Game-Dump]]
+* [[Dump Importer|Legends-Z-A-Dump-Importer]]
+* [[Mod Merger|Legends-Z-A-Mod-Merger]]
+* [[Data Cache|Legends-Z-A-Data-Cache]]
 
 ### Advanced Editors
 
-* [[Type Chart|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Fashion Unlock|Pokemon-Legends-Z-A-Editors-And-Tools]]
+* [[Type Chart|Legends-Z-A-Type-Chart]]

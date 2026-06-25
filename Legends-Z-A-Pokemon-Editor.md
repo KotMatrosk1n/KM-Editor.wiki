@@ -1,0 +1,49 @@
+# Pokemon Editor
+
+This Legends Z-A page covers Pokemon personal data, evolutions, learnsets, and move compatibility.
+
+It is separate from [[Pokemon Editor]] and [[Pokemon Editor|Scarlet-and-Violet-Pokemon-Editor]] because Z-A uses its own Trinity data tables and availability rules.
+
+## What It Shows
+
+* Pokemon records from the Z-A personal table.
+* Source file, source layer, and file state for the selected record.
+* Static and animated sprites with form fallback behavior.
+* Present state so unavailable Pokemon can be inspected without being offered in other editors.
+* Base stats, types, abilities, catch rate, gender ratio, growth, EV yield, height, weight, and related personal fields.
+* Evolutions with mapped methods and arguments where known.
+* Level up learnsets.
+* Move compatibility groups for supported compatibility data.
+
+```mermaid
+flowchart LR
+    A["Pokemon list"] --> B["Selected Pokemon"]
+    B --> C["Personal data"]
+    B --> D["Evolutions"]
+    B --> E["Learnsets"]
+    B --> F["Move compatibility"]
+```
+
+## What You Can Edit
+
+* Base stats and battle basics.
+* Types, abilities, catch rate, gender ratio, growth, and related personal fields.
+* EV yield and EXP yield controls.
+* Evolution rows where the method and arguments are mapped.
+* Learnset rows and move levels.
+* Compatibility toggles for supported groups.
+
+## Availability
+
+Pokemon Data can show unavailable records for review. Gift Pokemon, Trade Pokemon, Wild Encounters, Static Encounters, Trainers, and similar pickers only offer species marked present in Z-A Pokemon Data.
+
+## When To Use This
+
+* Rebalancing Z-A Pokemon stats and abilities.
+* Reviewing which Pokemon are present in Z-A.
+* Adjusting evolutions, learnsets, and move compatibility.
+* Checking form labels before editing related source data.
+
+## Notes
+
+If a species appears here but does not appear in another Z-A editor, that usually means it is not marked present for Z-A use.

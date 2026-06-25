@@ -2,7 +2,7 @@
 
 Scarlet and Violet Data Cache controls how much reusable project data KM Editor keeps between editor loads. It is only visible when the selected project is Pokemon Scarlet or Pokemon Violet.
 
-The cache is for Scarlet and Violet data workflows. Sword and Shield editors keep using their existing load paths. Pokemon Legends Z-A has a separate [[Z-A Data Cache|Pokemon-Legends-Z-A-Data-Cache]] with its own size setting and cache files.
+The cache is for Scarlet and Violet data workflows. Sword and Shield editors keep using their existing load paths. Legends Z-A has a separate [[Z-A Data Cache|Legends-Z-A-Data-Cache]] with its own size setting and cache files.
 
 The short version: Scarlet and Violet data lives behind large Trinity archives. Without a persistent cache, repeated editing can spend a lot of time reopening the same archive metadata and decompressing the same files. The cache moves that repeated work into warmup and reuses the results when you open or reopen supported editors.
 

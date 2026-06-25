@@ -1,0 +1,39 @@
+# Items Editor
+
+This Legends Z-A page covers item data, prices, bag metadata, use flags, use effects, and TM assignments.
+
+It uses Z-A item tables directly and keeps Z-A item price fields separate from Scarlet and Violet item pricing.
+
+## What It Shows
+
+* Item list with resolved item names when text is available.
+* Item type, bag pocket, sort order, stack cap, and source provenance.
+* Base shop price.
+* Mega Shard price.
+* Colorful Screw price.
+* Use flags and use effects.
+* Stat boosts and EV related fields.
+* TM move assignment when the selected item is a TM record.
+
+## What You Can Edit
+
+* Item type.
+* Price fields.
+* Bag pocket and stack cap.
+* TM move on TM item records.
+* Use flags, use effects, boosts, and mapped effect fields.
+
+## Dump Importer
+
+The Z-A Dump Importer can stage item price edits into this workflow from CSV, TSV, or JSON files. See [[Legends Z-A Dump Importer|Legends-Z-A-Dump-Importer]].
+
+## When To Use This
+
+* Editing shop economy values.
+* Adjusting item bag behavior.
+* Reviewing and changing TM assignments.
+* Applying item price passes from Game Dump output.
+
+## Notes
+
+TM fields only apply to TM item records. KM Editor keeps those controls disabled for non TM records.

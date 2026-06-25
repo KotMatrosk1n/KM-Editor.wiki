@@ -2,7 +2,7 @@
 
 Dump Importer previews supported dump files and stages accepted rows into the normal edit session. It replaces the old Spreadsheet Import tool name because the source can now be CSV, TSV, or JSON.
 
-Dump Importer supports import profiles by selected game family. Sword and Shield, Scarlet and Violet, and Pokemon Legends Z-A can each expose their own profiles without sharing row rules.
+Dump Importer supports import profiles by selected game family. Sword and Shield, Scarlet and Violet, and Legends Z-A can each expose their own profiles without sharing row rules.
 
 ## How It Flows
 

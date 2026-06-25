@@ -2,7 +2,7 @@
 
 Game Dump exports supported editor data into files you can inspect outside KM Editor. It is useful when you want a readable pass over a project, a spreadsheet friendly view, or a set of JSON files for comparing data between versions.
 
-Game Dump is available for Sword and Shield, Scarlet and Violet, and Pokemon Legends Z-A. Each game family uses its own backend service, so export support can grow without making one game's rules bleed into the other.
+Game Dump is available for Sword and Shield, Scarlet and Violet, and Legends Z-A. Each game family uses its own backend service, so export support can grow without making one game's rules bleed into the other.
 
 ## What It Does
 

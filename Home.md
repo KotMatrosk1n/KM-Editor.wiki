@@ -1,16 +1,16 @@
 # KM Editor
 
-KM Editor is a desktop editor for Pokemon Sword, Pokemon Shield, Pokemon Scarlet, Pokemon Violet, and Pokemon Legends Z-A mod projects. The goal is simple: make serious data editing feel understandable, reviewable, and a lot less like poking a mystery binary with a stick and hoping the save button was in a good mood.
+KM Editor is a desktop editor for Pokemon Sword, Pokemon Shield, Pokemon Scarlet, Pokemon Violet, and Legends Z-A mod projects. The goal is simple: make serious data editing feel understandable, reviewable, and a lot less like poking a mystery binary with a stick and hoping the save button was in a good mood.
 
 It edits through a safer LayeredFS workflow. You pick a game, validate your clean base files, inspect the records, stage edits, review the changes, validate them, and then apply the final output. Your base dump stays clean. The editor tells you where records came from. It shows diagnostics when something looks wrong. Wild idea, apparently.
 
-Sword and Shield currently have the broadest editor coverage. Scarlet and Violet support covers Pokemon Data, Moves, Items, Trainers, Gift Pokemon, Trade Pokemon, Placement, Static Encounters, Wild Encounters, Shops, Tera Raids, Text, Dump Importer, S/V Mod Merger, Type Chart, Data Cache, Fashion Unlock, and Hyperspace Bypass. Pokemon Legends Z-A support covers Pokemon Data, Moves, Items, Trainers, Placement, Wild Encounters, Static Encounters, Gift Pokemon, Trade Pokemon, Shops, Game Dump, Dump Importer, Mod Merger, Type Chart, Fashion Unlock, and Z-A Data Cache.
+Sword and Shield currently have the broadest editor coverage. Scarlet and Violet support covers Pokemon Data, Moves, Items, Trainers, Gift Pokemon, Trade Pokemon, Placement, Static Encounters, Wild Encounters, Shops, Tera Raids, Text, Dump Importer, S/V Mod Merger, Type Chart, Data Cache, Fashion Unlock, and Hyperspace Bypass. Legends Z-A support covers Pokemon Data, Moves, Items, Trainers, Placement, Wild Encounters, Static Encounters, Gift Pokemon, Trade Pokemon, Shops, Game Dump, Dump Importer, Mod Merger, Type Chart, and Z-A Data Cache.
 
 ## What KM Editor Is Good At
 
 * Editing Pokemon Sword and Pokemon Shield projects from one app.
 * Editing supported Pokemon Scarlet and Pokemon Violet data workflows from the same desktop shell.
-* Editing supported Pokemon Legends Z-A workflows with a separate Z-A project model.
+* Editing supported Legends Z-A workflows with a separate Z-A project model.
 * Switching the app UI between English, Spanish, French, German, Russian, and Ukrainian from [[Language Settings]].
 * Verifying that the selected game matches the selected base files before editors appear.
 * Remembering validated paths separately by game, while still requiring validation after a game switch.
@@ -31,8 +31,8 @@ Sword and Shield currently have the broadest editor coverage. Scarlet and Violet
 * Caching Scarlet and Violet Trinity metadata and warmed editor files with [[Data Cache|Scarlet-and-Violet-Data-Cache]] controls for faster repeated editor loads.
 * Unlocking Scarlet and Violet dress-up ownership checks at runtime with [[Fashion Unlock|Scarlet-and-Violet-Fashion-Unlock]].
 * Installing [[Hyperspace Bypass]] for Scarlet and Violet so Hyperspace Hole and Hyperspace Fury can pass their runtime user gate for any Pokemon.
-* Handling Pokemon Legends Z-A Pokemon, Moves, Items, Trainers, Placement, Wild Encounters, Static Encounters, Gift Pokemon, Trade Pokemon, Shops, Game Dump, Dump Importer, Mod Merger, Type Chart, Fashion Unlock, and Z-A Data Cache through Z-A owned readers and services.
-* Outputting normal Pokemon Legends Z-A editor changes as standalone LayeredFS files, Trinity Mod Manager files, or Trinity Bypass files.
+* Handling Legends Z-A Pokemon, Moves, Items, Trainers, Placement, Wild Encounters, Static Encounters, Gift Pokemon, Trade Pokemon, Shops, Game Dump, Dump Importer, Mod Merger, Type Chart, and Z-A Data Cache through Z-A owned readers and services.
+* Outputting normal Legends Z-A editor changes as standalone LayeredFS files, Trinity Mod Manager files, or Trinity Bypass files.
 * Managing Sword and Shield advanced hook workflows through reserved ownership rules so 60FPS Patch, Catch Cap, Hyper Training, Shiny Rate, Type Chart, Fashion Unlock, Gym Uniform Removal, IV Screen, Bag Hook, Royal Candy, and Starting Items do not overwrite each other.
 * Installing Bag Hook as a shared startup item grant surface with 20 tracked slots.
 * Customizing Royal Candy behavior and startup items from reviewed Advanced Editor flows.
@@ -173,44 +173,42 @@ Some Advanced Editors keep staging, validation, review, apply, and diagnostics i
 * [[Fashion Unlock|Scarlet-and-Violet-Fashion-Unlock]]
 * [[Hyperspace Bypass]]
 
-### Pokemon Legends Z-A
+### Legends Z-A
 
 #### Overview
 
-* [[Pokemon Legends Z-A Overview]]
-* [[Editors And Tools|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Data Cache|Pokemon-Legends-Z-A-Data-Cache]]
+* [[Legends Z-A Overview|Legends-Z-A-Overview]]
+* [[Data Cache|Legends-Z-A-Data-Cache]]
 
 #### Core Editors
 
-* [[Pokemon Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Trainers Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Moves Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Items Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Placement Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
+* [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]]
+* [[Trainers Editor|Legends-Z-A-Trainers-Editor]]
+* [[Moves Editor|Legends-Z-A-Moves-Editor]]
+* [[Items Editor|Legends-Z-A-Items-Editor]]
+* [[Placement Editor|Legends-Z-A-Placement-Editor]]
 
 #### Encounters And Pokemon Sources
 
-* [[Wild Encounters Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Static Encounters Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Gift Pokemon Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Trade Pokemon Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
+* [[Wild Encounters Editor|Legends-Z-A-Wild-Encounters-Editor]]
+* [[Static Encounters Editor|Legends-Z-A-Static-Encounters-Editor]]
+* [[Gift Pokemon Editor|Legends-Z-A-Gift-Pokemon-Editor]]
+* [[Trade Pokemon Editor|Legends-Z-A-Trade-Pokemon-Editor]]
 
 #### Economy
 
-* [[Shops Editor|Pokemon-Legends-Z-A-Editors-And-Tools]]
+* [[Shops Editor|Legends-Z-A-Shops-Editor]]
 
 #### Tools
 
-* [[Game Dump]]
-* [[Dump Importer]]
-* [[Mod Merger|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Data Cache|Pokemon-Legends-Z-A-Data-Cache]]
+* [[Game Dump|Legends-Z-A-Game-Dump]]
+* [[Dump Importer|Legends-Z-A-Dump-Importer]]
+* [[Mod Merger|Legends-Z-A-Mod-Merger]]
+* [[Data Cache|Legends-Z-A-Data-Cache]]
 
 #### Advanced Editors
 
-* [[Type Chart|Pokemon-Legends-Z-A-Editors-And-Tools]]
-* [[Fashion Unlock|Pokemon-Legends-Z-A-Editors-And-Tools]]
+* [[Type Chart|Legends-Z-A-Type-Chart]]
 
 ## Why The Extra Review Step Exists
 
