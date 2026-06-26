@@ -55,6 +55,42 @@ Each mapped gift has owned code cells for:
 
 KM Editor reads the current script from base or LayeredFS output, patches only those owned cells, and preserves unrelated cells in the same AMX file. Packed AMX constants are handled so the editor can read and write the script values without flattening unrelated opcode shape.
 
+## How The AMX Mapping Works
+
+Sword and Shield event scripts store this logic as AMX bytecode. KM Editor is not decompiling the whole script into source and rebuilding it. For fixed gifts, the mapped flow is much smaller: the script pushes a quantity, pushes an item id, then calls the item grant native.
+
+Simplified example:
+
+```text
+cell 8556: push 1        // quantity
+cell 8557: push 337      // item id
+cell 8558: call AddItem
+```
+
+If the gift is changed, KM Editor only patches the known value cells:
+
+```text
+Before
+cell 8556: push 1
+cell 8557: push 337
+cell 8558: call AddItem
+
+After
+cell 8556: push 5
+cell 8557: push 50
+cell 8558: call AddItem
+```
+
+The script still follows the same path and calls the same native. Only the item and amount feeding that call change.
+
+## How Gifts Are Mapped To NPCs
+
+The mapping starts from AMX scripts that use the item grant native. For each candidate call, the surrounding AMX cells are checked for the constants feeding the call. The item id is resolved against the item table, then the matching message and event context are checked so the row points at the right NPC, story moment, or trainer reward.
+
+For trainer related rewards, the mapping also checks nearby battle setup where available. A safe mapped row needs the script flow, item id, quantity, dialogue, and event context to agree.
+
+That filtering is important. Some scripts pass item looking numbers through helpers or dynamic reward tables. NPC Item Gift leaves those out until their helper or table shape is mapped well enough to patch safely.
+
 ## Sword And Shield Support
 
 Sword and Shield share most mapped gifts, but some gifts are version specific. NPC Item Gift resolves definitions for the selected game, including version specific leaders and Leon's starter based Motostoke gift.
