@@ -52,7 +52,7 @@ Changing cache mode invalidates cache content that no longer matches the selecte
 
 ## What Gets Warmed
 
-Z-A warmup focuses on editor data, text lookup data, and Trinity file metadata used by supported Z-A workflows. It is not a full game archive copy.
+Z-A warmup focuses on editor data, text lookup data, Wild Encounter zone and spawner mapping data, and Trinity file metadata used by supported Z-A workflows. It is not a full game archive copy.
 
 Warmed data can include:
 

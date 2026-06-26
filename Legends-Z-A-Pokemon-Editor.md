@@ -6,10 +6,10 @@ It is separate from [[Pokemon Editor]] and [[Pokemon Editor|Scarlet-and-Violet-P
 
 ## What It Shows
 
-* Pokemon records from the Z-A personal table.
+* Real Pokemon records from the Z-A personal table, including rows not marked present in Z-A.
 * Source file, source layer, and file state for the selected record.
 * Static and animated sprites with form fallback behavior.
-* Present state so unavailable Pokemon can be inspected without being offered in other editors.
+* Present state so unavailable Pokemon can be inspected and adjusted without being offered in other editors.
 * Base stats, types, abilities, catch rate, gender ratio, growth, EV yield, height, weight, and related personal fields.
 * Evolutions with mapped methods and arguments where known.
 * Level up learnsets.
@@ -35,7 +35,9 @@ flowchart LR
 
 ## Availability
 
-Pokemon Data can show unavailable records for review. Gift Pokemon, Trade Pokemon, Wild Encounters, Static Encounters, Trainers, and similar pickers only offer species marked present in Z-A Pokemon Data.
+Pokemon Data shows every real personal data row it can load. The empty `0 None` row stays hidden, but Pokemon rows that exist in the table remain visible even when `Present In Game` is false.
+
+Gift Pokemon, Trade Pokemon, Wild Encounters, Static Encounters, Trainers, and similar pickers only offer species marked present in Z-A Pokemon Data.
 
 ## When To Use This
 

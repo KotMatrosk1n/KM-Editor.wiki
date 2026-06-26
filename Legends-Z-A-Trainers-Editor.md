@@ -6,7 +6,7 @@ It uses Z-A trainer data and Z-A label lookup. It does not share Sword and Shiel
 
 ## What It Shows
 
-* Trainer list with readable names when game text can resolve them.
+* Trainer list with readable names when game text or mapped fallback labels can resolve them.
 * Trainer class, battle metadata, rank, money, and AI flags.
 * Selected trainer provenance.
 * Trainer Pokemon slots with species, form, level, held item, moves, gender, ability, nature, EVs, IVs, and shiny state where those fields are present.
@@ -33,6 +33,12 @@ flowchart LR
 
 Trainer Pokemon species choices are filtered to Pokemon marked present in Z-A Pokemon Data. This prevents trainer teams from being edited to unavailable species through the picker.
 
+## Names And Classes
+
+Trainer names prefer resolved game text when it is available. For generated rows that do not have a useful localized name, KM Editor falls back to readable labels based on rank, mission, side mission, infinite battle, trainer class, and similar row context.
+
+Trainer classes are resolved from Z-A trainer class data where available. If a row still shows a broad class label, that is the best class value the current data provides for that row.
+
 ## When To Use This
 
 * Editing trainer parties.
@@ -41,4 +47,4 @@ Trainer Pokemon species choices are filtered to Pokemon marked present in Z-A Po
 
 ## Notes
 
-If a trainer name is still generic, KM Editor did not have a better resolved game text label for that row.
+If a trainer name is still generic, KM Editor did not have a better resolved game text or mapped fallback label for that row.

@@ -2,7 +2,7 @@
 
 Legends Z-A support is a separate KM Editor game family. It has its own project validation, cache, workflow services, data readers, and output planning so Z-A edits do not route through Sword and Shield or Scarlet and Violet behavior.
 
-The first 2.0.0 Z-A release focuses on data editors and tools that are present in the app now. Tera Raids, Text, and Hyperspace Bypass are not part of the Z-A workflow list.
+The current Z-A support focuses on data editors and tools that are present in the app now. Tera Raids, Text, and Hyperspace Bypass are not part of the Z-A workflow list.
 
 ## Project Flow
 
@@ -60,8 +60,14 @@ Normal Z-A editors use the shared Changes page. When applying those pending chan
 
 ## Availability Rules
 
-The Pokemon editor can show Pokemon records that exist in the data even when they are not available in Z-A. Other Z-A editors restrict species pickers to Pokemon marked as present in Z-A Pokemon Data.
+Pokemon Data shows every real personal data row it can load, including rows that are not marked present in Z-A. Other Z-A editors restrict species pickers to Pokemon marked as present in Z-A Pokemon Data.
+
+That split is intentional. Pokemon Data is where you review and edit availability. Trainers, Wild Encounters, Static Encounters, Gift Pokemon, and Trade Pokemon use the present list so their pickers do not offer unavailable species.
+
+## Wild Encounter Shape
+
+Z-A wild encounters are grouped by Wild Zone where the spawner keys can be mapped. The editor shows the zone, the spawners inside that zone, slot previews, alpha labels, and raw spawner names when a spawner does not map cleanly to a numbered zone.
 
 ## Notes
 
-Z-A support is new in 2.0.0. If an editor shows diagnostics, review the message before applying output. Most Z-A data workflows are normal Changes page workflows, so you can remove a pending edit before writing files.
+Z-A support started in 2.0.0 and is still getting sharper. If an editor shows diagnostics, review the message before applying output. Most Z-A data workflows are normal Changes page workflows, so you can remove a pending edit before writing files.
