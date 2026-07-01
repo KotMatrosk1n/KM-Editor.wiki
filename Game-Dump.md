@@ -34,6 +34,8 @@ Some categories offer combined output such as TSV plus JSON. The tabular file is
 
 Game Dump follows the editor support for the selected game. Categories can include Pokemon, Moves, Items, Text, Trainers, Gift Pokemon, Trade Pokemon, Static Encounters, Rental Pokemon, Wild Encounters, Shops, Tera Raids, Raid data, Placement, Type Chart, and other supported editor data.
 
+Scarlet and Violet plus Legends Z-A can export Text as `text.txt` and `text.json` when message data is available.
+
 Unavailable categories stay visible with a reason when the loaded project does not contain the required data.
 
 ## Output Layout

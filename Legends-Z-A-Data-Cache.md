@@ -12,7 +12,7 @@ The cache is disposable read data. It never owns your clean base files, pending 
 | Balanced | Reusable archive metadata and warmup data. | Normal use. |
 | Performance | Metadata plus reusable decompressed payloads for known editor files. | Fast repeated editor loads. |
 
-Balanced is the default recommendation. Performance uses more disk space but can make repeated editor loads faster after warmup.
+Balanced is the default recommendation. Performance uses more disk space but can make repeated editor loads faster after warmup, especially after message tables have been discovered from the selected archive.
 
 ## Size Choices
 
@@ -52,7 +52,7 @@ Changing cache mode invalidates cache content that no longer matches the selecte
 
 ## What Gets Warmed
 
-Z-A warmup focuses on editor data, text lookup data, Wild Encounter zone and spawner mapping data, and Trinity file metadata used by supported Z-A workflows. It is not a full game archive copy.
+Z-A warmup focuses on editor data, text lookup data, discovered message tables, Wild Encounter zone and spawner mapping data, and Trinity file metadata used by supported Z-A workflows. It is not a full game archive copy.
 
 Warmed data can include:
 
@@ -68,6 +68,9 @@ Warmed data can include:
 * Placement data.
 * Type Chart data.
 * Text used for labels.
+* Discovered message tables for supported Z-A text languages.
+
+The visible warmup total is based on files that exist in the selected project archive. If a language or message pack is not present, it is not counted as missing work.
 
 ## Notes
 

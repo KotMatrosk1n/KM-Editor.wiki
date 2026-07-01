@@ -10,7 +10,7 @@ It uses Scarlet and Violet data files directly. The page is separate from [[Poke
 * Source file and layer provenance for the selected record.
 * Form-aware sprites with static fallbacks for supported Scarlet and Violet forms when an animated sprite is not available.
 * Base stats, types, abilities, catch rate, base experience, gender ratio, growth, EV yield, height, weight, and related personal metadata.
-* Evolutions with named Scarlet and Violet evolution conditions where they are mapped.
+* Evolutions with named Scarlet and Violet evolution conditions where they are mapped, including item based and special condition arguments.
 * Level up learnsets.
 * TM compatibility built from the loaded Scarlet and Violet TM item catalog.
 
@@ -39,7 +39,7 @@ flowchart LR
 * Rebalancing Pokemon stats and abilities.
 * Adjusting level up moves.
 * Changing evolution paths.
-* Reviewing Scarlet and Violet form records without mixing them into the Sword and Shield editor.
+* Reviewing Scarlet and Violet form records with readable regional, cosmetic, legendary, and special form labels where available.
 * Checking actual Scarlet and Violet TM compatibility instead of a generic move list.
 
 ## Notes

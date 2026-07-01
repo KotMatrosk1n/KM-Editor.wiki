@@ -15,6 +15,7 @@ Z-A Game Dump can export:
 * Trade Pokemon.
 * Moves.
 * Items.
+* Text.
 * Placement.
 * Shops.
 * Type Chart.
@@ -22,6 +23,8 @@ Z-A Game Dump can export:
 ## Formats
 
 Available formats follow the shared Game Dump tool. Categories can write spreadsheet friendly table output and JSON where the category supports it.
+
+Text writes readable TXT output plus JSON metadata when selected.
 
 ## Output Layout
 

@@ -7,7 +7,7 @@ The Pokemon editor is for the big stuff: personal data, forms, base stats, abili
 - Pokemon records with ID, name, and types.
 - Source file and layer provenance for the selected record.
 - Base stats, abilities, catch rate, base experience, gender ratio, height, weight, and other personal metadata.
-- Evolutions and level up learnset rows.
+- Evolutions with readable condition labels where KM Editor can map them, plus level up learnset rows.
 - Compatibility groups.
 
 ```mermaid
@@ -36,7 +36,7 @@ The search box filters by Pokemon name only. Typing `Grou` should find Groudon, 
 - Rebalancing Pokemon stats and abilities.
 - Adjusting learnsets.
 - Changing evolution paths.
-- Reviewing form specific records and source files.
+- Reviewing form specific records and source files with readable regional, cosmetic, legendary, and special form labels where available.
 
 ## Notes
 

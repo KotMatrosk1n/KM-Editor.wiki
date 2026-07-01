@@ -8,10 +8,10 @@ It is separate from [[Pokemon Editor]] and [[Pokemon Editor|Scarlet-and-Violet-P
 
 * Real Pokemon records from the Z-A personal table, including rows not marked present in Z-A.
 * Source file, source layer, and file state for the selected record.
-* Static and animated sprites with form fallback behavior.
+* Static and animated sprites with form fallback behavior and readable regional or Mega form labels where available.
 * Present state so unavailable Pokemon can be inspected and adjusted without being offered in other editors.
 * Base stats, types, abilities, catch rate, gender ratio, growth, EV yield, height, weight, and related personal fields.
-* Evolutions with mapped methods and arguments where known.
+* Evolutions with mapped methods and readable condition arguments where known.
 * Level up learnsets.
 * Move compatibility groups for supported compatibility data.
 

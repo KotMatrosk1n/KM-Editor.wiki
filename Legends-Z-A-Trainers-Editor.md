@@ -9,7 +9,7 @@ It uses Z-A trainer data and Z-A label lookup. It does not share Sword and Shiel
 * Trainer list with readable names when game text or mapped fallback labels can resolve them.
 * Trainer class, battle metadata, rank, money, and AI flags.
 * Selected trainer provenance.
-* Trainer Pokemon slots with species, form, level, held item, moves, gender, ability, nature, EVs, IVs, and shiny state where those fields are present.
+* Up to six trainer Pokemon slots with species, form, level, held item, moves, gender, ability, nature, EVs, IVs, and shiny state where those fields are present.
 
 ```mermaid
 flowchart LR
@@ -27,7 +27,7 @@ flowchart LR
 * Mega Evolution flag.
 * Last hand flag.
 * AI flags.
-* Party species, form, level, held item, moves, gender, ability, nature, EVs, IVs, and shiny state.
+* Party species, form, level, held item, moves, gender, ability, nature, EVs, IVs, and shiny state across all six party slots.
 
 ## Species Choices
 

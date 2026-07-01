@@ -75,6 +75,7 @@
 * [[Trainers Editor|Scarlet-and-Violet-Trainers-Editor]]
 * [[Moves Editor|Scarlet-and-Violet-Moves-Editor]]
 * [[Items Editor|Scarlet-and-Violet-Items-Editor]]
+* [[Text Viewer]]
 * [[Placement Editor|Scarlet-and-Violet-Placement-Editor]]
 
 ### Encounters And Pokemon Sources
@@ -114,6 +115,7 @@
 * [[Trainers Editor|Legends-Z-A-Trainers-Editor]]
 * [[Moves Editor|Legends-Z-A-Moves-Editor]]
 * [[Items Editor|Legends-Z-A-Items-Editor]]
+* [[Text Viewer]]
 * [[Placement Editor|Legends-Z-A-Placement-Editor]]
 
 ### Encounters And Pokemon Sources

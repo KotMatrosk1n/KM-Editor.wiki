@@ -2,7 +2,7 @@
 
 Legends Z-A support is a separate KM Editor game family. It has its own project validation, cache, workflow services, data readers, and output planning so Z-A edits do not route through Sword and Shield or Scarlet and Violet behavior.
 
-The current Z-A support focuses on data editors and tools that are present in the app now. Tera Raids, Text, and Hyperspace Bypass are not part of the Z-A workflow list.
+The current Z-A support focuses on data editors and tools that are present in the app now. Tera Raids and Hyperspace Bypass are not part of the Z-A workflow list.
 
 ## Project Flow
 
@@ -26,6 +26,7 @@ Project Setup remembers Z-A paths separately from the other supported games. Aft
 * [[Trainers Editor|Legends-Z-A-Trainers-Editor]]
 * [[Moves Editor|Legends-Z-A-Moves-Editor]]
 * [[Items Editor|Legends-Z-A-Items-Editor]]
+* [[Text Viewer]]
 * [[Placement Editor|Legends-Z-A-Placement-Editor]]
 
 ### Encounters And Pokemon Sources
@@ -58,6 +59,8 @@ Normal Z-A editors use the shared Changes page. When applying those pending chan
 * Trinity Mod Manager writes RomFS relative files for Trinity Mod Manager packaging.
 * Trinity Bypass writes Trinity Bypass compatible output for normal editor data.
 
+Text edits use the same reviewed Changes flow as the other normal Z-A editors. KM Editor loads message tables from the selected Z-A text language, falls back to English when appropriate, and writes changed message files through the chosen output mode.
+
 ## Availability Rules
 
 Pokemon Data shows every real personal data row it can load, including rows that are not marked present in Z-A. Other Z-A editors restrict species pickers to Pokemon marked as present in Z-A Pokemon Data.
@@ -67,6 +70,10 @@ That split is intentional. Pokemon Data is where you review and edit availabilit
 ## Wild Encounter Shape
 
 Z-A wild encounters are grouped by Wild Zone where the spawner keys can be mapped. The editor shows the zone, the spawners inside that zone, slot previews, alpha labels, and raw spawner names when a spawner does not map cleanly to a numbered zone.
+
+## Text Shape
+
+Z-A Text uses message tables under the Z-A message data paths. The editor exposes text keys, language, context, source provenance, search, bounded loading, and editable values for message rows that can be written safely.
 
 ## Notes
 

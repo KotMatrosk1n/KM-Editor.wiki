@@ -9,13 +9,13 @@ It uses Scarlet and Violet trainer data directly, while [[Trainers Editor]] rema
 * Trainer list with ID, English name, class, battle type, team size, and source layer.
 * Selected trainer details and source provenance.
 * AI flags and trainer setup fields.
-* Party Pokemon slots with species, form, level, held item, moves, traits, EVs, IVs, shiny mode, and Tera type.
+* Up to six party Pokemon slots with species, form, level, held item, moves, traits, EVs, IVs, shiny mode, and Tera type.
 
 ## What You Can Edit
 
 * Trainer battle type and money rate.
 * AI flags and mapped trainer flags.
-* Party species, form, level, held item, and moves.
+* Party species, form, level, held item, and moves across all six party slots.
 * Gender, ability mode, nature, shiny mode, and Tera type.
 * EVs and IVs for each party Pokemon.
 
