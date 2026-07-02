@@ -42,6 +42,7 @@ Sword and Shield are checked separately against their own vanilla encounter data
 - Min and max levels.
 - Zone wide level changes through Apply to Entire Zone when available.
 - Copying compatible slot values between Symbol and Hidden with Apply to Symbol or Apply to Hidden.
+- Clearing a Sword or Shield slot by setting species, form, and probability to `0`.
 
 ## Symbol And Hidden Copy Buttons
 
@@ -51,6 +52,14 @@ Sword and Shield are checked separately against their own vanilla encounter data
 | Apply to Hidden | Symbol is selected | Pokemon, percentages, and min/max levels into matching Hidden tables. |
 
 If a matching Normal, weather, Fishing, or Shaking Trees table does not exist on the other side, KM Editor skips that condition instead of inventing one. Very polite. Very necessary.
+
+## Clear Slot
+
+Sword and Shield encounter slots can be cleared from the selected slot panel. Clear Slot writes species `0`, form `0`, and probability `0` for that slot.
+
+The normal probability validation still applies before apply. If you clear a weighted encounter slot, the table still needs to total `100` after your edits.
+
+Clear Slot is not available for Scarlet and Violet or Legends Z-A encounter editors.
 
 ## When To Use This
 

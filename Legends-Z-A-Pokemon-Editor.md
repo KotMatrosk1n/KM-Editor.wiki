@@ -13,7 +13,7 @@ It is separate from [[Pokemon Editor]] and [[Pokemon Editor|Scarlet-and-Violet-P
 * Base stats, types, abilities, catch rate, gender ratio, growth, EV yield, height, weight, and related personal fields.
 * Evolutions with mapped methods and readable condition arguments where known.
 * Level up learnsets.
-* Move compatibility groups for supported compatibility data.
+* Move compatibility groups for supported compatibility data, with TM rows resolved from the Z-A item list.
 
 ```mermaid
 flowchart LR
@@ -31,7 +31,7 @@ flowchart LR
 * EV yield and EXP yield controls.
 * Evolution rows where the method and arguments are mapped.
 * Learnset rows and move levels.
-* Compatibility toggles for supported groups.
+* Compatibility toggles for supported groups. TM compatibility is matched by move id and limited to the moves represented by Z-A TM items.
 
 ## Availability
 
@@ -49,3 +49,5 @@ Gift Pokemon, Trade Pokemon, Wild Encounters, Static Encounters, Trainers, and s
 ## Notes
 
 If a species appears here but does not appear in another Z-A editor, that usually means it is not marked present for Z-A use.
+
+Egg and reminder compatibility rows are not exposed through the Z-A TM controls.

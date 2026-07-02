@@ -52,6 +52,7 @@ Each mapped gift has owned code cells for:
 
 * Quantity.
 * Item id.
+* Confirmed companion result or helper values for mapped main event gifts that route the reward through nearby script cells.
 
 KM Editor reads the current script from base or LayeredFS output, patches only those owned cells, and preserves unrelated cells in the same AMX file. Packed AMX constants are handled so the editor can read and write the script values without flattening unrelated opcode shape.
 
@@ -88,6 +89,8 @@ The script still follows the same path and calls the same native. Only the item 
 The mapping starts from AMX scripts that use the item grant native. For each candidate call, the surrounding AMX cells are checked for the constants feeding the call. The item id is resolved against the item table, then the matching message and event context are checked so the row points at the right NPC, story moment, or trainer reward.
 
 For trainer related rewards, the mapping also checks nearby battle setup where available. A safe mapped row needs the script flow, item id, quantity, dialogue, and event context to agree.
+
+Some story rewards use nearby helper or result cells in addition to the direct `AddItem` values. Those cells are patched only when they are explicitly mapped for that gift, such as the confirmed Sonia and Hop main event rewards.
 
 That filtering is important. Some scripts pass item looking numbers through helpers or dynamic reward tables. NPC Item Gift leaves those out until their helper or table shape is mapped well enough to patch safely.
 
