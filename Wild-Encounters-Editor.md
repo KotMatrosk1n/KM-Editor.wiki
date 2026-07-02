@@ -57,7 +57,7 @@ If a matching Normal, weather, Fishing, or Shaking Trees table does not exist on
 
 Sword and Shield encounter slots can be cleared from the selected slot panel. Clear Slot writes species `0`, form `0`, and probability `0` for that slot.
 
-The normal probability validation still applies before apply. If you clear a weighted encounter slot, the table still needs to total `100` after your edits.
+The normal probability total check still applies before apply. If you clear a weighted encounter slot, the table still needs to total `100` after your edits.
 
 Clear Slot is not available for Scarlet and Violet or Legends Z-A encounter editors.
 

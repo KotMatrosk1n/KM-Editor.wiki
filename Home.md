@@ -25,7 +25,7 @@ Sword and Shield currently have the broadest editor coverage. Scarlet and Violet
 * Showing nature stat effects directly in dropdowns, like `Adamant (+Atk/-Sp.Atk)`.
 * Showing Pokemon sprites with sensible fallback behavior for forms and gendered labels.
 * Handling Sword and Shield aware encounter, raid, gift, and trade data, with Rental Pokemon parked as WIP until its runtime safety work is finished.
-* Clearing individual Sword and Shield wild encounter slots while keeping encounter probability validation in place.
+* Clearing individual Sword and Shield wild encounter slots while keeping encounter probability total checks in place.
 * Handling Scarlet and Violet Pokemon, Moves, Items, Trainers, Gift Pokemon, Trade Pokemon, Placement, Static Encounters, Wild Encounters, Shops, and Tera Raids through Scarlet and Violet owned data readers.
 * Outputting normal Scarlet and Violet editor changes as standalone LayeredFS files, Trinity Mod Manager files, or Trinity Bypass files.
 * Editing the Scarlet and Violet type effectiveness table with [[Type Chart|Scarlet-and-Violet-Type-Chart]].
