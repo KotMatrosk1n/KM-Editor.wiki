@@ -27,6 +27,10 @@ flowchart LR
 * IVs, flawless IV count, scale values, and Alcremie sweet where mapped.
 * Event, battle, drop, AI, spawn, and respawn fields where the selected row exposes them.
 
+## List Organization
+
+The list is meant to show the Pokemon source first and the rule summary second. Placement-only rows stay out of this editor, so the left side does not become a mixed pile of item points and scripted Pokemon.
+
 ## Shiny Lock Removal
 
 Remove Static Shiny Lock stages shiny lock edits for supported static encounters that are not already random. The edits go through [[Changes and Apply]] like other Scarlet and Violet session edits.

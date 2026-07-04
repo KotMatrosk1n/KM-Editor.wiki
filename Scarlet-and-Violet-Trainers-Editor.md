@@ -10,6 +10,7 @@ It uses Scarlet and Violet trainer data directly, while [[Trainers Editor]] rema
 * Selected trainer details and source provenance.
 * AI flags and trainer setup fields.
 * Up to six party Pokemon slots with species, form, level, held item, moves, traits, EVs, IVs, shiny mode, and Tera type.
+* Projected party stats when KM Editor can calculate them from the selected Pokemon, form, level, nature, EVs, and IVs.
 
 ## What You Can Edit
 
@@ -28,6 +29,12 @@ flowchart LR
     D --> F["Moves and traits"]
     D --> G["EVs and IVs"]
 ```
+
+## Projected Stats
+
+The party slot panel shows projected HP, Attack, Defense, Special Attack, Special Defense, and Speed where the loaded Pokemon data is available. Changing species, form, level, nature, EVs, or IVs refreshes the preview before you save the trainer edit.
+
+Projected stats are a design preview, not a separate field in the trainer file. Save writes the trainer party values, and the game still calculates battle stats from those values at runtime.
 
 ## When To Use This
 

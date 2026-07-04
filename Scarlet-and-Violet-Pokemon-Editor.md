@@ -34,6 +34,10 @@ flowchart LR
 * Remove or restore EXP yield across Pokemon records.
 * Remove or restore EV yield across Pokemon records.
 
+## Save Behavior
+
+Personal data, evolution, learnset, and TM compatibility edits are staged into the active session and reviewed through [[Changes and Apply]]. Batch EXP and EV yield actions stage normal Pokemon edits as well, so they can be reviewed before output is written. Pleasantly boring, which is exactly what bulk edits should be.
+
 ## When To Use This
 
 * Rebalancing Pokemon stats and abilities.

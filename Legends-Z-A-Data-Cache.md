@@ -4,6 +4,14 @@ Legends Z-A Data Cache controls reusable Trinity project data for Z-A projects. 
 
 The cache is disposable read data. It never owns your clean base files, pending edits, or applied LayeredFS output.
 
+## What It Shows
+
+* Cache mode and maximum size controls in Settings.
+* Current cache size for the Z-A cache family.
+* Warmup progress after Project Setup validates a supported Z-A project.
+* Diagnostics when cache warmup cannot run for the selected paths.
+* Clear and refresh actions that affect cache data without touching pending edits or LayeredFS output.
+
 ## Cache Modes
 
 | Mode | What it keeps | Best for |

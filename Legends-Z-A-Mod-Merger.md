@@ -37,6 +37,10 @@ flowchart LR
 
 If multiple enabled sources provide identical file bytes, KM Editor keeps one copy. If different sources change different same length byte ranges from vanilla, KM Editor can combine those changes. If the merge cannot be proven safe, the later enabled source wins.
 
+## Apply Flow
+
+Mod Merger stages and applies from its own page. The output preview, source priority, conflict behavior, and Trinity descriptor patch belong together, so this tool does not send loose rows to [[Changes and Apply]].
+
 ## What It Writes
 
 * Loose RomFS files under the selected output root.
@@ -46,3 +50,9 @@ If multiple enabled sources provide identical file bytes, KM Editor keeps one co
 ## Notes
 
 ExeFS content is not merged by this tool.
+
+## When To Use This
+
+* Combining multiple Z-A RomFS mods.
+* Testing source priority without manually unpacking every archive.
+* Writing loose output plus the Z-A descriptor patch in one reviewed tool flow.

@@ -39,6 +39,10 @@ Pokemon Data shows every real personal data row it can load. The empty `0 None` 
 
 Gift Pokemon, Trade Pokemon, Wild Encounters, Static Encounters, Trainers, and similar pickers only offer species marked present in Z-A Pokemon Data.
 
+## Save Behavior
+
+Personal data, evolution, learnset, and compatibility edits are staged into the active session and reviewed through [[Changes and Apply]]. Availability edits matter because other Z-A species pickers read the present list from Pokemon Data.
+
 ## When To Use This
 
 * Rebalancing Z-A Pokemon stats and abilities.

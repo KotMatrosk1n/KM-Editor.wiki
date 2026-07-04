@@ -4,6 +4,13 @@ This Scarlet and Violet page covers the Advanced Editor that unlocks dress-up ow
 
 It is separate from [[Fashion Unlock]] because Scarlet and Violet use different executable builds and a different patch backend from Sword and Shield.
 
+## What It Shows
+
+* Current install state for the selected Scarlet or Violet `exefs/main`.
+* Build and game mismatch diagnostics before staging.
+* Install and uninstall actions inside the Fashion Unlock page.
+* Review details for the executable output it owns.
+
 ## What It Changes
 
 Fashion Unlock inspects `exefs/main`, validates that the executable belongs to the selected Scarlet or Violet project, and patches KM-owned dress-up ownership check regions so the runtime check reports unlocked while the generated output is active.

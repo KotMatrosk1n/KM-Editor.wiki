@@ -23,6 +23,10 @@ The editor shows both the requested side and the received Pokemon side where Z-A
 
 Species choices are filtered to Pokemon marked present in Z-A Pokemon Data.
 
+## Save Behavior
+
+Saving a trade stages mapped received Pokemon changes into the active session. Requested Pokemon labels are shown for review, but script-linked requests are not rewritten as direct species rows unless the data exposes that as an editable field.
+
 ## When To Use This
 
 * Editing NPC trade rewards.

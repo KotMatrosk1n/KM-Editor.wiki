@@ -26,6 +26,14 @@ flowchart LR
 * Rotation values.
 * Attach transform values.
 
+## What It Does Not Edit
+
+Placement focuses on mapped data backed spawner transforms. Wild encounter slot edits live in [[Wild Encounters Editor|Legends-Z-A-Wild-Encounters-Editor]], fixed Pokemon edits live in [[Static Encounters Editor|Legends-Z-A-Static-Encounters-Editor]], and freeform scene editing is outside this page.
+
+## Save Behavior
+
+Saving a placement object stages only mapped transform fields into the active session. Source provenance stays visible so you can tell which spawner table owns the row before apply.
+
 ## When To Use This
 
 * Moving supported Z-A spawner placements.

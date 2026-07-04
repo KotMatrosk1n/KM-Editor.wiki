@@ -41,6 +41,7 @@
 ### Tools
 
 * [[60FPS Patch]]
+* [[Profanity Filter]]
 * [[Randomizer]]
 * [[Game Dump]]
 * [[Dump Importer]]

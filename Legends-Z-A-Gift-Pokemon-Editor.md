@@ -35,6 +35,10 @@ Species choices are filtered to Pokemon marked present in Z-A Pokemon Data.
 
 Some starter gifts have paired source rows. KM Editor stages edits for the visible gift row and the linked gameplay row so the Pokemon you choose is the Pokemon received later.
 
+## Save Behavior
+
+Saving a gift stages mapped field changes into the active session. Starter gifts can stage linked row edits together when the game stores the intro choice and later received Pokemon separately.
+
 ## When To Use This
 
 * Editing scripted gift Pokemon.

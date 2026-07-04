@@ -39,6 +39,10 @@ If multiple enabled mods provide identical file bytes, KM Editor keeps one copy.
 
 Moving a mod down increases its fallback priority because later sources win unresolved conflicts.
 
+## Apply Flow
+
+Mod Merger stages and applies from its own page. The output preview is part of the tool flow because source order, duplicate files, and descriptor patching need to stay together instead of becoming loose rows on [[Changes and Apply]].
+
 ## What It Writes
 
 * Loose RomFS files under the selected output root.

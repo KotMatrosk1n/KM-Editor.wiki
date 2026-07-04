@@ -10,6 +10,7 @@ It uses Z-A trainer data and Z-A label lookup. It does not share Sword and Shiel
 * Trainer class, battle metadata, rank, money, and AI flags.
 * Selected trainer provenance.
 * Up to six trainer Pokemon slots with species, form, level, held item, moves, gender, ability, nature, EVs, IVs, and shiny state where those fields are present.
+* Projected party stats when KM Editor can calculate them from the selected Pokemon, form, level, nature, EVs, and IVs.
 
 ```mermaid
 flowchart LR
@@ -28,6 +29,12 @@ flowchart LR
 * Last hand flag.
 * AI flags.
 * Party species, form, level, held item, moves, gender, ability, nature, EVs, IVs, and shiny state across all six party slots.
+
+## Projected Stats
+
+The party slot panel shows projected HP, Attack, Defense, Special Attack, Special Defense, and Speed where the loaded Z-A Pokemon data is available. Changing species, form, level, nature, EVs, or IVs refreshes the preview before you save the trainer edit.
+
+Projected stats are a preview for team building. They are not a separate trainer field.
 
 ## Species Choices
 

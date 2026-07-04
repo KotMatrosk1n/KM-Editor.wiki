@@ -24,6 +24,7 @@ Sword and Shield currently have the broadest editor coverage. Scarlet and Violet
 * Using smart option inputs for Pokemon, forms, moves, items, abilities, natures, Tera types, and similar indexed values.
 * Showing nature stat effects directly in dropdowns, like `Adamant (+Atk/-Sp.Atk)`.
 * Showing Pokemon sprites with sensible fallback behavior for forms and gendered labels.
+* Showing projected trainer party stats where KM Editor has enough Pokemon, form, level, nature, EV, and IV data to calculate them.
 * Handling Sword and Shield aware encounter, raid, gift, and trade data, with Rental Pokemon parked as WIP until its runtime safety work is finished.
 * Clearing individual Sword and Shield wild encounter slots while keeping encounter probability total checks in place.
 * Handling Scarlet and Violet Pokemon, Moves, Items, Trainers, Gift Pokemon, Trade Pokemon, Placement, Static Encounters, Wild Encounters, Shops, and Tera Raids through Scarlet and Violet owned data readers.
@@ -33,11 +34,12 @@ Sword and Shield currently have the broadest editor coverage. Scarlet and Violet
 * Unlocking Scarlet and Violet dress-up ownership checks at runtime with [[Fashion Unlock|Scarlet-and-Violet-Fashion-Unlock]].
 * Installing [[Hyperspace Bypass]] for Scarlet and Violet so Hyperspace Hole and Hyperspace Fury can pass their runtime user gate for any Pokemon.
 * Handling Legends Z-A Pokemon, Moves, Items, Trainers, Text, Placement, Wild Encounters, Static Encounters, Gift Pokemon, Trade Pokemon, Shops, Game Dump, Dump Importer, Mod Merger, Type Chart, and Z-A Data Cache through Z-A owned readers and services.
-* Browsing Legends Z-A Wild Encounters by numbered Wild Zone, spawner rows, alpha labels, and readable raw spawner names where KM Editor can resolve them.
+* Browsing Legends Z-A Wild Encounters by numbered Wild Zone, outside Wild Zone district and sector, rooftop, boss, dungeon, mission, story event, and Dimension Wild groups where KM Editor can resolve them.
+* Browsing Legends Z-A Static Encounters with cleaner list columns and readable scenario labels instead of every row being treated as generic scripted Pokemon.
 * Showing real Legends Z-A Pokemon Data rows even when they are not marked present, while keeping other Z-A species pickers limited to present Pokemon.
 * Outputting normal Legends Z-A editor changes as standalone LayeredFS files, Trinity Mod Manager files, or Trinity Bypass files.
 * Caching Legends Z-A Trinity metadata, supported editor files, and discovered message tables with [[Data Cache|Legends-Z-A-Data-Cache]] controls for faster repeated editor loads.
-* Managing Sword and Shield advanced hook workflows through reserved ownership rules so 60FPS Patch, Catch Cap, Hyper Training, Shiny Rate, Type Chart, Fashion Unlock, Gym Uniform Removal, IV Screen, Bag Hook, Royal Candy, and Starting Items do not overwrite each other.
+* Managing Sword and Shield advanced hook workflows through reserved ownership rules so 60FPS Patch, Profanity Filter, Catch Cap, Hyper Training, Shiny Rate, Type Chart, Fashion Unlock, Gym Uniform Removal, IV Screen, Bag Hook, Royal Candy, and Starting Items do not overwrite each other.
 * Installing Bag Hook as a shared startup item grant surface with 20 tracked slots.
 * Customizing Royal Candy behavior and startup items from reviewed Advanced Editor flows.
 * Editing fixed NPC, story, and trainer item gifts with [[NPC Item Gift]].
@@ -45,6 +47,7 @@ Sword and Shield currently have the broadest editor coverage. Scarlet and Violet
 * Changing the Battle Tower Hyper Training NPC minimum level cutoff with [[Hyper Training]].
 * Changing random shiny odds with [[Shiny Rate]].
 * Installing a battle-safe [[60FPS Patch]] for Sword and Shield that keeps executable timing and move-effect BSEQ timing together.
+* Installing [[Profanity Filter]] for Sword and Shield so player and Pokemon name input treats the checked profanity result as clean.
 * Randomizing Pokemon, encounter, raid reward, and type chart data with reproducible [[Randomizer]] seeds.
 * Exporting supported editor data through [[Game Dump]].
 * Previewing and importing supported Sword and Shield dump files through [[Dump Importer]].
@@ -54,7 +57,7 @@ Sword and Shield currently have the broadest editor coverage. Scarlet and Violet
 * Keeping the player's current outfit during gym challenges and gym leader battles with [[Gym Uniform Removal]].
 * Inspecting Dynamax Adventures data, planning rental and route seeds, and safely editing proven normal route Pokemon rows with [[Dynamax Adventures]].
 * Merging compatible Sword and Shield RomFS file changes from two mod folders through [[Mod Merger]].
-* Merging multiple Scarlet and Violet folder or archive mods through [[Scarlet and Violet Mod Merger]].
+* Merging multiple Scarlet and Violet folder or archive mods through [[Mod Merger|Scarlet-and-Violet-Mod-Merger]].
 * Checking for native app updates from Settings on builds that include the updater, with download progress shown inside the update dialog.
 
 ## The Normal Flow
@@ -79,7 +82,7 @@ flowchart LR
 
 That sounds like a few steps because it is. The point is to know what is going to happen before it happens.
 
-Some Advanced Editors keep staging, validation, review, apply, and diagnostics inside their own page when the patch needs tighter ownership. [[Type Chart|Scarlet-and-Violet-Type-Chart]] and [[Hyperspace Bypass]] use that self contained flow for Scarlet and Violet.
+Some Advanced Editors and Tools keep staging, validation, review, apply, and diagnostics inside their own page when the patch needs tighter ownership. [[Profanity Filter]], [[Type Chart|Scarlet-and-Violet-Type-Chart]], and [[Hyperspace Bypass]] use that self contained flow.
 
 ## Editors And Viewers
 
@@ -117,6 +120,7 @@ Some Advanced Editors keep staging, validation, review, apply, and diagnostics i
 #### Tools
 
 * [[60FPS Patch]]
+* [[Profanity Filter]]
 * [[Randomizer]]
 * [[Game Dump]]
 * [[Dump Importer]]

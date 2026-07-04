@@ -4,6 +4,13 @@ This Legends Z-A page covers the Z-A Dump Importer profile available in 2.0.0.
 
 Dump Importer previews CSV, TSV, or JSON files and stages accepted rows into the normal Changes flow. It does not write output directly.
 
+## What It Shows
+
+* Source file preview before anything is staged.
+* Accepted and rejected rows for the selected profile.
+* Row diagnostics when required fields are missing or a value cannot be mapped.
+* Normal pending edits after accepted rows are staged.
+
 ## Available Profile
 
 | Profile | Target | Source | What it edits |
@@ -45,6 +52,12 @@ flowchart LR
     C --> D["Changes"]
     D --> E["Review and apply"]
 ```
+
+## When To Use This
+
+* Applying item price passes from a spreadsheet or JSON dump.
+* Previewing whether a bulk price file targets real loaded Z-A item rows.
+* Staging accepted rows into the same review flow as manual item edits.
 
 ## Notes
 

@@ -28,6 +28,10 @@ flowchart LR
 * Up to three stat change entries, including unused signed stat slots where Scarlet and Violet store `-1`.
 * Mapped boolean move flags such as contact, Protect interaction, reflectable, sound, dance, slicing, wind, and related move behavior flags.
 
+## Save Behavior
+
+Saving a move stages changed fields into the active session. Review and apply happen through [[Changes and Apply]], so move edits can be bundled with Pokemon, item, trainer, or text edits before output is written.
+
 ## When To Use This
 
 * Rebalancing Scarlet and Violet move power, PP, accuracy, and priority.

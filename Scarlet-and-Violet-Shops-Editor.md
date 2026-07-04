@@ -33,6 +33,10 @@ flowchart LR
 
 When the unlock condition is badge based, KM Editor presents the condition value and badge count as valid dropdown choices and keeps the paired values synchronized.
 
+## Condition Labels
+
+Known unlock conditions are shown with readable labels. Raw condition values remain visible when KM Editor cannot safely turn the value into a constrained dropdown. That is the editor choosing honesty over a fake friendly label, which is rude but useful.
+
 ## Save Behavior
 
 Saving shop edits stages inventory row changes into the active session. Apply still goes through [[Changes and Apply]], so shop edits can be reviewed and removed before output is written.

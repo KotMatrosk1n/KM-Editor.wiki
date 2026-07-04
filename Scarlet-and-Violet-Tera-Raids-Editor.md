@@ -30,6 +30,12 @@ flowchart LR
 * Boss behavior fields such as HP multiplier, shield trigger values, double action values, and reward table links.
 * Fixed and lottery reward table rows where the selected reward table supports mapped fields.
 
+## Reward Tables
+
+Fixed rewards and lottery rewards are shown beside the selected raid because changing a raid boss without seeing its reward links is how you end up wondering why the prize pool ignored your careful plan.
+
+Reward rows still save as normal staged edits. KM Editor keeps the reward source provenance visible so shared reward tables are easier to spot before apply.
+
 ## Save Behavior
 
 Saving Tera raid edits stages only the changed fields into the active session. Review and apply happen through [[Changes and Apply]].

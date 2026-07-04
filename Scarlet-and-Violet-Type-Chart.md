@@ -16,6 +16,13 @@ Type Chart supports the Scarlet and Violet 4.0.0 executables used by the current
 
 If the selected project game does not match the detected executable build, staging is blocked instead of applying offsets for the wrong game.
 
+## What It Shows
+
+* The 18 by 18 type effectiveness table.
+* Current effectiveness values for attacker and defender type pairs.
+* Diagnostics when the selected `exefs/main` build is not recognized.
+* Review and apply state inside the Type Chart page.
+
 ## What It Changes
 
 Each chart cell stores one raw effectiveness value.

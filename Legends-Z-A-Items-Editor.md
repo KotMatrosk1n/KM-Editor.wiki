@@ -23,6 +23,10 @@ It uses Z-A item tables directly and keeps Z-A item price fields separate from S
 * TM move on TM item records.
 * Use flags, use effects, boosts, and mapped effect fields.
 
+## Save Behavior
+
+Saving an item stages mapped field changes into the active session. Price edits imported through [[Dump Importer|Legends-Z-A-Dump-Importer]] use the same review and apply path as manual edits.
+
 ## Dump Importer
 
 The Z-A Dump Importer can stage item price edits into this workflow from CSV, TSV, or JSON files. See [[Legends Z-A Dump Importer|Legends-Z-A-Dump-Importer]].

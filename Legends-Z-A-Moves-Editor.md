@@ -26,6 +26,10 @@ flowchart LR
 * Known flags.
 * Mapped effect and stat change values.
 
+## Save Behavior
+
+Saving a move stages mapped field changes into the active session. Review and apply happen through [[Changes and Apply]], so move edits can be bundled with Pokemon, trainer, item, or text edits before output is written.
+
 ## Names
 
 Move labels come from Z-A text lookup when available. Missing text falls back to a numbered move label instead of a raw hash.

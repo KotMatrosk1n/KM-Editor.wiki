@@ -24,6 +24,10 @@ flowchart LR
 * Individual type effectiveness cells.
 * Restore the verified base table where supported by the editor action.
 
+## What It Writes
+
+Type Chart writes a generated `exefs/main` with only the verified type table bytes changed. The base ExeFS file is not modified, and the tool keeps review and apply inside the Type Chart page.
+
 ## Output
 
 Type Chart writes executable output from its own page. It does not use the normal Changes page output mode picker.

@@ -29,6 +29,10 @@ flowchart LR
 * Hidden item pool values such as item ID, emerge value, and drop count where the selected object supports them.
 * Rummaging point item pool values where those fields are mapped.
 
+## What It Does Not Edit
+
+Placement is focused on mapped item objects. Scripted Pokemon sources live in [[Static Encounters Editor|Scarlet-and-Violet-Static-Encounters-Editor]], and freeform scene layout work is outside this editor.
+
 ## Save Behavior
 
 Saving a placement object stages only field level changes. KM Editor keeps the rest of the row as source data, then writes only the edited values during apply.

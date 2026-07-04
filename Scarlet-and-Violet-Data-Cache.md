@@ -6,6 +6,14 @@ The cache is for Scarlet and Violet data workflows. Sword and Shield editors kee
 
 The short version: Scarlet and Violet data lives behind large Trinity archives. Without a persistent cache, repeated editing can spend a lot of time reopening the same archive metadata and decompressing the same files. The cache moves that repeated work into warmup and reuses the results when you open or reopen supported editors.
 
+## What It Shows
+
+* Cache mode and maximum size controls in Settings.
+* Current cache size for the Scarlet and Violet cache family.
+* Warmup progress when Project Setup is validating a supported project.
+* Diagnostics when cache warmup cannot run for the selected paths.
+* Clear and refresh actions that affect cache data without touching pending edits or LayeredFS output.
+
 ## Cache Modes
 
 | Mode | What it keeps | Best for |

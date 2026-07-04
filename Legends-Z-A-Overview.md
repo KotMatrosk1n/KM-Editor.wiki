@@ -4,6 +4,8 @@ Legends Z-A support is a separate KM Editor game family. It has its own project 
 
 The current Z-A support focuses on data editors and tools that are present in the app now. Tera Raids and Hyperspace Bypass are not part of the Z-A workflow list.
 
+KM Editor 2.1.5 also cleans up the biggest readability pain points in Z-A: trainer party slots can show projected stats, Wild Encounters are grouped into human-readable zones and spawner buckets, and Static Encounters use compact list columns plus scenario labels instead of repeating generic scripted text.
+
 ## Project Flow
 
 ```mermaid
@@ -69,7 +71,17 @@ That split is intentional. Pokemon Data is where you review and edit availabilit
 
 ## Wild Encounter Shape
 
-Z-A wild encounters are grouped by Wild Zone where the spawner keys can be mapped. The editor shows the zone, the spawners inside that zone, slot previews, alpha labels, and raw spawner names when a spawner does not map cleanly to a numbered zone.
+Z-A wild encounters are grouped by spawner ownership. The editor uses readable buckets for numbered Wild Zones, outside Wild Zone district and sector spawners, rooftops, Dimension Wild pools, Dimension Dungeons, normal dungeons, boss battles, side missions, story chapter events, and other event encounters.
+
+Inside a group, the spawner browser uses tabs for the internal shape of that source. Outside Wild Zones use spawn groups, spawn points, special encounters, alpha, and other spawners. Boss rows use variants such as main battle, phase, rematch, simulation, and rush. Dimension Wild rows use type pool and rank tabs.
+
+Alpha-backed wild rows stay in Wild Encounters instead of also appearing as Static Encounters.
+
+## Static Encounter Shape
+
+Z-A Static Encounters show a compact list with index, species, level, and scenario. Encounter text, IV summaries, and source state stay in the selected row panel instead of cluttering the left list.
+
+Scenario labels come from known row context where possible: boss battles, Mega or Zygarde form context, Dimension Wild random ranks, Wild Zone and outside Wild Zone labels, dungeons, side missions, and story events. Rows that cannot be mapped safely still fall back to broad scripted wording.
 
 ## Text Shape
 

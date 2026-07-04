@@ -29,6 +29,10 @@ flowchart LR
     E -->|No| G["TM move disabled"]
 ```
 
+## Save Behavior
+
+Saving an item stages only the edited mapped fields. TM move assignment changes stay on the item record that owns the TM data, and non TM records keep their TM controls disabled.
+
 ## When To Use This
 
 * Adjusting item prices.

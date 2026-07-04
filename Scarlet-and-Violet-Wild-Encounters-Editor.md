@@ -33,6 +33,10 @@ flowchart LR
 
 Form choices use Scarlet and Violet form metadata where KM Editor can resolve it. This includes known special cases such as Lycanroc forms and seasonal Deerling or Sawsbuck forms, so the sprite and visible form label should match the selected slot.
 
+## Location Browser
+
+The table list groups rows by readable location first, then lets the selected location show its condition rows. Those condition rows carry the real area, terrain, time, biome, flag, version, and lot-weight shape instead of flattening everything into one giant slot list.
+
 ## Lot Weight
 
 Scarlet and Violet slot values are relative lot weights inside the selected filter group. They do not have to add to exactly `100`.

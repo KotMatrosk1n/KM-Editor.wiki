@@ -4,6 +4,12 @@ This Legends Z-A page covers exporting supported Z-A editor data to readable fil
 
 It is separate from [[Game Dump]] because the available categories follow the Z-A workflow list.
 
+## What It Shows
+
+* Export category choices for supported Z-A editors.
+* Output folder selection.
+* Export diagnostics and manifest details after the dump runs.
+
 ## What It Exports
 
 Z-A Game Dump can export:

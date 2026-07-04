@@ -25,6 +25,10 @@ It uses the Z-A shop lineup and item data that KM Editor can map. It is separate
 
 Known condition kinds are displayed by name. Condition arguments remain numeric because the game can use raw flag, phase, work value, or item arguments depending on the condition kind.
 
+## Save Behavior
+
+Saving a shop stages inventory and condition changes into the active session. Add and remove item row actions use the same staged shop edit flow, so the row count change can be reviewed before output is written.
+
 ## When To Use This
 
 * Editing shop lineups.
