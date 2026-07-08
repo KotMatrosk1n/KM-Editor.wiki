@@ -10,6 +10,7 @@ It uses the Z-A shop lineup and item data that KM Editor can map. It is separate
 * Selected shop provenance.
 * Inventory rows with item names, display order, currency, price context, and unlock condition data.
 * Condition kind, comparison, and argument fields with readable condition labels where mapped.
+* Technical machine item choices from the Z-A item table, including high numbered TMs that are present in the game data.
 
 ## What You Can Edit
 
@@ -35,7 +36,10 @@ Saving a shop stages inventory and condition changes into the active session. Ad
 * Reordering inventory display.
 * Adjusting simple unlock conditions.
 * Reviewing shop source files and item price context.
+* Adding technical machines to shop lineups while keeping the real Z-A item ID.
 
 ## Notes
 
 Condition editing focuses on the first condition group exposed by the editor. More complex condition rewrites are future work.
+
+Shop item selectors use known Z-A item records. That keeps TM entries tied to the same item IDs the Items editor writes, including TM101 and the higher numbered TM range.

@@ -4,7 +4,7 @@ Legends Z-A support is a separate KM Editor game family. It has its own project 
 
 The current Z-A support focuses on data editors and tools that are present in the app now. Tera Raids and Hyperspace Bypass are not part of the Z-A workflow list.
 
-KM Editor 2.1.5 also cleans up the biggest readability pain points in Z-A: trainer party slots can show projected stats, Wild Encounters are grouped into human-readable zones and spawner buckets, and Static Encounters use compact list columns plus scenario labels instead of repeating generic scripted text.
+KM Editor 2.1.8 also cleans up several major readability points in Z-A: trainer party slots can show projected stats, Placement groups Pokemon spawners and item ball spawners, Wild Encounters are grouped into readable zones and spawner buckets, Static Encounters use compact list columns plus scenario labels instead of repeating generic scripted text, and Items plus Shops keep real technical machine item rows available with taught move names.
 
 ## Project Flow
 
@@ -82,6 +82,12 @@ Alpha-backed wild rows stay in Wild Encounters instead of also appearing as Stat
 Z-A Static Encounters show a compact list with index, species, level, and scenario. Encounter text, IV summaries, and source state stay in the selected row panel instead of cluttering the left list.
 
 Scenario labels come from known row context where possible: boss battles, Mega or Zygarde form context, Dimension Wild random ranks, Wild Zone and outside Wild Zone labels, dungeons, side missions, and story events. Rows that cannot be mapped safely still fall back to broad scripted wording.
+
+## Placement Shape
+
+Z-A Placement groups mapped Pokemon spawner rows and item ball spawner rows by readable district, sector, dungeon, Wild Zone, event, and generated fallback families where KM Editor can resolve them.
+
+Pokemon spawner groups expose the underlying transform rows as tabs or a scrollable picker. Item ball groups use generated item ball context and item names when those tables are available, so the list is less raw ID hunting and more actual placement work.
 
 ## Text Shape
 

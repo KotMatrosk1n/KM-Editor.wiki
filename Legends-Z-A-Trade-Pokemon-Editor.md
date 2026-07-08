@@ -1,15 +1,15 @@
 # Trade Pokemon Editor
 
-This Legends Z-A page covers scripted trade Pokemon sources.
+This Legends Z-A page covers scripted trade Pokemon rewards.
 
-The editor shows both the requested side and the received Pokemon side where Z-A data exposes them.
+The editor focuses on the received Pokemon payload. Request details are shown as labels when Z-A data exposes enough context, but script-linked requests stay with the trade event instead of being modeled as editable Pokemon rows.
 
 ## What It Shows
 
-* Trade list with requested and received Pokemon.
+* Trade list with received Pokemon and request labels where available.
 * Selected trade provenance.
 * Received Pokemon species, form, level, held item, ball, ability mode, nature, gender, shiny mode, moves, and IV settings where present.
-* Requested Pokemon label when the request is linked by script instead of a direct species row.
+* Requested Pokemon label when the request is handled by script instead of a direct species row.
 
 ## What You Can Edit
 
@@ -30,7 +30,7 @@ Saving a trade stages mapped received Pokemon changes into the active session. R
 ## When To Use This
 
 * Editing NPC trade rewards.
-* Reviewing requested Pokemon labels and source provenance.
+* Reviewing request labels and source provenance.
 * Adjusting fixed traits on received trade Pokemon.
 
 ## Notes

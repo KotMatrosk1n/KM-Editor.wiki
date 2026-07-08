@@ -14,6 +14,7 @@ It uses Z-A item tables directly and keeps Z-A item price fields separate from S
 * Use flags and use effects.
 * Stat boosts and EV related fields.
 * TM move assignment when the selected item is a TM record.
+* TM taught move names based on the selected item's current TM assignment.
 
 ## What You Can Edit
 
@@ -25,7 +26,7 @@ It uses Z-A item tables directly and keeps Z-A item price fields separate from S
 
 ## Save Behavior
 
-Saving an item stages mapped field changes into the active session. Price edits imported through [[Dump Importer|Legends-Z-A-Dump-Importer]] use the same review and apply path as manual edits.
+Saving an item stages mapped field changes into the active session. TM move changes stay on the real item record, so the item list, shop selectors, and TM labels follow the move the item currently teaches. Price edits imported through [[Dump Importer|Legends-Z-A-Dump-Importer]] use the same review and apply path as manual edits.
 
 ## Dump Importer
 
@@ -36,8 +37,11 @@ The Z-A Dump Importer can stage item price edits into this workflow from CSV, TS
 * Editing shop economy values.
 * Adjusting item bag behavior.
 * Reviewing and changing TM assignments.
+* Checking which move a Z-A TM item currently teaches.
 * Applying item price passes from Game Dump output.
 
 ## Notes
 
 TM fields only apply to TM item records. KM Editor keeps those controls disabled for non TM records.
+
+Technical machine rows use the Z-A item table and sort order, not Scarlet and Violet item IDs. High numbered TMs such as TM101 stay selectable as real Z-A item records.

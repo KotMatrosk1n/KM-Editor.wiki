@@ -11,7 +11,7 @@ It is separate from [[Pokemon Editor]] and [[Pokemon Editor|Scarlet-and-Violet-P
 * Static and animated sprites with form fallback behavior and readable regional or Mega form labels where available.
 * Present state so unavailable Pokemon can be inspected and adjusted without being offered in other editors.
 * Base stats, types, abilities, catch rate, gender ratio, growth, EV yield, height, weight, and related personal fields.
-* Evolutions with mapped methods and readable condition arguments where known.
+* Evolutions with mapped methods and readable condition arguments where known, including held item selectors for held item evolution methods.
 * Level up learnsets.
 * Move compatibility groups for supported compatibility data, with TM rows resolved from the Z-A item list.
 
@@ -29,7 +29,7 @@ flowchart LR
 * Base stats and battle basics.
 * Types, abilities, catch rate, gender ratio, growth, and related personal fields.
 * EV yield and EXP yield controls.
-* Evolution rows where the method and arguments are mapped.
+* Evolution rows where the method and arguments are mapped. Held item evolution methods use normal held item choices.
 * Learnset rows and move levels.
 * Compatibility toggles for supported groups. TM compatibility is matched by move id and limited to the moves represented by Z-A TM items.
 

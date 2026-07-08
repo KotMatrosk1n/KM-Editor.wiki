@@ -34,9 +34,12 @@ Sword and Shield currently have the broadest editor coverage. Scarlet and Violet
 * Unlocking Scarlet and Violet dress-up ownership checks at runtime with [[Fashion Unlock|Scarlet-and-Violet-Fashion-Unlock]].
 * Installing [[Hyperspace Bypass]] for Scarlet and Violet so Hyperspace Hole and Hyperspace Fury can pass their runtime user gate for any Pokemon.
 * Handling Legends Z-A Pokemon, Moves, Items, Trainers, Text, Placement, Wild Encounters, Static Encounters, Gift Pokemon, Trade Pokemon, Shops, Game Dump, Dump Importer, Mod Merger, Type Chart, and Z-A Data Cache through Z-A owned readers and services.
+* Browsing Legends Z-A Placement with grouped Pokemon spawners, item ball spawners, district labels, sector labels, and item names where KM Editor can resolve them.
 * Browsing Legends Z-A Wild Encounters by numbered Wild Zone, outside Wild Zone district and sector, rooftop, boss, dungeon, mission, story event, and Dimension Wild groups where KM Editor can resolve them.
 * Browsing Legends Z-A Static Encounters with cleaner list columns and readable scenario labels instead of every row being treated as generic scripted Pokemon.
+* Editing Legends Z-A Items and Shops with real technical machine item rows, including high numbered TMs and taught move names from the item record.
 * Showing real Legends Z-A Pokemon Data rows even when they are not marked present, while keeping other Z-A species pickers limited to present Pokemon.
+* Editing held item evolution methods in Scarlet and Violet plus Legends Z-A with normal held item selectors.
 * Outputting normal Legends Z-A editor changes as standalone LayeredFS files, Trinity Mod Manager files, or Trinity Bypass files.
 * Caching Legends Z-A Trinity metadata, supported editor files, and discovered message tables with [[Data Cache|Legends-Z-A-Data-Cache]] controls for faster repeated editor loads.
 * Managing Sword and Shield advanced hook workflows through reserved ownership rules so 60FPS Patch, Profanity Filter, Catch Cap, Hyper Training, Shiny Rate, Type Chart, Fashion Unlock, Gym Uniform Removal, IV Screen, Bag Hook, Royal Candy, and Starting Items do not overwrite each other.

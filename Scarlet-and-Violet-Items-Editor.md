@@ -9,6 +9,7 @@ It is separate from [[Items Editor]] because Scarlet and Violet item records are
 * Item list with ID, English name, category, prices, and source layer.
 * Selected item details and source file.
 * Grouped edit fields for prices, bag metadata, item data, use flags, use effects, and TM data.
+* Readable item type, bag pocket, item group, battle function, and field function labels.
 * TM group labels based on the actual Scarlet and Violet TM item catalog.
 
 ## What You Can Edit
@@ -16,6 +17,7 @@ It is separate from [[Items Editor]] because Scarlet and Violet item records are
 * Buy price, sell price, BP price, and related price fields where present.
 * Bag pocket, sort index, item type, item group, group ID, and field function where mapped.
 * Can use on Pokemon as a field use helper.
+* Evolution item flag.
 * HP, PP, EV, friendship, heal, and related use effect values.
 * TM move assignment for records that are actual TM items.
 
@@ -44,4 +46,6 @@ Saving an item stages only the edited mapped fields. TM move assignment changes 
 
 The TM move field is enabled only for actual TM items. Non TM records keep the field disabled so an ordinary item cannot accidentally become a partial TM record from the UI alone.
 
-Battle boost and work fields are not exposed yet. Scarlet and Violet store those values differently from the Sword and Shield item panel, so KM Editor keeps them out until they have their own mapped editor behavior.
+Ungrouped TM records stay editable when their TM pocket, function, type, label, and move data identify them as real TM items.
+
+Battle boost fields are not exposed yet. Scarlet and Violet store those values differently from the Sword and Shield item panel, so KM Editor keeps them out until they have their own mapped editor behavior.
