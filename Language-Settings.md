@@ -14,12 +14,13 @@ It does not translate game data, mod data, file names, paths, hashes, or edit pa
 | German | Included |
 | Russian | Included |
 | Ukrainian | Included |
+| Simplified Chinese | Included |
 
 More languages can be added later without changing the save or output format.
 
 ## Current Coverage
 
-The current localization pass covers the shared desktop shell and the shipped editor surfaces for both Sword and Shield plus Scarlet and Violet. That includes:
+The current localization pass covers the shared desktop shell and shipped editor surfaces for Sword and Shield, Scarlet and Violet, and Legends Z-A. That includes:
 
 * Main navigation.
 * Project Setup.
@@ -35,6 +36,7 @@ The current localization pass covers the shared desktop shell and the shipped ed
 * Dump Importer.
 * Type Chart labels and actions.
 * Scarlet and Violet Data Cache controls.
+* Legends Z-A Data Cache controls.
 
 Some highly specific backend diagnostics can still appear in English when they contain raw file or validation details. Those details stay raw so troubleshooting information remains precise.
 
@@ -48,6 +50,8 @@ flowchart LR
     B --> C["App UI updates"]
     C --> D["Game data stays unchanged"]
 ```
+
+Supported Pokemon and trainer workflows also request the matching localized game message tables when they reload. This changes the names shown by the editor where the project provides that language. It does not machine translate game data or rewrite records merely because the interface language changed. English game text is used as a fallback where supported.
 
 ## What Gets Translated
 
@@ -63,10 +67,7 @@ flowchart LR
 
 ## What Stays Raw
 
-* Pokemon names.
-* Move names.
-* Item names.
-* Trainer names.
+* Pokemon, move, item, and trainer values stored by the project.
 * Message text from the game.
 * File paths.
 * Archive member paths.
@@ -80,7 +81,7 @@ If the game says a thing, KM Editor tries to leave that thing alone. If KM Edito
 
 ## Why Game Text Stays Raw
 
-Game data is editable data, not interface chrome. Pokemon names, move names, item names, trainer names, message text, file paths, and archive member paths are shown as the project provides them. That keeps English, Spanish, and future app languages from changing what gets written to LayeredFS output.
+Game data is editable data, not interface chrome. Pokemon names, move names, item names, trainer names, and message text can be displayed from the matching game language table, but KM Editor does not invent translated values or rewrite a record because the interface language changed. File paths, archive member paths, IDs, hashes, and edit payload values stay exactly as the project provides them.
 
 ## When To Use This
 

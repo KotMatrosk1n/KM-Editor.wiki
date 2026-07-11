@@ -53,6 +53,8 @@ Saved editor edits appear as pending changes. Each pending change includes the e
 
 When an edit session or unsaved local draft is active, KM Editor prompts before leaving an editor. This prevents accidental loss of local edits that have not been saved into the session.
 
+After you confirm Switch or Revert, KM Editor clears the current pending work and loaded editor data but keeps the validated project open. The sidebar and workflow navigation remain available, and the same project does not need another path validation. Changing the game, changing project paths, or validating a different Output Root still performs a full project reset because the project identity can change.
+
 | State | Where it lives | Can be reviewed in Changes |
 | --- | --- | --- |
 | Unsaved local draft | Current editor only | No |

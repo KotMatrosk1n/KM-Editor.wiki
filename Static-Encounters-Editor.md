@@ -4,7 +4,7 @@ The Static Encounters editor is for scripted overworld and story encounter Pokem
 
 ## What It Shows
 
-- Static encounter list with species, form, level, source, and rule summaries.
+- Static encounter list with the raw zero based record index, species, form, level, source, and rule summaries.
 - Selected encounter details and source provenance.
 - Grouped Pokemon instance fields for identity, moves, traits, IVs, EVs, Dynamax, and capture or shiny behavior where mapped.
 
@@ -37,3 +37,5 @@ Remove Static Shiny Lock stages shiny lock edits for static encounters that are 
 ## Notes
 
 Static encounters often have special script context. KM Editor exposes mapped fields and provenance, but script behavior outside the loaded record may still matter. If an event script has opinions, the data table is not the whole conversation.
+
+The displayed index matches the underlying Sword and Shield record position. Placement links use the same index so a `StaticObject` reference can be checked without converting between one based and zero based labels.

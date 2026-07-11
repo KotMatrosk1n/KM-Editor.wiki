@@ -80,6 +80,12 @@ ExeFS editors write standalone output. [[Hyperspace Bypass]] writes `exefs/main`
 
 The Create Output Root Folder button can create a blank output folder with the correct project folder name after the selected base RomFS and ExeFS validate for the chosen game. If Output Root is already populated, the button stays disabled so it does not overwrite the current choice.
 
+## Changing Output Root
+
+After choosing a different Output Root, press Validate Paths before opening editors. A successful validation clears project scoped editor and tool data, rebuilds the project summary, and reloads affected workflows from the newly selected output across Sword, Shield, Scarlet, Violet, and Legends Z-A. You do not need to switch games to make the new output visible.
+
+Changing project paths can change which layered files own a record, so pending work from the previous project is not carried into the new one.
+
 ## Remembered Paths
 
 After a successful validation, KM Editor remembers paths separately for each supported game. Changing games restores the remembered paths for that game, but validation is still required again before editors appear.
@@ -90,4 +96,4 @@ If only the base paths are valid, KM Editor can still expose view only workflows
 
 ## Practical Advice
 
-Validate after changing games, validate after changing paths, and do not reuse the wrong output root just because it happens to exist. KM Editor will try to stop obvious mismatches, but the cleanest projects are the ones that start organized.
+Validate after changing games or project paths, and do not reuse the wrong output root just because it happens to exist. Switching editors or using Revert inside the same validated project does not require another path validation. KM Editor will try to stop obvious mismatches, but the cleanest projects are the ones that start organized.

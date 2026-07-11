@@ -6,7 +6,7 @@ It uses Z-A trainer data and Z-A label lookup. It does not share Sword and Shiel
 
 ## What It Shows
 
-* Trainer list with readable names when game text or mapped fallback labels can resolve them.
+* Trainer list with readable names from stable trainer records and localized game text, with mapped fallback labels only where the files do not provide a useful name.
 * Trainer class, battle metadata, rank, money, and AI flags.
 * Selected trainer provenance.
 * Up to six trainer Pokemon slots with species, form, level, held item, moves, gender, ability, nature, EVs, IVs, and shiny state where those fields are present.
@@ -42,9 +42,11 @@ Trainer Pokemon species choices are filtered to Pokemon marked present in Z-A Po
 
 ## Names And Classes
 
-Trainer names prefer resolved game text when it is available. For generated rows that do not have a useful localized name, KM Editor falls back to readable labels based on rank, mission, side mission, infinite battle, trainer class, and similar row context.
+Trainer names prefer stable trainer records and resolved game text when they are available. Search includes record identifiers so a row remains findable even when its visible name is localized. For generated rows that do not have a useful localized name, KM Editor falls back to readable labels based on rank, mission, side mission, infinite battle, trainer class, and similar row context.
 
 Trainer classes are resolved from Z-A trainer class data where available. If a row still shows a broad class label, that is the best class value the current data provides for that row.
+
+Hyperspace Trainer names remain enumerated so similarly named rows are easy to distinguish. Their Class column uses the matching localized character classification from the game files, with the trainer type retained only as a fallback when that text cannot be resolved.
 
 ## When To Use This
 

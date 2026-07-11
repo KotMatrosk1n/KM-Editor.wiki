@@ -23,7 +23,7 @@ flowchart LR
 
 * Type and category.
 * Power, accuracy, PP, priority, and mapped numeric basics.
-* Known flags.
+* Known flags, including Charge turn and Fails during Encore from their mapped Z-A fields.
 * Mapped effect and stat change values.
 
 ## Save Behavior
@@ -43,3 +43,5 @@ Move labels come from Z-A text lookup when available. Missing text falls back to
 ## Notes
 
 Accuracy values may include game sentinel values. KM Editor keeps the readable field label while preserving the stored value expected by the game.
+
+Z-A move flags use their actual FlatBuffer field positions. Saving one mapped flag does not intentionally redirect the value into an adjacent property.

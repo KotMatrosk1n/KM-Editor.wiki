@@ -17,7 +17,7 @@ It is separate from [[Items Editor]] because Scarlet and Violet item records are
 * Buy price, sell price, BP price, and related price fields where present.
 * Bag pocket, sort index, item type, item group, group ID, and field function where mapped.
 * Can use on Pokemon as a field use helper.
-* Evolution item flag.
+* Evolution item flag, which controls whether the active item row appears in direct use evolution choices.
 * HP, PP, EV, friendship, heal, and related use effect values.
 * TM move assignment for records that are actual TM items.
 
@@ -33,7 +33,7 @@ flowchart LR
 
 ## Save Behavior
 
-Saving an item stages only the edited mapped fields. TM move assignment changes stay on the item record that owns the TM data, and non TM records keep their TM controls disabled.
+Saving an item stages only the edited mapped fields. Pokemon evolution selectors read the current item metadata, so custom items become available for direct use evolution methods only after their Evolution item flag is enabled. Can use on Pokemon remains separate from evolution eligibility. TM move assignment changes stay on the item record that owns the TM data, and non TM records keep their TM controls disabled.
 
 ## When To Use This
 

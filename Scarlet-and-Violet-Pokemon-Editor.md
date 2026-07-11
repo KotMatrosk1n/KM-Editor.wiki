@@ -10,7 +10,7 @@ It uses Scarlet and Violet data files directly. The page is separate from [[Poke
 * Source file and layer provenance for the selected record.
 * Form-aware sprites with static fallbacks for supported Scarlet and Violet forms when an animated sprite is not available.
 * Base stats, types, abilities, catch rate, base experience, gender ratio, growth, EV yield, height, weight, and related personal metadata.
-* Evolutions with named Scarlet and Violet evolution conditions where they are mapped, including item based, held item, and special condition arguments.
+* Evolutions with named Scarlet and Violet evolution conditions where they are mapped. Held item methods use normal held item choices. Direct use methods use real item IDs from active item metadata and only show items marked for evolution use.
 * Level up learnsets.
 * TM compatibility built from the loaded Scarlet and Violet TM item catalog.
 
@@ -28,7 +28,7 @@ flowchart LR
 
 * Base stats, types, abilities, catch rate, gender ratio, growth, EV yield, and mapped personal fields.
 * Final Base EXP. KM Editor writes the Scarlet and Violet internal addend value behind the scenes.
-* Evolution rows, including method, argument, species, form, and level where mapped. Held item evolution methods use normal held item choices.
+* Evolution rows, including method, argument, species, form, and level where mapped. Held item evolution methods use normal held item choices, while direct use methods use eligible current item rows instead of legacy parameter values.
 * Learnset rows, including move and level.
 * TM compatibility toggles.
 * Remove or restore EXP yield across Pokemon records.

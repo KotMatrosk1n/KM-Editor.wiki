@@ -6,7 +6,7 @@ The Placement editor is for Sword and Shield overworld object placement: coordin
 
 * Searchable placement object list with map, category, object identity, Pokemon or item context, position, and source layer.
 * Category filters for field and hidden items, NPCs and trainers, Pokemon encounters, travel and navigation, world objects, messages and prompts, triggers and volumes, and path or technical records.
-* Resolved names for known items, Pokemon, maps, object hashes, links, and message or work references where KM Editor has a name table.
+* Resolved names for known items, Pokemon, maps, object hashes, links, and message or work references where KM Editor has a name table. `StaticObject` SpawnID references include the matching zero based Static Encounter label, species, level, and hash.
 * Selected object details grouped by transform, identity, references, Pokemon data, item data, bounds, ranges, and advanced fields.
 * Raw scalar fields when the underlying Placement table exposes a value that can be patched directly.
 

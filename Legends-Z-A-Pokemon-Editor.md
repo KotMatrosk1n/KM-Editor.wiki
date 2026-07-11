@@ -11,7 +11,7 @@ It is separate from [[Pokemon Editor]] and [[Pokemon Editor|Scarlet-and-Violet-P
 * Static and animated sprites with form fallback behavior and readable regional or Mega form labels where available.
 * Present state so unavailable Pokemon can be inspected and adjusted without being offered in other editors.
 * Base stats, types, abilities, catch rate, gender ratio, growth, EV yield, height, weight, and related personal fields.
-* Evolutions with mapped methods and readable condition arguments where known, including held item selectors for held item evolution methods.
+* Evolutions with mapped methods and readable condition arguments where known. Held item methods use normal held item choices, while direct use methods use real item IDs from the active item metadata and only show rows marked as evolution items.
 * Level up learnsets.
 * Move compatibility groups for supported compatibility data, with TM rows resolved from the Z-A item list.
 
@@ -29,7 +29,7 @@ flowchart LR
 * Base stats and battle basics.
 * Types, abilities, catch rate, gender ratio, growth, and related personal fields.
 * EV yield and EXP yield controls.
-* Evolution rows where the method and arguments are mapped. Held item evolution methods use normal held item choices.
+* Evolution rows where the method and arguments are mapped. Held item evolution methods use normal held item choices. Direct use evolution methods use eligible current item rows instead of legacy parameter values.
 * Learnset rows and move levels.
 * Compatibility toggles for supported groups. TM compatibility is matched by move id and limited to the moves represented by Z-A TM items.
 
@@ -41,7 +41,7 @@ Gift Pokemon, Trade Pokemon, Wild Encounters, Static Encounters, Trainers, and s
 
 ## Save Behavior
 
-Personal data, evolution, learnset, and compatibility edits are staged into the active session and reviewed through [[Changes and Apply]]. Availability edits matter because other Z-A species pickers read the present list from Pokemon Data.
+Personal data, evolution, learnset, and compatibility edits are staged into the active session and reviewed through [[Changes and Apply]]. When an edit fits the existing table layout, KM Editor patches the current row so unrelated bytes and neighboring records stay intact. Edits that require a vector to grow use the table writer path instead. Availability edits matter because other Z-A species pickers read the present list from Pokemon Data.
 
 ## When To Use This
 

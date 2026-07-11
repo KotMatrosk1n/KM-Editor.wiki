@@ -4,7 +4,7 @@ Legends Z-A support is a separate KM Editor game family. It has its own project 
 
 The current Z-A support focuses on data editors and tools that are present in the app now. Tera Raids and Hyperspace Bypass are not part of the Z-A workflow list.
 
-KM Editor 2.1.8 also cleans up several major readability points in Z-A: trainer party slots can show projected stats, Placement groups Pokemon spawners and item ball spawners, Wild Encounters are grouped into readable zones and spawner buckets, Static Encounters use compact list columns plus scenario labels instead of repeating generic scripted text, and Items plus Shops keep real technical machine item rows available with taught move names.
+KM Editor 2.2.0 improves Z-A editing safety and readability. Pokemon table edits preserve existing data where the current layout can be patched directly, evolution item choices use real eligible item rows, trainer names and classes use stable records plus localized game text, item use and evolution flags are separated, and corrected move flag mappings read and save the intended fields. Placement, Wild Encounters, Static Encounters, Items, and Shops retain the readable groups and labels introduced in earlier releases.
 
 ## Project Flow
 
@@ -18,7 +18,7 @@ flowchart LR
     F --> G["Choose output mode and apply"]
 ```
 
-Project Setup remembers Z-A paths separately from the other supported games. After changing games or changing paths, validate again before editing.
+Project Setup remembers Z-A paths separately from the other supported games. After changing games or changing paths, validate again before editing. Validating a new Output Root reloads Z-A editor data from that project without requiring a temporary game switch.
 
 ## Supported Pages
 
