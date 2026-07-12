@@ -1,25 +1,26 @@
 # Raid Bonus Rewards Editor
 
-The Raid Bonus Rewards editor handles the bonus side of Max Raid rewards. Same general idea as regular raid rewards, different table family, and absolutely worth keeping separate unless you enjoy confusion as a lifestyle.
+Raid Bonus Rewards edits the separate bonus-drop tables used by Sword and Shield Max Raids.
 
-## What It Shows
+## Before You Start
 
-- Bonus reward table list with bonus number, game coverage, slot count, den count, star range, and species count.
-- Selected bonus reward table provenance.
-- Reward rows with item, quantity, star context, and table metadata.
+Validate the correct game and review the table's den, species, and star coverage. Bonus tables are often shared widely.
 
-## What You Can Edit
+## How To Use It
 
-- Bonus reward item.
-- Quantity.
-- Star rank specific reward fields where mapped.
+1. Open **Economy > Raid Bonus Rewards**.
+2. Search for the relevant table or item.
+3. Select a row and edit its enabled item or star-specific values.
+4. Save and review the staged row in [[Changes and Apply]].
 
-## When To Use This
+## Output And Safety
 
-- Editing bonus raid drops separately from regular raid rewards.
-- Tuning extra item payouts.
-- Reviewing tables with broad den or species coverage.
+Only the chosen reward row is staged. KM Editor keeps bonus and regular reward domains separate so one does not silently replace the other.
 
-## Notes
+## Common Problems Or Limits
 
-Bonus reward tables can cover large groups of dens and species. Use the list summary to confirm the scope before staging changes.
+- **A regular drop did not change:** use [[Raid Rewards Editor]].
+- **Many dens changed at once:** the selected bonus table is shared by those dens.
+- **The expected row is absent:** check the selected game and loaded output layer.
+
+Related: [[Raid Battles Editor]], [[Raid Rewards Editor]], [[Sword and Shield Troubleshooting]]

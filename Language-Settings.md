@@ -1,14 +1,14 @@
 # Language Settings
 
-Language Settings control KM Editor interface text. This is the app localization system. It changes the labels, buttons, headings, status text, and tooltips that KM Editor owns.
+Language Settings change text owned by KM Editor. They do not translate, rewrite, or normalize the game data in your project.
 
-It does not translate game data, mod data, file names, paths, hashes, or edit payload values. That boundary matters because a translated UI should not quietly rewrite the thing you are trying to edit.
+That boundary is deliberate. A translated Save button is helpful. A silently translated item name inside an editable record is how mysteries begin.
 
-## Supported Languages
+## Included Interface Languages
 
-| Language | Status |
+| Language | Interface support |
 | --- | --- |
-| English | Included and used as the fallback language |
+| English | Included and used as the fallback |
 | Spanish | Included |
 | French | Included |
 | German | Included |
@@ -16,79 +16,51 @@ It does not translate game data, mod data, file names, paths, hashes, or edit pa
 | Ukrainian | Included |
 | Simplified Chinese | Included |
 
-More languages can be added later without changing the save or output format.
+Choose a language in **Settings**. Interface labels update immediately. Loaded workflows that use game text are released and reload in the selected language as needed. Project output is not changed.
 
-## Current Coverage
+## What Changes
 
-The current localization pass covers the shared desktop shell and shipped editor surfaces for Sword and Shield, Scarlet and Violet, and Legends Z-A. That includes:
+* Navigation, headings, buttons, status text, and tooltips owned by KM Editor.
+* Project Setup and Settings labels.
+* Changes, output plan, and diagnostics panel labels.
+* Shared editor controls and field labels with shipped translations.
+* Game Dump, Dump Importer, cache controls, and supported advanced editor controls.
 
-* Main navigation.
-* Project Setup.
-* Workflows.
-* Settings.
-* Changes and Apply.
-* Diagnostics chrome.
-* Shared output panels.
-* Common editor controls.
-* Common buttons and status pills.
-* KM Editor owned tooltips.
-* Game Dump.
-* Dump Importer.
-* Type Chart labels and actions.
-* Scarlet and Violet Data Cache controls.
-* Legends Z-A Data Cache controls.
+## What Stays As Project Data
 
-Some highly specific backend diagnostics can still appear in English when they contain raw file or validation details. Those details stay raw so troubleshooting information remains precise.
-
-## Where To Change It
-
-Open Settings and choose the app language. The selected language applies to shared app text, workflow navigation, Settings, diagnostics chrome, buttons, status pills, tooltips, Game Dump, Dump Importer, and supported editor labels.
+* File and archive paths.
+* Record IDs, field keys, and other technical identifiers.
+* Pending edit payloads.
+* Exact paths, identifiers, and values inside diagnostics. Known diagnostic wording can still be translated.
+* Names or text stored by a mod when no matching game language value exists.
 
 ```mermaid
 flowchart LR
-    A["Open Settings"] --> B["Choose language"]
-    B --> C["App UI updates"]
-    C --> D["Game data stays unchanged"]
+    A["Change app language"] --> B["KM Editor labels reload"]
+    A --> C["Supported game name tables reload when needed"]
+    B --> D["Project bytes stay unchanged"]
+    C --> D
 ```
 
-Supported Pokemon and trainer workflows also request the matching localized game message tables when they reload. This changes the names shown by the editor where the project provides that language. It does not machine translate game data or rewrite records merely because the interface language changed. English game text is used as a fallback where supported.
+## Game Names And Messages
 
-## What Gets Translated
+Supported Pokemon, trainer, move, and item workflows request matching game message tables when they reload. If the selected project contains that language, the editor uses those names for display. Where a matching table is unavailable, English game text can be used as the fallback.
 
-* App shell labels.
-* Settings and project setup labels.
-* Workflow names and descriptions.
-* Common editor buttons.
-* Diagnostics panel chrome.
-* Output Plan and Save Result panels.
-* Tooltips owned by KM Editor.
-* Type Chart labels and actions.
-* Game Dump and Dump Importer interface text.
+This is lookup, not machine translation. Changing the app language does not create pending changes and does not rewrite a record.
 
-## What Stays Raw
+## Mixed Language Screens
 
-* Pokemon, move, item, and trainer values stored by the project.
-* Message text from the game.
-* File paths.
-* Archive member paths.
-* Record IDs.
-* Field keys.
-* Build IDs.
-* Hashes.
-* Pending edit payload values.
+A screen can legitimately contain translated controls beside English or raw game values. Common reasons include:
 
-If the game says a thing, KM Editor tries to leave that thing alone. If KM Editor says a thing, the language setting can translate it.
+* The selected game does not ship that message table.
+* A value comes from a mod instead of a known game text table.
+* A backend diagnostic includes exact technical details.
+* A newly added interface phrase is using the English fallback.
 
-## Why Game Text Stays Raw
+If a normal KM Editor button or heading remains in the wrong language, report the screen and the selected language. If only an editable game value remains unchanged, that is usually expected.
 
-Game data is editable data, not interface chrome. Pokemon names, move names, item names, trainer names, and message text can be displayed from the matching game language table, but KM Editor does not invent translated values or rewrite a record because the interface language changed. File paths, archive member paths, IDs, hashes, and edit payload values stay exactly as the project provides them.
+## Related Pages
 
-## When To Use This
-
-* Working in any shipped interface language without changing mod data.
-* Keeping diagnostics and tool controls readable.
-* Checking translated labels while still seeing raw game names and IDs.
-
-## Notes
-
-English is the fallback language. If a future translation is missing a KM Editor owned phrase, the app can fall back to English instead of hiding the control or replacing data with a guessed translation.
+* [[Text Viewer]] is for inspecting actual game message data.
+* [[Error Codes And Diagnostics]] explains why technical values remain raw in reports.
+* Game-specific text behavior and source requirements are covered by [[Sword and Shield Overview|Sword-and-Shield-Overview]], [[Scarlet and Violet Overview|Scarlet-and-Violet-Overview]], and [[Legends Z-A Overview|Legends-Z-A-Overview]].

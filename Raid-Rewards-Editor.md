@@ -1,25 +1,32 @@
 # Raid Rewards Editor
 
-The Raid Rewards editor handles regular Max Raid reward tables. This is the main drop table side of raid rewards: items, quantities, star context, and the table summaries that keep the data from becoming soup.
+Raid Rewards edits the regular item-drop tables used by Sword and Shield Max Raids.
 
-## What It Shows
+## Before You Start
 
-- Reward table list with drop number, game coverage, slot count, den count, star range, and species count.
-- Selected reward table provenance.
-- Reward rows with item, quantity, star context, and related table metadata.
+Validate the correct game and inspect the table summary. One reward table can be referenced by many dens or species.
 
-## What You Can Edit
+## How To Use It
 
-- Reward item.
-- Quantity.
-- Star rank specific reward fields where mapped.
+1. Open **Economy > Raid Rewards**.
+2. Search by table, item, den, species, or star range.
+3. Select a reward row and change the enabled item or star-specific values.
+4. Save and review the staged row in [[Changes and Apply]].
 
-## When To Use This
+## Important Behavior
 
-- Editing regular raid drops.
-- Comparing reward tables by den and species coverage.
-- Tuning item quantities by raid table.
+The list summarizes table coverage, slot count, dens, species, and star ranges. Use that scope information before editing; a small row change can affect every raid that shares the table.
 
-## Notes
+Regular drops and bonus drops are separate table families.
 
-Regular rewards and bonus rewards are separate workflows. Use [[Raid Bonus Rewards Editor]] for the bonus reward tables.
+## Output And Safety
+
+KM Editor stages the selected reward row and preserves unrelated rows. Item choices and numeric values are validated against the loaded workflow.
+
+## Common Problems Or Limits
+
+- **Too many raids changed:** the edited table is shared; check its coverage summary.
+- **The expected extra drop did not change:** it may belong to [[Raid Bonus Rewards Editor]].
+- **A table is missing:** confirm the game version, output layer, and raid data source.
+
+Related: [[Raid Battles Editor]], [[Raid Bonus Rewards Editor]], [[Sword and Shield Troubleshooting]]

@@ -1,47 +1,24 @@
-# Game Dump
+# Legends Z-A Game Dump
 
-This Legends Z-A page covers exporting supported Z-A editor data to readable files.
+Game Dump exports supported Z-A project data as readable files for reference, comparison, or spreadsheet work. It is read only: it does not change the source project or Output Root.
 
-It is separate from [[Game Dump]] because the available categories follow the Z-A workflow list.
+## Categories
 
-## What It Shows
+* Pokemon
+* Trainers
+* Wild Encounters
+* Static Encounters
+* Gift Pokemon
+* Trade Pokemon
+* Moves
+* Text
+* Items
+* Placement
+* Shops
+* Type Chart
 
-* Export category choices for supported Z-A editors.
-* Output folder selection.
-* Export diagnostics and manifest details after the dump runs.
+Table categories can export TSV, CSV, JSON, or TSV plus JSON. Text can export TXT, JSON, or TXT plus JSON. Each selected category receives its own folder, and the dump includes a manifest describing the files and any diagnostics.
 
-## What It Exports
+Use Game Dump to take a readable snapshot, compare data before and after an edit, or prepare item price data for [[Dump Importer|Legends-Z-A-Dump-Importer]]. An unavailable category remains blocked with a diagnostic instead of producing a result that looks complete.
 
-Z-A Game Dump can export:
-
-* Pokemon.
-* Trainers.
-* Static Encounters.
-* Gift Pokemon.
-* Trade Pokemon.
-* Moves.
-* Items.
-* Text.
-* Placement.
-* Shops.
-* Type Chart.
-
-## Formats
-
-Available formats follow the shared Game Dump tool. Categories can write spreadsheet friendly table output and JSON where the category supports it.
-
-Text writes readable TXT output plus JSON metadata when selected.
-
-## Output Layout
-
-Each selected category writes into its own folder. The dump also includes a manifest with selected categories, files, diagnostics, and game family metadata.
-
-## When To Use This
-
-* Taking a readable snapshot of Z-A data.
-* Preparing item price edits for [[Dump Importer|Legends-Z-A-Dump-Importer]].
-* Comparing Z-A editor data before and after changes.
-
-## Notes
-
-Unavailable categories stay blocked with diagnostics. Game Dump reads project data and writes export files to the selected destination. It does not write LayeredFS output.
+See also: [[Z-A Overview|Legends-Z-A-Overview]] · [[Dump Importer|Legends-Z-A-Dump-Importer]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

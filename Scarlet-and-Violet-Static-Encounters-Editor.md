@@ -1,55 +1,32 @@
-# Static Encounters Editor
+# Scarlet And Violet Static Encounters Editor
 
-This Scarlet and Violet page covers scripted overworld Pokemon symbol rows and linked scene-only point data. These are fixed Pokemon sources, not random wild encounter tables and not item placement rows.
+The Static Encounters Editor handles scripted overworld Pokemon from two distinct sources:
 
-It is separate from [[Static Encounters Editor]] because Scarlet and Violet store this data differently from Sword and Shield. It is also separate from [[Placement Editor|Scarlet-and-Violet-Placement-Editor]] so item placement and scripted Pokemon editing stay in their own lanes.
+* Fixed Symbols from `world/data/field/fixed_symbol/fixed_symbol_table/fixed_symbol_table_array.bin`.
+* Coin Symbols from `world/data/event/pokedata/eventBattlePokemon/eventBattlePokemon_array.bin`.
 
-## What It Shows
+They are kept out of [[Placement|Scarlet-and-Violet-Placement-Editor]] so Pokemon data and item placement do not share one edit domain.
 
-* Static encounter list with species, form, level, source layer, and rule summaries.
-* Selected encounter details and source provenance.
-* Form-aware sprites where the form metadata is known.
-* Grouped Pokemon fields for identity, moves, traits, IVs, EVs, scale, Tera type, item drops, AI behavior, and spawning where mapped.
+## Fixed Symbols
 
-```mermaid
-flowchart LR
-    A["Static encounter"] --> B["Pokemon identity"]
-    A --> C["Moves and traits"]
-    A --> D["IVs, scale, and Tera type"]
-    A --> E["Scene-only behavior"]
-    A --> F["Source provenance"]
-```
+Mapped rows can include species, form, level, gender, shiny setting, IV mode, guaranteed IVs, moves, ability mode, scale, Tera type, Alcremie sweet, AI values, and spawn or respawn behavior.
 
-## What You Can Edit
+Scene coordinates, point names, story flags, and scene links are shown for context but remain read only. The editor changes the mapped Pokemon table, not arbitrary scene geometry or scripts.
 
-* Species, form, level, held item, ability, gender, nature, shiny behavior, and Tera type where mapped.
-* Move slots and move mode where mapped.
-* IVs, flawless IV count, scale values, and Alcremie sweet where mapped.
-* Event, battle, drop, AI, spawn, and respawn fields where the selected row exposes them.
+## Coin Symbols
 
-## List Organization
+Coin Symbol rows can expose species, form, level, gender, shiny setting, IV settings, held item, drops, nature, ability mode, moves, Tera type, scale, and ribbon values. Linked scene information such as the first coin number is shown for identification and remains read only.
 
-The list is meant to show the Pokemon source first and the rule summary second. Placement-only rows stay out of this editor, so the left side does not become a mixed pile of item points and scripted Pokemon.
+## Default Moves
+
+When a static Pokemon uses default moves, KM Editor resolves its visible moves from the level up learnset. Editing one move materializes a complete manual move set so the untouched visible slots are preserved.
 
 ## Shiny Lock Removal
 
-Remove Static Shiny Lock stages shiny lock edits for supported static encounters that are not already random. The edits go through [[Changes and Apply]] like other Scarlet and Violet session edits.
+**Remove Static Shiny Lock** stages supported nonrandom static shiny settings through the normal change session. Review the affected records before apply. Scripts outside the mapped encounter row may still impose additional encounter behavior.
 
-## Save Behavior
+## Save Behavior And Limits
 
-Saving a static encounter stages only field level changes. KM Editor keeps the rest of the source row intact and writes only the edited values during apply.
+Saving stages field level edits in [[Changes and Apply]]. Unchanged row data is preserved, and the output plan identifies each target file. Adding or removing static rows is not supported.
 
-Static encounter loading uses the Scarlet and Violet data cache when cache support is enabled for the project, so reopening the editor can reuse warmed placement and label data instead of paying the full cold archive load again.
-
-## When To Use This
-
-* Moving fixed overworld Pokemon editing out of Placement.
-* Adjusting scripted encounter Pokemon without touching wild encounter tables.
-* Removing supported static shiny locks through the normal review flow.
-* Reviewing scene-only behavior values beside the Pokemon source row.
-
-## Notes
-
-Static encounter rows often have script context outside the data KM Editor displays. The editor exposes mapped fields and provenance, but unrelated event scripts may still affect when or how an encounter appears.
-
-Adding or removing static encounter rows is still future work.
+Use [[Wild Encounters|Scarlet-and-Violet-Wild-Encounters-Editor]] for random encounter slots and [[Tera Raids|Scarlet-and-Violet-Tera-Raids-Editor]] for raid Pokemon.

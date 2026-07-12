@@ -1,73 +1,35 @@
 # Game Dump
 
-Game Dump exports supported editor data into files you can inspect outside KM Editor. It is useful when you want a readable pass over a project, a spreadsheet friendly view, or a set of JSON files for comparing data between versions.
+Game Dump exports supported editor data to a separate folder for review, comparison, scripting, or spreadsheet work. This shared page covers Sword and Shield plus Scarlet and Violet. Legends Z-A uses [[Legends Z-A Game Dump]].
 
-Game Dump is available for Sword and Shield, Scarlet and Violet, and Legends Z-A. Each game family uses its own backend service, so export support can grow without making one game's rules bleed into the other.
+## Before You Start
 
-## What It Does
+Validate the project and choose a dedicated destination folder that does not overlap Base RomFS, Base ExeFS, or Output Root. Existing generated files may be replaced after confirmation.
 
-```mermaid
-flowchart LR
-    A["Validated project"] --> B["Choose destination folder"]
-    B --> C["Select categories"]
-    C --> D["Choose file formats"]
-    D --> E["Generate Dump Files"]
-    E --> F["Category folders and manifest"]
-```
+## How To Use It
 
-The tool creates folders under the selected destination. If a matching folder or file already exists, KM Editor warns before writing so the overwrite is explicit.
+1. Open **Tools > Game Dump**.
+2. Choose a destination folder.
+3. Select the available categories and formats.
+4. Choose **Generate Dump Files**.
 
-## Formats
+Formats can include TSV, CSV, JSON, or TXT depending on the category. Tabular formats are convenient for review; JSON keeps richer structure and provenance.
 
-Available formats depend on the category.
+## Game Differences
 
-| Format | Good for |
-| --- | --- |
-| TSV | Spreadsheet review and bulk editing |
-| CSV | Spreadsheet apps that prefer comma separated files |
-| JSON | Structured comparison, scripts, and lossless metadata |
-| TXT | Text category output |
+Both shared workflows can export items, Pokemon, moves, text, trainers, gifts, trades, wild and static encounters, shops, placement, and the type chart when their sources are available. Sword and Shield also has rental, raid battle, raid reward, raid bonus reward, and behavior categories. Scarlet and Violet has a Tera Raid category instead.
 
-Some categories offer combined output such as TSV plus JSON. The tabular file is for quick review. The JSON file keeps richer structure and provenance.
+## Output
 
-## Common Categories
+Each category writes to its own folder, and a manifest records the selected game, requested category formats, generated relative paths and sizes, and diagnostics. Categories that cannot load remain unavailable with a reason instead of producing empty output.
 
-Game Dump follows the editor support for the selected game. Categories can include Pokemon, Moves, Items, Text, Trainers, Gift Pokemon, Trade Pokemon, Static Encounters, Rental Pokemon, Wild Encounters, Shops, Tera Raids, Raid data, Placement, Type Chart, and other supported editor data.
+Game Dump never stages game edits and never writes to the project's Output Root. Use [[Dump Importer]] or a normal editor when you want to turn supported external data back into staged changes.
 
-Scarlet and Violet plus Legends Z-A can export Text as `text.txt` and `text.json` when message data is available.
+## Common Problems Or Limits
 
-Unavailable categories stay visible with a reason when the loaded project does not contain the required data.
+- **A category is unavailable:** the selected game, project files, or workflow does not support it.
+- **Old and new exports are mixed:** use a fresh destination or confirm replacement of matching generated files.
+- **The dump differs from the editor:** run **Validate Paths** after changing Output Root, then export again.
+- **An exported column cannot be imported:** export support is broader than import-profile support.
 
-## Output Layout
-
-Each selected category writes into its own folder. The output also includes a manifest so you can tell what was generated, which game was selected, which format was used, and where each file came from.
-
-Example shape:
-
-```text
-dump folder
-  items
-    items.tsv
-    items.json
-  pokemon
-    pokemon.tsv
-    pokemon.json
-  manifest.json
-```
-
-## Relationship To Editors
-
-Game Dump does not stage edits and does not write to the LayeredFS output root. It reads the validated project data and writes export files to the destination folder you selected.
-
-If you want to change game output, use an editor or [[Dump Importer]] where supported, then review through [[Changes and Apply]].
-
-## When To Use This
-
-* Sharing readable data snapshots.
-* Comparing data before and after edits.
-* Preparing spreadsheet passes.
-* Keeping provenance close to exported data.
-
-## Notes
-
-Game Dump overwrites matching generated files in the destination after confirmation. Choose a dedicated dump folder if you want to keep old exports around.
+Related: [[Dump Importer]], [[Legends Z-A Game Dump]], [[Project Setup]], [[Sword and Shield Troubleshooting]], [[Scarlet and Violet Troubleshooting]]

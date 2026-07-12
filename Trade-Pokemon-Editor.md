@@ -1,46 +1,32 @@
 # Trade Pokemon Editor
 
-The Trade Pokemon editor is for in game trades: what the NPC asks for, what the player receives, and the details attached to that received Pokemon.
+Trade Pokemon edits supported in-game trades for Sword and Shield plus Scarlet and Violet. Legends Z-A uses [[Legends Z-A Trade Pokemon Editor]]. The shared UI routes to a separate game-family reader and writer.
 
-It supports Sword and Shield plus Scarlet and Violet. The visible editor is shared, but each game family uses its own data reader and writer.
+## Before You Start
 
-## What It Shows
+Validate the selected game and confirm both the requested Pokemon and the Pokemon the player receives.
 
-* Trade list with requested Pokemon, received Pokemon, level, nickname or trainer context where available, and source.
-* Selected trade details, provenance, and relearn move information.
-* Pokemon instance edit groups for the received Pokemon.
-* Scarlet and Violet specific fields such as Tera type, scale, event label, and requested Pokemon data where present.
+## How To Use It
 
-```mermaid
-flowchart LR
-    A["In game trade"] --> B["Requested Pokemon"]
-    A --> C["Received Pokemon"]
-    C --> D["Moves and relearn moves"]
-    C --> E["Traits and IVs"]
-    C --> F["Shiny behavior"]
-    F --> G["Remove Trade Shiny Lock"]
-```
+1. Open **Encounters & Pokemon Sources > Trade Pokemon**.
+2. Select the exact trade record and review its source.
+3. Edit the enabled requested-Pokemon, received-Pokemon, move, relearn, trait, IV, or trainer fields.
+4. Save and review the staged record in [[Changes and Apply]].
 
-## What You Can Edit
+**Remove Trade Shiny Lock** stages eligible shiny-rule changes after confirmation.
 
-* Requested species and received species.
-* Form, level, held item, ability, gender, nature, shiny behavior, Tera type, and IVs or EVs where mapped.
-* Relearn moves.
-* Trainer or memory related values where available.
+## Game Differences
 
-## Shiny Lock Removal
+Sword and Shield can expose Dynamax, Gigantamax, requested-nature, relearn-move, and memory data. Scarlet and Violet can expose four move slots, Tera type, and scale, while showing its event labels for identification. The selected game receives only fields from its own trade schema.
 
-Remove Trade Shiny Lock stages shiny lock edits for received trade Pokemon that are not already random. The confirmation popup explains the action before anything is staged.
+## Output And Safety
 
-For Scarlet and Violet, bulk shiny lock removal uses the Scarlet and Violet batch edit path so related rows share one pending edit session instead of applying one slow single field path at a time.
+Only fields represented by the selected game's record are staged. Saving several fields uses that game's own writer and preserves the record data that was not exposed or changed.
 
-## When To Use This
+## Common Problems Or Limits
 
-* Reworking in game trade rewards.
-* Adjusting required trade Pokemon.
-* Customizing received Pokemon traits and moves.
-* Editing Scarlet and Violet trade Pokemon without routing through Sword and Shield trade data.
+- **The NPC asks for the old Pokemon in dialogue:** update the corresponding [[Text Viewer]] entry.
+- **The trade does not trigger:** scripts and progression can still gate the record.
+- **A game-specific control is absent:** it is not part of the selected game's schema.
 
-## Notes
-
-Trade records can interact with text and scripts. Use [[Text Viewer]] if the visible trade dialogue also needs to match the edited trade. Nothing says polished like the NPC asking for the wrong Pokemon.
+Related: [[Gift Pokemon Editor]], [[Text Viewer]], [[Sword and Shield Pokemon Editor|Pokemon-Editor]], [[Scarlet and Violet Pokemon Editor|Scarlet-and-Violet-Pokemon-Editor]], [[Sword and Shield Troubleshooting]], [[Scarlet and Violet Troubleshooting]]

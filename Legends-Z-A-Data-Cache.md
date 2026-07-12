@@ -1,85 +1,36 @@
 # Legends Z-A Data Cache
 
-Legends Z-A Data Cache controls reusable Trinity project data for Z-A projects. It is separate from the Scarlet and Violet cache, and its maximum cache size is stored independently.
-
-The cache is disposable read data. It never owns your clean base files, pending edits, or applied LayeredFS output.
-
-## What It Shows
-
-* Cache mode and maximum size controls in Settings.
-* Current cache size for the Z-A cache family.
-* Warmup progress after Project Setup validates a supported Z-A project.
-* Diagnostics when cache warmup cannot run for the selected paths.
-* Clear and refresh actions that affect cache data without touching pending edits or LayeredFS output.
+The Z-A cache makes repeated editor loads faster. It stores disposable copies of base project data only. It never owns your source files, Output Root, pending changes, or generated output.
 
 ## Cache Modes
 
-| Mode | What it keeps | Best for |
+| Mode | What it keeps | Best fit |
 | --- | --- | --- |
-| Minimal | No persistent Z-A data cache. | Lowest disk use. |
-| Balanced | Reusable archive metadata and warmup data. | Normal use. |
-| Performance | Metadata plus reusable decompressed payloads for known editor files. | Fast repeated editor loads. |
+| Minimal | No persistent index, metadata, or editor payloads | Lowest disk use |
+| Balanced | Reusable base file indexes and metadata | Recommended for most projects |
+| Performance | Balanced data plus selected decompressed editor payloads | More reusable data for repeated editor work |
 
-Balanced is the default recommendation. Performance uses more disk space but can make repeated editor loads faster after warmup, especially after message tables have been discovered from the selected archive.
+The size limit can be set to 128 MB, 256 MB, 512 MB, 1 GB, or 2 GB. Z-A has its own setting, separate from other game families.
 
-## Size Choices
+Performance mode respects the selected limit. If a complete payload will not fit, KM Editor loads it on demand instead of exceeding the limit. A larger limit can keep more editors ready, but it does not change the data they read.
 
-Z-A cache size choices are:
+## Responsiveness And Eviction
 
-* 128 MB
-* 256 MB
-* 512 MB
-* 1 GB
-* 2 GB
+Warmup runs in the background and yields to active editor work. Desktop retention keeps the active workflow, dirty drafts, and workflows with pending changes in memory. Older clean workflow data may be released and loaded again later.
 
-These choices are per game family. Changing the Z-A maximum cache size does not change the Scarlet and Violet maximum cache size.
+This means the reported cache size can grow as you open different editors, but it remains bounded by the configured limit. Growth within that limit is expected; repeated unbounded growth is not.
 
-## Warmup
+## Clearing The Cache
 
-Warmup can start after Z-A paths validate or when switching back to a Z-A project. If the cache is already fully built, KM Editor checks whether the selected project changed. If nothing changed, it reuses the cache. If output or source data changed, it rebuilds only where necessary.
+Use **Settings > Clear Cache** to remove disposable Z-A cache data. This does not delete source data, Output Root files, or pending changes. A valid project rebuilds only what it needs.
 
-```mermaid
-flowchart LR
-    A["Validate Z-A paths"] --> B{"Cache complete?"}
-    B -->|No| C["Build cache"]
-    B -->|Yes| D{"Project data changed?"}
-    D -->|No| E["Reuse cache"]
-    D -->|Yes| F["Rebuild needed data"]
-    C --> G["Editors reuse warmed data"]
-    F --> G
-    E --> G
-```
+Clear the cache when:
 
-## Clearing Cache
+* editor data remains stale after paths validate;
+* a base archive was replaced outside KM Editor;
+* cache diagnostics report an incomplete or unreadable entry;
+* disk use does not settle within the selected limit.
 
-Clear Cache removes Z-A cache content for the active cache family and refreshes the displayed size. Validate Paths can rebuild the cache after clearing when the selected Z-A project is valid and the active cache mode allows warmup.
+The Output Root is read live and is not part of the persistent base data cache. Changing it and selecting **Validate Paths** reloads affected workflows from the new root.
 
-## Mode Changes
-
-Changing cache mode invalidates cache content that no longer matches the selected mode. Minimal avoids persistent warmed payloads. Balanced and Performance rebuild what they need when paths validate or when the game is selected again.
-
-## What Gets Warmed
-
-Z-A warmup focuses on editor data, text lookup data, discovered message tables, Wild Encounter zone and spawner mapping data, and Trinity file metadata used by supported Z-A workflows. It is not a full game archive copy.
-
-Warmed data can include:
-
-* Pokemon data.
-* Move data.
-* Item data.
-* Trainer data.
-* Wild encounter data.
-* Static encounter data.
-* Gift Pokemon data.
-* Trade Pokemon data.
-* Shop data.
-* Placement data.
-* Type Chart data.
-* Text used for labels.
-* Discovered message tables for supported Z-A text languages.
-
-The visible warmup total is based on files that exist in the selected project archive. If a language or message pack is not present, it is not counted as missing work.
-
-## Notes
-
-If the cache cannot warm a file, the project can still remain usable. The affected editor may load more slowly or show diagnostics, but unrelated editors should not be blocked.
+See also: [[Z-A Overview|Legends-Z-A-Overview]] · [[Project Setup]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

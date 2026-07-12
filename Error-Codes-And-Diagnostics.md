@@ -1,72 +1,92 @@
 # Error Codes And Diagnostics
 
-KM Editor uses diagnostics for normal validation problems and reportable error codes for unexpected failures.
+KM Editor reports expected problems as **diagnostics** and unexpected failures as **error codes**. Start with the diagnostic text. It usually tells you exactly which path, record, field, or output file needs attention.
 
-Diagnostics are the messages shown inside the app when KM Editor can explain what went wrong, such as a missing file, an invalid edit, or a merge conflict. Error codes are for the rougher cases where the app hit something unexpected and needs a screenshot or issue report.
+## Diagnostic Or Error Code?
 
-## Where Diagnostics Appear
+| What you see | What it means | First move |
+| --- | --- | --- |
+| Info diagnostic | Context about a valid plan or completed action. | Read it, then continue. |
+| Warning diagnostic | The action may work, but there is a conflict or unusual condition to review. | Confirm the source and output plan. |
+| Error diagnostic | KM Editor understands the problem and blocked the action. | Correct the named path, value, or conflict. |
+| `KM-...` error code | An unexpected UI, bridge, or desktop failure occurred. | Capture the full message and report it. |
 
-Diagnostics appear near the workflow that owns the action:
+## Where To Look
 
-* Project path diagnostics appear in [[Project Setup]].
-* Normal editor validation, review, and apply diagnostics appear in [[Changes and Apply]].
-* Self contained Advanced Editors show their staging, review, apply, and output diagnostics inside the editor panel. [[Hyperspace Bypass]] uses this model.
-* Tool diagnostics appear in the tool page that produced them when the tool owns its own output flow.
+Diagnostics appear beside the workflow that owns the action:
 
-KM Editor localizes diagnostics chrome such as panel labels, severity labels, and common frontend messages. Raw backend values, file paths, and record details stay visible so reports keep the useful technical context.
+* [[Project Setup]] shows path and project health problems.
+* [[Changes and Apply]] shows normal session, plan, and output problems.
+* Self-contained advanced editors show their own staging and apply diagnostics.
+* Import, export, merger, cache, and patch tools report inside their own page.
 
-## What To Do With An Error Code
+Record IDs, field keys, archive paths, and output paths stay visible because they are often the useful part of a report. A local path can reveal your account or folder names, so redact that prefix before posting publicly.
 
-If a popup or error screen shows an error code:
+## Quick Decision Flow
 
-1. Take a screenshot that includes the whole message and the error code.
-2. Open a GitHub Issue from the link shown in the message, or use the repository Issues page.
-3. Include what you were doing right before the error appeared.
-4. Include the KM Editor version.
-5. Attach the screenshot.
+```mermaid
+flowchart TB
+    A["Something failed"] --> B{"Plain diagnostic?"}
+    B -->|Yes| C["Follow the named path, field, or conflict"]
+    C --> D["Retry the same action"]
+    B -->|No| E{"KM error code shown?"}
+    E -->|Yes| F["Capture code, full message, version, and action"]
+    E -->|No| G["Open the game troubleshooting page"]
+    D -->|Still fails| G
+    F --> H["Create a GitHub issue"]
+```
 
-Avoid posting private file paths or personal details unless they are needed to explain the problem.
+## Error Code Families
 
-## Code Format
-
-Reportable codes look like this:
+Codes use a short family name and a stable six-character signature, for example:
 
 ```text
 KM-UI-RENDER-ABC123
 ```
 
-The first part identifies the failing area. The last six characters are a short signature generated from the error details. Two users can see the same code when KM Editor hits the same failure path, but the code is not meant to replace a screenshot or a short description of what happened.
+| Family | Area |
+| --- | --- |
+| `KM-BRIDGE-*` | Communication between the desktop interface and the editing backend failed before a normal diagnostic returned. |
+| `KM-DESKTOP-*` | A desktop action such as an updater, file picker, window, or shell operation failed. |
+| `KM-UI-RENDER-*` | A screen failed while rendering. |
+| `KM-UI-UNHANDLED-*` | An unexpected interface error escaped its normal workflow. |
+| `KM-UI-PROMISE-*` | A background interface action failed without its normal handler. |
 
-## Code Families
+The signature helps group repeated failures. It is not a substitute for the full message because different project details can reach the same failure area.
 
-| Code family | Meaning | Where it usually appears |
-| --- | --- | --- |
-| `KM-BRIDGE-*` | The desktop UI asked the backend bridge to do work, but the request failed before the backend returned a normal diagnostic. | Diagnostics panel, usually after clicking a validate, stage, review, or apply button. |
-| `KM-DESKTOP-*` | A native desktop service failed in a reportable path, such as a shell, updater, file picker, or app window action. | Popup or diagnostics panel if a desktop service failure is routed through the reportable error handler. |
-| `KM-UI-RENDER-*` | The React interface crashed while rendering part of the screen. | Full screen critical error panel. |
-| `KM-UI-UNHANDLED-*` | The app hit an unexpected browser/UI error outside a normal editor workflow. | Popup shown by the global error handler. |
-| `KM-UI-PROMISE-*` | A background async action failed without being caught by its normal workflow handler. | Popup shown by the global promise rejection handler. |
+## Before Reporting A Problem
 
-## Diagnostics Without Codes
+Use the troubleshooting page for your selected game first:
 
-Most warnings and errors do not need a code. If KM Editor can tell what is wrong, it will show a plain diagnostic instead. Examples include:
+* [[Sword and Shield Troubleshooting|Sword-and-Shield-Troubleshooting]]
+* [[Scarlet and Violet Troubleshooting|Scarlet-and-Violet-Troubleshooting]]
+* [[Legends Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]
 
-- A selected path does not exist.
-- A project path is for the wrong game.
-- A pending edit is invalid.
-- A Mod Merger file needs conflict resolution.
-- A workflow cannot find a required RomFS or ExeFS file.
+If the problem remains, collect:
 
-These messages are usually actionable on their own. You can still report them if they seem wrong, but a code is mainly for unexpected failures.
+1. The KM Editor version from Settings.
+2. The selected game and editor.
+3. The exact button or action that failed.
+4. The complete diagnostic or error code.
+5. A screenshot that includes the surrounding panel, not only the last line.
+6. Whether the issue repeats after reopening the same project.
+7. Whether the Output Root already contained another mod for the same file.
 
-## When Reporting
+Do not upload copyrighted game files, personal paths, or an entire private project. If a maintainer needs a small legal diagnostic sample, they will explain exactly what is safe to provide.
 
-Good issue reports include:
+## A Useful Issue Description
 
-- The exact error code.
-- The screen or editor you were using.
-- The action you clicked.
-- Whether the problem happens every time.
-- Any diagnostics shown above or below the code.
+```text
+KM Editor version:
+Game:
+Editor:
+Action:
+What I expected:
+What happened:
+Diagnostic or error code:
+Does it repeat:
+```
 
-That small bit of context saves a lot of guessing.
+That is enough context to start. No autobiography required, and no one has to guess which Save button was involved.
+
+Report unresolved problems through [KM Editor Issues](https://github.com/KotMatrosk1n/KM-Editor/issues).

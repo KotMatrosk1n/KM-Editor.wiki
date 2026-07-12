@@ -1,24 +1,24 @@
 # Flagwork And Save Viewers
 
-The Flagwork and Save viewers inspect game flags, save blocks, metadata, and source provenance. These pages are for understanding state, not casually flipping unknown bits and calling it science.
+These Sword and Shield viewers help inspect known flag definitions, derived save keys, save-block metadata, and source provenance. They are inspection and troubleshooting tools, not save editors.
 
-## What It Shows
+## Before You Start
 
-- Flagwork records and save related records where available.
-- Flag identifiers, labels, values, and reserved or unknown status.
-- Source file and layer metadata.
-- Diagnostics about missing or unsupported data.
+Choose the appropriate save file in Project Setup when you want its file metadata included, then validate the project. Work from a backup whenever a save file is involved.
 
-## What You Can Edit
+## What They Show
 
-These workflows are primarily viewers. Fields that are reserved, unknown, or unsafe stay locked.
+- Known flag names, categories, kinds, value types, and defined defaults.
+- Flag hashes and the derived low-32-bit save keys used to locate matching definitions.
+- Known save-block key metadata and source provenance.
+- Selected save-file metadata such as its name, size, fingerprint, and read status.
 
-## When To Use This
+Use search to locate a known flag or block definition, then compare its key and metadata with the event, script, or editor you are investigating.
 
-- Inspecting flags while planning event or progression edits.
-- Understanding save related metadata.
-- Checking event assumptions before changing scripts or records elsewhere.
+## Safety And Limits
 
-## Notes
+These surfaces do not decode the selected save's current flag or block values. The save-file panel confirms which file was inspected, but it does not turn the definition browser into a live save-state viewer.
 
-Unknown and reserved fields are intentionally conservative. KM Editor shows them for inspection but does not expose unsafe editing controls.
+If a viewer is empty, confirm that **Validate Paths** succeeds and that the required project definitions are available. A different game version or output layer can also change what is available.
+
+Related: [[Project Setup]], [[Error Codes And Diagnostics]], [[Sword and Shield Troubleshooting]]

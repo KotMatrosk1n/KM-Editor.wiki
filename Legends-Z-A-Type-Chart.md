@@ -1,42 +1,28 @@
-# Type Chart
+# Legends Z-A Type Chart
 
-This Legends Z-A page covers the type effectiveness table in `exefs/main`.
+Type Chart is an Advanced Editor for the standard 18 by 18 effectiveness table in `exefs/main`. It uses its own stage, review, and apply flow rather than the normal Changes page.
 
-Unlike most Z-A editors, Type Chart is an ExeFS backed advanced editor. It uses its own review and apply flow because it patches a verified executable table.
+## Supported Executable
 
-## What It Shows
+The verified build ID is `B1F12FD919EAE86AB8A978317677E64BCE443D1F`. Its 324 byte chart begins at `main.ro+0x0019F2A4`.
 
-* The 18 by 18 type effectiveness table.
-* Current effectiveness values for attacker and defender type pairs.
-* Diagnostics when the selected `exefs/main` build is not recognized.
-* Review and apply state inside the Type Chart page.
+KM Editor checks the selected game, build identity, chart signature, and table bounds before staging. An unrecognized or conflicting executable produces diagnostics and no write.
 
-```mermaid
-flowchart LR
-    A["Load exefs/main"] --> B["Find verified table"]
-    B --> C["Edit cells"]
-    C --> D["Review patch"]
-    D --> E["Apply exefs/main output"]
-```
+## Effectiveness Values
 
-## What You Can Edit
+Rows are attacking types and columns are defending types. Each cell supports:
 
-* Individual type effectiveness cells.
-* Restore the verified base table where supported by the editor action.
+* Immune, stored as `0`.
+* Not Very Effective, stored as `2`.
+* Normal, stored as `4`.
+* Super Effective, stored as `8`.
 
-## What It Writes
+The chart uses the standard types from Normal through Fairy. Use **Reset to Vanilla Chart**, then stage and apply, to restore the supported base chart values.
 
-Type Chart writes a generated `exefs/main` with only the verified type table bytes changed. The base ExeFS file is not modified, and the tool keeps review and apply inside the Type Chart page.
+## Output Ownership
 
-## Output
+Type Chart requires **Standalone** output and writes `exefs/main`. The normal Output for Trinity Mod Manager and Output for Trinity Bypass actions do not apply to this editor.
 
-Type Chart writes executable output from its own page. It does not use the normal Changes page output mode picker.
+KM Editor changes only the verified chart range. It never modifies the clean Base ExeFS, and it preserves unrelated executable bytes when their ownership is unambiguous.
 
-## When To Use This
-
-* Changing Z-A type matchups.
-* Restoring the verified base table after testing changes.
-
-## Notes
-
-The editor supports verified Z-A `exefs/main` builds only. If the build ID is unknown, KM Editor reports diagnostics and will not patch the file.
+See also: [[Z-A Overview|Legends-Z-A-Overview]] · [[Project Setup]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

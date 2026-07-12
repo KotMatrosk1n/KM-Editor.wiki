@@ -1,27 +1,30 @@
 # Text Viewer
 
-The Text Viewer loads message and dialogue entries with source provenance. It is listed as a viewer because text is often used for inspection and comparison, but editable entries can still be staged when KM Editor knows how to write them safely.
+Text Viewer searches and edits supported message entries for Sword and Shield, Scarlet and Violet, and Legends Z-A. The visible surface is shared, while each game family keeps its own text format and writer.
 
-Sword and Shield, Scarlet and Violet, and Legends Z-A all use this page for supported text workflows. Scarlet and Violet and Legends Z-A text edits are normal Changes page edits, so they can be reviewed with other pending editor changes before output is written.
+## Before You Start
 
-## What It Shows
+Choose the intended interface language in Settings, then validate the project. Workflows that use game text request the matching game message folder when that language is available and fall back to English when it is not. Changing the interface language reloads text-backed workflows; it does not create a project edit by itself.
 
-* Text keys, file source, line index, and current value.
-* Source file, source layer, and file state.
-* Language and context where the selected game exposes them.
-* Search across loaded text entries.
-* Diagnostics for missing or unavailable text data.
+## How To Use It
 
-## What You Can Edit
+1. Open **Editors > Text**.
+2. Search by visible text, key, file, or context.
+3. Select an entry and confirm its source file and line index.
+4. Edit an enabled value, then save it.
+5. Review the staged text in [[Changes and Apply]].
 
-* Text value for entries that KM Editor marks editable.
+Supported control tokens can be inserted with the editor's token controls. Text Viewer edits the actual selected message entry; it does not machine-translate project text.
 
-## When To Use This
+## Output And Safety
 
-* Finding dialogue that corresponds to trades, gifts, shops, or story encounters.
-* Checking move, item, or trainer display text.
-* Editing mapped text lines through the same edit session workflow.
+Only changed entries are staged. KM Editor keeps game-family text writers separate and uses strict Unicode bridge transport so non-ASCII project paths and text do not corrupt pending changes.
 
-## Notes
+## Common Problems Or Limits
 
-Some text entries may be read only if the app cannot safely write them yet or if the loaded data marks them as blocked. Text is friendly until encodings get involved; then it earns supervision.
+- **The expected language is missing:** confirm the selected interface language and that the project contains the matching game message folder. English may be used as the fallback.
+- **An entry is read only:** its file or encoding is not currently writable.
+- **Search results look stale after changing Output Root:** run **Validate Paths** to reload the project.
+- **Text changed but behavior did not:** dialogue and gameplay data are separate.
+
+Related: [[Language Settings]], [[Project Setup]], [[Changes and Apply]], [[Sword and Shield Troubleshooting]], [[Scarlet and Violet Troubleshooting]], [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

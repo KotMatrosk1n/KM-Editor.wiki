@@ -1,49 +1,35 @@
-# Items Editor
+# Legends Z-A Items Editor
 
-This Legends Z-A page covers item data, prices, bag metadata, use flags, use effects, and TM assignments.
-
-It uses Z-A item tables directly and keeps Z-A item price fields separate from Scarlet and Violet item pricing.
-
-## What It Shows
-
-* Item list with resolved item names when text is available.
-* Item type, bag pocket, sort order, stack cap, and source provenance.
-* Base shop price.
-* Mega Shard price.
-* Colorful Screw price.
-* Separate Can use on Pokemon and Evolution Item values. Pokemon usability is derived from the item's actual use effects, while Evolution Item remains an editable flag.
-* Stat boosts and EV related fields.
-* TM move assignment when the selected item is a TM record.
-* TM taught move names based on the selected item's current TM assignment.
+Items Editor changes Z-A item records, prices, bag behavior, use effects, and machine assignments. Names and selectors use the real item IDs from the active project.
 
 ## What You Can Edit
 
-* Item type.
-* Price fields.
-* Bag pocket and stack cap.
-* TM move on TM item records.
-* Use flags, the Evolution Item flag, use effects, boosts, and mapped effect fields.
+* item type, bag pocket, sort order, stack cap, and prices;
+* machine move assignment on machine item records;
+* mapped use flags and effects;
+* healing, stat boost, experience, friendship, and EV values;
+* whether the item is an evolution item.
 
-## Save Behavior
+**Can use on Pokemon** is a read only result derived from the item's actual effects. It is not a general purpose switch. **Evolution item** is the editable control for direct use evolution behavior.
 
-Saving an item stages mapped field changes into the active session. The current Evolution Item flag feeds direct use evolution choices in [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]], so a custom item becomes selectable only when its active metadata marks it for evolution use. TM move changes stay on the real item record, so the item list, shop selectors, and TM labels follow the move the item currently teaches. Price edits imported through [[Dump Importer|Legends-Z-A-Dump-Importer]] use the same review and apply path as manual edits.
+## Custom Evolution Items
 
-## Dump Importer
+Enabling **Evolution item** assigns the selected item the behavior and mapping needed to work like a direct use evolution stone. The Pokemon Editor then lists that real item ID and name for Use Item evolutions.
 
-The Z-A Dump Importer can stage item price edits into this workflow from CSV, TSV, or JSON files. See [[Legends Z-A Dump Importer|Legends-Z-A-Dump-Importer]].
+KM Editor protects existing behavior:
 
-## When To Use This
+* only the selected item becomes usable through this conversion;
+* unrelated items remain inert;
+* an item with conflicting direct use behavior is rejected instead of overwritten;
+* malformed or exhausted mapping capacity fails validation without writing output;
+* disabling the flag removes direct use but keeps the reserved mapping, protecting Pokemon evolutions that may still reference it.
 
-* Editing shop economy values.
-* Adjusting item bag behavior.
-* Reviewing and changing TM assignments.
-* Checking which move a Z-A TM item currently teaches.
-* Applying item price passes from Game Dump output.
+A clean stock project has room for up to 78 safe custom mappings. Existing output, protected rows, or earlier custom mappings can reduce the remaining capacity. The validation message is the authoritative result for the active project.
 
-## Notes
+## Machine Items And Prices
 
-TM fields only apply to TM item records. KM Editor keeps those controls disabled for non TM records.
+Machine controls are available only on machine item records. Their labels follow the selected record's current move assignment. Manual price edits and accepted [[Dump Importer|Legends-Z-A-Dump-Importer]] rows use the same Changes review and output path.
 
-Technical machine rows use the Z-A item table and sort order, not Scarlet and Violet item IDs. High numbered TMs such as TM101 stay selectable as real Z-A item records.
+If unrelated items suddenly target Pokemon, or a converted item says it will have no effect, stop and follow the item recovery steps in troubleshooting before producing more output.
 
-Normal item type 7 rows display as Pokemon Item. Mega Stones remain identifiable through their Mega Stones bag category instead of treating every type 7 item as a Mega Stone.
+See also: [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]] · [[Dump Importer|Legends-Z-A-Dump-Importer]] · [[Changes and Apply]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

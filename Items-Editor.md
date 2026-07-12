@@ -1,39 +1,40 @@
 # Items Editor
 
-The Items editor handles item records: prices, bag metadata, use effects, medicine flags, battle boosts, TM/TR links, and source provenance. It is also a very good place to discover that item data has more hidden levers than anyone asked for.
+The Sword and Shield Items editor changes item records: prices, bag metadata, use flags and effects, medicine behavior, battle boosts, and TM or TR links.
 
-## What It Shows
+## Before You Start
 
-- Item list with ID, name, category, buy price, sell price, watts price, alternate price, and source layer.
-- Selected item details and source file.
-- Grouped edit fields for prices, bag metadata, use effects, use flags, and item data.
+Validate a writable Sword or Shield project. Use [[Shops Editor]] when you only want to change which items a store carries. Item prices are part of the item record and are edited here.
 
-## What You Can Edit
+## How To Use It
 
-- Money prices, sell prices, watts prices, and alternate prices.
-- Bag pouch, sort, category, and other metadata where mapped.
-- Medicine effects such as HP, PP, EV, friendship, boosts, status cures, revive behavior, and related flags.
-- TM/TR move relationships where options are available.
+1. Open **Editors > Items** and search by ID or name.
+2. Select an item and review its source layer and grouped fields.
+3. Change the required fields and save the item.
+4. Review the staged values in [[Changes and Apply]].
 
-```mermaid
-flowchart LR
-    A["Shop row price"] --> B["Shops Editor"]
-    C["Item behavior and base prices"] --> D["Items Editor"]
-    B --> E["What this shop sells"]
-    D --> F["What the item is and does"]
-    E --> G["In game shop result"]
-    F --> G
-```
+## Important Fields
 
-Shop rows and item records are related, but they are not the same knob. Shops control inventory rows and shop prices. Items control the item's own data and behavior.
+Depending on the item, KM Editor can expose:
 
-## When To Use This
+- Buy, sell, Watts, and alternate prices.
+- Bag pocket, sort order, category, and stack metadata.
+- Healing, PP, EV, friendship, boost, revive, and status-cure effects.
+- Whether the item can be held, used in battle, or used on a Pokemon.
+- TM and TR move references.
 
-- Shop economy work.
-- Medicine and battle item tuning.
-- TM/TR mapping checks.
-- Item metadata cleanup.
+Controls and valid ranges come from the loaded item schema. Fields that do not apply to a record stay disabled or read only.
 
-## Notes
+## Output And Safety
 
-The Items editor pairs naturally with [[Shops Editor]], which can open a selected shop inventory item in Items for deeper item edits. Edit the shop price in Shops, edit the item's actual behavior here.
+Saving stages one atomic item update. KM Editor writes the item ID represented by the selected record and preserves unrelated item rows.
+
+Shop inventory and item behavior are separate. Changing an item here does not automatically add it to a shop.
+
+## Common Problems Or Limits
+
+- **An item is not in a dropdown:** it may not be a valid option for that field.
+- **The game says the item has no effect:** the relevant use flags and effects must agree; enabling one flag alone cannot invent runtime behavior.
+- **A price looks unchanged in a shop:** confirm the edited item record was applied and that the active Output Root is loading.
+
+Related: [[Shops Editor]], [[Pokemon Editor]], [[Changes and Apply]], [[Sword and Shield Troubleshooting]]

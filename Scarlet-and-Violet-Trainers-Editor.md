@@ -1,52 +1,38 @@
-# Trainers Editor
+# Scarlet And Violet Trainers Editor
 
-This Scarlet and Violet page covers trainer setup, battle type, money rate, AI flags, trainer flags, and party Pokemon.
+The Trainers Editor changes Scarlet and Violet trainer setup and party rows. It does not reuse the trainer layout from another game family.
 
-It uses Scarlet and Violet trainer data directly, while [[Trainers Editor]] remains the Sword and Shield trainer page.
+## Trainer Setup
 
-## What It Shows
+The editable trainer-level fields are:
 
-* Trainer list with ID, English name, class, battle type, team size, and source layer.
-* Selected trainer details and source provenance.
-* AI flags and trainer setup fields.
-* Up to six party Pokemon slots with species, form, level, held item, moves, traits, EVs, IVs, shiny mode, and Tera type.
-* Projected party stats when KM Editor can calculate them from the selected Pokemon, form, level, nature, EVs, and IVs.
+* Battle type and money rate.
+* AI flags and the Strong Trainer setting.
+* Whether the trainer can Terastallize.
 
-## What You Can Edit
+Trainer name, class, location, and source information remain visible for identification. The current Scarlet and Violet writer does not expose class, class ball, trainer items, gift, or healing fields as editable controls.
 
-* Trainer battle type and money rate.
-* AI flags and mapped trainer flags.
-* Party species, form, level, held item, and moves across all six party slots.
-* Gender, ability mode, nature, shiny mode, and Tera type.
-* EVs and IVs for each party Pokemon.
+## Party Pokemon
 
-```mermaid
-flowchart LR
-    A["Trainer"] --> B["Setup"]
-    A --> C["AI flags"]
-    A --> D["Party slots"]
-    D --> E["Pokemon identity"]
-    D --> F["Moves and traits"]
-    D --> G["EVs and IVs"]
-```
+Each of the six party slots can be filled or edited through supported fields:
+
+* Species, form, level, held item, gender, and shiny setting.
+* Ability mode, nature, EVs, and IVs.
+* Move selection mode and four move slots.
+* Tera type override.
+
+The trainer level **Can Terastallize** setting permits the battle mechanic. A party Pokemon's Tera type is that Pokemon's type override. The data does not expose a separate reliable trainer field that chooses which party member will use it, so KM Editor does not invent one.
+
+## Default Moves
+
+When a party Pokemon uses default moves, KM Editor resolves its visible moves from the Pokemon's level up learnset at the trainer level. Editing any displayed move materializes all four visible slots and changes that Pokemon to manual moves. This prevents the three untouched slots from being lost when only one move is changed.
 
 ## Projected Stats
 
-The party slot panel shows projected HP, Attack, Defense, Special Attack, Special Defense, and Speed where the loaded Pokemon data is available. Changing species, form, level, nature, EVs, or IVs refreshes the preview before you save the trainer edit.
+The editor can preview projected HP, Attack, Defense, Special Attack, Special Defense, and Speed from the selected species, form, level, nature, EVs, and IVs. These values are a preview. They are recalculated by the game and are not written as a separate trainer stat block.
 
-Projected stats are a design preview, not a separate field in the trainer file. Save writes the trainer party values, and the game still calculates battle stats from those values at runtime.
+## Save Behavior
 
-## When To Use This
+Saving stages trainer and party field changes in [[Changes and Apply]]. Validation checks mapped ranges and references before output. It cannot prove that a custom team is balanced or that battle scripts outside the trainer row will select a particular party action.
 
-* Rebuilding Scarlet and Violet trainer teams.
-* Adjusting trainer difficulty.
-* Setting trainer Pokemon Tera types.
-* Reviewing automatic moves before deciding whether to make a party slot manual.
-
-## Notes
-
-When Scarlet and Violet use default trainer moves, KM Editor resolves the displayed moves from the Pokemon level up learnset at the trainer Pokemon level. If you edit one of those moves, KM Editor converts that party Pokemon to manual moves and keeps the other visible resolved moves instead of clearing them.
-
-Nature value `0` is shown as `Default (game behavior)`. Tera type value `0` is shown as `Default (no override)`. Random remains a separate explicit option where the game data supports it.
-
-Forced shiny is shown only when the loaded trainer row explicitly uses the forced shiny value.
+Related: [[Pokemon Editor|Scarlet-and-Violet-Pokemon-Editor]], [[Moves Editor|Scarlet-and-Violet-Moves-Editor]], [[Scarlet And Violet Troubleshooting|Scarlet-and-Violet-Troubleshooting]]

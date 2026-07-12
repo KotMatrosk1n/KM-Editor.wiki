@@ -1,27 +1,31 @@
 # Raid Battles Editor
 
-The Raid Battles editor works with Max Raid Pokemon slots and tables. It helps make the endless forest of den data look like something people can actually reason about.
+Raid Battles edits Sword and Shield Max Raid Pokemon tables and their individual encounter slots.
 
-## What It Shows
+## Before You Start
 
-- Raid table list with Sword or Shield table names, table index, slot counts, and source layer.
-- Selected raid table details and provenance.
-- Slot records with Pokemon, form, star rank, probability, ability behavior, gender, Gigantamax, shiny, and IV related values where available.
+Validate the correct game and Output Root. Similar tables can exist for both versions, so confirm the game label, table identity, and source before editing.
 
-## What You Can Edit
+## How To Use It
 
-- Raid slot species and form.
-- Star rank and probability fields.
-- Ability roll and guaranteed perfect IV fields.
-- Traits such as gender, nature, shiny behavior, Dynamax, and Gigantamax where mapped.
+1. Open **Encounters & Pokemon Sources > Raid Battles**.
+2. Search for a den, table, species, or linked reward table.
+3. Select a battle slot and edit the enabled fields.
+4. Save the slot and review it in [[Changes and Apply]].
 
-## When To Use This
+## Important Fields
 
-- Editing den encounter pools.
-- Adjusting star rank distribution.
-- Building Sword specific or Shield specific raid tables.
-- Reviewing den table provenance before applying changes.
+Mapped slots can include species, form, ability roll, gender, guaranteed perfect IVs, Gigantamax state, and separate 1-star through 5-star probabilities. The inspector also shows linked regular and bonus reward tables where known.
 
-## Notes
+## Output And Safety
 
-Raid table names identify whether the table is Sword or Shield and include table index context to make similar table names easier to distinguish.
+Only the selected table slot is staged. Sword and Shield tables remain version scoped, and source provenance is shown before you save.
+
+## Common Problems Or Limits
+
+- **A den shows the wrong pool:** confirm the version and table source.
+- **A reward did not change:** battle slots link to separate reward workflows.
+- **Level, nature, or shiny controls are missing:** those are not editable fields in the current Raid Battles workflow.
+- **Another trait control is missing:** that field may not exist or be safely mapped for the selected table.
+
+Related: [[Raid Rewards Editor]], [[Raid Bonus Rewards Editor]], [[Pokemon Editor]], [[Sword and Shield Troubleshooting]]

@@ -1,43 +1,35 @@
 # Pokemon Editor
 
-The Pokemon editor is for the big stuff: personal data, forms, base stats, abilities, evolutions, compatibility, and level up learnsets. If you are rebuilding a dex or making route balance less sleepy, this is probably where you will spend time.
+The Sword and Shield Pokemon editor changes personal data, forms, base stats, abilities, evolutions, level-up learnsets, and compatibility groups.
 
-## What It Shows
+## Before You Start
 
-- Pokemon records with ID, name, and types.
-- Source file and layer provenance for the selected record.
-- Base stats, abilities, catch rate, base experience, gender ratio, height, weight, and other personal metadata.
-- Evolutions with readable condition labels where KM Editor can map them, plus level up learnset rows.
-- Compatibility groups.
+Validate a writable Sword or Shield project. Select the form-specific record you actually intend to change; forms have separate personal rows.
 
-```mermaid
-flowchart LR
-    A["Pokemon list"] --> B["ID"]
-    A --> C["Name"]
-    A --> D["Types"]
-    A --> E["Selected Pokemon details"]
-    E --> F["Stats, abilities, source file"]
-    E --> G["Evolutions"]
-    E --> H["Learnset"]
-    E --> I["Compatibility"]
-```
+## How To Use It
 
-The search box filters by Pokemon name only. Typing `Grou` should find Groudon, not every Ground type that happens to be standing nearby with a smug little type label.
+1. Open **Editors > Pokemon** and search by Pokemon name.
+2. Select a record and review its form and source.
+3. Edit personal fields, evolution rows, learnset rows, or compatibility.
+4. Save the Pokemon, then review all staged values in [[Changes and Apply]].
 
-## What You Can Edit
+## Important Fields And Behavior
 
-- Personal stat fields such as HP, Attack, Defense, Sp. Atk, Sp. Def, Speed, types, abilities, held item slots, catch rate, base experience, growth, and form related values where available.
-- Evolution rows, including method, argument, species, form, and level.
-- Learnset rows, including move and level.
-- Compatibility toggles.
+- Base stats, types, abilities, held-item slots, catch rate, base experience, growth, size, gender, and form metadata where mapped.
+- Evolution method, argument, target species, form, and level.
+- Level-up move and level rows.
+- Compatibility toggles grouped by their source table.
 
-## When To Use This
+The evolution item selector uses the actual Sword and Shield item ID. Existing custom values are preserved and displayed by ID and name when a matching item can be resolved.
 
-- Rebalancing Pokemon stats and abilities.
-- Adjusting learnsets.
-- Changing evolution paths.
-- Reviewing form specific records and source files with readable regional, cosmetic, legendary, and special form labels where available.
+## Output And Safety
 
-## Notes
+Personal, evolution, and learnset changes for one Pokemon can be saved together. KM Editor stages only the changed rows and keeps form records separate.
 
-The editor uses the same edit session flow as the other editors. Personal, evolution, and learnset edits can be saved together for one Pokemon before reviewing the final session on [[Changes and Apply]]. No need to play "which tab did I forget to save" roulette.
+## Common Problems Or Limits
+
+- **The wrong form changed:** confirm the selected personal row before saving.
+- **An item or move is absent:** options are filtered to records the selected game can use.
+- **Evolution text shows a numeric fallback:** the custom value is preserved, but its name may not exist in the loaded item data.
+
+Related: [[Moves Editor]], [[Items Editor]], [[Wild Encounters Editor]], [[Sword and Shield Troubleshooting]]

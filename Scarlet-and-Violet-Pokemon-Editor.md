@@ -1,55 +1,46 @@
-# Pokemon Editor
+# Scarlet And Violet Pokemon Editor
 
-This Scarlet and Violet page covers personal data, forms, base stats, abilities, evolutions, level up learnsets, and TM compatibility.
+The Pokemon Editor changes personal data, evolutions, learnsets, and machine compatibility for Scarlet and Violet. Its primary personal data source is:
 
-It uses Scarlet and Violet data files directly. The page is separate from [[Pokemon Editor]] because Scarlet and Violet store and group several fields differently from Sword and Shield.
+`avalon/data/personal_array.bin`
 
-## What It Shows
+The list omits internal or nonpresent personal rows that are not useful as editable species entries.
 
-* Pokemon records that are present in the Scarlet and Violet personal table.
-* Source file and layer provenance for the selected record.
-* Form-aware sprites with static fallbacks for supported Scarlet and Violet forms when an animated sprite is not available.
-* Base stats, types, abilities, catch rate, base experience, gender ratio, growth, EV yield, height, weight, and related personal metadata.
-* Evolutions with named Scarlet and Violet evolution conditions where they are mapped. Held item methods use normal held item choices. Direct use methods use real item IDs from active item metadata and only show items marked for evolution use.
-* Level up learnsets.
-* TM compatibility built from the loaded Scarlet and Violet TM item catalog.
+## Personal Data
 
-```mermaid
-flowchart LR
-    A["Pokemon list"] --> B["Selected Pokemon"]
-    B --> C["Personal data"]
-    B --> D["Evolutions"]
-    B --> E["Learnset"]
-    B --> F["TM compatibility"]
-    F --> G["TM item catalog"]
-```
+Mapped fields include:
 
-## What You Can Edit
+* Base stats, types, abilities, growth rate, catch rate, and base friendship.
+* Base experience, EV yields, gender ratio, hatch cycles, evolution stage, and egg groups.
+* Form, model, color, height, weight, present-in-game state, and Paldea, Kitakami, or Blueberry Pokedex indexes.
 
-* Base stats, types, abilities, catch rate, gender ratio, growth, EV yield, and mapped personal fields.
-* Final Base EXP. KM Editor writes the Scarlet and Violet internal addend value behind the scenes.
-* Evolution rows, including method, argument, species, form, and level where mapped. Held item evolution methods use normal held item choices, while direct use methods use eligible current item rows instead of legacy parameter values.
-* Learnset rows, including move and level.
-* TM compatibility toggles.
-* Remove or restore EXP yield across Pokemon records.
-* Remove or restore EV yield across Pokemon records.
+Base experience is shown as the final Base EXP value even though the source stores part of it as a signed addend. KM Editor performs that conversion in both directions so the value entered in the editor is the value users expect to reason about.
 
-## Save Behavior
+## Evolutions
 
-Personal data, evolution, learnset, and TM compatibility edits are staged into the active session and reviewed through [[Changes and Apply]]. Batch EXP and EV yield actions stage normal Pokemon edits as well, so they can be reviewed before output is written. Pleasantly boring, which is exactly what bulk edits should be.
+Evolution rows can be added, updated, or removed. Each row carries its method, target species, target form, level, and method argument. Use Item methods resolve their argument through:
 
-## When To Use This
+`world/data/battle/plib_item_conversion/plib_item_conversion_array.bin`
 
-* Rebalancing Pokemon stats and abilities.
-* Adjusting level up moves.
-* Changing evolution paths.
-* Reviewing Scarlet and Violet form records with readable regional, cosmetic, legendary, and special form labels where available.
-* Checking actual Scarlet and Violet TM compatibility instead of a generic move list.
+This conversion is why the editor displays the assigned item ID and name instead of treating the argument as a direct item index. Items marked as evolution items in the [[Items Editor|Scarlet-and-Violet-Items-Editor]] are kept synchronized with that conversion data when output is built.
 
-## Notes
+Default and custom evolution rows use the same item resolution path. An argument that cannot be resolved remains visible as a numeric value rather than being guessed as an unrelated item.
 
-Scarlet and Violet store Base EXP as a formula plus an addend. KM Editor shows the final Base EXP value users expect, then writes the required internal value during apply.
+## Learnsets And Compatibility
 
-The visible Pokemon list uses the Scarlet and Violet present flag. It is not filtered only by regional dex membership, because transfer and DLC available Pokemon can be present even when they are not part of one regional dex.
+Level-up move rows can also be added, updated, or removed. Machine compatibility choices use the real Scarlet and Violet machine item mapping rather than assuming every item or move has a machine slot.
 
-Empty Egg Moves and Reminder Moves groups are hidden when a record has no entries for those groups. Current compatibility editing focuses on TM toggles. Broader non TM compatibility insertion is still future work.
+Removing or changing a compatibility entry updates the underlying vector safely. Unrelated entries and unknown row data are preserved.
+
+## Save And Output
+
+Saving stages field level changes in [[Changes and Apply]]. Evolution item changes may target both personal data and the item conversion table, so review all listed target files before applying.
+
+Standalone output writes loose files and updates the Scarlet and Violet archive descriptor. Trinity Mod Manager and Trinity Bypass output follow their own descriptor rules described in [[Scarlet And Violet Overview|Scarlet-and-Violet-Overview]].
+
+## Boundaries
+
+* The editor changes mapped data rows. It does not rewrite unrelated scripts that may impose additional behavior.
+* Source and layer labels matter. Existing output can override the Base RomFS version of the same file.
+* Keep species, form, evolution method, and argument values internally consistent. Validation catches mapped range and reference errors but cannot prove every custom gameplay design.
+* Use [[Static Encounters|Scarlet-and-Violet-Static-Encounters-Editor]], [[Wild Encounters|Scarlet-and-Violet-Wild-Encounters-Editor]], or [[Tera Raids|Scarlet-and-Violet-Tera-Raids-Editor]] for encounter specific Pokemon.

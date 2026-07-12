@@ -1,90 +1,30 @@
 # Type Chart
 
-Type Chart is an Advanced Editor for Pokemon Sword and Pokemon Shield projects. It edits the game's 18 by 18 type-effectiveness table so users can change how each attacking type interacts with each defending type.
+The unprefixed Type Chart page covers Sword and Shield's 18 by 18 type-effectiveness table. Scarlet and Violet and Legends Z-A use their game-specific Type Chart pages.
 
-The base ExeFS is not modified. KM Editor writes reviewed LayeredFS output after the change is staged, reviewed, and applied.
+## Before You Start
 
-## What It Changes
+Validate matching Base ExeFS for the selected game and a writable Output Root.
 
-Each chart cell stores one raw effectiveness value:
+## How To Use It
 
-| Display | Meaning | Raw value |
-| --- | --- | ---: |
-| blank | Normal effectiveness | `4` |
-| `1/2` | Not very effective | `2` |
-| `2` | Super effective | `8` |
-| `0` | Immune | `0` |
+1. Open **Advanced Editors > Type Chart**.
+2. Select an attacking-type and defending-type cell.
+3. Choose Immune, Not Very Effective, Normal, or Super Effective.
+4. Stage, review, and apply the chart.
 
-The editor shows the same type order used by the game:
+The stored values are `0` for immune, `2` for half damage, `4` for normal, and `8` for double damage.
 
-Normal, Fire, Water, Electric, Grass, Ice, Fighting, Poison, Ground, Flying, Psychic, Bug, Rock, Ghost, Dragon, Dark, Steel, Fairy.
+## Output And Safety
 
-## Editing Flow
+Type Chart writes only the 324-byte chart in the executable's read-only data segment. It preserves all executable text, data, build identity, and bytes outside the chart. Other supported advanced features therefore remain intact.
 
-```mermaid
-flowchart LR
-    A["Open Type Chart"] --> B["Click matchup cell"]
-    B --> C["Choose effectiveness"]
-    C --> D["Stage Type Chart"]
-    D --> E["Review change plan"]
-    E --> F["Apply LayeredFS output"]
-```
+Randomizer uses the same owned chart region when Type Chart randomization is selected. The last applied chart output wins.
 
-Click a matchup cell and choose Immune, Not Very Effective, Normal, or Super Effective. The cell shows the compact chart value after the choice is made, so Normal returns to a blank cell.
+## Common Problems Or Limits
 
-## Target File
+- **The chart is still vanilla:** confirm the generated executable in Output Root is loading.
+- **Staging is blocked:** the build is unsupported or the chart range is not recognized.
+- **A prior randomized chart disappeared:** applying a manually staged chart replaces that same table.
 
-Type Chart writes one output:
-
-| Output | Purpose |
-| --- | --- |
-| `exefs/main` | Updates the type-effectiveness table in the NSO `main.ro` segment. |
-
-KM Editor validates the selected game against the `exefs/main` NSO build ID before staging or applying the edit. If the executable is unsupported, ambiguous, or does not match the selected game, the editor blocks staging instead of patching a guessed table.
-
-## Reserved ExeFS Region
-
-Type Chart owns one `main.ro` region in the supported Sword and Shield 1.3.2 executables:
-
-| Game | Region | Offset | Length | Purpose |
-| --- | --- | ---: | ---: | --- |
-| Sword | Type-effectiveness table | `0x00743600` | `0x144` | 324 effectiveness bytes for the 18 by 18 chart. |
-| Shield | Type-effectiveness table | `0x00743600` | `0x144` | 324 effectiveness bytes for the 18 by 18 chart. |
-
-The patcher verifies that only this table range changes. It preserves:
-
-- The NSO build ID.
-- The entire `main.text` segment.
-- The entire `main.data` segment.
-- The `main.ro` segment size.
-- Every `main.ro` byte outside the table.
-
-This allows Type Chart to share `exefs/main` with other supported Advanced Editors without deleting their hooks or payload.
-
-Randomizer can also write this same table when Type Chart randomization is selected. The same build ID checks, legal value checks, and reserved range preservation apply.
-
-## Restore Vanilla
-
-Set changed cells back to their original values, stage, review, and apply. KM Editor writes the vanilla chart values back into the same reserved table range.
-
-This is a restore flow, not a broad cleanup tool. It does not delete unrelated generated `exefs/main` output and it does not uninstall other Advanced Editors.
-
-## Relationship To Other ExeFS Editors
-
-Type Chart is independent:
-
-1. It does not require [[Bag Hook]].
-2. It does not use Bag Hook slots.
-3. It does not grant items or touch save data.
-4. It edits `main.ro`, while [[Catch Cap Editor]], [[Hyper Training]], [[IV Screen]], and [[Royal Candy]] executable hooks use separate `main.text` ranges.
-5. It can coexist with [[Gym Uniform Removal]], which writes a separate build-ID IPS32 patch.
-
-See [[Hook Architecture]] for the shared reserved region model.
-
-## Troubleshooting
-
-If staging is blocked, check that the selected game matches the validated ExeFS and that the project is using a supported Sword or Shield executable.
-
-If the game still behaves like the vanilla chart, make sure the output root contains the generated `exefs/main` and that your mod loader is loading that output.
-
-If another ExeFS editor was installed before Type Chart, Type Chart should preserve it. If another editor disappears after apply, treat that as a bug and include the diagnostics and change plan when reporting it.
+Related: [[Randomizer]], [[Hook Architecture]], [[Sword and Shield Troubleshooting]]

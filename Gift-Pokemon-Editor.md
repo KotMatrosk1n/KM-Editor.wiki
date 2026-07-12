@@ -1,40 +1,32 @@
 # Gift Pokemon Editor
 
-The Gift Pokemon editor handles supported Sword and Shield plus Scarlet and Violet scripted gift Pokemon: eggs, event gifts, fixed IV gifts, held items, moves, shiny rules, and the other little details that make a gift feel intentional instead of "here is a Bulbasaur shaped shrug."
+Gift Pokemon edits supported scripted Pokemon gifts. This shared page covers Sword and Shield plus Scarlet and Violet; Legends Z-A has a separate [[Legends Z-A Gift Pokemon Editor]]. Each game uses its own reader and writer.
 
-## What It Shows
+## Before You Start
 
-- Gift list with species, form, level, egg status, IV mode, and source.
-- Selected gift details and source provenance.
-- Pokemon instance fields for species, form, level, held item, moves, ability, gender, nature, shiny behavior, IVs, EVs, and related gift metadata.
+Validate the selected game and a writable Output Root. Confirm the gift's source and current game-specific fields before editing.
 
-```mermaid
-flowchart LR
-    A["Gift Pokemon"] --> B["Species and level"]
-    A --> C["Moves and held item"]
-    A --> D["IVs and EVs"]
-    A --> E["Shiny behavior"]
-    E --> F["Remove Gift Shiny Lock"]
-```
+## How To Use It
 
-## What You Can Edit
+1. Open **Encounters & Pokemon Sources > Gift Pokemon**.
+2. Search for a gift and select its exact record.
+3. Edit the enabled species, form, level, held item, ball, move, trait, IV, or shiny fields.
+4. Save and review the staged record in [[Changes and Apply]].
 
-- Gift identity values such as species, form, and level.
-- Held item and move data.
-- Ability, gender, nature, and shiny behavior.
-- IV and EV values where mapped.
-- Egg or fixed IV related fields where available.
+**Remove Gift Shiny Lock** stages eligible shiny-rule changes after confirmation.
 
-## Shiny Lock Removal
+## Game Differences
 
-Remove Gift Shiny Lock stages shiny lock edits for gifts that are not already random. The button asks for confirmation and then sends the edits to [[Changes and Apply]], because surprise permanent changes are not the vibe.
+Sword and Shield can expose Dynamax level, Gigantamax state, and a special move. Scarlet and Violet can expose four move slots, Tera type, and scale. The visible controls come from the selected game's record, so a field available in one family may not appear in the other.
 
-## When To Use This
+## Output And Safety
 
-- Editing starter style or event gift Pokemon.
-- Fixing gift moves and held items.
-- Tuning fixed IVs and shiny behavior.
+KM Editor stages only mapped fields and preserves the source record's other data. A successful table edit does not guarantee that a surrounding event script has no additional conditions.
 
-## Notes
+## Common Problems Or Limits
 
-Shiny lock defaults are interpreted from the loaded data. Use Random, Never Shiny, Always Shiny, Star Shiny, or Square Shiny according to the intended gift behavior. Random should mean random, not surprise permanent sparkle mode.
+- **A field is missing:** the selected game or record does not expose it safely.
+- **Dialogue still describes the old gift:** update the matching entry in [[Text Viewer]].
+- **The gift does not appear:** check event progression and script conditions as well as the table.
+
+Related: [[Trade Pokemon Editor]], [[Text Viewer]], [[Sword and Shield Static Encounters|Static-Encounters-Editor]], [[Scarlet and Violet Static Encounters|Scarlet-and-Violet-Static-Encounters-Editor]], [[Sword and Shield Troubleshooting]], [[Scarlet and Violet Troubleshooting]]

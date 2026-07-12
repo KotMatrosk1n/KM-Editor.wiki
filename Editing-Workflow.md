@@ -1,79 +1,82 @@
 # Editing Workflow
 
-KM Editor uses edit sessions instead of writing records the instant a field changes. That is on purpose. Instant writes are exciting in the same way a trapdoor is exciting.
+KM Editor separates typing a value from writing a mod. Most editors save changes into a temporary session first, giving you a chance to validate the complete set and inspect every target file.
 
-## Basic Flow
+## The Three States
+
+| State | Where it exists | Written to output? |
+| --- | --- | --- |
+| Local draft | The editor currently on screen | No |
+| Pending change | The shared edit session | No |
+| Applied output | The selected Output Root | Yes |
+
+A local draft is what you are changing right now. Saving the record turns its meaningful differences into pending changes. Applying from [[Changes and Apply]] writes the reviewed result.
+
+## Normal Editor Flow
 
 ```mermaid
 flowchart LR
-    A["Editor field changes"] --> B["Save Changes"]
-    B --> C["Pending edit session"]
-    C --> D["Changes page"]
-    D --> E["Validate"]
-    E --> F["Review change plan"]
-    F --> G["Apply"]
-    G --> H["LayeredFS output"]
+    A["Edit a record"] --> B["Save Changes"]
+    B --> C["Pending session"]
+    C --> D["Validate Pending Changes"]
+    D --> E["Review files and diagnostics"]
+    E --> F["Choose output mode"]
+    F --> G["Output Root"]
 ```
 
-This is the normal editor flow used by the shared Changes page.
-
-1. Open a validated project.
-2. Open an editor.
-3. Press Edit.
-4. Change one or more fields.
-5. Save the editor's local changes into the active edit session.
+1. Open a validated project and choose an editor.
+2. Select a record and press **Edit** where required.
+3. Change one or more fields.
+4. Press the editor's save button. This stages changes but does not write game files.
+5. Repeat for other records or editors if they belong in the same output pass.
 6. Open [[Changes and Apply]].
-7. Validate the session.
-8. Create a change plan.
-9. Apply the plan to the output root.
+7. Validate pending changes, read the plan, and apply the output.
 
-[[Dump Importer]] joins this same flow after Preview Import. Accepted rows become pending edits, rejected rows stay out of the session, and the final write still goes through Changes.
+Only actual differences should enter the session. Opening a record and saving it unchanged is not a useful mod, no matter how committed you felt while clicking.
 
-[[Game Dump]] is different. It exports readable files to a destination folder and does not stage edits or write LayeredFS output.
+## Leaving An Editor
 
-## Advanced Editor Local Flow
+KM Editor warns before leaving when the current editor has a dirty draft or the shared session has pending work.
 
-Some Advanced Editors keep staging, validation, review, apply, and diagnostics inside their own page. That is used when a patch owns one tight workflow and should not mix its pending edits with the shared Changes queue.
+**Switch and Revert** discards the local draft or pending session named by the warning, but keeps the validated project open. You can immediately open another editor without validating paths again.
 
-```mermaid
-flowchart LR
-    A["Advanced Editor action"] --> B["Stage inside editor"]
-    B --> C["Review inside editor"]
-    C --> D["Apply inside editor"]
-    D --> E["LayeredFS output"]
-```
-
-[[Hyperspace Bypass]] uses this model for Scarlet and Violet. Leaving that editor with pending Hyperspace edits prompts you to apply them in the editor or discard them first.
+Changing the selected game, base paths, or Output Root is different. Those actions can change the effective source files. Select **Validate Paths** afterward; validation clears project-scoped data and reloads the selected project.
 
 ## Pending Changes
 
-Saved editor edits appear as pending changes. Each pending change includes the editor, target record, field, value, and source context where available. Individual changes can be removed without canceling the whole session.
+Each pending row identifies the editor, record, field, new value, record key, field key, and source where available. You can remove one row without discarding the rest of the session.
 
-## Moving Between Editors
+Related fields may be staged as one logical record update. This lets the backend validate and write them together instead of leaving a record half changed.
 
-When an edit session or unsaved local draft is active, KM Editor prompts before leaving an editor. This prevents accidental loss of local edits that have not been saved into the session.
+## Advanced Editor Flow
 
-After you confirm Switch or Revert, KM Editor clears the current pending work and loaded editor data but keeps the validated project open. The sidebar and workflow navigation remain available, and the same project does not need another path validation. Changing the game, changing project paths, or validating a different Output Root still performs a full project reset because the project identity can change.
+Some advanced editors keep staging, diagnostics, review, and output inside their own page.
 
-| State | Where it lives | Can be reviewed in Changes |
-| --- | --- | --- |
-| Unsaved local draft | Current editor only | No |
-| Saved pending edit | Active edit session | Yes |
-| Dump Importer accepted row | Active edit session | Yes |
-| Advanced Editor staged edit | Owning editor panel | No |
-| Reviewed change plan | Changes page | Yes |
-| Applied output | LayeredFS output root | Already written |
+```mermaid
+flowchart LR
+    A["Stage advanced patch"] --> B["Review local plan"]
+    B --> C["Apply from that editor"]
+    C --> D["Owned output files"]
+```
 
-## Validation
+This is used when an executable patch or tightly owned workflow should not mix with the shared session. Read that editor's page before applying it. If it owns `exefs/main`, combining it with another executable mod requires special care.
 
-Validation checks whether the pending changes make sense for the loaded project and selected workflow. Examples include range checks, editable field checks, probability or level consistency checks, and rules for that editor.
+## Imports And Exports
 
-## Applying
+[[Dump Importer]] previews rows before staging accepted changes into an edit session. Rejected rows remain outside the session. Imported edits still go through validation and output review.
 
-Applying writes the reviewed change plan into the output root. The base RomFS and ExeFS are not edited directly.
+[[Game Dump]] is an export tool. It writes readable files to its destination and does not create pending changes.
 
-For Scarlet and Violet and Legends Z-A normal editors, Changes can apply standalone LayeredFS output, Trinity Mod Manager output, or Trinity Bypass output. ExeFS editors such as [[Hyperspace Bypass]] write standalone output from their own page.
+## Recovery Rules
 
-## Why This Is Worth It
+* Remove a bad pending row if the rest of the session is correct.
+* Use **Cancel** on Changes when the whole session should be discarded.
+* Use **Switch and Revert** when you want to leave the current editor and throw away its current work.
+* Revalidate paths after changing any project path.
+* If output was already written, correct the edit and apply again. For a clean baseline, select a fresh empty Output Root and keep the suspect root unchanged as a backup. Never repair or replace the clean base with generated output.
 
-The session flow makes KM Editor slower to mess up and faster to recover from. You can edit a trainer, a shop, and a wild table, then review the whole set together before writing output. If one change looks wrong, remove that one change. No dramatic full session bonfire required.
+The extra review step is not ceremony. It is the difference between seeing a questionable value in a list and discovering it during a three-hour playtest.
+
+Game-specific workflow details: [[Sword and Shield Overview|Sword-and-Shield-Overview]] · [[Scarlet and Violet Overview|Scarlet-and-Violet-Overview]] · [[Legends Z-A Overview|Legends-Z-A-Overview]]
+
+Game-specific recovery: [[Sword and Shield Troubleshooting|Sword-and-Shield-Troubleshooting]] · [[Scarlet and Violet Troubleshooting|Scarlet-and-Violet-Troubleshooting]] · [[Legends Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

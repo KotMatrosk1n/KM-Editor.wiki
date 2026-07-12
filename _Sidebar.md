@@ -1,18 +1,25 @@
 ## KM Editor Wiki
 
+### Start Here
+
 * [[Home]]
+* [[Installing And Updating]]
 * [[Project Setup]]
 * [[Editing Workflow]]
-* [[Changes and Apply]]
+* [[Changes And Apply]]
 * [[Error Codes And Diagnostics]]
 * [[Language Settings]]
 
 ## Sword And Shield
 
+### Start Here
+
+* [[Overview|Sword-and-Shield-Overview]]
+* [[Troubleshooting|Sword-and-Shield-Troubleshooting]]
+
 ### Viewers
 
-* [[Text Viewer]]
-* [[Flagwork and Save Viewers]]
+* [[Flagwork And Save Viewers]]
 
 ### Core Editors
 
@@ -22,6 +29,7 @@
 * [[Items Editor]]
 * [[Placement Editor]]
 * [[Behavior Editor]]
+* [[Text Viewer]]
 
 ### Encounters And Pokemon Sources
 
@@ -29,7 +37,6 @@
 * [[Static Encounters Editor]]
 * [[Gift Pokemon Editor]]
 * [[Trade Pokemon Editor]]
-* [[Rental Pokemon Editor]] (WIP)
 * [[Raid Battles Editor]]
 
 ### Economy
@@ -47,7 +54,7 @@
 * [[Dump Importer]]
 * [[Mod Merger]]
 
-### Hooks
+### Hooks And Executable Patches
 
 * [[Hook Architecture]]
 * [[ExeFS Patches]]
@@ -70,14 +77,20 @@
 
 ## Scarlet And Violet
 
+### Start Here
+
+* [[Overview|Scarlet-and-Violet-Overview]]
+* [[Troubleshooting|Scarlet-and-Violet-Troubleshooting]]
+* [[Data Cache|Scarlet-and-Violet-Data-Cache]]
+
 ### Core Editors
 
 * [[Pokemon Editor|Scarlet-and-Violet-Pokemon-Editor]]
 * [[Trainers Editor|Scarlet-and-Violet-Trainers-Editor]]
 * [[Moves Editor|Scarlet-and-Violet-Moves-Editor]]
 * [[Items Editor|Scarlet-and-Violet-Items-Editor]]
-* [[Text Viewer]]
 * [[Placement Editor|Scarlet-and-Violet-Placement-Editor]]
+* [[Text Viewer]]
 
 ### Encounters And Pokemon Sources
 
@@ -94,8 +107,8 @@
 ### Tools
 
 * [[Game Dump]]
+* [[Dump Importer]]
 * [[Mod Merger|Scarlet-and-Violet-Mod-Merger]]
-* [[Data Cache|Scarlet-and-Violet-Data-Cache]]
 
 ### Advanced Editors
 
@@ -105,9 +118,10 @@
 
 ## Legends Z-A
 
-### Overview
+### Start Here
 
-* [[Legends Z-A Overview|Legends-Z-A-Overview]]
+* [[Overview|Legends-Z-A-Overview]]
+* [[Troubleshooting|Legends-Z-A-Troubleshooting]]
 * [[Data Cache|Legends-Z-A-Data-Cache]]
 
 ### Core Editors
@@ -116,8 +130,8 @@
 * [[Trainers Editor|Legends-Z-A-Trainers-Editor]]
 * [[Moves Editor|Legends-Z-A-Moves-Editor]]
 * [[Items Editor|Legends-Z-A-Items-Editor]]
-* [[Text Viewer]]
 * [[Placement Editor|Legends-Z-A-Placement-Editor]]
+* [[Text Viewer]]
 
 ### Encounters And Pokemon Sources
 
@@ -135,7 +149,6 @@
 * [[Game Dump|Legends-Z-A-Game-Dump]]
 * [[Dump Importer|Legends-Z-A-Dump-Importer]]
 * [[Mod Merger|Legends-Z-A-Mod-Merger]]
-* [[Data Cache|Legends-Z-A-Data-Cache]]
 
 ### Advanced Editors
 

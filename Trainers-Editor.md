@@ -1,28 +1,34 @@
 # Trainers Editor
 
-The Trainers editor is where trainer teams stop being a spreadsheet headache and start being actual battle design. It covers trainer setup, rewards, battle items, party Pokemon, moves, traits, EVs, IVs, Dynamax data, and AI flags.
+The unprefixed Trainers editor page covers Sword and Shield trainer records, teams, battle setup, items, rewards, AI flags, and Dynamax-related fields. Other game families use their own trainer pages.
 
-## What It Shows
+## Before You Start
 
-- Trainer list with class, name, battle type, team size, and money.
-- Selected trainer details and source provenance.
-- Trainer setup fields.
-- Up to six party Pokemon slots, including empty slots that can be filled or cleared.
-- AI flag cards.
+Validate the correct game and Output Root. Trainer names and classes come from the selected game's text and trainer files.
 
-## What You Can Edit
+## How To Use It
 
-- Trainer class, class ball, battle type, prize money, reward fields, and battle items.
-- Party species, form, level, held item, moves, gender, ability, nature, shiny state, Dynamax, Gigantamax, Dynamax level, EVs, and IVs across all six party slots.
-- AI flags where the app has mapped them as editable.
+1. Open **Editors > Trainers** and search for a trainer.
+2. Confirm the class, battle type, source, and team size.
+3. Edit trainer setup or one of the six party slots.
+4. Save the trainer and review all staged fields in [[Changes and Apply]].
 
-## When To Use This
+## Important Fields
 
-- Rebuilding trainer teams.
-- Adjusting story or route battle difficulty.
-- Giving trainers custom items and moves.
-- Tuning battle AI behavior flags without reassigning flag bits.
+Mapped controls can include class, class ball, battle type, prize money, battle items, party species and form, level, held item, moves, gender, ability, nature, shiny state, Dynamax permission, Gigantamax, Dynamax level, EVs, IVs, and AI flags.
 
-## Notes
+Disabling Dynamax for an applicable party member also disables incompatible Dynamax-level and Gigantamax controls in the UI.
 
-When Can Dynamax is disabled for an applicable Pokemon, Dynamax level and Gigantamax controls are disabled in the UI to avoid staging incompatible values. The editor is trying to keep you from creating nonsense, which is considerate of it.
+The raw trainer `Gift` field is not the editor for fixed defeated-trainer or NPC item rewards. Use [[NPC Item Gift]] for confirmed scripted item grants.
+
+## Output And Safety
+
+Trainer and party changes stage together for the selected record. Empty party slots can be filled or cleared only through supported fields.
+
+## Common Problems Or Limits
+
+- **An item reward did not change:** it may be a scripted grant, not trainer-table data.
+- **A team has the wrong version-exclusive trainer:** confirm Sword versus Shield routing.
+- **A control is disabled:** another field, such as Dynamax permission, may own that dependency.
+
+Related: [[NPC Item Gift]], [[Moves Editor]], [[Pokemon Editor]], [[Sword and Shield Troubleshooting]]

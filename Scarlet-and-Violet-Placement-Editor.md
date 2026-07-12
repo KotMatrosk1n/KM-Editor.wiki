@@ -1,53 +1,42 @@
-# Placement Editor
+# Scarlet And Violet Placement Editor
 
-This Scarlet and Violet page covers placement-style overworld records where KM Editor has mapped item placement data, including visible items, hidden items, and rummaging points.
+The Placement Editor separates item related world data into three categories. Fixed Pokemon and coin symbols belong in the [[Static Encounters Editor|Scarlet-and-Violet-Static-Encounters-Editor]].
 
-It uses Scarlet and Violet placement data directly. The page is separate from [[Placement Editor]] because Scarlet and Violet placement files are not the same as Sword and Shield placement tables.
+## Visible Items
 
-Scripted overworld Pokemon that used to sit beside placement data now live in [[Static Encounters Editor|Scarlet-and-Violet-Static-Encounters-Editor]]. That keeps placement focused on item objects and keeps Pokemon encounter editing in the editor built for Pokemon source rows.
+Visible Items come from world scene data. KM Editor can change the item ID and quantity when the selected point exposes the supported numeric fields. The scene writer updates only those two properties and preserves the surrounding scene structure.
 
-## What It Shows
+The following scene values are shown for identification but remain read only:
 
-* Placement object list with object key, item or data summary, position, category, and source layer.
-* Visible item scene points where KM Editor can find editable item and quantity fields.
-* Hidden item pool rows where the item, emerge value, and drop count are mapped.
-* Rummaging point rows where the item pool data is mapped.
-* Source file and layer provenance for the selected object.
+* Position and rotation.
+* Point name and point type.
+* Scene links, keys, and other related scene properties.
 
-```mermaid
-flowchart LR
-    A["Placement object"] --> B["Location"]
-    A --> C["Item data"]
-    C --> D["Visible item"]
-    C --> E["Hidden item or rummaging pool"]
-    A --> F["Source provenance"]
-```
+Coordinates are intentionally not editable. They are not proven safe for general scene writeback, and changing an unrelated number in a scene file is not an acceptable substitute for a mapped coordinate editor.
 
-## What You Can Edit
+## Hidden Items
 
-* Visible item ID and quantity where the scene point exposes compatible fields.
-* Hidden item pool values such as item ID, emerge value, and drop count where the selected object supports them.
-* Rummaging point item pool values where those fields are mapped.
+Hidden Item rows are item pool tables, not scene coordinates. Each mapped pool can expose up to ten slots with:
 
-## What It Does Not Edit
+* Item.
+* Emerge value.
+* Drop count.
 
-Placement is focused on mapped item objects. Scripted Pokemon sources live in [[Static Encounters Editor|Scarlet-and-Violet-Static-Encounters-Editor]], and freeform scene layout work is outside this editor.
+Paldea, Kitakami, Blueberry, and Link Club sources remain separately labeled where present. Editing a pool changes every hidden item point that uses that table row.
+
+## Rummaging Points
+
+Rummaging Points expose their category, pattern, and up to five item choices. These are pool rules for rummaging behavior, not movable world objects.
 
 ## Save Behavior
 
-Saving a placement object stages only field level changes. KM Editor keeps the rest of the row as source data, then writes only the edited values during apply.
+Saving stages only mapped fields in [[Changes and Apply]]. Visible item output preserves scene coordinates and unrelated properties. Hidden and rummaging output rebuilds the mapped table while retaining untouched rows.
 
-Visible items are written back through the same scene traversal used to load the rows. If a visible item scene point does not expose an editable numeric item or quantity field, KM Editor reports that before writing output.
+Check source and layer labels before editing. Existing loose output can supply the selected row, and a shared pool may affect more locations than its display name alone suggests.
 
-## When To Use This
+## What This Editor Does Not Do
 
-* Reviewing visible, hidden, and rummaging item placement data.
-* Editing hidden item pools without changing unrelated placement tables.
-* Editing visible item scene points where the item fields are mapped.
-* Checking how a placed item is sourced without routing through the Sword and Shield placement editor.
-
-## Notes
-
-The current editor focuses on existing mapped placement rows. Adding or removing placement objects is still future work.
-
-Some Scarlet and Violet placement fields are intentionally shown as read-only when the meaning is not confirmed or when changing the value would require broader scene editing.
+* It does not move world objects.
+* It does not add or remove scene points.
+* It does not edit fixed or coin symbol Pokemon.
+* It does not turn hidden item pools into true coordinate based placements.

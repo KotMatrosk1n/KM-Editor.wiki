@@ -1,41 +1,32 @@
 # Static Encounters Editor
 
-The Static Encounters editor is for scripted overworld and story encounter Pokemon. These are the encounters that are not just random grass doing random grass things.
+Static Encounters edits supported fixed, scripted, and overworld encounter records. The unprefixed page describes Sword and Shield; Scarlet and Violet and Legends Z-A use their game-specific pages.
 
-## What It Shows
+## Before You Start
 
-- Static encounter list with the raw zero based record index, species, form, level, source, and rule summaries.
-- Selected encounter details and source provenance.
-- Grouped Pokemon instance fields for identity, moves, traits, IVs, EVs, Dynamax, and capture or shiny behavior where mapped.
+Validate a writable project and confirm the selected zero-based record index. Event scripts can add behavior outside the table itself.
 
-```mermaid
-flowchart LR
-    A["Static encounter"] --> B["Identity"]
-    A --> C["Moves"]
-    A --> D["Traits"]
-    A --> E["IVs and EVs"]
-    A --> F["Capture and shiny rules"]
-    F --> G["Remove Static Shiny Lock"]
-```
+## How To Use It
 
-## What You Can Edit
+1. Open **Encounters & Pokemon Sources > Static Encounters**.
+2. Search by index, species, form, or source.
+3. Edit the enabled species, form, level, held item, ability, nature, gender, shiny-lock, scenario, Dynamax, Gigantamax, move, EV, or IV fields.
+4. Save and review the record in [[Changes and Apply]].
 
-- Species, form, level, held item, moves, ability, gender, nature, shiny behavior, Dynamax values, IVs, and EVs where available.
-- Capture or encounter rule values that are mapped as editable.
+**Remove Static Shiny Lock** stages eligible shiny-rule changes after confirmation.
 
-## Shiny Lock Removal
+## Important Behavior
 
-Remove Static Shiny Lock stages shiny lock edits for static encounters that are not already random. KM Editor asks for confirmation first, then the edits go through [[Changes and Apply]] like any other staged change.
+The displayed index matches the underlying zero-based Sword and Shield record position. [[Placement Editor]] uses that same index when it resolves `StaticObject` links.
 
-## When To Use This
+## Output And Safety
 
-- Editing single overworld encounters.
-- Adjusting story encounter Pokemon.
-- Reviewing fixed IV or shiny rule behavior.
-- Keeping scripted encounter edits in the same pending change session as other Pokemon source edits.
+Only mapped fields are editable. KM Editor preserves the rest of the record and refreshes retained Placement labels after related output is applied.
 
-## Notes
+## Common Problems Or Limits
 
-Static encounters often have special script context. KM Editor exposes mapped fields and provenance, but script behavior outside the loaded record may still matter. If an event script has opinions, the data table is not the whole conversation.
+- **The encounter still follows old behavior:** its event script may impose additional rules.
+- **The wrong encounter changed:** confirm the zero-based index and source.
+- **A field is absent:** not every static encounter stores every Pokemon-instance value.
 
-The displayed index matches the underlying Sword and Shield record position. Placement links use the same index so a `StaticObject` reference can be checked without converting between one based and zero based labels.
+Related: [[Placement Editor]], [[Pokemon Editor]], [[Text Viewer]], [[Sword and Shield Troubleshooting]]

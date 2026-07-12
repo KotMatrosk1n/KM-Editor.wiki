@@ -1,47 +1,22 @@
-# Placement Editor
+# Legends Z-A Placement Editor
 
-This Legends Z-A page covers data backed spawner placement transforms.
+Placement Editor changes supported spawner transforms. It groups records by readable game context while keeping their source ownership visible.
 
-It focuses on Z-A object and Pokemon spawner records that KM Editor can load from data tables. It is not a freeform scene editor.
+## Categories
 
-## What It Shows
+* **Pokemon Spawners** groups supported Pokemon placement records by area, phase, variant, event, or other resolved context.
+* **Item Ball Spawners** groups supported item ball placement records by their resolved context.
 
-* Placement object list grouped by readable district, sector, dungeon, Wild Zone, event, and generated fallback labels where known.
-* Source file and archive member provenance.
-* Object category and spawner context.
-* Position, rotation, and attach transform values.
-* Pokemon spawner context where the selected record points at Pokemon source data.
-* Item ball spawner context and item names where generated item ball data is available.
-
-```mermaid
-flowchart LR
-    A["Spawner table"] --> B["Placement object"]
-    B --> C["Position"]
-    B --> D["Rotation"]
-    B --> E["Attach transform"]
-```
+The groups and tabs are navigation aids; saving still targets the exact underlying spawner row.
 
 ## What You Can Edit
 
-* Position values.
-* Rotation values.
-* Attach transform values.
+* position X, Y, and Z;
+* rotation pitch, yaw, and roll;
+* whether the attach transform is enabled.
 
-## What It Does Not Edit
+Saving stages only those mapped transform fields. Changing a placement does not change a Pokemon encounter slot, fixed encounter payload, item identity, or arbitrary scene object. Use [[Wild Encounters Editor|Legends-Z-A-Wild-Encounters-Editor]] or [[Static Encounters Editor|Legends-Z-A-Static-Encounters-Editor]] for Pokemon data.
 
-Placement focuses on mapped data backed spawner transforms. Pokemon spawner groups expose the underlying transform rows for movement edits, and item ball groups use generated item ball context when available. Wild encounter slot edits live in [[Wild Encounters Editor|Legends-Z-A-Wild-Encounters-Editor]], fixed Pokemon edits live in [[Static Encounters Editor|Legends-Z-A-Static-Encounters-Editor]], and freeform scene editing is outside this page.
+Only mapped, data backed spawners appear as editable. A record that exists only in unrelated scene or script data is outside this editor.
 
-## Save Behavior
-
-Saving a placement object stages only mapped transform fields into the active session. Source provenance stays visible so you can tell which spawner table owns the row before apply.
-
-## When To Use This
-
-* Moving supported Z-A spawner placements.
-* Finding repeated Pokemon or item ball spawners by readable area instead of raw object IDs.
-* Reviewing where a spawner record comes from.
-* Editing placement transforms without touching unrelated object data.
-
-## Notes
-
-Only mapped data backed spawner records are editable. Other scene content is outside this editor.
+See also: [[Wild Encounters Editor|Legends-Z-A-Wild-Encounters-Editor]] · [[Static Encounters Editor|Legends-Z-A-Static-Encounters-Editor]] · [[Changes and Apply]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

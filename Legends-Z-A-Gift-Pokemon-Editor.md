@@ -1,50 +1,21 @@
-# Gift Pokemon Editor
+# Legends Z-A Gift Pokemon Editor
 
-This Legends Z-A page covers scripted gift Pokemon sources.
-
-It includes starter gift handling where the intro row and the later gameplay row must be updated together.
-
-## What It Shows
-
-* Gift Pokemon list.
-* Selected gift provenance.
-* Species, form, level, held item, ball, ability mode, nature, gender, shiny mode, moves, and IV settings where present.
-* Readable labels for game default, random, auto move, no move, and shiny mode values.
-
-```mermaid
-flowchart LR
-    A["Gift row"] --> B["Pokemon fields"]
-    B --> C["Species and level"]
-    B --> D["Moves"]
-    B --> E["Traits and IVs"]
-```
+Gift Pokemon covers scripted rewards, including starters whose choice and later received Pokemon are stored in linked rows.
 
 ## What You Can Edit
 
-* Species and form.
-* Level.
-* Held item and ball.
-* Ability mode.
-* Nature, gender, and shiny mode.
-* Move slots.
-* IV preset and individual IV fields where custom IV editing is available.
+* species and form;
+* level and held item;
+* ability mode, nature, gender, and shiny mode;
+* four move slots;
+* guaranteed perfect IV count and individual IVs.
 
-Species choices are filtered to Pokemon marked present in Z-A Pokemon Data.
+Species choices come from Pokemon marked present in Z-A Pokemon Data. Readable choices are used for empty moves and game default or automatic values.
 
 ## Starter Gifts
 
-Some starter gifts have paired source rows. KM Editor stages edits for the visible gift row and the linked gameplay row so the Pokemon you choose is the Pokemon received later.
+Some starters have an intro row and a later gameplay row. KM Editor stages both together so the selected starter remains consistent when it is actually received. Review all linked changes before applying.
 
-## Save Behavior
+Saving stages mapped fields in the active Changes session. It does not rewrite unrelated gift or script data.
 
-Saving a gift stages mapped field changes into the active session. Starter gifts can stage linked row edits together when the game stores the intro choice and later received Pokemon separately.
-
-## When To Use This
-
-* Editing scripted gift Pokemon.
-* Editing starter gift choices.
-* Setting fixed moves, IVs, or shiny mode where supported.
-
-## Notes
-
-Move `None` means the stored slot is empty. Game default or auto move values use the game's own move selection behavior.
+See also: [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]] · [[Trade Pokemon Editor|Legends-Z-A-Trade-Pokemon-Editor]] · [[Changes and Apply]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

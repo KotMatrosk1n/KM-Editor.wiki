@@ -1,28 +1,32 @@
 # Moves Editor
 
-The Moves editor is for tuning what moves actually do. Power, typing, PP, targeting, hit counts, flags, secondary effects, stat changes, and the other tiny knobs that turn "fine" into "why did this break competitive balance?"
+The Sword and Shield Moves editor changes move data such as type, category, power, accuracy, PP, targeting, hit behavior, secondary effects, and flags.
 
-## What It Shows
+## Before You Start
 
-- Move list with ID, name, type, category, power, accuracy, PP, and effect summary.
-- Selected move details including description text and source file.
-- Grouped edit fields for core stats, targeting, secondary effects, stat changes, flags, and other move data.
+Validate a writable Sword or Shield project. Plan any matching description change separately in [[Text Viewer]].
 
-## What You Can Edit
+## How To Use It
 
-- Type, category, power, accuracy, PP, priority, critical stage, and Max Move power.
-- Targeting and hit count data.
-- Secondary effects such as infliction data, effect sequence, flinch, recoil, and healing related fields.
-- Stat change fields.
-- Boolean move flags and enablement where mapped.
+1. Open **Editors > Moves** and search for a move.
+2. Select it and review the grouped fields and source.
+3. Edit the enabled values, then save the move.
+4. Review the staged update in [[Changes and Apply]].
 
-## When To Use This
+## Important Fields
 
-- Rebalancing move power and PP.
-- Changing move typing or category.
-- Adjusting targeting and multi hit behavior.
-- Tuning secondary effects.
+Mapped records can include type, category, power, accuracy, PP, priority, critical stage, Max Move power, target, hit count, recoil, healing, flinch, status or effect data, stat changes, and boolean behavior flags.
 
-## Notes
+Not every numeric combination is sensible in battle. KM Editor validates storage ranges, but it cannot balance the move for you.
 
-Move descriptions live in text data. Use [[Text Viewer]] when the move behavior and displayed text both need to match. The game will not politely fix your description for you.
+## Output And Safety
+
+Only changed fields are staged. Other moves and untouched fields remain unchanged in the generated output.
+
+## Common Problems Or Limits
+
+- **The description is now wrong:** move text is separate data; edit it in [[Text Viewer]].
+- **A move option is missing elsewhere:** unusable or placeholder moves are intentionally excluded from supported selectors.
+- **A field is locked:** the field is not safely mapped for that record.
+
+Related: [[Pokemon Editor]], [[Trainers Editor]], [[Text Viewer]], [[Sword and Shield Troubleshooting]]

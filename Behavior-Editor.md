@@ -1,27 +1,33 @@
 # Behavior Editor
 
-The Behavior editor works with symbol encounter behavior profiles. These records help connect overworld Pokemon to forms, model anchors, collision radii, grass shake behavior, and other behavior metadata. It is the "what is this Pokemon doing in the overworld?" editor.
+Behavior is a Sword and Shield editor for the metadata behind visible overworld Pokemon. It connects a species and form to details such as model anchors, collision size, and grass-shake behavior.
 
-## What It Shows
+## Before You Start
 
-- Behavior entry list with Pokemon, form, behavior label, model anchor, and radius summary.
-- Selected entry provenance.
-- Hitbox radius, grass shake radius, internal species name, and index information.
-- Grouped fields, with the Behavior group shown first.
+Validate a Sword or Shield project with a writable Output Root. Behavior records are technical and some fields are still intentionally read only.
 
-## What You Can Edit
+## How To Use It
 
-- Mapped behavior fields that are not marked read only.
-- Numeric behavior values with range validation.
-- Select fields where options are known.
+1. Open **Editors > Behavior**.
+2. Search by Pokemon, form, label, or internal name.
+3. Select a record and review its source and current values.
+4. Change only the enabled fields, then save the record.
+5. Review and apply the staged edit in [[Changes and Apply]].
 
-## When To Use This
+## Important Fields
 
-- Inspecting symbol encounter behavior setup.
-- Adjusting mapped behavior values.
-- Comparing behavior profiles across forms or species.
-- Reviewing which behavior fields are still unknown or locked.
+The supported editable fields are species, form, behavior profile, model anchor, hitbox radius, and grass-shake radius. A field can still be disabled for a record whose stored value is an unused default.
 
-## Notes
+Read-only values remain visible because they are useful context. A visible field is not automatically safe to patch.
 
-Some behavior fields are intentionally read only. Read only fields remain visible for research and provenance, but KM Editor prevents editing them until they are mapped safely. The Behavior group is shown first because that is the thing people actually came here for.
+## Output And Safety
+
+KM Editor stages only changed fields. Range checks run before an edit can be saved, and the source file shown in the inspector is the file that will be represented in the Output Root.
+
+## Common Problems Or Limits
+
+- **A field is read only:** its meaning, storage, or safe range is not confirmed.
+- **A change has no visible effect:** another overworld system may own the runtime behavior.
+- **The expected form is missing:** confirm that the record exists in the selected game and output layer.
+
+Related: [[Pokemon Editor]], [[Placement Editor]], [[Changes and Apply]], [[Sword and Shield Troubleshooting]]

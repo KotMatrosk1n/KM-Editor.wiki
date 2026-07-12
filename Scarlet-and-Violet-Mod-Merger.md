@@ -1,62 +1,46 @@
-# Mod Merger
+# Scarlet And Violet Mod Merger
 
-This Scarlet and Violet page covers the tool for combining multiple RomFS mods into one LayeredFS output. In the app, the tool appears as `S/V Mod Merger` after selecting Scarlet or Violet.
+The S/V Mod Merger combines enabled RomFS mod sources into one reviewed Standalone output. It understands Scarlet and Violet archive ownership and creates the descriptor needed for loose overrides.
 
-It is separate from [[Mod Merger]] because Scarlet and Violet mods use Trinity archives and need a patched archive descriptor when loose files override files that normally live inside the archive.
+## Accepted Sources
 
-## What It Shows
-
-* A mod source list.
-* Source enable and disable state.
-* Move up and move down controls for priority.
-* Remove controls for sources that should not be included.
-* Merge preview and diagnostics before output is written.
-
-## Supported Sources
+Sources may be:
 
 * Mod folders.
-* Folders that contain `romfs`.
-* Zip archives.
-* Rar archives.
-* Archive entries that include a nested `romfs` path.
+* Folders that contain a nested `romfs` directory.
+* Zip or rar archives.
+* Archives whose usable files begin inside a nested `romfs` directory.
 
-## Merge Behavior
+Paths are normalized to RomFS relative form. Package metadata, unsafe traversal paths, and source copies of `romfs/arc/data.trpfd` are not treated as normal merge files.
 
-```mermaid
-flowchart LR
-    A["Enabled mod sources"] --> B["Normalize RomFS paths"]
-    B --> C{"Same file from multiple mods?"}
-    C -->|No| D["Copy source file"]
-    C -->|Yes| E{"Smart merge possible?"}
-    E -->|Yes| F["Combine compatible byte edits"]
-    E -->|No| G["Later source wins"]
-    F --> H["Write LayeredFS output"]
-    G --> H
-    H --> I["Patch Trinity descriptor"]
-```
+## Priority And Conflicts
 
-If multiple enabled mods provide identical file bytes, KM Editor keeps one copy. If different mods change different same length byte ranges from vanilla, KM Editor can combine those changes. If the merge cannot be proven safe, the later enabled source in the mod order wins.
+Enabled sources are applied in the displayed order. If one file appears in more than one source:
 
-Moving a mod down increases its fallback priority because later sources win unresolved conflicts.
+* Identical bytes are kept once.
+* Compatible changes to different byte ranges can be combined when both files have the same length and a clean base comparison proves the merge.
+* If a smart merge cannot be proven safe, the later enabled source wins and diagnostics explain the fallback.
 
-## Apply Flow
+Moving a source later therefore raises its fallback priority. A successful preview is still worth reading, especially for packed files or mods built from different game updates.
 
-Mod Merger stages and applies from its own page. The output preview is part of the tool flow because source order, duplicate files, and descriptor patching need to stay together instead of becoming loose rows on [[Changes and Apply]].
+## Output Ownership
 
-## What It Writes
+Apply writes:
 
-* Loose RomFS files under the selected output root.
-* A patched Scarlet and Violet Trinity descriptor so the game reads the loose override files.
-* A merger manifest so later apply runs can clean merger owned output safely.
+* Loose files under the selected `romfs` output.
+* A patched Scarlet and Violet `romfs/arc/data.trpfd` descriptor.
+* `.km/sv-mod-merger-manifest.json`, which records files owned by the merger.
 
-## When To Use This
+The manifest lets later runs remove stale merger owned files without deleting unrelated output. The source descriptor is skipped because KM Editor creates one that matches the final merged loose files.
 
-* Combining multiple Scarlet and Violet RomFS mods.
-* Testing priority order without manually unpacking every mod.
-* Keeping archive and folder sources in one reviewed apply flow.
+The merger does not combine ExeFS content. Advanced executable edits use their own pages and ownership checks.
 
-## Notes
+## A Safe Merge Pass
 
-The tool skips package metadata and source archive descriptors. KM Editor writes its own patched descriptor after the merge.
+1. Add sources and disable anything not intended for this output.
+2. Order them from lowest to highest fallback priority.
+3. Preview the merge and read every conflict diagnostic.
+4. Apply to a dedicated output folder.
+5. Test that output before combining it with unrelated manual files.
 
-ExeFS content is not merged by this tool.
+If packed base comparisons are unavailable, KM Editor can still use deterministic later source priority, but it cannot claim a byte level smart merge for those conflicts.

@@ -1,80 +1,30 @@
-# Wild Encounters Editor
+# Legends Z-A Wild Encounters Editor
 
-This Legends Z-A page covers wild Pokemon rows loaded through Z-A spawner and encounter data.
-
-Z-A wild encounters are not organized like Sword and Shield weather tables or Scarlet and Violet condition rows. The editor starts from spawner ownership, then groups the rows into readable buckets so users are not stuck reading raw `id_zdm_random` or internal boss keys all day. Nobody signed up for that.
-
-## What It Shows
-
-* Wild Zone groups with readable zone names where the spawner key can be mapped.
-* Outside Wild Zone groups by district, sector, spawn group, spawn point, special encounter, alpha, or other spawner context.
-* Rooftop groups together, with district and roof number when KM Editor can resolve the roof.
-* Dimension Wild Pool groups by type pool and rank.
-* Dimension Dungeon, normal dungeon, boss battle, side mission, story event, and other event groups.
-* Spawner tabs inside the selected group for pools, ranks, phases, floors, missions, chapters, or internal spawn buckets.
-* Slot cards with species ID, species, form, level range, probability, and alpha state.
-* Linked encounter data when the referenced row can be resolved.
-* Source provenance for the selected zone, spawner, and encounter slot.
-
-```mermaid
-flowchart LR
-    A["Readable group"] --> B["Spawner tabs"]
-    B --> C["Spawner rows"]
-    C --> D["Encounter slots"]
-    D --> E["Species and form"]
-    D --> F["Levels and probability"]
-    D --> G["Alpha state"]
-```
+Wild Encounters starts from spawner ownership, then groups existing Pokemon slots into readable locations and event contexts. Tabs inside each group identify the pool, point, phase, floor, rank, mission, chapter, or other source bucket that owns the row.
 
 ## Organization
 
-| Group | What it means |
-| --- | --- |
-| Wild Zones | Numbered Lumiose Wild Zone spawners. |
-| Outside Wild Zones | District and sector spawners outside numbered Wild Zones. |
-| Rooftops | Roof spawners, grouped together and labeled with district plus roof number when known. |
-| Dimension Wild Pools | Random Dimension Wild pools grouped by Pokemon type pool and rank. |
-| Dimension Dungeons | Dimension dungeon spawner pools and floor or area buckets. |
-| Dungeons | Normal dungeon encounter groups. |
-| Boss Battles | Boss encounter spawners, grouped by boss and variant such as main battle, phase, rematch, simulation, or rush. |
-| Side Mission Events | Side mission encounter groups. |
-| Story Chapter Events | Story chapter encounter groups. |
-| Other Events | Event spawners that do not fit one of the cleaner buckets yet. |
+Supported context includes:
 
-The visible label is meant for editing. The raw spawner key still stays available through source and provenance fields when you need to trace the original file.
+* numbered Wild Zones;
+* districts, sectors, spawn groups, spawn points, special encounters, and alpha sources outside Wild Zones;
+* rooftops;
+* Dimension Wild type pools and ranks;
+* Dimension and normal dungeons;
+* boss battles and their phases, rematches, simulations, or rush variants;
+* side missions, story chapters, and other events.
+
+Raw source context remains visible when a safer public label is not available. A broad label means the row is known but its exact friendly name is unresolved.
 
 ## What You Can Edit
 
-* Slot species.
-* Slot form.
-* Minimum level.
-* Maximum level.
+* species;
+* form;
+* minimum level;
+* maximum level.
 
-Species choices are filtered to Pokemon marked present in Z-A Pokemon Data.
+Species choices come from Pokemon marked present in Z-A Pokemon Data. Probability or weight, alpha state, time, and weather are shown for inspection where available but are not editable. Adding and removing slots is also not supported.
 
-## Probability
+Alpha backed rows referenced by wild spawners stay here rather than being duplicated in Static Encounters. If a spawner reference cannot be resolved to a loaded encounter row, KM Editor reports it and does not pretend the row is safe to edit.
 
-Probability is shown for review. Current editing focuses on the mapped Pokemon and level fields for existing rows.
-
-## Alpha Slots
-
-Alpha is shown as encounter metadata when KM Editor can resolve it from the linked encounter data. It is a property of the resolved encounter row, not just a visual label on the card.
-
-Alpha-backed wild rows belong to Wild Encounters. They are not duplicated into [[Static Encounters Editor|Legends-Z-A-Static-Encounters-Editor]] just because the underlying encounter data can look fixed.
-
-## Unresolved Or Raw-Looking Rows
-
-If a row still shows a broad event label or raw source detail, it means KM Editor does not have a safer public label for that exact source yet. The editor keeps the row visible instead of hiding it, because an awkward label is still better than a missing encounter.
-
-## When To Use This
-
-* Editing existing Z-A wild Pokemon slots.
-* Browsing Wild Zones, rooftops, outside Wild Zone spawners, bosses, dungeons, and Dimension Wild pools without reading raw data keys.
-* Checking which spawner inside a grouped location owns a slot.
-* Reviewing alpha state and unresolved source references.
-
-## Notes
-
-Unresolved encounter data means KM Editor found a reference that did not resolve to a loaded encounter row. It reports that state instead of pretending the row is safe to edit.
-
-Add and remove slot workflows are still future work. The current editor focuses on editing mapped values on existing rows.
+See also: [[Static Encounters Editor|Legends-Z-A-Static-Encounters-Editor]] · [[Placement Editor|Legends-Z-A-Placement-Editor]] · [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

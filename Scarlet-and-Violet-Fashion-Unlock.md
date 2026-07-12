@@ -1,65 +1,30 @@
-# Fashion Unlock
+# Scarlet And Violet Fashion Unlock
 
-This Scarlet and Violet page covers the Advanced Editor that unlocks dress-up ownership checks at runtime without editing the save file.
+Fashion Unlock is an Advanced Editor that makes supported dress up ownership checks report unlocked while its generated executable patch is active. It does not add items to a save file or change RomFS fashion records.
 
-It is separate from [[Fashion Unlock]] because Scarlet and Violet use different executable builds and a different patch backend from Sword and Shield.
+## Before You Start
 
-## What It Shows
+Validate Scarlet or Violet with the matching supported 4.0.0 Base ExeFS and a writable Output Root. This is an executable feature, so it offers only **Output as Standalone**.
 
-* Current install state for the selected Scarlet or Violet `exefs/main`.
-* Build and game mismatch diagnostics before staging.
-* Install and uninstall actions inside the Fashion Unlock page.
-* Review details for the executable output it owns.
+KM Editor verifies the selected game, executable build, target instructions, and feature ownership before staging. An unsupported or already modified target is blocked instead of patched by a guessed offset.
 
-## What It Changes
-
-Fashion Unlock inspects `exefs/main`, validates that the executable belongs to the selected Scarlet or Violet project, and patches KM-owned dress-up ownership check regions so the runtime check reports unlocked while the generated output is active.
-
-The base ExeFS file and the user's save file are not modified.
-
-```mermaid
-flowchart LR
-    A["Game checks dress-up ownership"] --> B["Fashion Unlock patch"]
-    B --> C["Reports unlocked"]
-    C --> D["Dress-up item is available"]
-```
-
-## Install Flow
+## Install
 
 1. Open Fashion Unlock from Advanced Editors.
-2. Stage Install.
-3. Review the change plan.
-4. Apply.
+2. Choose **Stage Install**.
+3. Review the local plan and diagnostics.
+4. Apply with **Output as Standalone**.
 
-Fashion Unlock keeps review and apply inside its own Advanced Editor flow. Pending Fashion Unlock edits are not mixed with normal data editor rows.
+The editor writes `exefs/main` under the Output Root. The clean Base ExeFS and the save remain unchanged.
 
-## Uninstall Flow
+## Uninstall And Coexistence
 
-Uninstall restores only Fashion Unlock owned bytes:
+Choose **Stage Uninstall** from the same page. KM Editor restores only Fashion Unlock-owned output. If Type Chart or Hyperspace Bypass is also present in the generated `main`, those separately owned edits are preserved.
 
-1. Open Fashion Unlock.
-2. Stage Uninstall.
-3. Review the change plan.
-4. Apply.
+When no supported executable edits remain and the generated file matches the clean base, KM Editor removes its generated `exefs/main`.
 
-If another supported Scarlet and Violet executable editor is still installed in the generated `exefs/main`, KM Editor keeps that file and preserves the other editor's owned bytes. If restoring Fashion Unlock makes the generated file match the base executable, KM Editor removes the generated file.
+## Boundaries
 
-## Output Mode
+Fashion Unlock changes a runtime ownership result. It does not guarantee that every fashion asset is otherwise valid, available for the selected character setup, or correctly described by text data.
 
-Fashion Unlock writes `exefs/main`, so it requires standalone LayeredFS output mode. RomFS-only Scarlet and Violet output modes are not valid for this editor.
-
-## Relationship To Other Advanced Editors
-
-Fashion Unlock is independent from [[Type Chart|Scarlet-and-Violet-Type-Chart]] and [[Hyperspace Bypass]]. Each supported Scarlet and Violet executable editor owns its own byte regions and validates the selected game before staging.
-
-## When To Use This
-
-* Unlocking dress-up ownership checks without editing save data.
-* Keeping executable edits in reviewed, owned regions.
-* Installing and uninstalling without removing unrelated supported Scarlet and Violet executable edits.
-
-## Troubleshooting
-
-If staging is blocked, confirm that the selected project game matches the base ExeFS and that `exefs/main` is readable.
-
-If dress-up items still behave like the unpatched game, make sure the generated `exefs/main` exists under the output root and that your mod loader is loading that output.
+If staging is blocked or the patch appears inactive, use [[Scarlet And Violet Troubleshooting|Scarlet-and-Violet-Troubleshooting]] to verify the selected game, Base ExeFS version, **Output as Standalone** choice, generated file, and mod priority.

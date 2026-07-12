@@ -1,41 +1,31 @@
 # Shops Editor
 
-The Shops editor is for shop inventories, row order, item prices, stock values, and source provenance. It is where you make marts useful, dangerous, generous, cruel, or all four if your economy design is feeling spicy.
+The Sword and Shield Shops editor changes which items a store carries and the order of that inventory.
 
-## What It Shows
+## Before You Start
 
-- Shop list grouped by shop source and type.
-- Selected shop inventory rows.
-- Item, money, stock, and source context for each row.
-- An Open in Items action for jumping from a shop row to the corresponding item record.
+Validate a writable project. Decide whether you are changing the store lineup or the item itself: inventory belongs here, while item prices, effects, and base metadata belong in [[Items Editor]].
 
-## What You Can Edit
+## How To Use It
 
-- Inventory item.
-- Money price.
-- Stock value where applicable.
-- Row order through move controls.
-- Row removal.
+1. Open **Economy > Shops** and select a store.
+2. Change an Item ID, add or remove an item, or set the inventory to the desired ordered list.
+3. Save the shop and review the staged edits in [[Changes and Apply]].
 
-```mermaid
-flowchart TB
-    A["Shop"] --> B["Inventory rows"]
-    B --> C["Item"]
-    B --> D["Shop price"]
-    B --> E["Stock"]
-    C --> F["Open in Items"]
-    F --> G["Item behavior, pouch, effects, base prices"]
-```
+Use **Open in Items** when the selected product's behavior needs to change.
 
-Use Open in Items when the shop row is right but the item itself needs work. Shop data decides what appears in the store. Item data decides what that thing actually is.
+## Important Behavior
 
-## When To Use This
+The shop workflow owns the inventory list. It does not expose independent per-shop price or stock fields. Use [[Items Editor]] when the product's price or behavior needs to change.
 
-- Rebuilding marts and specialty shops.
-- Adjusting shop prices without editing item base price.
-- Removing blank inventory rows.
-- Checking item behavior in [[Items Editor]].
+## Output And Safety
 
-## Notes
+KM Editor stages the requested inventory changes deliberately. Unchanged shops remain untouched.
 
-Rows with item None are removed on Save Changes so blank inventory slots are not written into shops. Blank shop rows are not content. They are future bug reports wearing a tiny hat.
+## Common Problems Or Limits
+
+- **The item behaves the same:** shop rows do not change item effects.
+- **The price did not change:** edit the item record in [[Items Editor]].
+- **A row disappeared:** it was removed from the saved inventory list.
+
+Related: [[Items Editor]], [[Changes and Apply]], [[Sword and Shield Troubleshooting]]

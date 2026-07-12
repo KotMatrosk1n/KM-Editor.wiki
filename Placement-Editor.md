@@ -1,35 +1,41 @@
 # Placement Editor
 
-The Placement editor is for Sword and Shield overworld object placement: coordinates, transforms, object IDs, script links, map context, and source provenance. In other words, "why is this thing here?" with fewer shrug emojis.
+The Sword and Shield Placement editor inspects and edits overworld objects, including Pokemon spawners, visible and hidden items, NPCs, triggers, messages, travel objects, and technical placement records.
 
-## What It Shows
+## Before You Start
 
-* Searchable placement object list with map, category, object identity, Pokemon or item context, position, and source layer.
-* Category filters for field and hidden items, NPCs and trainers, Pokemon encounters, travel and navigation, world objects, messages and prompts, triggers and volumes, and path or technical records.
-* Resolved names for known items, Pokemon, maps, object hashes, links, and message or work references where KM Editor has a name table. `StaticObject` SpawnID references include the matching zero based Static Encounter label, species, level, and hash.
-* Selected object details grouped by transform, identity, references, Pokemon data, item data, bounds, ranges, and advanced fields.
-* Raw scalar fields when the underlying Placement table exposes a value that can be patched directly.
+Validate the exact Sword or Shield Output Root you intend to edit. Placement loads a large object graph on first open, so the initial load can take longer than later edits.
 
-## What You Can Edit
+## How To Use It
 
-* Field and hidden item identity and quantity values.
-* Coordinates, rotation, scale, and other transform values where the selected object carries them.
-* Object identity, script linkage, message references, work or flag references, and related mapped hashes.
-* Pokemon placement values such as species, form, level, move, gender, ability, nature, shiny behavior, IVs, EVs, and held item where the object type has those fields.
-* Raw scalar, string, and hash fields that are present in the object layout. Unknown fields keep neutral labels and tooltips so you can inspect them without pretending the name is known.
+1. Open **Editors > Placement**.
+2. Search or use the category groups to find an object.
+3. Confirm the map, object identity, source, and linked data.
+4. Edit enabled fields and choose **Stage Changes**.
+5. Review the exact pending values in [[Changes and Apply]].
 
-## Save Behavior
+## Important Behavior
 
-Saving a Placement object stages only the fields that actually changed. That keeps small edits fast and avoids trying to patch fields that are visible for context but absent from a specific object's binary layout.
+- Stored Position X, Position Y, Position Z, and Rotation Y values are editable where the selected record carries them.
+- Item ID, Quantity, and Chance are editable for supported item records and pools.
+- A field omitted from the binary stays read only; KM Editor does not pretend nonexistent storage can be patched.
+- Scale, other rotations, IDs, references, Pokemon data, bounds, and raw context may be shown for identification but are not general-purpose editable fields.
+- Visible and hidden item records use their actual storage mode and item identity.
+- `StaticObject` links show the matching zero-based Static Encounter record when it can be resolved.
 
-## When To Use This
+Some values are owned by game scripts at runtime. For example, the Isle of Armor Wailord's position can be changed, while its script-controlled scale and rotation stay locked because the game reapplies them.
 
-* Inspecting overworld object placement.
-* Adjusting object positions.
-* Editing field and hidden item placements.
-* Auditing NPC, trainer, Pokemon, item, message, and trigger records linked to scripts or maps.
-* Reviewing placement changes in the output layer.
+## Output And Safety
 
-## Notes
+Placement staging is atomic. If any requested field is invalid, none of that object's requested changes are staged. Linked flattened rows update together where they share the same stored transform or item pool.
 
-Placement records can contain unknown or partially mapped fields. KM Editor still shows that context, and editable unknown fields use neutral names plus tooltips until the meaning is confirmed.
+After the first load, staged edits use compact responses and should remain responsive. Applying a related Static Encounter or Text edit refreshes retained Placement data when needed.
+
+## Common Problems Or Limits
+
+- **A field is read only:** it may be absent from storage, outside the supported field set, or owned by runtime logic.
+- **The wrong output data appears:** validate paths after changing Output Root.
+- **An object moved but the game restores it:** a script or AI may control that object after placement loads.
+- **An item pool will not validate:** touched chance rows must form a valid total.
+
+Related: [[Static Encounters Editor]], [[Behavior Editor]], [[Items Editor]], [[Sword and Shield Troubleshooting]]

@@ -1,51 +1,42 @@
-# Items Editor
+# Scarlet And Violet Items Editor
 
-This Scarlet and Violet page covers item records, prices, bag metadata, field use behavior, medicine values, friendship values, and TM move assignments.
+The Items Editor changes Scarlet and Violet item records from:
 
-It is separate from [[Items Editor]] because Scarlet and Violet item records are FlatBuffer data and do not share every Sword and Shield field shape.
+`world/data/item/itemdata/itemdata_array.bin`
 
-## What It Shows
+Item names come from the project's text data, while item behavior is stored in the item record itself.
 
-* Item list with ID, English name, category, prices, and source layer.
-* Selected item details and source file.
-* Grouped edit fields for prices, bag metadata, item data, use flags, use effects, and TM data.
-* Readable item type, bag pocket, item group, battle function, and field function labels.
-* TM group labels based on the actual Scarlet and Violet TM item catalog.
+## Editable Item Data
 
-## What You Can Edit
+The current editable fields cover:
 
-* Buy price, sell price, BP price, and related price fields where present.
-* Bag pocket, sort index, item type, item group, group ID, and field function where mapped.
-* Can use on Pokemon as a field use helper.
-* Evolution item flag, which controls whether the active item row appears in direct use evolution choices.
-* HP, PP, EV, friendship, heal, and related use effect values.
-* TM move assignment for records that are actual TM items.
+* Buy price and BP price.
+* Field pocket, sort order, item type, item group, and group ID.
+* Throw power, field function, and whether the item can be used on a Pokemon.
+* Healing, PP, friendship, and EV effect values.
+* Machine move assignment for real Scarlet and Violet machine item records.
+* Evolution Item status.
 
-```mermaid
-flowchart LR
-    A["Item row"] --> B["Item metadata"]
-    A --> C["Field use"]
-    A --> D["Use effects"]
-    A --> E{"TM item?"}
-    E -->|Yes| F["TM move"]
-    E -->|No| G["TM move disabled"]
-```
+The list and detail panel also show source values such as the derived sell price, icon, and battle function for context. A displayed value is not automatically editable. Raw IDs remain visible beside resolved names so custom or unnamed records can still be identified.
 
-## Save Behavior
+## Evolution Item Is A Separate Rule
 
-Saving an item stages only the edited mapped fields. Pokemon evolution selectors read the current item metadata, so custom items become available for direct use evolution methods only after their Evolution item flag is enabled. Can use on Pokemon remains separate from evolution eligibility. TM move assignment changes stay on the item record that owns the TM data, and non TM records keep their TM controls disabled.
+**Can use on Pokemon** and **Evolution Item** are not interchangeable. Turning on **Can use on Pokemon** by itself does not create an evolution item.
 
-## When To Use This
+When an eligible item is changed to **Evolution Item: Yes**, KM Editor sets the item record's evolution-use fields and assigns the item through the same conversion path used by working evolution stones. The Pokemon Editor then resolves Use Item evolutions by that assigned item ID and name.
 
-* Adjusting item prices.
-* Editing medicine and field use behavior.
-* Reviewing item groups and bag placement.
-* Changing Scarlet and Violet TM move assignments on real TM records.
+An item that already has another field-use function, such as medicine or a form-change action, is rejected instead of having that behavior overwritten. Use an inert or held item when creating a custom evolution item.
 
-## Notes
+Conversion capacity is limited by the safe reusable entries in the game's existing table. KM Editor uses only the supported allocation pool and reports an error instead of replacing protected entries or silently producing a partial conversion.
 
-The TM move field is enabled only for actual TM items. Non TM records keep the field disabled so an ordinary item cannot accidentally become a partial TM record from the UI alone.
+Changing the flag back to **No** removes the item's evolution eligibility and restores an evolution-only field function to None. Its conversion assignment can remain reserved so an existing encoded evolution is not silently reinterpreted. This is not a general reset of the item's other fields, and KM Editor preserves base conversions and unrelated custom data.
 
-Ungrouped TM records stay editable when their TM pocket, function, type, label, and move data identify them as real TM items.
+## Machine Move Safety
 
-Battle boost fields are not exposed yet. Scarlet and Violet store those values differently from the Sword and Shield item panel, so KM Editor keeps them out until they have their own mapped editor behavior.
+The machine move selector is enabled only for records that are actual Scarlet and Violet machine items. Names or numeric proximity are not used as proof that an ordinary item is a machine.
+
+## Review Before Apply
+
+Saving stages the item edit in [[Changes and Apply]]. An evolution item change can also stage its conversion table update, so the plan may contain more than one target file. The change summary should show the assigned item name rather than `n/a` when the mapping is known.
+
+If an item can be selected in a Use Item evolution but behaves like an ordinary unusable item in game, verify that both the item record and conversion table are present in the same output. See [[Scarlet And Violet Troubleshooting|Scarlet-and-Violet-Troubleshooting]] for safe isolation steps.

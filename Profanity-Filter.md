@@ -1,62 +1,26 @@
 # Profanity Filter
 
-Profanity Filter is a Tools workflow for Pokemon Sword and Pokemon Shield projects. It changes the name input callback so player names and Pokemon nicknames treat the profanity check result as clean.
+Profanity Filter is a Sword and Shield tool that disables the naming profanity check for player and Pokemon names.
 
-The base ExeFS folder is not modified. KM Editor writes reviewed LayeredFS output after the tool is installed, and uninstall restores only the bytes owned by Profanity Filter.
+## Before You Start
 
-## Current Support
+Validate matching Sword or Shield Base ExeFS and a writable Output Root. The tool supports verified 1.3.2 builds and blocks unknown executable layouts.
 
-Profanity Filter supports the Sword and Shield 1.3.2 executables used by the current Sword and Shield ExeFS workflows.
+## How To Use It
 
-| Game | Build ID | Patch site |
-| --- | --- | --- |
-| Pokemon Sword 1.3.2 | `A3B75BCD3311385AEED67FBEEB79CBB7BF02F471` | `main.text+0x00EF1228` |
-| Pokemon Shield 1.3.2 | `A16802625E7826BF83B6F9708E475B912A9AB7DF` | `main.text+0x00EF1258` |
+1. Open **Tools > Profanity Filter**.
+2. Review the detected status.
+3. Choose **Install** or **Uninstall**.
+4. Refresh the tool to confirm the result.
 
-If the selected project game does not match the detected executable build, staging is blocked instead of applying the wrong game's name input offset.
+## Output And Safety
 
-## What It Changes
+The tool patches one owned call-result instruction in `exefs/main`. Uninstall restores those four bytes from base. Other supported executable features are preserved, and the generated file is removed only when it is otherwise identical to base.
 
-The tool replaces one call-result instruction in `exefs/main` with the KM clean-result instruction.
+## Common Problems Or Limits
 
-```mermaid
-flowchart LR
-    A["Name input"] --> B["Game profanity check"]
-    B --> C["KM clean result"]
-    C --> D["Name accepted by normal input flow"]
-```
+- **Status is blocked:** the selected build is unsupported or another mod changed the same call site.
+- **The check still appears:** confirm the newest Output Root executable is loading.
+- **Other naming rules remain:** this tool changes the profanity check, not every possible length, character, or UI restriction.
 
-It does not edit the word list, save data, Pokemon data, trainer data, text files, or RomFS files. It only changes the supported name input check site in the generated `exefs/main`.
-
-## Install Flow
-
-1. Open Profanity Filter from Tools.
-2. Refresh status if needed.
-3. Install.
-4. Review the tool result and diagnostics.
-
-Profanity Filter keeps its staging and apply flow inside the tool page. It does not send pending rows to [[Changes and Apply]].
-
-## Uninstall Flow
-
-Uninstall restores only the Profanity Filter owned instruction from the clean base executable. If other supported ExeFS edits are still present, KM Editor keeps the generated `exefs/main` and preserves those edits. If the restored file matches the clean base executable, KM Editor removes the generated file so LayeredFS falls back to base.
-
-## Compatibility
-
-Profanity Filter uses the same reserved-region ownership model as the other Sword and Shield ExeFS tools. It can coexist with supported KM edits that own different regions, including [[60FPS Patch]], [[Catch Cap Editor]], [[Hyper Training]], [[IV Screen]], [[Shiny Rate]], [[Type Chart]], [[Fashion Unlock]], [[Dynamax Adventures]], and [[Royal Candy]].
-
-If another mod already changed the same name input call site, KM Editor reports a blocked or diagnostic state instead of guessing how to merge it.
-
-## When To Use This
-
-* Allowing player names that the vanilla name input filter would reject.
-* Allowing Pokemon nicknames that the vanilla name input filter would reject.
-* Keeping the bypass removable without deleting unrelated supported ExeFS edits.
-
-## Troubleshooting
-
-If staging is blocked, confirm that the selected game matches the base ExeFS and that the project uses a supported Sword or Shield 1.3.2 `exefs/main`.
-
-If names are still rejected, make sure the output root contains the generated `exefs/main` and that your mod loader is loading that output.
-
-If uninstall does not remove `exefs/main`, another supported executable edit may still be installed. That is expected when another tool still owns bytes in the generated file.
+Related: [[Hook Architecture]], [[60FPS Patch]], [[Sword and Shield Troubleshooting]]

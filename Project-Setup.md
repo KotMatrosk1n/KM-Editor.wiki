@@ -1,99 +1,114 @@
 # Project Setup
 
-Project Setup is where KM Editor learns what game you are working on and where your files live. It is not glamorous, but it is the guardrail that keeps Sword edits from wandering into Shield files, Scarlet and Violet data from wandering into Sword and Shield workflows, or Legends Z-A data from using another game's services.
+Project Setup tells KM Editor which game files are trusted as the clean base and which folder is allowed to receive mod output. Editors stay locked until those paths describe one valid project.
 
-## Runtime Requirements
+## What You Need
 
-Regular users do not need the development toolchain. The Windows app installer includes the desktop executable and the bundled backend bridge used by the editors.
+| Path | Required | Purpose |
+| --- | --- | --- |
+| **Base RomFS** | Yes | Clean game data used for validation and as the fallback source for records. |
+| **Base ExeFS** | Yes | Clean executable files used for game identification and supported executable patches. |
+| **Output Root** | Required for editor workflows and output | The mod folder KM Editor reads above the base and writes back to. |
+| **Save File** | No | Used only by viewers and tools that inspect save data. |
+| **S/V or Z-A support folder** | Some Scarlet, Violet, and Legends Z-A workflows | Enables archive-backed editors that need the optional support shown in the app. Base path validation can still succeed without it. |
 
-For normal use, you need:
+Regular users do not need .NET, Node.js, Rust, Git, or a separate command-line backend. The Windows installer includes the application components KM Editor needs.
 
-* Windows 10 or Windows 11.
-* Microsoft Edge WebView2 Runtime if it is not already installed by Windows or Microsoft Edge.
-* A clean base RomFS dump for the selected game.
-* A clean matching base ExeFS dump for the selected game.
-* A LayeredFS output folder where KM Editor can write generated mod files.
-
-You do not need to install .NET, Node.js, pnpm/npm, Rust, Visual Studio Build Tools, Git, Python, or any separate KM command line backend just to use the app.
-
-## Required Paths
+## Keep Base And Output Separate
 
 ```mermaid
-flowchart TB
-    A["Selected game"] --> D["Path validation"]
-    B["Clean base RomFS"] --> D
-    C["Clean base ExeFS"] --> D
-    D -->|Matches| E["Editors unlock"]
-    D -->|Mismatch| F["Editors stay hidden"]
-    G["LayeredFS output root"] --> H["Editable workflows"]
-    E --> H
+flowchart LR
+    A["Clean Base RomFS and ExeFS"] --> C["KM Editor project"]
+    B["Existing Output Root"] --> C
+    C --> D["Editors show the effective records"]
+    D --> E["Reviewed output returns to Output Root"]
 ```
 
-* Base RomFS: the clean RomFS directory for the selected game.
-* Base ExeFS: the clean ExeFS directory for the selected game.
-* Output Root: the LayeredFS output folder KM Editor will write to.
-* Save File: optional, used by viewers or tools that inspect save related data.
-* Optional S/V Project Support: Scarlet and Violet only setup for editors that need expanded archive access. Path validation does not require it. Editors or controls that need it stay disabled with an in app explanation until it is set.
+The base folders should remain clean. The Output Root is the editable layer. If the Output Root already contains a record, KM Editor shows that layered version and labels its source. Otherwise it falls back to the clean base.
 
-## Game Validation
+Do not select the clean dump itself as the Output Root. That defeats the safety model and makes conflicts much harder to untangle.
 
-KM Editor validates paths against the selected game. If Pokemon Sword is selected, Shield ExeFS data is treated as the wrong game, and vice versa. Scarlet and Violet plus Legends Z-A also stay in their own game families so workflows cannot load another game's project state by accident.
+## Validate Paths
 
-Sword and Shield validation checks the clean base folders for the selected game. Scarlet and Violet and Legends Z-A validation expect the clean RomFS to include the Trinity archive pair:
+Press **Validate Paths** after selecting a game or changing any project path. Validation checks that:
+
+* Required folders exist.
+* The base data matches the selected game.
+* Required game files are present.
+* The Output Root can be used for the selected project.
+* Read-only and editable workflow health can be determined safely.
+
+Sword and Shield are identified separately. A Shield ExeFS does not validate as Sword just because the folder structure looks familiar.
+
+Scarlet, Violet, and Legends Z-A require the clean RomFS archive pair below:
 
 ```text
 arc/data.trpfd
 arc/data.trpfs
 ```
 
-ExeFS validation is still important because game specific executable data controls executable backed editors. For Scarlet and Violet, [[Hyperspace Bypass]] checks the selected game's supported `exefs/main` build before it stages or applies anything.
+If validation fails, read the path status and Diagnostics panel before changing anything else. A precise missing file message beats randomly moving folders around until the button changes color.
 
-Wrong game validation prevents the editor groups from appearing so edits cannot be staged against mismatched base files.
+## Health Summary
 
-Optional S/V Project Support is separate from base path validation. A Scarlet or Violet project can still validate and open supported editors without it. When a workflow needs expanded archive access, KM Editor keeps only that workflow or control disabled and shows why.
+After validation, Project Setup reports whether read-only workflows and write workflows are enabled.
 
-## Trinity Cache Warmup
-
-Scarlet and Violet projects can use [[Data Cache|Scarlet-and-Violet-Data-Cache]] to speed repeated editor loads. Legends Z-A projects can use [[Z-A Data Cache|Legends-Z-A-Data-Cache]] for the same kind of reusable Trinity data, but the caches and size settings are separate.
-
-After successful validation, KM Editor can warm reusable data and show progress in Project Setup. When an existing cache is already complete, validation and game switching check whether project data changed before deciding to rebuild.
-
-Cache warmup does not change output files or pending edits. It prepares reusable read data so later editor loads can avoid repeating the same expensive work.
-
-See [[Scarlet And Violet Data Cache|Scarlet-and-Violet-Data-Cache]] and [[Legends Z-A Data Cache|Legends-Z-A-Data-Cache]] for cache modes, warmed data lists, invalidation rules, and performance details.
-
-## Output Modes
-
-Normal Sword and Shield editors write standalone LayeredFS output.
-
-Normal Scarlet and Violet and Legends Z-A editors can write standalone LayeredFS output, Trinity Mod Manager output, or Trinity Bypass output from [[Changes and Apply]]:
-
-| Mode | What KM Editor Writes |
+| State | What it means |
 | --- | --- |
-| Standalone | Loose `romfs` files plus a patched `romfs/arc/data.trpfd` descriptor when needed. |
-| Trinity Mod Manager | RomFS relative output files for Trinity Mod Manager packaging. |
-| Trinity Bypass | Trinity Bypass compatible output for normal editor data. |
+| Read-only enabled | The clean base project is valid, but a writable Output Root is missing, so editor write workflows remain unavailable. |
+| Write workflows enabled | The project is ready to stage and apply supported edits. |
+| Disabled | One or more required paths failed validation. Check the status beside each path. |
 
-ExeFS editors write standalone output. [[Hyperspace Bypass]] writes `exefs/main`, so Trinity Mod Manager output is not offered for that editor.
+An optional support folder can disable only the archive-backed workflows that need it. It does not invalidate the clean base paths or unrelated tools.
 
-## Output Root Creation
+## Creating An Output Root
 
-The Create Output Root Folder button can create a blank output folder with the correct project folder name after the selected base RomFS and ExeFS validate for the chosen game. If Output Root is already populated, the button stays disabled so it does not overwrite the current choice.
+If Output Root is blank, **Create Output Root Folder** can create a correctly named project folder after the base paths validate. Base RomFS and Base ExeFS must be sibling folders for KM Editor to choose that location safely. If you already selected an output folder, the button stays unavailable so it does not silently replace that choice.
 
-## Changing Output Root
+Use **Open Output Root** when you want to inspect the generated file tree after applying changes.
 
-After choosing a different Output Root, press Validate Paths before opening editors. A successful validation clears project scoped editor and tool data, rebuilds the project summary, and reloads affected workflows from the newly selected output across Sword, Shield, Scarlet, Violet, and Legends Z-A. You do not need to switch games to make the new output visible.
+## Changing A Project
 
-Changing project paths can change which layered files own a record, so pending work from the previous project is not carried into the new one.
+| Action | What KM Editor does |
+| --- | --- |
+| Change game | Restores that game's remembered paths, then requires validation. |
+| Change Base RomFS or Base ExeFS | Requires validation; validation clears project-scoped data and reloads the project. |
+| Change Output Root | Requires validation; validation reloads editors from the new layered project. |
+| Use **Switch and Revert** inside an editor | Discards the current draft or session but keeps the validated project open. |
+| Clear a game data cache | Removes disposable cached data. Pending edits and dirty drafts remain protected. |
 
-## Remembered Paths
+Paths are remembered separately for each supported game. Remembered does not mean validated forever. KM Editor checks again when the active project identity changes.
 
-After a successful validation, KM Editor remembers paths separately for each supported game. Changing games restores the remembered paths for that game, but validation is still required again before editors appear.
+## Archive Data Cache
 
-## Read Only State
+Scarlet, Violet, and Legends Z-A can build a reusable data cache after validation. It reduces repeated archive work and does not alter the base or Output Root.
 
-If only the base paths are valid, KM Editor can still expose view only workflows. Editable workflows require a valid output root because the apply step needs somewhere safe to write LayeredFS output.
+Cache settings are separate for the S/V and Z-A cache families. See [[Scarlet and Violet Data Cache|Scarlet-and-Violet-Data-Cache]] or [[Legends Z-A Data Cache|Legends-Z-A-Data-Cache]] for cache modes, size limits, clearing behavior, and warmup status.
 
-## Practical Advice
+## Output Choices
 
-Validate after changing games or project paths, and do not reuse the wrong output root just because it happens to exist. Switching editors or using Revert inside the same validated project does not require another path validation. KM Editor will try to stop obvious mismatches, but the cleanest projects are the ones that start organized.
+Sword and Shield normal editors write standalone LayeredFS output.
+
+Scarlet, Violet, and Legends Z-A normal editors offer these choices on [[Changes and Apply]]:
+
+| Output button | Use it when |
+| --- | --- |
+| **Output as Standalone** | You want a normal LayeredFS mod folder. KM Editor also updates the archive descriptor when loose files must override archive content. |
+| **Output for Trinity Mod Manager** | You are packaging the result for Trinity Mod Manager. |
+| **Output for Trinity Bypass** | Your target setup uses Trinity Bypass compatible data output. |
+
+Executable editors write standalone output from their own page. Their output should not be treated as interchangeable with normal archive data.
+
+## Game Guides
+
+* [[Sword and Shield Overview|Sword-and-Shield-Overview]]
+* [[Scarlet and Violet Overview|Scarlet-and-Violet-Overview]]
+* [[Legends Z-A Overview|Legends-Z-A-Overview]]
+
+## If Setup Will Not Validate
+
+Open the troubleshooting page for the selected game:
+
+* [[Sword and Shield Troubleshooting|Sword-and-Shield-Troubleshooting]]
+* [[Scarlet and Violet Troubleshooting|Scarlet-and-Violet-Troubleshooting]]
+* [[Legends Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

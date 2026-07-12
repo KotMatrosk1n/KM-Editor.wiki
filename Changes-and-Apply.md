@@ -1,58 +1,86 @@
 # Changes And Apply
 
-Changes is the "hold on, what did I just do?" page. Most saved editor edits land here before they get written to output.
+Changes is the final checkpoint for normal editor sessions. It shows what you changed, which files KM Editor plans to write, and whether the session is safe to output.
 
-## What It Shows
-
-* The current edit session.
-* Pending change count.
-* Each pending change with editor, target, field, value, and source context.
-* Validation diagnostics.
-* The change plan after review.
-* Apply results after writing output files.
-
-Some Advanced Editors are intentionally self contained. They show staging, diagnostics, review, output plan, and apply results inside the editor instead of sending diagnostics or staged edits here. [[Type Chart|Scarlet-and-Violet-Type-Chart]] and [[Hyperspace Bypass]] use this flow for Scarlet and Violet.
-
-[[Dump Importer]] stages accepted import rows here after Preview Import. [[Game Dump]] does not use Changes because it only exports files to the selected destination folder.
-
-## Removing Individual Changes
-
-Each pending change can be removed on its own. This is useful when one edit is wrong but the rest of the session should remain intact.
-
-## Canceling A Session
-
-Cancel discards the active edit session. Use this when the whole staged set should be abandoned.
-
-## Validate, Review, Apply
+## Read The Page From Top To Bottom
 
 ```mermaid
 flowchart TB
-    A["Pending edits"] --> B["Validate session"]
-    B -->|Problems found| C["Diagnostics"]
-    C --> A
-    B -->|Looks good| D["Review change plan"]
-    D --> E["Concrete files and writes"]
-    E --> F["Apply"]
-    F --> G["LayeredFS output files"]
+    A["Pending changes"] --> B["Validate Pending Changes"]
+    B --> C["Diagnostics"]
+    B --> D["Output Plan"]
+    C -->|Error| A
+    D --> E["Choose output mode"]
+    E --> F["Apply Result"]
 ```
 
-Validation checks the current session. Review creates the concrete file plan. Apply writes the reviewed plan to the output root.
+### Edit Session
 
-The page is intentionally separate from normal editors so users can make several related edits, review them together, and apply them as one output pass.
+The summary reports:
 
-## Output Modes
+* **Pending changes:** logical edits waiting in the session.
+* **Target files:** files required by the current output plan.
+* **Written files:** files reported by the most recent apply result.
+* **Validation:** whether the current pending set still needs validation.
 
-Sword and Shield output is standalone LayeredFS output.
+Each pending row includes readable context plus stable record and field keys. Source information helps distinguish a record loaded from the clean base from one already owned by the Output Root.
 
-For normal Scarlet and Violet editors, Changes can build either output mode:
+Use the trash button to remove one pending change. Use **Cancel** only when the entire session should be discarded.
 
-| Button | Result |
+### Validate Pending Changes
+
+Validation checks field ranges, record relationships, output ownership, and workflow-specific rules. It also builds the concrete output plan used by the output buttons.
+
+If you edit the session after validation, validate again. A plan describes one exact pending set, not whatever happens to be in the list later.
+
+### Output Plan
+
+The plan names every target file and explains whether KM Editor will create, replace, or patch it. Validation initially builds the normal standalone plan. For Scarlet, Violet, and Legends Z-A, that plan may include an archive descriptor companion even when the visible edit belongs to one loose data file. Choosing **Output for Trinity Mod Manager** or **Output for Trinity Bypass** rebuilds the plan for that layout before apply; those layouts intentionally omit the descriptor.
+
+Before output, check three things:
+
+1. The record and new value are the ones you intended.
+2. The target files belong to the feature you edited.
+3. Another installed mod does not already own those files unless the workflow explicitly merges them.
+
+### Diagnostics
+
+| Severity | Meaning |
 | --- | --- |
-| Output as Standalone | Writes loose LayeredFS files and patches the Scarlet and Violet Trinity descriptor when loose output overrides archive content. |
-| Output for Trinity Mod Manager | Writes RomFS relative files intended for Trinity Mod Manager packaging. |
+| Info | Useful context about the plan or result. |
+| Warning | The plan may be valid, but you should understand the condition before applying. |
+| Error | Output is blocked until the problem is corrected. |
 
-ExeFS output is standalone. If an editor patches `exefs/main`, use that editor's standalone flow instead of Trinity Mod Manager output.
+## Output Buttons
 
-## Best Habit
+| Game family | Available normal editor output |
+| --- | --- |
+| Sword and Shield | **Save** writes standalone LayeredFS output. |
+| Scarlet and Violet | Standalone, Trinity Mod Manager, or Trinity Bypass output. |
+| Legends Z-A | Standalone, Trinity Mod Manager, or Trinity Bypass output. |
 
-Read the pending list before applying. It is cheaper than opening the game, finding out a table is wrong, and then pretending that was a deliberate test.
+**Output as Standalone** writes the normal LayeredFS result. **Output for Trinity Mod Manager** writes RomFS-relative files for that packaging workflow. **Output for Trinity Bypass** creates data output for a compatible bypass setup.
+
+Executable patches are standalone. Editors that own executable output stage and apply it inside their own page instead of using these buttons.
+
+## After Applying
+
+The Apply Result lists written files and any final diagnostics. Open the Output Root if you want to inspect the generated tree.
+
+Applying again updates the files owned by the new plan. It does not clean unrelated files from the Output Root. That is intentional because the folder may contain other parts of your mod.
+
+## When The Button Is Disabled
+
+An output button remains unavailable when:
+
+* There are no pending changes.
+* Validation is still needed or running.
+* Validation found a blocking error.
+* A plan is being created or applied.
+* The current project does not have write workflows enabled.
+
+If none of those explanations fit, use the troubleshooting page for the selected game and include any Diagnostics text in your report.
+
+Output details: [[Sword and Shield Overview|Sword-and-Shield-Overview]] · [[Scarlet and Violet Overview|Scarlet-and-Violet-Overview]] · [[Legends Z-A Overview|Legends-Z-A-Overview]]
+
+Troubleshooting: [[Sword and Shield Troubleshooting|Sword-and-Shield-Troubleshooting]] · [[Scarlet and Violet Troubleshooting|Scarlet-and-Violet-Troubleshooting]] · [[Legends Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]
