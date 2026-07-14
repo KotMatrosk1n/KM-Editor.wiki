@@ -8,9 +8,9 @@ The short version: bring clean game files, choose a separate output folder, make
 
 | Game family | Start here | Troubleshooting |
 | --- | --- | --- |
-| Sword and Shield | [[Sword and Shield Overview|Sword-and-Shield-Overview]] | [[Sword and Shield Troubleshooting|Sword-and-Shield-Troubleshooting]] |
-| Scarlet and Violet | [[Scarlet and Violet Overview|Scarlet-and-Violet-Overview]] | [[Scarlet and Violet Troubleshooting|Scarlet-and-Violet-Troubleshooting]] |
-| Legends Z-A | [[Legends Z-A Overview|Legends-Z-A-Overview]] | [[Legends Z-A Troubleshooting|Legends-Z-A-Troubleshooting]] |
+| Sword and Shield | [Sword and Shield Overview](Sword-and-Shield-Overview) | [Sword and Shield Troubleshooting](Sword-and-Shield-Troubleshooting) |
+| Scarlet and Violet | [Scarlet and Violet Overview](Scarlet-and-Violet-Overview) | [Scarlet and Violet Troubleshooting](Scarlet-and-Violet-Troubleshooting) |
+| Legends Z-A | [Legends Z-A Overview](Legends-Z-A-Overview) | [Legends Z-A Troubleshooting](Legends-Z-A-Troubleshooting) |
 
 Each overview explains the files that game needs, the editor groups it supports, its output choices, and the advanced features that deserve extra attention.
 

@@ -17,11 +17,11 @@ Advanced executable editors also require a clean Base ExeFS containing a support
 
 | Area | Workflows |
 | --- | --- |
-| Pokemon data | [[Pokemon|Scarlet-and-Violet-Pokemon-Editor]], [[Moves|Scarlet-and-Violet-Moves-Editor]], [[Items|Scarlet-and-Violet-Items-Editor]], [[Trainers|Scarlet-and-Violet-Trainers-Editor]], [[Text Viewer]] |
-| Encounters | [[Wild Encounters|Scarlet-and-Violet-Wild-Encounters-Editor]], [[Static Encounters|Scarlet-and-Violet-Static-Encounters-Editor]], [[Tera Raids|Scarlet-and-Violet-Tera-Raids-Editor]], [[Gift Pokemon Editor]], [[Trade Pokemon Editor]] |
-| World and economy | [[Placement|Scarlet-and-Violet-Placement-Editor]], [[Shops|Scarlet-and-Violet-Shops-Editor]] |
-| Project tools | [[Settings]], [[Mod Merger|Scarlet-and-Violet-Mod-Merger]], [[Game Dump]], [[Dump Importer]] |
-| Advanced executable editors | [[Type Chart|Scarlet-and-Violet-Type-Chart]], [[Fashion Unlock|Scarlet-and-Violet-Fashion-Unlock]], [[Hyperspace Bypass|Hyperspace-Bypass]] |
+| Pokemon data | [Pokemon](Scarlet-and-Violet-Pokemon-Editor), [Moves](Scarlet-and-Violet-Moves-Editor), [Items](Scarlet-and-Violet-Items-Editor), [Trainers](Scarlet-and-Violet-Trainers-Editor), [[Text Viewer]] |
+| Encounters | [Wild Encounters](Scarlet-and-Violet-Wild-Encounters-Editor), [Static Encounters](Scarlet-and-Violet-Static-Encounters-Editor), [Tera Raids](Scarlet-and-Violet-Tera-Raids-Editor), [[Gift Pokemon Editor]], [[Trade Pokemon Editor]] |
+| World and economy | [Placement](Scarlet-and-Violet-Placement-Editor), [Shops](Scarlet-and-Violet-Shops-Editor) |
+| Project tools | [[Settings]], [Mod Merger](Scarlet-and-Violet-Mod-Merger), [[Game Dump]], [[Dump Importer]] |
+| Advanced executable editors | [Type Chart](Scarlet-and-Violet-Type-Chart), [Fashion Unlock](Scarlet-and-Violet-Fashion-Unlock), [Hyperspace Bypass](Hyperspace-Bypass) |
 
 ## Base Data, Layered Data, And Cache
 

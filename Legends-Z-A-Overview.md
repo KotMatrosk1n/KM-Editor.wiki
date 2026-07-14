@@ -16,11 +16,11 @@ The Output Root is layered over the clean base project. When more than one suppo
 
 | Area | Pages |
 | --- | --- |
-| Pokemon data | [[Pokemon|Legends-Z-A-Pokemon-Editor]], [[Trainers|Legends-Z-A-Trainers-Editor]], [[Moves|Legends-Z-A-Moves-Editor]], [[Items|Legends-Z-A-Items-Editor]] |
-| Encounters | [[Wild|Legends-Z-A-Wild-Encounters-Editor]], [[Static|Legends-Z-A-Static-Encounters-Editor]], [[Gift|Legends-Z-A-Gift-Pokemon-Editor]], [[Trade|Legends-Z-A-Trade-Pokemon-Editor]] |
-| World and economy | [[Placement|Legends-Z-A-Placement-Editor]], [[Shops|Legends-Z-A-Shops-Editor]], [[Text Viewer]] |
-| Tools | [[Game Dump|Legends-Z-A-Game-Dump]], [[Dump Importer|Legends-Z-A-Dump-Importer]], [[Mod Merger|Legends-Z-A-Mod-Merger]], [[Settings]] |
-| Advanced | [[Type Chart|Legends-Z-A-Type-Chart]] |
+| Pokemon data | [Pokemon](Legends-Z-A-Pokemon-Editor), [Trainers](Legends-Z-A-Trainers-Editor), [Moves](Legends-Z-A-Moves-Editor), [Items](Legends-Z-A-Items-Editor) |
+| Encounters | [Wild](Legends-Z-A-Wild-Encounters-Editor), [Static](Legends-Z-A-Static-Encounters-Editor), [Gift](Legends-Z-A-Gift-Pokemon-Editor), [Trade](Legends-Z-A-Trade-Pokemon-Editor) |
+| World and economy | [Placement](Legends-Z-A-Placement-Editor), [Shops](Legends-Z-A-Shops-Editor), [[Text Viewer]] |
+| Tools | [Game Dump](Legends-Z-A-Game-Dump), [Dump Importer](Legends-Z-A-Dump-Importer), [Mod Merger](Legends-Z-A-Mod-Merger), [[Settings]] |
+| Advanced | [Type Chart](Legends-Z-A-Type-Chart) |
 
 Pokemon Data shows all real personal rows, including Pokemon not marked present. Species pickers in trainers and encounter editors show only Pokemon marked present, so availability is managed in one place.
 
