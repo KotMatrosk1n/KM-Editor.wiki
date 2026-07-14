@@ -26,4 +26,4 @@ Older malformed Pokemon Data output can produce implausible Pokedex numbers or d
 
 Egg and reminder compatibility are not exposed for arbitrary insertion through the machine controls.
 
-See also: [[Items Editor|Legends-Z-A-Items-Editor]] · [[Changes and Apply]] · [[Z-A Data Cache|Legends-Z-A-Data-Cache]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]
+See also: [[Items Editor|Legends-Z-A-Items-Editor]] · [[Changes and Apply]] · [[Settings]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

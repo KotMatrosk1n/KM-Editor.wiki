@@ -22,8 +22,8 @@ flowchart LR
     B --> C["Select an output root"]
     C --> D["Validate Paths"]
     D --> E["Edit and save changes"]
-    E --> F["Validate Pending Changes"]
-    F --> G["Review output plan"]
+    E --> F["Review staged changes"]
+    F --> G["Inspect output plan"]
     G --> H["Write mod output"]
 ```
 
@@ -31,8 +31,8 @@ flowchart LR
 2. Set the clean Base RomFS in [[Project Setup]], plus Base ExeFS when the selected workflow requires executable data.
 3. Set a separate Output Root for generated mod files.
 4. Press **Validate Paths**. Editors remain locked if the project does not match the selected game.
-5. Open an editor, make a change, and save it into the current edit session.
-6. Open [[Changes and Apply]], validate the session, inspect the target files, and choose the output action offered for that game.
+5. Open **Workflows**, search for the editor you need, make a change, and stage it in the current edit session.
+6. Open [[Changes and Apply]], choose **Review**, inspect the target files, and choose the output action offered for that game.
 
 Most editors use this shared workflow. Some advanced editors keep staging, validation, and output inside their own page because their patch must be handled as one unit. The page will make that clear.
 
@@ -41,14 +41,14 @@ Most editors use this shared workflow. Some advanced editors keep staging, valid
 | You want to change | Look under |
 | --- | --- |
 | Species stats, forms, evolutions, moves, items, or trainers | Core Editors |
-| Wild, static, gift, trade, or raid Pokemon | Encounters And Pokemon Sources |
+| Wild, static, gift, trade, rental, or raid Pokemon | Encounters And Pokemon Sources |
 | Shops, raid rewards, or starting inventory | Economy or Advanced Editors |
 | Supported spawner or object transforms, Pokemon positions, or item pickups | Placement |
 | Executable behavior such as frame rate, limits, or special mechanics | Advanced Editors and ExeFS pages |
 | A readable export, an imported dataset, or combined mods | Game Dump, Dump Importer, Randomizer, or Mod Merger |
 | A problem that refuses to explain itself politely | Your game's Troubleshooting page, then [[Error Codes And Diagnostics]] |
 
-The sidebar is the full catalogue. It is grouped by game so similarly named editors do not imply that the underlying formats are interchangeable.
+**Workflows** is the searchable hub for supported editor workflows in the selected game. It keeps matching workflows visible while you search, shows pending work, and provides direct access to supported viewers and advanced editors. The sidebar remains the full catalogue, including standalone tools and utility destinations.
 
 ## Three Rules That Prevent Most Problems
 
@@ -70,7 +70,7 @@ This does not make every combination of mods compatible. If two mods replace the
 
 ## Language And Updates
 
-The interface is available in English, Spanish, French, German, Russian, Ukrainian, and Simplified Chinese. [[Language Settings]] explains the difference between translated interface text and game data.
+The interface is available in English, Spanish, French, German, Russian, Ukrainian, and Simplified Chinese. [[Settings]] explains the difference between translated interface text and game data.
 
 Installed desktop builds can check for KM Editor updates from Settings. Updating the app does not rewrite your base files or output projects. See [[Installing and Updating]] for installer, updater, and uninstaller behavior.
 

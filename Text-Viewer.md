@@ -27,4 +27,4 @@ Only changed entries are staged. KM Editor keeps game-family text writers separa
 - **Search results look stale after changing Output Root:** run **Validate Paths** to reload the project.
 - **Text changed but behavior did not:** dialogue and gameplay data are separate.
 
-Related: [[Language Settings]], [[Project Setup]], [[Changes and Apply]], [[Sword and Shield Troubleshooting]], [[Scarlet and Violet Troubleshooting]], [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]
+Related: [[Settings]], [[Project Setup]], [[Changes and Apply]], [[Sword and Shield Troubleshooting]], [[Scarlet and Violet Troubleshooting]], [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

@@ -9,9 +9,10 @@ Validate the project and choose a dedicated destination folder that does not ove
 ## How To Use It
 
 1. Open **Tools > Game Dump**.
-2. Choose a destination folder.
-3. Select the available categories and formats.
-4. Choose **Generate Dump Files**.
+2. Choose a destination folder. KM Editor remembers it separately for each game.
+3. Search or filter the available categories, then select the categories and formats you need.
+4. Inspect the selections above and confirm the selected category count in the numbered **Review** section.
+5. Choose **Generate Dump Files**.
 
 Formats can include TSV, CSV, JSON, or TXT depending on the category. Tabular formats are convenient for review; JSON keeps richer structure and provenance.
 

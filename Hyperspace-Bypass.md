@@ -8,6 +8,8 @@ Validate Scarlet or Violet with the matching supported 4.0.0 Base ExeFS and a wr
 
 KM Editor verifies the game, executable build, target instruction, and feature ownership before staging. An unknown or already modified target is blocked instead of patched by a guessed offset.
 
+The editor identifies whether the current `exefs/main` source is **Base** or **Layered**. Staging and review preserve that exact source. If the source layer changes before apply, KM Editor rejects the stale plan so you can reload, stage, and review it again.
+
 ## What The Bypass Changes
 
 The patch sends the supported move user check through the game's existing success path. It changes only that battle gate.

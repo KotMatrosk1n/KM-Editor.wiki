@@ -20,14 +20,14 @@ Advanced executable editors also require a clean Base ExeFS containing a support
 | Pokemon data | [[Pokemon|Scarlet-and-Violet-Pokemon-Editor]], [[Moves|Scarlet-and-Violet-Moves-Editor]], [[Items|Scarlet-and-Violet-Items-Editor]], [[Trainers|Scarlet-and-Violet-Trainers-Editor]], [[Text Viewer]] |
 | Encounters | [[Wild Encounters|Scarlet-and-Violet-Wild-Encounters-Editor]], [[Static Encounters|Scarlet-and-Violet-Static-Encounters-Editor]], [[Tera Raids|Scarlet-and-Violet-Tera-Raids-Editor]], [[Gift Pokemon Editor]], [[Trade Pokemon Editor]] |
 | World and economy | [[Placement|Scarlet-and-Violet-Placement-Editor]], [[Shops|Scarlet-and-Violet-Shops-Editor]] |
-| Project tools | [[Data Cache|Scarlet-and-Violet-Data-Cache]], [[Mod Merger|Scarlet-and-Violet-Mod-Merger]], [[Game Dump]], [[Dump Importer]] |
+| Project tools | [[Settings]], [[Mod Merger|Scarlet-and-Violet-Mod-Merger]], [[Game Dump]], [[Dump Importer]] |
 | Advanced executable editors | [[Type Chart|Scarlet-and-Violet-Type-Chart]], [[Fashion Unlock|Scarlet-and-Violet-Fashion-Unlock]], [[Hyperspace Bypass|Hyperspace-Bypass]] |
 
 ## Base Data, Layered Data, And Cache
 
-Normal editors read virtual game paths from the Base RomFS. If the Output Root already contains a supported loose file for the same path, that layered file takes precedence. This lets an existing project continue from its current output instead of silently reverting to base data.
+Normal editors read virtual game paths from the Base RomFS. If the Output Root contains supported loose copies of the same path in more than one output layout, the newest copy takes precedence. This lets an existing project continue from its current output instead of silently reverting to base data or an older loose file.
 
-The Scarlet and Violet cache accelerates base archive access. Output Root data is intentionally outside the persistent cache key, so changing or applying output cannot leave a cached layered file behind. See [[Scarlet And Violet Data Cache|Scarlet-and-Violet-Data-Cache]] for the available modes and cleanup behavior.
+The Scarlet and Violet cache accelerates base archive access. Output Root data is intentionally outside the persistent cache key, so changing or applying output cannot leave a cached layered file behind. See [[Settings]] for the available modes and cleanup behavior.
 
 ## Output Modes
 

@@ -9,6 +9,8 @@ Placement Editor changes supported spawner transforms. It groups records by read
 
 The groups and tabs are navigation aids; saving still targets the exact underlying spawner row.
 
+Numbered Wild Zones use one stable **Spawner N** order across Placement and Wild Encounters. Wild Zones and their numbered spawners sort naturally, while transform-only rows keep a descriptive fallback instead of receiving a guessed number.
+
 ## What You Can Edit
 
 * position X, Y, and Z;

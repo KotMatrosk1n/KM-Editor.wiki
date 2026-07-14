@@ -6,7 +6,7 @@ Changes is the final checkpoint for normal editor sessions. It shows what you ch
 
 ```mermaid
 flowchart TB
-    A["Pending changes"] --> B["Validate Pending Changes"]
+    A["Staged changes"] --> B["Review"]
     B --> C["Diagnostics"]
     B --> D["Output Plan"]
     C -->|Error| A
@@ -23,15 +23,15 @@ The summary reports:
 * **Written files:** files reported by the most recent apply result.
 * **Validation:** whether the current pending set still needs validation.
 
-Each pending row includes readable context plus stable record and field keys. Source information helps distinguish a record loaded from the clean base from one already owned by the Output Root.
+Pending rows are grouped by their owning editor. Each row includes readable context plus stable record and field keys. Source information helps distinguish a record loaded from the clean base from one already owned by the Output Root. Use **Open** on a group to return to that editor.
 
 Use the trash button to remove one pending change. Use **Cancel** only when the entire session should be discarded.
 
-### Validate Pending Changes
+### Review
 
-Validation checks field ranges, record relationships, output ownership, and workflow-specific rules. It also builds the concrete output plan used by the output buttons.
+Review checks field ranges, record relationships, output ownership, and workflow-specific rules. It also builds the concrete output plan used by the output buttons. The progress strip moves from **Staged** to **Review** and then **Written** after a successful apply.
 
-If you edit the session after validation, validate again. A plan describes one exact pending set, not whatever happens to be in the list later.
+If you edit the session after review, choose **Review** again. A plan describes one exact pending set, not whatever happens to be in the list later.
 
 ### Output Plan
 
@@ -55,7 +55,7 @@ Before output, check three things:
 
 | Game family | Available normal editor output |
 | --- | --- |
-| Sword and Shield | **Save** writes standalone LayeredFS output. |
+| Sword and Shield | **Apply** writes standalone LayeredFS output. |
 | Scarlet and Violet | Standalone, Trinity Mod Manager, or Trinity Bypass output. |
 | Legends Z-A | Standalone, Trinity Mod Manager, or Trinity Bypass output. |
 
@@ -74,7 +74,7 @@ Applying again updates the files owned by the new plan. It does not clean unrela
 An output button remains unavailable when:
 
 * There are no pending changes.
-* Validation is still needed or running.
+* Review is still needed or running.
 * Validation found a blocking error.
 * A plan is being created or applied.
 * The current project does not have write workflows enabled.

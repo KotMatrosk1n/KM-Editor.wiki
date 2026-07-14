@@ -17,12 +17,14 @@ Rows are attacking types and columns are defending types. Each cell supports:
 * Normal, stored as `4`.
 * Super Effective, stored as `8`.
 
-The chart uses the standard types from Normal through Fairy. Use **Reset to Vanilla Chart**, then stage and apply, to restore the supported base chart values.
+The chart uses the standard types from Normal through Fairy. Use **Reset to Vanilla Chart**, then stage and apply, to create an explicit base-chart edit. Use **Stage Uninstall** when you want to remove the Type Chart output owned by KM Editor.
 
 ## Output Ownership
 
 Type Chart requires **Standalone** output and writes `exefs/main`. The normal Output for Trinity Mod Manager and Output for Trinity Bypass actions do not apply to this editor.
 
 KM Editor changes only the verified chart range. It never modifies the clean Base ExeFS, and it preserves unrelated executable bytes when their ownership is unambiguous.
+
+After uninstall is staged, review and apply it from this page. KM Editor restores only the owned chart bytes and removes its generated executable when no other supported owned edit remains.
 
 See also: [[Z-A Overview|Legends-Z-A-Overview]] · [[Project Setup]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

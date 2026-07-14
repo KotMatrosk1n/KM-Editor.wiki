@@ -18,21 +18,23 @@ A local draft is what you are changing right now. Saving the record turns its me
 flowchart LR
     A["Edit a record"] --> B["Save Changes"]
     B --> C["Pending session"]
-    C --> D["Validate Pending Changes"]
+    C --> D["Review staged changes"]
     D --> E["Review files and diagnostics"]
     E --> F["Choose output mode"]
     F --> G["Output Root"]
 ```
 
-1. Open a validated project and choose an editor.
+1. Open a validated project, open **Workflows**, and choose or search for an editor.
 2. Select a record and press **Edit** where required.
 3. Change one or more fields.
 4. Press the editor's save button. This stages changes but does not write game files.
 5. Repeat for other records or editors if they belong in the same output pass.
 6. Open [[Changes and Apply]].
-7. Validate pending changes, read the plan, and apply the output.
+7. Choose **Review**, read the plan and diagnostics, and apply the output.
 
 Only actual differences should enter the session. Opening a record and saving it unchanged is not a useful mod, no matter how committed you felt while clicking.
+
+The Workflows page lists supported editor workflows for the selected game and keeps matching entries visible while you search. Its pending-work shortcut opens Changes when staged edits are waiting for review. Standalone tools remain available from the sidebar.
 
 ## Leaving An Editor
 
@@ -44,7 +46,7 @@ Changing the selected game, base paths, or Output Root is different. Those actio
 
 ## Pending Changes
 
-Each pending row identifies the editor, record, field, new value, record key, field key, and source where available. You can remove one row without discarding the rest of the session.
+Changes groups pending rows by editor. Each row identifies the record, field, new value, record key, field key, and source where available. You can reopen the owning editor or remove one row without discarding the rest of the session.
 
 Related fields may be staged as one logical record update. This lets the backend validate and write them together instead of leaving a record half changed.
 

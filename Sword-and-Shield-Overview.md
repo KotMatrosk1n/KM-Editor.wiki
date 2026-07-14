@@ -17,7 +17,7 @@ Start with [[Project Setup]], choose the game, enter the paths, and use **Valida
 | Area | What it is for | Examples |
 | --- | --- | --- |
 | Core editors | Pokemon, moves, items, trainers, text, behavior, and overworld objects | [[Pokemon Editor]], [[Items Editor]], [[Placement Editor]] |
-| Encounters and Pokemon sources | Wild, fixed, gifted, traded, and raid Pokemon | [[Wild Encounters Editor]], [[Static Encounters Editor]], [[Raid Battles Editor]] |
+| Encounters and Pokemon sources | Wild, fixed, gifted, traded, rental, and raid Pokemon | [[Wild Encounters Editor]], [[Static Encounters Editor]], [[Rental Pokemon Editor]], [[Raid Battles Editor]] |
 | Economy | Shops and regular or bonus raid rewards | [[Shops Editor]], [[Raid Rewards Editor]] |
 | Tools | Standalone generation, merging, filtering, and export/import work | [[Randomizer]], [[Mod Merger]], [[Game Dump]] |
 | Hooks and advanced editors | Coordinated script or executable behavior | [[Bag Hook]], [[Catch Cap Editor]], [[Royal Candy]] |

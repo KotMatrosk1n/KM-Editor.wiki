@@ -83,7 +83,7 @@ Paths are remembered separately for each supported game. Remembered does not mea
 
 Scarlet, Violet, and Legends Z-A can build a reusable data cache after validation. It reduces repeated archive work and does not alter the base or Output Root.
 
-Cache settings are separate for the S/V and Z-A cache families. See [[Scarlet and Violet Data Cache|Scarlet-and-Violet-Data-Cache]] or [[Legends Z-A Data Cache|Legends-Z-A-Data-Cache]] for cache modes, size limits, clearing behavior, and warmup status.
+Cache settings are separate for the S/V and Z-A cache families. See [[Settings]] for cache modes, size limits, size refresh, clearing behavior, and warmup details.
 
 ## Output Choices
 

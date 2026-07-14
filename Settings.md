@@ -1,0 +1,103 @@
+# Settings
+
+Settings brings together KM Editor's application version, update controls, disposable game data caches, and interface language. Open **Settings** from the utility section of the sidebar.
+
+## Installed Version And Updates
+
+The **Installed version** card shows the version of KM Editor that is currently running. Use **Check for Updates** to compare it with the current release. The status beside the button reports whether the check is running, the app is current, an update is available, or the check failed.
+
+When the native updater is available, KM Editor shows the new version and release notes before anything is installed. **Install Update** downloads the signed update, reports download and installation progress, and normally restarts the app.
+
+Before downloading, KM Editor clears its disposable Scarlet/Violet and Legends Z-A caches and releases clean loaded editor data so an old cache does not follow the new build. Source folders and Output Root files are not application cache and are not deleted. Finish or cancel pending editor work before installing an update because the application restarts.
+
+If the native updater is unavailable, KM Editor can fall back to the official GitHub release and open that page for a manual install. See [[Installing And Updating]] for installer choices, the complete update flow, and troubleshooting.
+
+## Game Data Cache
+
+The cache controls follow the selected game family:
+
+* Scarlet and Violet share the S/V cache family.
+* Pokemon Legends Z-A uses a separate Z-A cache family.
+* Sword and Shield do not expose a user-configurable data cache in Settings, so this subsection is hidden for those games.
+
+Only the selected family's settings and current size are shown. Changing one family does not change the other. These caches keep disposable copies of reusable Base RomFS archive information so supported editors can avoid repeating the same archive and decompression work across loads.
+
+### Cache Modes
+
+| Mode | Persistent contents | Best fit |
+| --- | --- | --- |
+| Minimal | No persistent Trinity data cache | Lowest disk use, with more work repeated when editors load |
+| Balanced | Reusable archive indexes, metadata, and warmup state without full editor payloads | Recommended for most projects |
+| Performance | Balanced data plus selected decompressed editor payloads | Fastest repeated loads when more disk space is acceptable |
+
+Warmup prepares commonly used paths in small background batches after a valid project is available. Foreground editor work takes priority, completed entries are skipped, and data outside the selected policy can be released when the mode changes.
+
+### Maximum And Current Size
+
+**Maximum cache size** can be set to `128 MB`, `256 MB`, `512 MB`, `1 GB`, or `2 GB`. The default is `512 MB`. This is a ceiling, not a target. Older reusable entries are evicted as needed, and a payload that cannot fit is loaded on demand instead of forcing the cache past the limit.
+
+**Current cache size** reports the selected family's disposable disk use. Background warmup and editor activity can change that value. **Refresh Cache Size** reads the latest status without changing project data or rebuilding the cache.
+
+Reducing the size limit or changing modes can remove entries that no longer fit the selected policy. The next editor load may take longer while required data is rebuilt.
+
+### What The Cache Owns
+
+The persistent cache can contain:
+
+* Base archive indexes used to locate virtual files.
+* Warmup metadata and status manifests.
+* Selected decompressed Base RomFS payloads in Performance mode.
+
+It does not own:
+
+* Base RomFS or Base ExeFS source files.
+* Files in the Output Root or generated output.
+* Pending changes or dirty editor drafts.
+* Executable edits or other advanced workflow output.
+
+Output Root data is read as the live project layer and is intentionally outside the persistent base cache key. A newly applied or replaced loose file is therefore not hidden behind an old cached layered copy.
+
+### Refreshing And Clearing
+
+Use **Refresh Cache Size** when you only need an up-to-date size reading. Use **Clear Cache** when:
+
+* A Base RomFS archive was replaced in place.
+* Cache diagnostics report an invalid, incomplete, or unreadable entry.
+* Base data still appears stale after the selected game and project paths have been confirmed and validated.
+* You want to reclaim the selected family's cache storage.
+
+**Clear Cache** first asks for confirmation and shows the current cache size. Confirming removes the selected family's disposable disk cache and releases clean loaded editor data. Pending edits and dirty drafts remain protected. Source folders and Output Root files are not removed, and released editors reload on demand.
+
+If data still looks stale, confirm the selected game, Base RomFS, and Output Root, then use **Validate Paths** in [[Project Setup]]. A supported loose file in Output Root takes precedence over base archive data. If the source archive itself changed and the correct layer is still not shown, clear that family's cache and reopen the editor.
+
+## Interface Language
+
+The included interface languages are English, Spanish, French, German, Russian, Ukrainian, and Simplified Chinese. English is the fallback when translated interface text is unavailable.
+
+Selecting a language updates KM Editor's interface immediately and remembers the choice for later launches. Loaded workflows that use game message tables release and reload their language-dependent display data as needed. The selection does not create a pending change or rewrite project files.
+
+### What Changes
+
+* Navigation, headings, buttons, status text, and tooltips owned by KM Editor.
+* Project Setup, Settings, Changes, output plan, and diagnostics panel labels.
+* Shared editor controls and field labels with shipped translations.
+* Game Dump, Dump Importer, cache controls, and supported advanced editor controls.
+* Display names from a matching game message table when that language is available in the selected project.
+
+### What Remains Project Data
+
+* File and archive paths.
+* Record IDs, field keys, pending edit payloads, and other technical identifiers.
+* Exact paths, identifiers, and values inside diagnostics, although known diagnostic wording can be translated.
+* Names or text stored by a mod when no matching game language value exists.
+
+Game names are looked up from supported message tables, not machine translated. If the matching table is unavailable, English game text or a raw value can remain on screen. This can legitimately produce translated controls beside English or technical game data.
+
+If a normal KM Editor button or heading remains in the wrong language, report the screen and selected language. If only an editable game value remains unchanged, that is usually expected. [[Text Viewer]] can be used to inspect actual game message data, and [[Error Codes And Diagnostics]] explains why technical values remain raw in reports.
+
+## Related Pages
+
+* [[Installing And Updating]]
+* [[Project Setup]]
+* [[Text Viewer]]
+* [[Error Codes And Diagnostics]]

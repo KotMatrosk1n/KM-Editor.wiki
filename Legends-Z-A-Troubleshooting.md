@@ -113,4 +113,4 @@ For a confused archive or descriptor state, select a fresh empty Output Root and
 5. Reopen and verify the value in KM Editor before testing it.
 6. Reintroduce older changes in small reviewed groups.
 
-See also: [[Z-A Overview|Legends-Z-A-Overview]] · [[Project Setup]] · [[Z-A Data Cache|Legends-Z-A-Data-Cache]] · [[Changes and Apply]]
+See also: [[Z-A Overview|Legends-Z-A-Overview]] · [[Project Setup]] · [[Settings]] · [[Changes and Apply]]

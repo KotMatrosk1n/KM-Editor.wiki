@@ -8,7 +8,7 @@
 * [[Editing Workflow]]
 * [[Changes And Apply]]
 * [[Error Codes And Diagnostics]]
-* [[Language Settings]]
+* [[Settings]]
 
 ## Sword And Shield
 
@@ -37,6 +37,7 @@
 * [[Static Encounters Editor]]
 * [[Gift Pokemon Editor]]
 * [[Trade Pokemon Editor]]
+* [[Rental Pokemon Editor]]
 * [[Raid Battles Editor]]
 
 ### Economy
@@ -81,7 +82,6 @@
 
 * [[Overview|Scarlet-and-Violet-Overview]]
 * [[Troubleshooting|Scarlet-and-Violet-Troubleshooting]]
-* [[Data Cache|Scarlet-and-Violet-Data-Cache]]
 
 ### Core Editors
 
@@ -122,7 +122,6 @@
 
 * [[Overview|Legends-Z-A-Overview]]
 * [[Troubleshooting|Legends-Z-A-Troubleshooting]]
-* [[Data Cache|Legends-Z-A-Data-Cache]]
 
 ### Core Editors
 

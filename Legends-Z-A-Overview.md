@@ -10,7 +10,7 @@ Legends Z-A is an independent KM Editor game family with its own validation, cac
 4. Choose an existing Output Root before writing changes.
 5. Select **Validate Paths**, open an editor, save changes, then review them before applying.
 
-The Output Root is layered over the clean base project. KM Editor checks Trinity Mod Manager files, then Standalone or Trinity Bypass loose files, then a supported output archive, loose base files, and finally base archive data. Changing the Output Root and validating paths reloads editor data from the new project without requiring a game switch.
+The Output Root is layered over the clean base project. When more than one supported loose layout contains the same virtual file, KM Editor uses the newest copy. It then falls back to a supported output archive, loose base files, and finally base archive data. Changing the Output Root and validating paths reloads editor data from the new project without requiring a game switch.
 
 ## Editors
 
@@ -19,7 +19,7 @@ The Output Root is layered over the clean base project. KM Editor checks Trinity
 | Pokemon data | [[Pokemon|Legends-Z-A-Pokemon-Editor]], [[Trainers|Legends-Z-A-Trainers-Editor]], [[Moves|Legends-Z-A-Moves-Editor]], [[Items|Legends-Z-A-Items-Editor]] |
 | Encounters | [[Wild|Legends-Z-A-Wild-Encounters-Editor]], [[Static|Legends-Z-A-Static-Encounters-Editor]], [[Gift|Legends-Z-A-Gift-Pokemon-Editor]], [[Trade|Legends-Z-A-Trade-Pokemon-Editor]] |
 | World and economy | [[Placement|Legends-Z-A-Placement-Editor]], [[Shops|Legends-Z-A-Shops-Editor]], [[Text Viewer]] |
-| Tools | [[Game Dump|Legends-Z-A-Game-Dump]], [[Dump Importer|Legends-Z-A-Dump-Importer]], [[Mod Merger|Legends-Z-A-Mod-Merger]], [[Data Cache|Legends-Z-A-Data-Cache]] |
+| Tools | [[Game Dump|Legends-Z-A-Game-Dump]], [[Dump Importer|Legends-Z-A-Dump-Importer]], [[Mod Merger|Legends-Z-A-Mod-Merger]], [[Settings]] |
 | Advanced | [[Type Chart|Legends-Z-A-Type-Chart]] |
 
 Pokemon Data shows all real personal rows, including Pokemon not marked present. Species pickers in trainers and encounter editors show only Pokemon marked present, so availability is managed in one place.
