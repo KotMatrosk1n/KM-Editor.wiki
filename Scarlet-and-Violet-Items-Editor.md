@@ -37,6 +37,6 @@ The machine move selector is enabled only for records that are actual Scarlet an
 
 ## Review Before Apply
 
-Saving stages the item edit in [[Changes and Apply]]. An evolution item change can also stage its conversion table update, so the plan may contain more than one target file. The change summary should show the assigned item name rather than `n/a` when the mapping is known.
+Staging adds the item edit in [[Changes and Apply]]. An evolution item change can also stage its conversion table update, so the plan may contain more than one target file. The change summary should show the assigned item name rather than `n/a` when the mapping is known.
 
 If an item can be selected in a Use Item evolution but behaves like an ordinary unusable item in game, verify that both the item record and conversion table are present in the same output. See [[Scarlet And Violet Troubleshooting|Scarlet-and-Violet-Troubleshooting]] for safe isolation steps.

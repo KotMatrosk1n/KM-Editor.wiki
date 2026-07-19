@@ -24,8 +24,8 @@ Reward tables can be shared by more than one raid. Check the table key and sourc
 
 Default move rows are resolved for display. When a mapped raid move is changed, KM Editor writes a complete consistent move set rather than discarding the other visible slots.
 
-## Save Behavior
+## Stage Behavior
 
-Saving stages raid and reward changes in [[Changes and Apply]]. The output plan lists every target file, which is especially important when one edit touches both a raid row and a linked reward table.
+Staging adds raid and reward changes in [[Changes and Apply]]. The output plan lists every target file, which is especially important when one edit touches both a raid row and a linked reward table.
 
 The editor changes existing mapped rows. Adding or removing raid records is not supported. Event scheduling, delivery, and scripts outside the mapped data can still affect whether a custom raid appears.

@@ -12,6 +12,16 @@ Pokemon Editor covers personal data, forms, evolutions, learnsets, and supported
 
 Other Z-A editors offer only species marked present. If a Pokemon appears here but not in a trainer or encounter picker, check its present state.
 
+## Pokédex Placement
+
+Pokemon marked present and assigned to the Regular or Hyperspace Pokédex show a **Pokédex Placement** control. The verified stock mapping contains 364 active species: 232 in the Regular Pokédex and 132 in the Hyperspace Pokédex. Other personal rows do not occupy either Pokédex. Choose an occupied destination slot and stage a swap.
+
+A swap within one Pokédex exchanges the two displayed numbers. A swap between Pokédexes exchanges the numbers and each species' Regular or Hyperspace membership. Every present form of a species receives the same placement.
+
+Only occupied slots can be swapped. The complete placement must still cover every present species exactly once, keep both Pokédexes contiguous, and give every slot one owner. Repeated swaps compose into one pending mapping, and returning the mapping to its source state removes the pending placement change.
+
+Placement writes the Pokemon personal data and Pokédex contents data as one reviewed batch. **Present In Game** changes must be applied separately from a placement swap, and marking a new species present does not add it to either Pokédex automatically. Malformed or unsupported Pokédex contents disable only the placement control so ordinary Pokemon fields remain available.
+
 ## Evolution Items
 
 Held item evolution methods use ordinary held item choices. Direct use methods use active item IDs and names from the Items Editor. The row and pending change display the assigned item, not the internal mapping value.

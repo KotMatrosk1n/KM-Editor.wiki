@@ -23,10 +23,10 @@ The list shows source layer and raw ID beside resolved labels so custom records 
 
 Scarlet and Violet store `-1` in unused signed stat selector slots. KM Editor preserves that sentinel instead of converting it to an unrelated stat. If a stat change slot is unused, leave its companion amount and chance values consistent with that choice.
 
-The source also contains an `affinity` byte that KM Editor preserves even though it is not exposed as an editable control. Saving one mapped field does not zero unknown or hidden values in the row.
+The source also contains an `affinity` byte that KM Editor preserves even though it is not exposed as an editable control. Staging one mapped field does not zero unknown or hidden values in the row.
 
-## Save Behavior
+## Stage Behavior
 
-Saving stages only changed fields in [[Changes and Apply]]. Source validation and the output plan run before files are written. Existing loose output takes precedence over the Base RomFS source, so check the layer label if a move does not match the clean game value.
+Staging adds only changed fields in [[Changes and Apply]]. Source validation and the output plan run before files are written. Existing loose output takes precedence over the Base RomFS source, so check the layer label if a move does not match the clean game value.
 
 Use this editor for move mechanics. Update related learnsets or trainer moves in their own editors, and update user facing move text separately when a behavior change needs new wording.

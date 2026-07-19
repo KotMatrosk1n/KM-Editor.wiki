@@ -10,7 +10,7 @@ Validate a writable project. Decide whether you are changing the store lineup or
 
 1. Open **Economy > Shops** and select a store.
 2. Change an Item ID, add or remove an item, or set the inventory to the desired ordered list.
-3. Save the shop and review the staged edits in [[Changes and Apply]].
+3. Stage the shop and review the edits in [[Changes and Apply]].
 
 Use **Open in Items** when the selected product's behavior needs to change.
 

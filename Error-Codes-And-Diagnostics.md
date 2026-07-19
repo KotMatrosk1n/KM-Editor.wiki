@@ -87,6 +87,6 @@ Diagnostic or error code:
 Does it repeat:
 ```
 
-That is enough context to start. No autobiography required, and no one has to guess which Save button was involved.
+That is enough context to start. No autobiography required, and no one has to guess which Stage button was involved.
 
 Report unresolved problems through [KM Editor Issues](https://github.com/KotMatrosk1n/KM-Editor/issues).

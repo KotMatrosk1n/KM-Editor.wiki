@@ -64,10 +64,30 @@ Names in pending summaries are display labels. They should not rewrite numeric P
 
 If recovery is not offered or validation cannot prove the base comparison, select a fresh empty Output Root, validate it, and reapply known good edits. Never replace clean base data with damaged output.
 
+## Pokédex Placement Or TM Number Will Not Stage
+
+Pokédex placement is available only for a Pokemon marked **Present In Game** that already occupies a Regular or Hyperspace slot. Choose an occupied destination. Apply a pending **Present In Game** change first, then begin a separate placement swap.
+
+If the placement control is unavailable, the loaded Pokédex contents may be incomplete, duplicated, or unsupported. Ordinary Pokemon edits remain available, but placement stays blocked until the complete mapping can be verified.
+
+TM numbers also require one complete assignment with exactly one owner for every supported number. Selecting an occupied number creates the reciprocal swap automatically. A damaged numbering table can be staged only when the complete result fixes every duplicate, missing, and out-of-range assignment.
+
+## Ange Fight Is Unavailable Or Will Not Stage
+
+Ange Fight needs verified Support Folder data, a writable Output Root, and its own edit session. Finish or discard unrelated pending changes, validate the project again, and read the source diagnostic. Ember is edited through the normal Moves Editor.
+
+The workflow uses Standalone output so its data members and descriptor can be reviewed together. A foreign, missing, or ambiguous source remains blocked rather than being overwritten.
+
+## Spawner Count Changes Are Blocked
+
+Overall Min Count cannot be greater than Overall Max Count. Weight is relative and does not need to total 100, but a zero Weight or zero Slot Max Count may prevent the selected slot from contributing a spawn.
+
+Some sources omit Weight or count fields when they use a default. Those values remain read only because materializing them would change the source layout. Choose another mapped row or preserve the current value.
+
 ## Evolution Item Has The Wrong Name, Shows N/A, Or Does Nothing
 
 * In Items Editor, confirm the exact item record has **Evolution item** enabled.
-* Save and apply that item change before testing it in game.
+* Stage and apply that item change before testing it in game.
 * In Pokemon Editor, select the same real item ID and name for the Use Item evolution.
 * Remove and recreate any stale pending evolution row that still shows only an ID or `n/a`.
 * Review validation for a conflicting item function or unavailable mapping capacity.
@@ -84,7 +104,7 @@ Cancel the failed edit, reopen the record from the validated project, and make t
 
 An existing Output Root that does not overlap either base path is required. Normal editor changes must validate before apply.
 
-For Standalone output, the plan should contain the changed data files and a descriptor. Trinity Mod Manager and Trinity Bypass output intentionally omit the descriptor and use different directory layouts. Type Chart and Mod Merger use their own apply pages and should not appear as ordinary pending rows.
+For Standalone output, the plan should contain the changed data files and a descriptor. Trinity Mod Manager and Trinity Bypass output intentionally omit the descriptor and use different directory layouts. Ange Fight, Type Chart, and Mod Merger use their own apply pages and should not appear as ordinary pending rows.
 
 ## Output Applies But The Game Does Not Use It
 

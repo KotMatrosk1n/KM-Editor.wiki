@@ -54,7 +54,7 @@ KM Editor retains a limited set of recent workflows for responsive switching and
 
 ## Edits Are Slow Or Do Not Stage
 
-**Symptom: Save or Stage Changes takes a long time**
+**Symptom: Stage takes a long time**
 
 - Wait for any background load or output operation to finish.
 - Large Placement data can take time on first open; later field staging uses compact updates.
@@ -64,7 +64,7 @@ KM Editor retains a limited set of recent workflows for responsive switching and
 
 Atomic editors reject the whole requested batch so they cannot leave a partial pending record. Fix the field named in Diagnostics, then stage again.
 
-**Symptom: the draft remains after saving**
+**Symptom: the draft remains after staging**
 
 KM Editor clears a draft only after the backend acknowledges the exact field and value. Review Diagnostics; a stale or mismatched response is intentionally not treated as success.
 
@@ -113,6 +113,10 @@ The merge replaced a managed RomFS timing file. When KM's timing should win, app
 - Install or repair [[Bag Hook]].
 - Royal Candy requires slot 1; Starting Items uses slots 2 through 20.
 - A conflict slot must be repaired before KM Editor will overwrite it.
+
+**Symptom: a vanilla Exp. Candy XL source grants Royal Candy**
+
+Stage the current Royal Candy installation again to refresh all 29 verified acquisition substitutions. If staging reports a foreign or custom value, keep that Output Root as a backup and resolve the conflicting source instead of forcing the write.
 
 **Symptom: uninstall removed the feature but not its effect on the save**
 

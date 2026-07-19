@@ -11,7 +11,7 @@ Validate the correct game and Output Root. Similar tables can exist for both ver
 1. Open **Encounters & Pokemon Sources > Raid Battles**.
 2. Search for a den, table, species, or linked reward table.
 3. Select a battle slot and edit the enabled fields.
-4. Save the slot and review it in [[Changes and Apply]].
+4. Stage the slot and review it in [[Changes and Apply]].
 
 ## Important Fields
 
@@ -19,7 +19,7 @@ Mapped slots can include species, form, ability roll, gender, guaranteed perfect
 
 ## Output And Safety
 
-Only the selected table slot is staged. Sword and Shield tables remain version scoped, and source provenance is shown before you save.
+Only the selected table slot is staged. Sword and Shield tables remain version scoped, and source provenance is shown before you stage.
 
 ## Common Problems Or Limits
 

@@ -28,9 +28,9 @@ Paldea, Kitakami, Blueberry, and Link Club sources remain separately labeled whe
 
 Rummaging Points expose their category, pattern, and up to five item choices. These are pool rules for rummaging behavior, not movable world objects.
 
-## Save Behavior
+## Stage Behavior
 
-Saving stages only mapped fields in [[Changes and Apply]]. Visible item output preserves scene coordinates and unrelated properties. Hidden and rummaging output rebuilds the mapped table while retaining untouched rows.
+Staging adds only mapped fields in [[Changes and Apply]]. Visible item output preserves scene coordinates and unrelated properties. Hidden and rummaging output rebuilds the mapped table while retaining untouched rows.
 
 Check source and layer labels before editing. Existing loose output can supply the selected row, and a shared pool may affect more locations than its display name alone suggests.
 

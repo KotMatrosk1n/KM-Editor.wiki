@@ -151,4 +151,5 @@
 
 ### Advanced Editors
 
+* [[Ange Fight|Legends-Z-A-Ange-Fight]]
 * [[Type Chart|Legends-Z-A-Type-Chart]]

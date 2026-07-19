@@ -5,7 +5,7 @@ Items Editor changes Z-A item records, prices, bag behavior, use effects, and ma
 ## What You Can Edit
 
 * item type, bag pocket, sort order, stack cap, and prices;
-* machine move assignment on machine item records;
+* machine move assignment and TM number on machine item records;
 * mapped use flags and effects;
 * healing, stat boost, experience, friendship, and EV values;
 * whether the item is an evolution item.
@@ -29,6 +29,12 @@ A clean stock project has room for up to 78 safe custom mappings. Existing outpu
 ## Machine Items And Prices
 
 Machine controls are available only on machine item records. Their labels follow the selected record's current move assignment. Manual price edits and accepted [[Dump Importer|Legends-Z-A-Dump-Importer]] rows use the same Changes review and output path.
+
+Price and Sell price share one stored base value. Editing either keeps the 2 to 1 Price-to-Sell relationship synchronized.
+
+The **TM number** control manages the visible number, stored sort number, and machine index as one assignment. The sort number matches the displayed TM number, while the machine index remains one less. Choosing a number already owned by another TM stages a reciprocal swap. It does not change either item's identity, taught move, or name resources.
+
+Every supported TM number must have exactly one owner after staging. A project with duplicate, missing, or out-of-range assignments can be repaired only when the complete staged result restores one unique owner for every number.
 
 If unrelated items suddenly target Pokemon, or a converted item says it will have no effect, stop and follow the item recovery steps in troubleshooting before producing more output.
 

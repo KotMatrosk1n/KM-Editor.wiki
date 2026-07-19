@@ -8,7 +8,7 @@ Legends Z-A is an independent KM Editor game family with its own validation, cac
 2. Choose separate **Base RomFS** and **Base ExeFS** directories.
 3. Configure the optional **Pokemon Legends Z-A Support Folder** to enable normal data editors and archive backed tools.
 4. Choose an existing Output Root before writing changes.
-5. Select **Validate Paths**, open an editor, save changes, then review them before applying.
+5. Select **Validate Paths**, open an editor, stage changes, then review them before applying.
 
 The Output Root is layered over the clean base project. When more than one supported loose layout contains the same virtual file, KM Editor uses the newest copy. It then falls back to a supported output archive, loose base files, and finally base archive data. Changing the Output Root and validating paths reloads editor data from the new project without requiring a game switch.
 
@@ -20,7 +20,7 @@ The Output Root is layered over the clean base project. When more than one suppo
 | Encounters | [Wild](Legends-Z-A-Wild-Encounters-Editor), [Static](Legends-Z-A-Static-Encounters-Editor), [Gift](Legends-Z-A-Gift-Pokemon-Editor), [Trade](Legends-Z-A-Trade-Pokemon-Editor) |
 | World and economy | [Placement](Legends-Z-A-Placement-Editor), [Shops](Legends-Z-A-Shops-Editor), [[Text Viewer]] |
 | Tools | [Game Dump](Legends-Z-A-Game-Dump), [Dump Importer](Legends-Z-A-Dump-Importer), [Mod Merger](Legends-Z-A-Mod-Merger), [[Settings]] |
-| Advanced | [Type Chart](Legends-Z-A-Type-Chart) |
+| Advanced | [Ange Fight](Legends-Z-A-Ange-Fight), [Type Chart](Legends-Z-A-Type-Chart) |
 
 Pokemon Data shows all real personal rows, including Pokemon not marked present. Species pickers in trainers and encounter editors show only Pokemon marked present, so availability is managed in one place.
 
@@ -32,7 +32,7 @@ Normal Z-A editors stage work in Changes and support three layouts:
 * **Trinity Mod Manager** writes changed files as RomFS relative paths without a descriptor.
 * **Trinity Bypass** writes changed files under `romfs` without a descriptor. Use it only when Trinity Bypass is already installed for the selected game.
 
-Choose the layout expected by the tool that will load the output. Do not combine a descriptor from one layout with files from another. The Type Chart and Mod Merger use their own review and apply flows because they own different output rules.
+Choose the layout expected by the tool that will load the output. Do not combine a descriptor from one layout with files from another. Ange Fight, Type Chart, and Mod Merger use their own stage, review, and apply flows because they own different output rules. Ange Fight prepares Standalone data and descriptor output together.
 
 ## Safety Model
 

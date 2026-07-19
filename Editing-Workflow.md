@@ -1,6 +1,6 @@
 # Editing Workflow
 
-KM Editor separates typing a value from writing a mod. Most editors save changes into a temporary session first, giving you a chance to validate the complete set and inspect every target file.
+KM Editor separates typing a value from writing a mod. Most editors stage changes in a temporary session first, giving you a chance to validate the complete set and inspect every target file.
 
 ## The Three States
 
@@ -10,13 +10,13 @@ KM Editor separates typing a value from writing a mod. Most editors save changes
 | Pending change | The shared edit session | No |
 | Applied output | The selected Output Root | Yes |
 
-A local draft is what you are changing right now. Saving the record turns its meaningful differences into pending changes. Applying from [[Changes and Apply]] writes the reviewed result.
+A local draft is what you are changing right now. Staging the record turns its meaningful differences into pending changes. Applying from [[Changes and Apply]] writes the reviewed result.
 
 ## Normal Editor Flow
 
 ```mermaid
 flowchart LR
-    A["Edit a record"] --> B["Save Changes"]
+    A["Edit a record"] --> B["Stage"]
     B --> C["Pending session"]
     C --> D["Review staged changes"]
     D --> E["Review files and diagnostics"]
@@ -27,12 +27,12 @@ flowchart LR
 1. Open a validated project, open **Workflows**, and choose or search for an editor.
 2. Select a record and press **Edit** where required.
 3. Change one or more fields.
-4. Press the editor's save button. This stages changes but does not write game files.
+4. Press **Stage**. This adds the changes to the pending session but does not write game files.
 5. Repeat for other records or editors if they belong in the same output pass.
 6. Open [[Changes and Apply]].
 7. Choose **Review**, read the plan and diagnostics, and apply the output.
 
-Only actual differences should enter the session. Opening a record and saving it unchanged is not a useful mod, no matter how committed you felt while clicking.
+Only actual differences should enter the session. Opening a record and staging it unchanged is not a useful mod, no matter how committed you felt while clicking.
 
 The Workflows page lists supported editor workflows for the selected game and keeps matching entries visible while you search. Its pending-work shortcut opens Changes when staged edits are waiting for review. Standalone tools remain available from the sidebar.
 

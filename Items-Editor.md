@@ -10,7 +10,7 @@ Validate a writable Sword or Shield project. Use [[Shops Editor]] when you only 
 
 1. Open **Editors > Items** and search by ID or name.
 2. Select an item and review its source layer and grouped fields.
-3. Change the required fields and save the item.
+3. Change the required fields and stage the item.
 4. Review the staged values in [[Changes and Apply]].
 
 ## Important Fields
@@ -25,9 +25,11 @@ Depending on the item, KM Editor can expose:
 
 Controls and valid ranges come from the loaded item schema. Fields that do not apply to a record stay disabled or read only.
 
+Buy and Sell are two views of one stored value. Editing either keeps the 2 to 1 Buy-to-Sell relationship synchronized.
+
 ## Output And Safety
 
-Saving stages one atomic item update. KM Editor writes the item ID represented by the selected record and preserves unrelated item rows.
+Staging creates one atomic item update. KM Editor writes the item ID represented by the selected record and preserves unrelated item rows.
 
 Shop inventory and item behavior are separate. Changing an item here does not automatically add it to a shop.
 

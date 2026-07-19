@@ -11,7 +11,7 @@ Validate the selected game and confirm both the requested Pokemon and the Pokemo
 1. Open **Encounters & Pokemon Sources > Trade Pokemon**.
 2. Select the exact trade record and review its source.
 3. Edit the enabled requested-Pokemon, received-Pokemon, move, relearn, trait, IV, or trainer fields.
-4. Save and review the staged record in [[Changes and Apply]].
+4. Stage and review the record in [[Changes and Apply]].
 
 **Remove Trade Shiny Lock** stages eligible shiny-rule changes after confirmation.
 
@@ -21,7 +21,7 @@ Sword and Shield can expose Dynamax, Gigantamax, requested-nature, relearn-move,
 
 ## Output And Safety
 
-Only fields represented by the selected game's record are staged. Saving several fields uses that game's own writer and preserves the record data that was not exposed or changed.
+Only fields represented by the selected game's record are staged. Staging several fields uses that game's own writer and preserves the record data that was not exposed or changed.
 
 ## Common Problems Or Limits
 

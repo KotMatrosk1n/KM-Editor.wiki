@@ -11,7 +11,7 @@ Choose the intended interface language in Settings, then validate the project. W
 1. Open **Editors > Text**.
 2. Search by visible text, key, file, or context.
 3. Select an entry and confirm its source file and line index.
-4. Edit an enabled value, then save it.
+4. Edit an enabled value, then stage it.
 5. Review the staged text in [[Changes and Apply]].
 
 Supported control tokens can be inserted with the editor's token controls. Text Viewer edits the actual selected message entry; it does not machine-translate project text.

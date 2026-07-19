@@ -11,7 +11,7 @@ Validate a writable project and confirm the selected zero-based record index. Ev
 1. Open **Encounters & Pokemon Sources > Static Encounters**.
 2. Search by index, species, form, or source.
 3. Edit the enabled species, form, level, held item, ability, nature, gender, shiny-lock, scenario, Dynamax, Gigantamax, move, EV, or IV fields.
-4. Save and review the record in [[Changes and Apply]].
+4. Stage and review the record in [[Changes and Apply]].
 
 **Remove Static Shiny Lock** stages eligible shiny-rule changes after confirmation.
 

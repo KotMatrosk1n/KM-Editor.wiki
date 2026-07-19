@@ -10,7 +10,7 @@ Validate a writable Sword or Shield project. Plan any matching description chang
 
 1. Open **Editors > Moves** and search for a move.
 2. Select it and review the grouped fields and source.
-3. Edit the enabled values, then save the move.
+3. Edit the enabled values, then stage the move.
 4. Review the staged update in [[Changes and Apply]].
 
 ## Important Fields

@@ -11,7 +11,7 @@ Validate the correct game and inspect the table summary. One reward table can be
 1. Open **Economy > Raid Rewards**.
 2. Search by table, item, den, species, or star range.
 3. Select a reward row and change the enabled item or star-specific values.
-4. Save and review the staged row in [[Changes and Apply]].
+4. Stage and review the row in [[Changes and Apply]].
 
 ## Important Behavior
 

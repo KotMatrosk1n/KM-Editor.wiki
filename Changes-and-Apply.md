@@ -61,7 +61,7 @@ Before output, check three things:
 
 **Output as Standalone** writes the normal LayeredFS result. **Output for Trinity Mod Manager** writes RomFS-relative files for that packaging workflow. **Output for Trinity Bypass** creates data output for a compatible bypass setup.
 
-Executable patches are standalone. Editors that own executable output stage and apply it inside their own page instead of using these buttons.
+Self-contained advanced workflows, including Ange Fight and executable patches, stage, review, and apply inside their own page instead of using these buttons.
 
 ## After Applying
 

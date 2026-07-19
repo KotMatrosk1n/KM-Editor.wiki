@@ -11,7 +11,7 @@ Validate a writable Sword or Shield project. Select the form-specific record you
 1. Open **Editors > Pokemon** and search by Pokemon name.
 2. Select a record and review its form and source.
 3. Edit personal fields, evolution rows, learnset rows, or compatibility.
-4. Save the Pokemon, then review all staged values in [[Changes and Apply]].
+4. Stage the Pokemon, then review all pending values in [[Changes and Apply]].
 
 ## Important Fields And Behavior
 
@@ -24,11 +24,11 @@ The evolution item selector uses the actual Sword and Shield item ID. Existing c
 
 ## Output And Safety
 
-Personal, evolution, and learnset changes for one Pokemon can be saved together. KM Editor stages only the changed rows and keeps form records separate.
+Personal, evolution, and learnset changes for one Pokemon can be staged together. KM Editor stages only the changed rows and keeps form records separate.
 
 ## Common Problems Or Limits
 
-- **The wrong form changed:** confirm the selected personal row before saving.
+- **The wrong form changed:** confirm the selected personal row before staging.
 - **An item or move is absent:** options are filtered to records the selected game can use.
 - **Evolution text shows a numeric fallback:** the custom value is preserved, but its name may not exist in the loaded item data.
 

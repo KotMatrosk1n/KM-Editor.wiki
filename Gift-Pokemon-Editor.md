@@ -11,7 +11,7 @@ Validate the selected game and a writable Output Root. Confirm the gift's source
 1. Open **Encounters & Pokemon Sources > Gift Pokemon**.
 2. Search for a gift and select its exact record.
 3. Edit the enabled species, form, level, held item, ball, move, trait, IV, or shiny fields.
-4. Save and review the staged record in [[Changes and Apply]].
+4. Stage and review the record in [[Changes and Apply]].
 
 **Remove Gift Shiny Lock** stages eligible shiny-rule changes after confirmation.
 

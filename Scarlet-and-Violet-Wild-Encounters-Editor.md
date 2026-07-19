@@ -37,6 +37,6 @@ Some exact condition groups contain a single slot. That can be valid data, so us
 
 ## Boundaries And Output
 
-The editor changes mapped values on existing rows. It does not add or remove encounter slots. Saving stages changes in [[Changes and Apply]] and preserves conditions and unknown data that were not edited.
+The editor changes mapped values on existing rows. It does not add or remove encounter slots. Staging adds changes in [[Changes and Apply]] and preserves conditions and unknown data that were not edited.
 
 Use [[Static Encounters|Scarlet-and-Violet-Static-Encounters-Editor]] for scripted fixed Pokemon and [[Placement|Scarlet-and-Violet-Placement-Editor]] for item placement tables.

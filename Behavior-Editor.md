@@ -11,7 +11,7 @@ Validate a Sword or Shield project with a writable Output Root. Behavior records
 1. Open **Editors > Behavior**.
 2. Search by Pokemon, form, label, or internal name.
 3. Select a record and review its source and current values.
-4. Change only the enabled fields, then save the record.
+4. Change only the enabled fields, then stage the record.
 5. Review and apply the staged edit in [[Changes and Apply]].
 
 ## Important Fields
@@ -22,7 +22,7 @@ Read-only values remain visible because they are useful context. A visible field
 
 ## Output And Safety
 
-KM Editor stages only changed fields. Range checks run before an edit can be saved, and the source file shown in the inspector is the file that will be represented in the Output Root.
+KM Editor stages only changed fields. Range checks run before an edit can be staged, and the source file shown in the inspector is the file that will be represented in the Output Root.
 
 ## Common Problems Or Limits
 

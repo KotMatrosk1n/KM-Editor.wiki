@@ -97,7 +97,7 @@ Scarlet, Violet, and Legends Z-A normal editors offer these choices on [[Changes
 | **Output for Trinity Mod Manager** | You are packaging the result for Trinity Mod Manager. |
 | **Output for Trinity Bypass** | Your target setup uses Trinity Bypass compatible data output. |
 
-Executable editors write standalone output from their own page. Their output should not be treated as interchangeable with normal archive data.
+Self-contained advanced editors use the stage, review, and apply flow shown on their own page. Their output rules should not be treated as interchangeable with normal shared-session output.
 
 ## Game Guides
 

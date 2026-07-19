@@ -32,9 +32,9 @@ Level-up move rows can also be added, updated, or removed. Machine compatibility
 
 Removing or changing a compatibility entry updates the underlying vector safely. Unrelated entries and unknown row data are preserved.
 
-## Save And Output
+## Stage And Output
 
-Saving stages field level changes in [[Changes and Apply]]. Evolution item changes may target both personal data and the item conversion table, so review all listed target files before applying.
+Staging adds field level changes in [[Changes and Apply]]. Evolution item changes may target both personal data and the item conversion table, so review all listed target files before applying.
 
 Standalone output writes loose files and updates the Scarlet and Violet archive descriptor. Trinity Mod Manager and Trinity Bypass output follow their own descriptor rules described in [[Scarlet And Violet Overview|Scarlet-and-Violet-Overview]].
 

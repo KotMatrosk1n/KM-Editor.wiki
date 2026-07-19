@@ -11,12 +11,12 @@ Validate the correct game. Sword and Shield have separate vanilla availability m
 1. Open **Encounters & Pokemon Sources > Wild Encounters**.
 2. Select a location, then choose Symbol or Hidden and an available condition.
 3. Select a slot and edit species, form, probability, or level range.
-4. Save the slot and review it in [[Changes and Apply]].
+4. Stage the slot and review it in [[Changes and Apply]].
 
 ## Important Behavior
 
 - Empty vanilla placeholder subtables are hidden instead of presented as real encounters.
-- **Apply to Entire Zone** copies supported level changes across the zone.
+- **Apply to All Conditions** copies the selected level changes to every available condition in the current encounter table.
 - **Apply to Symbol** and **Apply to Hidden** copy compatible slot values only where a matching condition exists.
 - **Clear Slot** writes species `0`, form `0`, and probability `0` for a Sword or Shield slot.
 

@@ -21,7 +21,7 @@ flowchart LR
     A["Choose a game"] --> B["Select clean base files"]
     B --> C["Select an output root"]
     C --> D["Validate Paths"]
-    D --> E["Edit and save changes"]
+    D --> E["Edit and stage changes"]
     E --> F["Review staged changes"]
     F --> G["Inspect output plan"]
     G --> H["Write mod output"]

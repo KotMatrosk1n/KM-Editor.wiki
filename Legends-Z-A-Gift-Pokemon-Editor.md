@@ -16,6 +16,6 @@ Species choices come from Pokemon marked present in Z-A Pokemon Data. Readable c
 
 Some starters have an intro row and a later gameplay row. KM Editor stages both together so the selected starter remains consistent when it is actually received. Review all linked changes before applying.
 
-Saving stages mapped fields in the active Changes session. It does not rewrite unrelated gift or script data.
+Staging adds mapped fields to the active Changes session. It does not rewrite unrelated gift or script data.
 
 See also: [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]] · [[Trade Pokemon Editor|Legends-Z-A-Trade-Pokemon-Editor]] · [[Changes and Apply]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

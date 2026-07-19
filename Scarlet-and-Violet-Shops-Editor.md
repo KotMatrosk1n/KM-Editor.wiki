@@ -29,6 +29,6 @@ TM Machine inventory order is fixed by its source. Add, remove, and whole list r
 
 ## Shared Data And Output
 
-Source and layer labels identify the selected lineup or regional recipe table. A change to shared unlock or recipe data can affect more than one visible location, so review its key and source before saving.
+Source and layer labels identify the selected lineup or regional recipe table. A change to shared unlock or recipe data can affect more than one visible location, so review its key and source before staging.
 
-Saving stages shop changes in [[Changes and Apply]]. The output plan preserves unrelated rows and lists every file that will be written. Existing loose output takes precedence over Base RomFS data when it supplies the same virtual path.
+Staging adds shop changes in [[Changes and Apply]]. The output plan preserves unrelated rows and lists every file that will be written. Existing loose output takes precedence over Base RomFS data when it supplies the same virtual path.

@@ -11,7 +11,7 @@ Validate the correct game and review the table's den, species, and star coverage
 1. Open **Economy > Raid Bonus Rewards**.
 2. Search for the relevant table or item.
 3. Select a row and edit its enabled item or star-specific values.
-4. Save and review the staged row in [[Changes and Apply]].
+4. Stage and review the row in [[Changes and Apply]].
 
 ## Output And Safety
 

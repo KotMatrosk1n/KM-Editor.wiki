@@ -25,8 +25,8 @@ When a static Pokemon uses default moves, KM Editor resolves its visible moves f
 
 **Remove Static Shiny Lock** stages supported nonrandom static shiny settings through the normal change session. Review the affected records before apply. Scripts outside the mapped encounter row may still impose additional encounter behavior.
 
-## Save Behavior And Limits
+## Stage Behavior And Limits
 
-Saving stages field level edits in [[Changes and Apply]]. Unchanged row data is preserved, and the output plan identifies each target file. Adding or removing static rows is not supported.
+Staging adds field level edits in [[Changes and Apply]]. Unchanged row data is preserved, and the output plan identifies each target file. Adding or removing static rows is not supported.
 
 Use [[Wild Encounters|Scarlet-and-Violet-Wild-Encounters-Editor]] for random encounter slots and [[Tera Raids|Scarlet-and-Violet-Tera-Raids-Editor]] for raid Pokemon.
