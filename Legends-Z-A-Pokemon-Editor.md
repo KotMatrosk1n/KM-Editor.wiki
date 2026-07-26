@@ -22,6 +22,8 @@ Only occupied slots can be swapped. The complete placement must still cover ever
 
 Placement writes the Pokemon personal data and Pokédex contents data as one reviewed batch. **Present In Game** changes must be applied separately from a placement swap, and marking a new species present does not add it to either Pokédex automatically. Malformed or unsupported Pokédex contents disable only the placement control so ordinary Pokemon fields remain available.
 
+Use [[Dex Layout|Legends-Z-A-Dex-Layout]] when you want to move one species to an exact number, shift the entries between, or resize the Regular and Hyperspace Pokédexes. The Pokemon Editor control remains the faster pairwise Swap for two occupied slots and can stay in an ordinary Pokemon edit session.
+
 ## Evolution Items
 
 Held item evolution methods use ordinary held item choices. Direct use methods use active item IDs and names from the Items Editor. The row and pending change display the assigned item, not the internal mapping value.
@@ -36,4 +38,4 @@ Older malformed Pokemon Data output can produce implausible Pokedex numbers or d
 
 Egg and reminder compatibility are not exposed for arbitrary insertion through the machine controls.
 
-See also: [[Items Editor|Legends-Z-A-Items-Editor]] · [[Changes and Apply]] · [[Settings]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]
+See also: [[Dex Layout|Legends-Z-A-Dex-Layout]] · [[Items Editor|Legends-Z-A-Items-Editor]] · [[Changes and Apply]] · [[Settings]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

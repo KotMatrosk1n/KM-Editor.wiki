@@ -51,6 +51,8 @@ Before output, check three things:
 | Warning | The plan may be valid, but you should understand the condition before applying. |
 | Error | Output is blocked until the problem is corrected. |
 
+After a successful apply, KM Editor removes the validation and preview diagnostics that belonged only to the reviewed plan. New information or warnings produced by the write remain visible. If the apply reports an error, the complete result stays visible so the failure does not lose its context.
+
 ## Output Buttons
 
 | Game family | Available normal editor output |
@@ -62,6 +64,8 @@ Before output, check three things:
 **Output as Standalone** writes the normal LayeredFS result. **Output for Trinity Mod Manager** writes RomFS-relative files for that packaging workflow. **Output for Trinity Bypass** creates data output for a compatible bypass setup.
 
 Self-contained advanced workflows, including Ange Fight and executable patches, stage, review, and apply inside their own page instead of using these buttons.
+
+[[Dex Layout|Legends-Z-A-Dex-Layout]] is the advanced exception that finishes here. An exact move within one Pokédex writes only its data changes. A resize or cross-Dex move also updates standard `exefs/main`; the selected output mode changes RomFS packaging only.
 
 ## After Applying
 

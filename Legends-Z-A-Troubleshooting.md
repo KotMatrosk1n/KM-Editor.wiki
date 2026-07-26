@@ -64,11 +64,13 @@ Names in pending summaries are display labels. They should not rewrite numeric P
 
 If recovery is not offered or validation cannot prove the base comparison, select a fresh empty Output Root, validate it, and reapply known good edits. Never replace clean base data with damaged output.
 
-## Pokédex Placement Or TM Number Will Not Stage
+## Pokédex Placement, Dex Layout, Or TM Number Will Not Stage
 
 Pokédex placement is available only for a Pokemon marked **Present In Game** that already occupies a Regular or Hyperspace slot. Choose an occupied destination. Apply a pending **Present In Game** change first, then begin a separate placement swap.
 
 If the placement control is unavailable, the loaded Pokédex contents may be incomplete, duplicated, or unsupported. Ordinary Pokemon edits remain available, but placement stays blocked until the complete mapping can be verified.
+
+Dex Layout uses its own isolated session for exact moves and resizing. A cross-Dex move or resize also requires a recognized current executable and matching clean base. Finish or discard unrelated pending work, validate Base ExeFS and the Output Root again, then read the Dex Layout source diagnostic.
 
 TM numbers also require one complete assignment with exactly one owner for every supported number. Selecting an occupied number creates the reciprocal swap automatically. A damaged numbering table can be staged only when the complete result fixes every duplicate, missing, and out-of-range assignment.
 
@@ -104,7 +106,7 @@ Cancel the failed edit, reopen the record from the validated project, and make t
 
 An existing Output Root that does not overlap either base path is required. Normal editor changes must validate before apply.
 
-For Standalone output, the plan should contain the changed data files and a descriptor. Trinity Mod Manager and Trinity Bypass output intentionally omit the descriptor and use different directory layouts. Ange Fight, Type Chart, and Mod Merger use their own apply pages and should not appear as ordinary pending rows.
+For Standalone output, the plan should contain the changed data files and a descriptor. Trinity Mod Manager and Trinity Bypass output intentionally omit the descriptor and use different directory layouts. Dex Layout stages as an ordinary pending group and may add standard `exefs/main` to the plan. Ange Fight, Type Chart, and Mod Merger use their own apply pages and should not appear as ordinary pending rows.
 
 ## Output Applies But The Game Does Not Use It
 
@@ -115,6 +117,8 @@ The most common cause is a layout mismatch:
 * **Trinity Bypass** expects files under `romfs` and no descriptor. Use this only when Trinity Bypass is already installed for the selected game.
 
 Choose the layout required by the tool receiving the output. If layouts may be mixed, test with a fresh Output Root and keep the old root unchanged as a backup. Do not copy a descriptor between layouts.
+
+Dex Layout is a hybrid exception when it changes the Regular boundary. Trinity Mod Manager RomFS source is placed inside `trinity-mod-manager-romfs/`, while the required `exefs/main` remains at the Output Root. Trinity Bypass output requires a compatible existing layered `exefs/main` so KM Editor can preserve that installation.
 
 ## Mod Merger Reports Conflicts Or Leaves Stale Files
 

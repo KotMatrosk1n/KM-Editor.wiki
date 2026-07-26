@@ -39,8 +39,16 @@ When a stored Weight, Slot Max Count, or appearance count is omitted as a defaul
 
 **Apply to Entire Zone** stages the selected row's minimum and maximum levels for every editable encounter row in the current zone. Shared rows are updated once, and unrelated drafts remain staged.
 
+## Revert A Selected Encounter To Vanilla
+
+Choose **Revert to Vanilla** below Edit to stage the verified base values for the selected encounter. This restores species, form, minimum and maximum level, Alpha chance, Alpha level bonus, the selected slot's Weight and Slot Max Count, and the selected spawner's Overall Min Count and Overall Max Count.
+
+Shared encounter-row values return to vanilla for every linked placement that uses that row. Weight and Slot Max Count remain limited to the selected slot. Overall Min Count and Overall Max Count return to vanilla for the owning spawner without changing sibling slot values.
+
+The action uses the normal Review and Apply workflow and never writes output directly. A local draft on the selected encounter must be staged or discarded first. Unrelated pending edits and drafts remain in place, and selecting an encounter that is already vanilla clears only its matching pending values.
+
 Numbered Wild Zone spawners use the same **Spawner N** order here and in Placement. **Map silhouette** reports whether the slot contributes to the Wild Zone completion silhouette. Slots with individual map markers are excluded, and duplicate spawners or alternate forms share one species silhouette. A mixed result remains visible when linked placements have different roles.
 
 Alpha backed rows referenced by wild spawners stay here rather than being duplicated in Static Encounters. If a spawner reference cannot be resolved to a loaded encounter row, KM Editor reports it and does not pretend the row is safe to edit.
 
-See also: [[Static Encounters Editor|Legends-Z-A-Static-Encounters-Editor]] · [[Placement Editor|Legends-Z-A-Placement-Editor]] · [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]
+See also: [[Changes and Apply]] · [[Static Encounters Editor|Legends-Z-A-Static-Encounters-Editor]] · [[Placement Editor|Legends-Z-A-Placement-Editor]] · [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]
