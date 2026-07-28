@@ -135,7 +135,6 @@
 ### Encounters And Pokemon Sources
 
 * [[Wild Encounters Editor|Legends-Z-A-Wild-Encounters-Editor]]
-* [[Static Encounters Editor|Legends-Z-A-Static-Encounters-Editor]]
 * [[Gift Pokemon Editor|Legends-Z-A-Gift-Pokemon-Editor]]
 * [[Trade Pokemon Editor|Legends-Z-A-Trade-Pokemon-Editor]]
 

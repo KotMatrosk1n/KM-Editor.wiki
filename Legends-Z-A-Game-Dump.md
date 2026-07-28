@@ -7,7 +7,6 @@ Game Dump exports supported Z-A project data as readable files for reference, co
 * Pokemon
 * Trainers
 * Wild Encounters
-* Static Encounters
 * Gift Pokemon
 * Trade Pokemon
 * Moves

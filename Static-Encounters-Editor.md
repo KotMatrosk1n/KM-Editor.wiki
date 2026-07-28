@@ -1,6 +1,6 @@
 # Static Encounters Editor
 
-Static Encounters edits supported fixed, scripted, and overworld encounter records. The unprefixed page describes Sword and Shield; Scarlet and Violet and Legends Z-A use their game-specific pages.
+Static Encounters edits supported fixed, scripted, and overworld encounter records. The unprefixed page describes Sword and Shield; Scarlet and Violet has its own game-specific page.
 
 ## Before You Start
 

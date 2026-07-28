@@ -17,8 +17,8 @@ Numbered Wild Zones use one stable **Spawner N** order across Placement and Wild
 * rotation pitch, yaw, and roll;
 * whether the attach transform is enabled.
 
-Staging adds only those mapped transform fields. Changing a placement does not change a Pokemon encounter slot, fixed encounter payload, item identity, or arbitrary scene object. Use [[Wild Encounters Editor|Legends-Z-A-Wild-Encounters-Editor]] or [[Static Encounters Editor|Legends-Z-A-Static-Encounters-Editor]] for Pokemon data.
+Staging adds only those mapped transform fields. Changing a placement does not change Pokemon encounter data, item identity, or arbitrary scene objects. Use [[Wild Encounters Editor|Legends-Z-A-Wild-Encounters-Editor]] for Pokemon data.
 
 Only mapped, data backed spawners appear as editable. A record that exists only in unrelated scene or script data is outside this editor.
 
-See also: [[Wild Encounters Editor|Legends-Z-A-Wild-Encounters-Editor]] · [[Static Encounters Editor|Legends-Z-A-Static-Encounters-Editor]] · [[Changes and Apply]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]
+See also: [[Wild Encounters Editor|Legends-Z-A-Wild-Encounters-Editor]] · [[Changes and Apply]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]
