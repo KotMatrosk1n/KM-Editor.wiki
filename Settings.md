@@ -70,6 +70,17 @@ Use **Refresh Cache Size** when you only need an up-to-date size reading. Use **
 
 If data still looks stale, confirm the selected game, Base RomFS, and Output Root, then use **Validate Paths** in [[Project Setup]]. A supported loose file in Output Root takes precedence over base archive data. If the source archive itself changed and the correct layer is still not shown, clear that family's cache and reopen the editor.
 
+## Editor Layout
+
+The **Layout** setting offers two arrangements:
+
+* **Classic** keeps the original side-by-side editor layout and is the default for new installations.
+* **Focused** places the searchable record browser above the selected record so details and editing controls can use the full editor width.
+
+Focused adapts standard record editors plus the Pokemon, Dex Layout, ExeFS, Dump Importer, and Royal Candy surfaces. Workflow pages that already use a purpose-built horizontal structure keep that arrangement.
+
+Changing the layout updates the interface immediately and is remembered across launches. It does not stage a project change or rewrite project files. Both layouts continue to stack responsively in narrow windows.
+
 ## Interface Language
 
 The included interface languages are English, Spanish, French, German, Russian, Ukrainian, and Simplified Chinese. English is the fallback when translated interface text is unavailable.
@@ -99,5 +110,6 @@ If a normal KM Editor button or heading remains in the wrong language, report th
 
 * [[Installing And Updating]]
 * [[Project Setup]]
+* [[Editing Workflow]]
 * [[Text Viewer]]
 * [[Error Codes And Diagnostics]]

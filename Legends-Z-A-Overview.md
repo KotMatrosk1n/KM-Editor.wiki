@@ -24,6 +24,8 @@ The Output Root is layered over the clean base project. When more than one suppo
 
 Pokemon Data shows all real personal rows, including Pokemon not marked present. Species pickers in trainers and encounter editors show only Pokemon marked present, so availability is managed in one place.
 
+Wild Encounters separates shared Pokemon record editing from placement and spawner settings. It supports held items, traits, levels, Alpha settings, IVs, and moves while keeping unknown structural conditions and drop data visible and read only.
+
 ## Output Choices
 
 Normal Z-A editors stage work in Changes and support three layouts:
