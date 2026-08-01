@@ -1,16 +1,38 @@
 # Legends Z-A Moves Editor
 
-Moves Editor exposes mapped Z-A battle move data with names from the active project's text resources.
+Moves Editor edits the Z-A runtime battle and timing records with names from the active project's text resources. The list projects the Normal Move values when present and shows Cooldown instead of PP.
 
 ## What You Can Edit
 
-* type, category, power, accuracy, PP, priority, and target;
-* hit, turn, status, flinch, recoil, and healing values where mapped;
-* stat change fields;
-* mapped behavior flags.
+Runtime battle controls cover:
 
-The selected row also shows source and layer information. Missing text falls back to a numbered move label so the record remains identifiable.
+* type, damage class, power, and critical rank for each stored variant;
+* HP recovery, recoil, drain, conditions, condition chance, count, and duration;
+* stat changes and verified battle flags;
+* shared accuracy and cooldown.
 
-Some numeric fields use special game values rather than ordinary percentages or counts. KM Editor preserves those sentinel values and stages only mapped fields. Review move changes through the normal Changes page before applying them with other Z-A edits.
+Advanced groups cover:
+
+* charge, animation, and motion behavior;
+* spawn origin, locator, offsets, and direction;
+* targeting, range, and height tolerance;
+* projectile counts, correction, and replacement pairs;
+* effect timing and advanced battle behavior.
+
+Numeric inputs are bounded to verified game storage and behavior ranges, while enum-like fields use closed choices. Runtime power accepts 0 through 255, accuracy accepts 0 through 100 percent, and cooldown accepts 0 through 60 seconds in 0.1-second steps. Projectile selectors use IDs found in the active project. Minimum and maximum pairs must remain ordered, and each projectile replacement requires both an original and a replacement value.
+
+The selected row also shows source and layer information. Missing text falls back to a numbered move label so the record remains identifiable. Unsupported values remain preserved, and unsafe shapes fail closed instead of being rebuilt.
+
+## Runtime Variants And Timing
+
+Normal Move, Plus Move, and Boss Move are separate runtime rows. Boss Move is used by Rogue Mega moves and equivalent scripted boss attacks. Editing one variant does not silently replace the others.
+
+Some moves contain more than one timing occurrence. The timing occurrence selector edits advanced timing data for that exact occurrence. Shared accuracy and cooldown changes update every occurrence for the selected move. Duplicate physical battle rows and timing occurrences remain separate and preserve their original order.
+
+## Revert A Selected Move To Vanilla
+
+Choose **Revert to Vanilla** below Edit to stage every verified battle variant and timing occurrence for the selected move from clean base data. The restoration includes mapped read-only values and preserves duplicate physical rows instead of reducing them to one logical record.
+
+The action uses the normal Review and Apply workflow and never writes output directly. Finish or discard a local draft for the selected move first. Unrelated pending edits remain staged, and a move that cannot be matched safely to exact verified base rows is blocked with a diagnostic.
 
 See also: [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]] · [[Trainers Editor|Legends-Z-A-Trainers-Editor]] · [[Changes and Apply]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]

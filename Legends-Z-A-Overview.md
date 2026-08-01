@@ -26,6 +26,8 @@ Pokemon Data shows all real personal rows, including Pokemon not marked present.
 
 Wild Encounters separates shared Pokemon record editing from placement and spawner settings. It supports held items, traits, levels, Alpha settings, IVs, and moves while keeping unknown structural conditions and drop data visible and read only.
 
+Moves edits runtime battle and timing data with separate Normal Move, Plus Move, and Boss Move variants, bounded advanced controls, and complete selected-move restoration. Items can restore a selected record from verified vanilla data, while physical TM move changes migrate Pokemon compatibility and synchronize the disc icon.
+
 ## Output Choices
 
 Normal Z-A editors stage work in Changes and support three layouts:

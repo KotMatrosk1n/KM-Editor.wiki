@@ -45,9 +45,11 @@ Selected placement and spawner fields:
 * spawner Overall Min Count;
 * spawner Overall Max Count.
 
-Species choices come from Pokemon marked present in Z-A Pokemon Data. The editor shows the resulting Alpha level range as the base range plus the shared level bonus. Ordinary Alpha chances can be set from 0 through 99 percent. Existing guaranteed values, structural Alpha references, mixed sources, and unsupported custom values remain read only. Invalid base, Alpha, or overall count ranges are rejected.
+Species choices come from Pokemon marked present in Z-A Pokemon Data. The editor shows the resulting Alpha level range as the base range plus the shared level bonus. Alpha chance can be edited from 0 through 99 percent when the stored value is a supported whole number, including structural Alpha references. A stored 100 percent value remains fixed. Rows shared by ordinary and structural Alpha consumers, plus fractional, missing, or unreadable values, remain read only. Invalid base, Alpha, or overall count ranges are rejected.
 
 Gender, ability, nature, shiny, IV preset, held item, and move fields use supported choices instead of accepting arbitrary numbers. Custom IV values accept `-1` for random or `0` through `31` for a fixed value. Changing any move creates an explicit four-move list. Set all four fields to **Default moves** to return the row to automatic move generation.
+
+Gender choices use the actual encounter values: `-1` Random or species default, `0` Male, `1` Female, and `2` Genderless.
 
 Weight is a raw relative selection value and does not need to total 100. Its listed share is not a guaranteed spawn probability because time, weather, quest eligibility, and count caps can still change the result. Slot Max Count limits the selected slot. Overall Min Count and Overall Max Count control the selected spawner's total population and update all of its mapped appearance objects together.
 
