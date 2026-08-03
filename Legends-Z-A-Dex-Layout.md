@@ -13,7 +13,7 @@ The verified vanilla layout contains 232 Regular entries and 132 Hyperspace entr
 
 ## Move An Entry
 
-1. Open **Advanced Editors > Dex Layout** and choose **Edit**.
+1. Open **Advanced Editors > Dex Layout** and choose **Start Editing**.
 2. Select an entry from either Pokédex.
 3. Choose the destination Pokédex and exact displayed number.
 4. Read the Move Preview, then choose **Stage Move**.

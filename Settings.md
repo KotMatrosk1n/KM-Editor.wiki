@@ -4,13 +4,17 @@ Settings brings together KM Editor's application version, update controls, dispo
 
 ## Installed Version And Updates
 
-The **Installed version** card shows the version of KM Editor that is currently running. Use **Check for Updates** to compare it with the current release. The status beside the button reports whether the check is running, the app is current, an update is available, or the check failed.
+The **Installed version** card shows the version of KM Editor that is currently running. Installed desktop builds silently check for a newer stable release after launch. The check does not open a prompt or interrupt startup.
 
-When the native updater is available, KM Editor shows the new version and release notes before anything is installed. **Install Update** downloads the signed update, reports download and installation progress, and normally restarts the app.
+When an update is detected, Settings receives a gold `!` notice, the status shows the new version, and the primary action becomes **Install Update** or **Open Release**. Choosing that action opens the existing version details and confirmation dialog without checking again. **Not Now** closes only the dialog, so the notice and update action remain available for later.
+
+If no update is already known, **Check for Updates** performs a manual refresh. The status beside the button reports whether the check is running, the app is current, an update is available, or the check failed.
+
+When the native updater is available, **Install Update** downloads the signed update, reports download and installation progress, and normally restarts the app. If the installation succeeds but the automatic restart fails, Settings offers **Restart KM Editor** so the installed version can finish loading.
 
 Before downloading, KM Editor clears its disposable Scarlet/Violet and Legends Z-A caches and releases clean loaded editor data so an old cache does not follow the new build. Source folders and Output Root files are not application cache and are not deleted. Finish or cancel pending editor work before installing an update because the application restarts.
 
-If the native updater is unavailable, KM Editor can fall back to the official GitHub release and open that page for a manual install. See [[Installing And Updating]] for installer choices, the complete update flow, and troubleshooting.
+If the native updater is unavailable, KM Editor can fall back to the official GitHub release and keep **Open Release** available for a manual install. See [[Installing And Updating]] for installer choices, the complete update flow, and troubleshooting.
 
 ## Game Data Cache
 

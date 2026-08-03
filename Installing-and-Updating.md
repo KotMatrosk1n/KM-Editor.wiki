@@ -27,18 +27,23 @@ If Windows shows a reputation warning, first confirm the file came directly from
 
 ```mermaid
 flowchart LR
-    A["Settings"] --> B["Check for Updates"]
+    A["Launch KM Editor"] --> B["Silent update check"]
     B --> C{"Update available?"}
     C -->|No| D["Keep editing"]
-    C -->|Yes| E["Review release"]
-    E --> F["Install Update"]
-    F --> G["Installer completes and app relaunches"]
+    C -->|Yes| E["Settings shows a gold notice"]
+    E --> F["Review release"]
+    F --> G["Install Update"]
+    F --> H["Open Release when needed"]
+    G --> I["App relaunches"]
 ```
 
-1. Open **Settings** and press **Check for Updates**.
-2. If an update is available, review the version and release information.
-3. Press **Install Update**. KM Editor downloads the signed update and reports its progress.
-4. Allow the installer to complete. KM Editor normally relaunches automatically; if it does not, reopen it manually.
+1. Launch KM Editor. The installed desktop app checks for a newer stable release without opening a prompt.
+2. When Settings shows a gold `!`, open it and choose **Install Update** or **Open Release**.
+3. Review the version and release information, then confirm the action.
+4. For a native update, KM Editor downloads the signed installer and reports its progress.
+5. Allow the installer to complete. KM Editor normally relaunches automatically. If automatic relaunch fails, choose **Restart KM Editor**.
+
+Choose **Not Now** to defer the update. The Settings notice and detected action remain available, so returning later does not require another check. When no update is already detected, **Check for Updates** remains available for a manual refresh.
 
 Your clean base folders and Output Roots are not application installation files. Updating KM Editor does not intentionally remove or rewrite those projects.
 

@@ -25,13 +25,13 @@ The selected row also shows source and layer information. Missing text falls bac
 
 ## Runtime Variants And Timing
 
-Normal Move, Plus Move, and Boss Move are separate runtime rows. Boss Move is used by Rogue Mega moves and equivalent scripted boss attacks. Editing one variant does not silently replace the others.
+Normal Move, Plus Move, and Boss Move keep separate battle and timing data. Boss Move is used by Rogue Mega moves and equivalent scripted boss attacks. Selecting a runtime variant shows only the timing profiles that belong to that variant.
 
-Some moves contain more than one timing occurrence. The timing occurrence selector edits advanced timing data for that exact occurrence. Shared accuracy and cooldown changes update every occurrence for the selected move. Duplicate physical battle rows and timing occurrences remain separate and preserve their original order.
+A runtime variant can contain more than one independent timing profile. When **Timing Profile** appears, its raw timing move ID identifies the exact profile stored by the game. **Timing Row** selects a repeated row inside that profile by its occurrence. Accuracy and cooldown apply to every occurrence in the selected profile only. Editing one variant, profile, or occurrence does not silently replace another. Duplicate physical rows remain separate and preserve their original order.
 
 ## Revert A Selected Move To Vanilla
 
-Choose **Revert to Vanilla** below Edit to stage every verified battle variant and timing occurrence for the selected move from clean base data. The restoration includes mapped read-only values and preserves duplicate physical rows instead of reducing them to one logical record.
+Choose **Start Editing**, then choose **Revert to Vanilla** to stage every verified battle variant, timing profile, and timing occurrence for the selected move from clean base data. The restoration includes mapped read-only values and preserves duplicate physical rows instead of reducing them to one logical record.
 
 The action uses the normal Review and Apply workflow and never writes output directly. Finish or discard a local draft for the selected move first. Unrelated pending edits remain staged, and a move that cannot be matched safely to exact verified base rows is blocked with a diagnostic.
 

@@ -8,9 +8,22 @@ Pokemon Editor covers personal data, forms, evolutions, learnsets, and supported
 * height, weight, model, hatch, form, regional Pokedex, and present state fields;
 * evolution rows with mapped methods and arguments;
 * level up learnsets;
-* supported move compatibility, including machine compatibility matched by move ID.
+* supported move compatibility, including machine compatibility matched by move ID;
+* verified Alpha Moves for existing species and form mappings.
 
 Other Z-A editors offer only species marked present. If a Pokemon appears here but not in a trainer or encounter picker, check its present state.
+
+## Alpha Moves
+
+Supported species and forms show the **Current** and **Vanilla** Alpha Move values. Choose **Start Editing** to enable the safe move selector or **Restore Vanilla**, then use the normal Stage, Review, and Apply flow.
+
+Choices are limited to verified physical TMs that each matching personal row can learn and that have verified Plus Move runtime data. Missing or unverified mappings remain visible and read only. KM Editor patches existing assignments and does not invent new Alpha Move rows.
+
+An Alpha Move can share a reviewed Pokemon session with ordinary Pokemon fields when validation accepts the combination. A form change, conflicting TM compatibility change, or Pokédex placement change must be applied separately from the affected Alpha Move. Alpha Move work cannot share a session with Items, Moves, or another editor domain.
+
+## Forms And Display Names
+
+Raichu form 2 is shown as **Mega X** and form 3 as **Mega Y**. This corrects display names only. Stored species and form IDs are unchanged.
 
 ## Pokédex Placement
 

@@ -1,15 +1,19 @@
 # Error Codes And Diagnostics
 
-KM Editor reports expected problems as **diagnostics** and unexpected failures as **error codes**. Start with the diagnostic text. It usually tells you exactly which path, record, field, or output file needs attention.
+KM Editor reports expected problems as diagnostics. Many known conditions also carry a stable semantic code, while unexpected failures add an incident fingerprint. Start with the message because it usually names the path, record, field, or output conflict that needs attention.
 
-## Diagnostic Or Error Code?
+## What Each Identifier Means
 
-| What you see | What it means | First move |
+| What you see | What it means | What to do |
 | --- | --- | --- |
 | Info diagnostic | Context about a valid plan or completed action. | Read it, then continue. |
-| Warning diagnostic | The action may work, but there is a conflict or unusual condition to review. | Confirm the source and output plan. |
-| Error diagnostic | KM Editor understands the problem and blocked the action. | Correct the named path, value, or conflict. |
-| `KM-...` error code | An unexpected UI, bridge, or desktop failure occurred. | Capture the full message and report it. |
+| Warning diagnostic | The action may work, but a conflict or unusual condition needs review. | Confirm the source and output plan. |
+| Error diagnostic | KM Editor understood the problem and blocked the action. | Correct the named path, value, ownership conflict, or project state. |
+| Semantic code such as `KM-ZA-MOVES-TIMING-PROFILE-MISSING` | A stable identifier for a known condition or failure area. | Include it with the complete message when reporting a problem. |
+| `KM-INCIDENT-*` fingerprint | An unexpected failure was converted into a reportable incident. | Include the fingerprint, semantic code when shown, and full message. |
+| `KM-REQUEST-*` identifier | A bridge request correlation value, not an error code. | Include the request and response request IDs when they appear. |
+
+Not every ordinary diagnostic needs a semantic code. The message remains the primary guidance. A semantic code stays stable when wording improves or the interface language changes, which makes repeated reports easier to group.
 
 ## Where To Look
 
@@ -17,7 +21,7 @@ Diagnostics appear beside the workflow that owns the action:
 
 * [[Project Setup]] shows path and project health problems.
 * [[Changes and Apply]] shows normal session, plan, and output problems.
-* Self-contained advanced editors show their own staging and apply diagnostics.
+* Self contained advanced editors show their own staging and apply diagnostics.
 * Import, export, merger, cache, and patch tools report inside their own page.
 
 Record IDs, field keys, archive paths, and output paths stay visible because they are often the useful part of a report. A local path can reveal your account or folder names, so redact that prefix before posting publicly.
@@ -26,33 +30,29 @@ Record IDs, field keys, archive paths, and output paths stay visible because the
 
 ```mermaid
 flowchart TB
-    A["Something failed"] --> B{"Plain diagnostic?"}
-    B -->|Yes| C["Follow the named path, field, or conflict"]
+    A["Something failed"] --> B{"Does the message name a correction?"}
+    B -->|Yes| C["Correct the named path, value, or conflict"]
     C --> D["Retry the same action"]
-    B -->|No| E{"KM error code shown?"}
-    E -->|Yes| F["Capture code, full message, version, and action"]
+    B -->|No| E{"Incident fingerprint shown?"}
+    E -->|Yes| F["Capture the full report identifiers"]
     E -->|No| G["Open the game troubleshooting page"]
     D -->|Still fails| G
     F --> H["Create a GitHub issue"]
 ```
 
-## Error Code Families
-
-Codes use a short family name and a stable six-character signature, for example:
-
-```text
-KM-UI-RENDER-ABC123
-```
+## Identifier Families
 
 | Family | Area |
 | --- | --- |
-| `KM-BRIDGE-*` | Communication between the desktop interface and the editing backend failed before a normal diagnostic returned. |
-| `KM-DESKTOP-*` | A desktop action such as an updater, file picker, window, or shell operation failed. |
-| `KM-UI-RENDER-*` | A screen failed while rendering. |
-| `KM-UI-UNHANDLED-*` | An unexpected interface error escaped its normal workflow. |
-| `KM-UI-PROMISE-*` | A background interface action failed without its normal handler. |
+| `KM-ZA-*` | A known Legends Z-A workflow condition in the Moves, Pokemon, or Items editor. |
+| `KM-SWSH-*` | A known Sword and Shield workflow condition, including Dynamax Adventures and Royal Candy. |
+| `KM-BRIDGE-*` | Communication between the desktop interface and editing backend failed or returned an invalid contract. |
+| `KM-DESKTOP-*` | A desktop action such as an update, file picker, app restart, window, or shell operation failed. |
+| `KM-UI-*` | The interface encountered a render, background action, or unhandled failure. |
+| `KM-INCIDENT-*` | A deterministic fingerprint for an unexpected failure. It helps match repeated incidents without replacing the semantic code or message. |
+| `KM-REQUEST-*` | A correlation ID that ties one desktop bridge request to its response. It is not a diagnosis by itself. |
 
-The signature helps group repeated failures. It is not a substitute for the full message because different project details can reach the same failure area.
+For example, a known timing profile problem can report `KM-ZA-MOVES-TIMING-PROFILE-MISSING`. If the same operation also fails unexpectedly, the report can add a separate `KM-INCIDENT-BRIDGE-*` fingerprint and request IDs.
 
 ## Before Reporting A Problem
 
@@ -67,10 +67,13 @@ If the problem remains, collect:
 1. The KM Editor version from Settings.
 2. The selected game and editor.
 3. The exact button or action that failed.
-4. The complete diagnostic or error code.
-5. A screenshot that includes the surrounding panel, not only the last line.
-6. Whether the issue repeats after reopening the same project.
-7. Whether the Output Root already contained another mod for the same file.
+4. The complete diagnostic message.
+5. The semantic code, if shown.
+6. The incident fingerprint, if shown.
+7. The request ID and response request ID, if shown.
+8. A screenshot that includes the surrounding panel, not only the last line.
+9. Whether the issue repeats after reopening the same project.
+10. Whether the Output Root already contained another mod for the same file.
 
 Do not upload copyrighted game files, personal paths, or an entire private project. If a maintainer needs a small legal diagnostic sample, they will explain exactly what is safe to provide.
 
@@ -83,7 +86,11 @@ Editor:
 Action:
 What I expected:
 What happened:
-Diagnostic or error code:
+Diagnostic message:
+Semantic code:
+Incident fingerprint:
+Request ID:
+Response request ID:
 Does it repeat:
 ```
 

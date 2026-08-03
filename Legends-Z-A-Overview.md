@@ -22,11 +22,11 @@ The Output Root is layered over the clean base project. When more than one suppo
 | Tools | [Game Dump](Legends-Z-A-Game-Dump), [Dump Importer](Legends-Z-A-Dump-Importer), [Mod Merger](Legends-Z-A-Mod-Merger), [[Settings]] |
 | Advanced | [Ange Fight](Legends-Z-A-Ange-Fight), [Dex Layout](Legends-Z-A-Dex-Layout), [Type Chart](Legends-Z-A-Type-Chart) |
 
-Pokemon Data shows all real personal rows, including Pokemon not marked present. Species pickers in trainers and encounter editors show only Pokemon marked present, so availability is managed in one place.
+Pokemon Data shows all real personal rows, including Pokemon not marked present. It edits personal rows, Pokédex placement, evolutions, learnsets, compatibility, and verified Alpha Moves for existing species and form mappings. Species pickers in trainers and encounter editors show only Pokemon marked present, so availability is managed in one place.
 
 Wild Encounters separates shared Pokemon record editing from placement and spawner settings. It supports held items, traits, levels, Alpha settings, IVs, and moves while keeping unknown structural conditions and drop data visible and read only.
 
-Moves edits runtime battle and timing data with separate Normal Move, Plus Move, and Boss Move variants, bounded advanced controls, and complete selected-move restoration. Items can restore a selected record from verified vanilla data, while physical TM move changes migrate Pokemon compatibility and synchronize the disc icon.
+Moves edits runtime battle and timing data with separate Normal Move, Plus Move, and Boss Move variants. Timing profiles remain isolated inside their owning variant, and bounded advanced controls plus complete selected-move restoration preserve every verified profile and occurrence. Items can restore a selected record from verified vanilla data, while physical TM move changes migrate Pokemon compatibility and synchronize the disc icon.
 
 ## Output Choices
 

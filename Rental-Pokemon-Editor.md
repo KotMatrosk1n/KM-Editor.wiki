@@ -15,7 +15,7 @@ Rental Pokemon opens through the supported desktop workflow only after Base RomF
 1. Open **Workflows**, search for **Rental Pokemon**, and choose **Open Rentals**.
 2. Search the loaded records by index, Pokemon, level, item, move, ability, nature, gender, IV or EV value, identifier, or source file.
 3. Select the exact rental record and review its data file, source layer, file state, identifiers, and current values.
-4. Choose **Edit**, change the supported fields, and choose **Stage**. Staging does not write a file.
+4. Choose **Start Editing**, change the supported fields, and choose **Stage**. Staging does not write a file.
 5. Open **Changes**, review the grouped Rental Pokemon edits, and choose **Review** to create the one-file change plan.
 6. Confirm the target and diagnostics, then choose **Apply**. The completed result lists the generated file.
 

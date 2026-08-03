@@ -77,7 +77,7 @@ Existing affected KM Editor output is repaired the next time any Wild Encounters
 
 ## Revert A Selected Encounter To Vanilla
 
-Choose **Revert to Vanilla** below Edit to stage the verified base values for the selected encounter. This restores species, form, held item, gender, ability, nature, shiny behavior, levels, Alpha settings, moves, IVs, the selected slot's Weight and Slot Max Count, and the selected spawner's Overall Min Count and Overall Max Count.
+Choose **Start Editing**, then choose **Revert to Vanilla** to stage the verified base values for the selected encounter. This restores species, form, held item, gender, ability, nature, shiny behavior, levels, Alpha settings, moves, IVs, the selected slot's Weight and Slot Max Count, and the selected spawner's Overall Min Count and Overall Max Count.
 
 Shared encounter-row values return to vanilla for every linked placement that uses that row, including the exact raw talent encoding behind its IV settings. Weight and Slot Max Count remain limited to the selected slot. Overall Min Count and Overall Max Count return to vanilla for the owning spawner without changing sibling slot values.
 

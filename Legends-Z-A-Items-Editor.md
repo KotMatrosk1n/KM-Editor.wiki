@@ -40,7 +40,7 @@ Changing the move taught by a physical TM migrates Pokemon compatibility referen
 
 ## Revert A Selected Item To Vanilla
 
-Choose **Revert to Vanilla** below Edit to stage the complete verified base record for the selected item, including values that are visible but not individually editable.
+Choose **Start Editing**, then choose **Revert to Vanilla** to stage the complete verified base record for the selected item, including values that are visible but not individually editable.
 
 For a physical TM, restoration also returns Pokemon compatibility to the exact verified base positions and restores the canonical elemental disc icon after checking Pokemon species and form identity. Unrelated compatibility positions and unrelated pending edits remain unchanged.
 

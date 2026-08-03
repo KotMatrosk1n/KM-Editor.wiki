@@ -21,7 +21,7 @@ flowchart LR
     A["Choose a game"] --> B["Select clean base files"]
     B --> C["Select an output root"]
     C --> D["Validate Paths"]
-    D --> E["Edit and stage changes"]
+    D --> E["Start Editing and stage changes"]
     E --> F["Review staged changes"]
     F --> G["Inspect output plan"]
     G --> H["Write mod output"]
@@ -31,7 +31,7 @@ flowchart LR
 2. Set the clean Base RomFS in [[Project Setup]], plus Base ExeFS when the selected workflow requires executable data.
 3. Set a separate Output Root for generated mod files.
 4. Press **Validate Paths**. Editors remain locked if the project does not match the selected game.
-5. Open **Workflows**, search for the editor you need, make a change, and stage it in the current edit session.
+5. Open **Workflows**, search for the editor you need, choose **Start Editing**, make a change, and stage it in the current session.
 6. Open [[Changes and Apply]], choose **Review**, inspect the target files, and choose the output action offered for that game.
 
 Most editors use this shared workflow. Some advanced editors keep staging, validation, and output inside their own page because their patch must be handled as one unit. The page will make that clear.
@@ -72,7 +72,7 @@ This does not make every combination of mods compatible. If two mods replace the
 
 The interface is available in English, Spanish, French, German, Russian, Ukrainian, and Simplified Chinese. [[Settings]] explains the difference between translated interface text and game data.
 
-Installed desktop builds can check for KM Editor updates from Settings. Updating the app does not rewrite your base files or output projects. See [[Installing and Updating]] for installer, updater, and uninstaller behavior.
+Installed desktop builds check for updates after launch and mark Settings when a newer release is available. The check does not interrupt startup or rewrite your base files or output projects. See [[Installing and Updating]] for installer, updater, and uninstaller behavior.
 
 ## Keep Reading
 

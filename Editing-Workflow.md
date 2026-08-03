@@ -12,20 +12,29 @@ KM Editor separates typing a value from writing a mod. Most editors stage change
 
 A local draft is what you are changing right now. Staging the record turns its meaningful differences into pending changes. Applying from [[Changes and Apply]] writes the reviewed result.
 
+## Editor Session Bar
+
+Ordinary record editors begin in **Viewing** mode. Their shared session bar sits directly below the search and metrics toolbar and remains visible while the page scrolls. Choose **Start Editing** to enter **Editing** mode for that editor.
+
+Search, filters, record selection, compatibility browsing, timing selectors, and other inspection controls remain available while Viewing because they do not change data. Field inputs, restoration, repair, bulk actions, structural controls, and other mutations require Editing. When a record cannot be edited safely, the bar shows **Read-only** and explains the blocked state where available.
+
+The bar keeps the current session state and Start Editing action easy to reach. Pokemon also keeps Stage, Cancel, and its draft summary in the active bar, while other editors retain their existing record actions. The layout adapts when the workspace narrows. Dedicated advanced workflows retain their own configure, stage, review, and apply controls when they need separate file ownership.
+
 ## Normal Editor Flow
 
 ```mermaid
 flowchart LR
-    A["Edit a record"] --> B["Stage"]
-    B --> C["Pending session"]
-    C --> D["Review staged changes"]
-    D --> E["Review files and diagnostics"]
-    E --> F["Choose output mode"]
-    F --> G["Output Root"]
+    A["Select a record"] --> B["Start Editing"]
+    B --> C["Edit and Stage"]
+    C --> D["Pending session"]
+    D --> E["Review staged changes"]
+    E --> F["Review files and diagnostics"]
+    F --> G["Choose output mode"]
+    G --> H["Output Root"]
 ```
 
 1. Open a validated project, open **Workflows**, and choose or search for an editor.
-2. Select a record and press **Edit** where required.
+2. Select a record and choose **Start Editing**.
 3. Change one or more fields.
 4. Press **Stage**. This adds the changes to the pending session but does not write game files.
 5. Repeat for other records or editors if they belong in the same output pass.
