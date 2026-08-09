@@ -53,9 +53,9 @@ The mapping translates runtime direct-use behavior back to the real item ID show
 
 Machine controls are available only on machine item records. Selected TM details show the current move, verified base move, and number of compatible Pokemon rows when that ownership can be resolved safely. Manual price edits and accepted [[Dump Importer|Legends-Z-A-Dump-Importer]] rows use the same Changes review and output path.
 
-Price and Sell price share one stored base value. Editing either keeps the 2 to 1 Price-to-Sell relationship synchronized.
+Price and Sell price share one stored base value. Sell uses integer division: `Sell = floor(Price / 2)`. Odd Price values are valid.
 
-For example, setting Price to `3000` projects Sell price as `1500`. Setting Sell price to `900` projects Price as `1800`. A dump row that supplies both columns must describe the same relationship.
+For example, setting Price to `3001` projects Sell price as `1500`. Setting Sell price to a changed `900` projects Price as `1800`, because the Sell view cannot encode odd parity. If the displayed Sell already equals the imported Sell-only value, the unchanged cell is skipped and preserves the current Price. A dump row that supplies both columns must satisfy `SellPrice = floor(Price / 2)`.
 
 The **TM number** control manages the visible number, stored sort number, and machine index as one assignment. The sort number matches the displayed TM number, while the machine index remains one less. Choosing a number already owned by another TM stages a reciprocal swap. It does not change either item's identity, taught move, or name resources.
 

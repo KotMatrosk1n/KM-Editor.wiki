@@ -114,7 +114,9 @@ Changing the layout updates the interface immediately and is remembered across l
 
 The included interface languages are English, Spanish, French, German, Russian, Ukrainian, and Simplified Chinese. English is the fallback when translated interface text is unavailable.
 
-Selecting a language updates KM Editor's interface immediately and remembers the choice for later launches. Loaded workflows that use game message tables release and reload their language-dependent display data as needed. The selection does not create a pending change or rewrite project files.
+Selecting a language updates KM Editor's interface immediately and remembers the choice for later launches. Loaded workflows that use game message tables release and reload their language-dependent display data as needed. The selection also supplies the default requested game-text language for ordinary language-backed workflows, but it does not create a pending change or rewrite project files.
+
+Z-A Text is the important exception. Its in-editor language control can browse any of the 11 supported Z-A game-text languages independently. Z-A Game Dump Text similarly defaults to all 11 languages or can export one explicit language. Changing either control does not change KM Editor's interface language.
 
 ### What Changes
 
@@ -136,10 +138,13 @@ Game names are looked up from supported message tables, not machine translated. 
 ```mermaid
 flowchart LR
     A["Selected interface language"] --> B["KM-owned labels and messages"]
-    C["Selected project language data"] --> D["Pokemon, move, item, trainer, and game text"]
-    B --> E["Rendered editor"]
-    D --> E
-    F["Raw IDs, paths, and stored values"] --> E
+    A --> C["Default game-text request"]
+    D["Z-A Text or Game Dump language choice"] --> E["Explicit Z-A game-text request"]
+    C --> F["Resolved project message data"]
+    E --> F
+    B --> G["Rendered editor"]
+    F --> G
+    H["Raw IDs, paths, and stored values"] --> G
 ```
 
 For example, a French interface can show a translated **Stage** button beside an English move name when the project does not provide the matching French message table. The button belongs to KM Editor; the move name belongs to the selected project. Changing the interface language must not rewrite either the move ID or the project message data.

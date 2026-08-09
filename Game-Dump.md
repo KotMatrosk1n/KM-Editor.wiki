@@ -4,7 +4,7 @@ Game Dump exports supported editor data to a separate folder for review, compari
 
 ## Before You Start
 
-Validate the project and choose a dedicated destination folder that does not overlap Base RomFS, Base ExeFS, or Output Root. Existing generated files may be replaced after confirmation.
+Validate the project and choose a dedicated destination folder that does not overlap Base RomFS, Base ExeFS, or Output Root. A dedicated folder makes the generated manifest an unambiguous inventory. Every selected category overwrites its exact fixed output path even when the previous manifest is not trusted; files outside those selected paths and the trusted stale-cleanup scope are preserved.
 
 ## How To Use It
 
@@ -22,12 +22,14 @@ Game Dump uses the same effective project sources as the editors. A supported lo
 
 ```mermaid
 flowchart LR
-    A["Validated project layers"] --> B["Load selected categories"]
-    B --> C{"Category available?"}
-    C -->|"Yes"| D["Project records and source context"]
-    C -->|"No"| E["Unavailable reason"]
-    D --> F["Format as TSV, CSV, JSON, or TXT"]
-    F --> G["Category folders plus manifest"]
+    A["Validated effective project"] --> B["Selected categories and options"]
+    B --> C["Build complete staging snapshot"]
+    C --> D["Write manifest schema 2"]
+    D --> E{"Every selected output succeeded?"}
+    E -->|Yes| F["Promote category files"]
+    F --> G["Promote manifest last"]
+    E -->|No| H["Discard staging and keep previous snapshot"]
+    F -->|Promotion fails| I["Restore touched files or retain recovery copies"]
 ```
 
 Export is a projection, not a byte-for-byte backup. A TSV row can make a mapped field easy to compare while omitting internal structure that KM Editor preserves when editing the original format. Keep the original clean sources and Output Root even when you also keep a readable dump.
@@ -38,7 +40,7 @@ Both shared workflows can export items, Pokemon, moves, text, trainers, gifts, t
 
 ## Output
 
-Each category writes to its own folder, and a manifest records the selected game, requested category formats, generated relative paths and sizes, and diagnostics. Categories that cannot load remain unavailable with a reason instead of producing empty output.
+Each category writes to its own folder. `manifest.json` uses manifest schema `2`; every category entry currently uses category schema `1`. The manifest records the producer, optional producer version, generation time, game family, selected game, success state, categories, generated relative paths, file sizes, metadata, and diagnostics. The desktop supplies its installed app version as the producer version; older integrations can leave that field empty. A category entry records its ID, format, schema version, row count, and category metadata. Categories that cannot load remain unavailable with a reason instead of producing empty output.
 
 A two-category export can look like this:
 
@@ -51,7 +53,15 @@ dump folder/
   manifest.json
 ```
 
-The exact filenames and available formats remain category-specific. Use the manifest as the inventory of that generation pass instead of assuming every selected category produces the same pair of files.
+The exact filenames and available formats remain category-specific. Use the manifest as the authoritative inventory instead of assuming every selected category produces the same pair of files.
+
+## Atomic Generation And Manifest Ownership
+
+Game Dump builds every selected category and `manifest.json` in a staging area. It promotes category files first and the manifest last only after the complete run succeeds. A category, manifest, or promotion failure attempts to restore every touched target. If Windows blocks a restore, KM Editor reports the failed run and retains the transaction's recovery copies instead of deleting them.
+
+When the destination has a trusted KM Editor schema-2 manifest for the same game, a selected category replaces its previous manifest entry and generated files. Obsolete owned format siblings are removed; for example, changing Items from TSV plus JSON to JSON removes the old Items TSV. An unselected category is carried forward only when every file required by its declared format still exists. Ownership is trusted only from a successful KM Editor manifest with the supported manifest and category schema versions, an exact format-to-file match, and safe relative file paths. Legacy, unversioned, incomplete, malformed, non-KM, or unsafe-path manifests are not deletion authority, so the stale files they claim are preserved unless a path is also the exact current output target of a selected category.
+
+Generating a different game into that destination replaces the trusted prior dump snapshot as a whole, including prior owned categories that are not selected in the new run. A dedicated per-game destination avoids mixing dump generations with unrelated files.
 
 Game Dump never stages game edits and never writes to the project's Output Root. Use [[Dump Importer]] or a normal editor when you want to turn supported external data back into staged changes.
 
@@ -64,7 +74,9 @@ If you later change an item price in the Output Root, validate that project and 
 ## Common Problems Or Limits
 
 - **A category is unavailable:** the selected game, project files, or workflow does not support it.
-- **Old and new exports are mixed:** use a fresh destination or confirm replacement of matching generated files.
+- **An unrelated file remains in the destination:** only trusted manifest-owned dump files are managed. Use a dedicated destination when the folder should contain nothing except the current dump.
+- **An existing file at a selected category path was replaced:** that exact path is the requested output target even when an older manifest is absent or untrusted. Restore your own copy if needed, then use a dedicated destination for the next generation.
+- **The previous dump remains after a failure:** this is intentional atomic behavior. Fix the reported category or destination problem and generate again.
 - **The dump differs from the editor:** run **Validate Paths** after changing Output Root, then export again.
 - **An exported column cannot be imported:** export support is broader than import-profile support.
 

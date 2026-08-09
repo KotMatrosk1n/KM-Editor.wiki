@@ -29,7 +29,7 @@ Depending on the item, KM Editor can expose:
 
 Controls and valid ranges come from the loaded item schema. Fields that do not apply to a record stay disabled or read only.
 
-Buy and Sell are two views of one stored value. Editing either keeps the 2 to 1 Buy-to-Sell relationship synchronized.
+Buy and Sell are two views of one stored value. Sell uses integer division: `Sell = floor(Buy / 2)`. An odd Buy value is valid, so Buy `451` displays Sell `225`. Editing Sell to a changed value stores twice that value and therefore cannot preserve odd parity; leaving the displayed Sell unchanged preserves the current stored Buy value.
 
 ## Technical Model
 

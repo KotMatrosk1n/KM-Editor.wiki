@@ -6,8 +6,9 @@ Game Dump exports supported Z-A project data as readable files for reference, co
 
 1. Validate the Z-A project whose effective data you want to inspect.
 2. Open **Game Dump** and choose one or more categories.
-3. Select the format offered for each category and choose an empty or dedicated destination.
-4. Read the generated manifest before treating the export as complete.
+3. For Text, keep the default **All languages** choice or choose one explicit game-text language.
+4. Select the format offered for each category and choose an empty or dedicated destination.
+5. Read the generated manifest before treating the export as complete.
 
 For example, export Items as TSV plus JSON when you want a spreadsheet-friendly table and a structured copy of the same supported records. The Items output can then be used as a reference while preparing a price file for [[Dump Importer|Legends-Z-A-Dump-Importer]].
 
@@ -16,6 +17,7 @@ For example, export Items as TSV plus JSON when you want a spreadsheet-friendly 
 * Pokemon
 * Trainers
 * Wild Encounters
+* Scripted Bosses
 * Gift Pokemon
 * Trade Pokemon
 * Moves
@@ -27,22 +29,35 @@ For example, export Items as TSV plus JSON when you want a spreadsheet-friendly 
 
 Table categories can export TSV, CSV, JSON, or TSV plus JSON. Text can export TXT, JSON, or TXT plus JSON. Each selected category receives its own folder, and the dump includes a manifest describing the files and any diagnostics.
 
+**Scripted Bosses** exports exactly 27 verified controller profiles. Each nested profile describes Battle Stages, HP Phases, controller actions, selectors, Normal/Plus/Boss runtime variants, availability, and editability. JSON is the clearest format when you need to retain that nested relationship; tabular formats are useful for sorting projected rows.
+
+## Text Languages And Coverage
+
+Z-A Text export is independent from KM Editor's interface language. It defaults to all 11 supported game-text languages, or you can choose exactly one: English, Spanish, French, German, Italian, Japanese Kana, Japanese Kanji, Korean, Latin American Spanish, Simplified Chinese, or Traditional Chinese.
+
+All selected languages are combined into `Text/text.json`, `Text/text.txt`, or both. Every output row carries its language. TXT rows use `Language`, `Label`, and `Value` columns separated by tabs; JSON keeps the structured language, message key, source path, line index, and value fields.
+
+The verified clean inventory contains 427 DAT/TBL message pairs and 76,810 editable DAT lines in each language, or 844,910 editable lines across all 11. Game Dump uses the complete unpaged Text source inventory, not only the 500-row page currently visible in Text Viewer. A project missing a requested language can resolve English fallback data with a warning; the manifest records requested language, resolved language, whether fallback was used, a fallback reason when available, source-file count, and row count so the substitution remains explicit.
+
 Use Game Dump to take a readable snapshot, compare data before and after an edit, or prepare item price data for [[Dump Importer|Legends-Z-A-Dump-Importer]]. An unavailable category remains blocked with a diagnostic instead of producing a result that looks complete.
 
 ## How A Dump Is Built
 
 ```mermaid
 flowchart LR
-    A["Validated Z-A project"] --> B["Category-specific reader"]
-    B --> C["Supported records and labels"]
-    C --> D["TSV, CSV, JSON, or TXT"]
-    B --> E["Category diagnostics"]
-    D --> F["Per-category folder"]
-    E --> G["Dump manifest"]
-    F --> G
+    A["Validated Z-A project"] --> B["Selected categories and Text languages"]
+    B --> C["Build every output in staging"]
+    C --> D["Write manifest schema 2"]
+    D --> E{"Complete run succeeds?"}
+    E -->|Yes| F["Promote category files"]
+    F --> G["Promote manifest last"]
+    E -->|No| H["Keep previous destination snapshot"]
+    F -->|Promotion fails| I["Roll back touched files"]
 ```
 
-Game Dump uses the same supported workflow view that the editor can resolve for the selected project. It does not copy every internal file or claim that an unsupported category was exported. The manifest is the technical index: it records which category files were produced and reports category-level problems alongside them.
+Game Dump uses the same supported workflow view that the editor can resolve for the selected project. It does not copy every internal file or claim that an unsupported category was exported. `manifest.json` uses manifest schema `2`, and each category entry uses category schema `1`. The manifest is the technical index for that generation: it records category formats, row counts, files, metadata, and diagnostics.
+
+Generation is transactional across the complete selected run. A failure discards staging or attempts to restore every touched target, and the manifest is promoted last. If Windows blocks complete restoration, KM Editor reports the failure and retains recovery copies. Every selected category overwrites its exact fixed output path, regardless of whether the prior manifest is trusted. For a successful KM Editor schema-2 manifest with category schema `1`, an exact format-to-file match, safe paths, and the same game, selected categories replace their previous entries and obsolete owned format files are removed, while only complete unselected categories are carried forward. A trusted prior snapshot for another game is replaced as a whole, including prior owned categories not selected in the Z-A run. Files outside the selected output paths and trusted stale-cleanup scope are preserved; legacy, incomplete, malformed, non-KM, unsafe-path, or otherwise untrusted manifests do not authorize deletion of the stale files they claim.
 
 ## Read-Only Boundary
 

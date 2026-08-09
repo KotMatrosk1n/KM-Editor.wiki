@@ -46,6 +46,8 @@ The persistent cache identity includes the selected game, clean archive sources,
 
 Known warmup families include Pokemon personal and Alpha Move data, runtime Moves and Boss selectors, Items and evolution-item mappings, Trainers, Gift and Trade Pokemon, Wild Encounters and spawners, Placement transforms, Shops, label text, and discovered message tables. Performance mode can retain decoded payloads for these known paths; Balanced retains their metadata.
 
+The complete Z-A message target includes 427 DAT/TBL pairs in each of 11 languages: 4,697 logical pairs and 9,394 message files. Together with 27 distinct core workflow files, the exact de-duplicated warmup inventory is 9,421 paths. One project cache covers all languages, so changing Z-A Text's selected language does not create a separate cache identity.
+
 This is not a full archive copy. The visible total is derived from supported paths that exist in the selected project, including available language tables. A missing optional language pack is not counted as unfinished work.
 
 ## Clear, Refresh, And Troubleshooting

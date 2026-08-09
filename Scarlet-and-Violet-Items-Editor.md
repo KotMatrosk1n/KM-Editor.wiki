@@ -23,6 +23,8 @@ The list and detail panel also show source values such as the derived sell price
 
 For example, changing **Buy price** affects the mapped price field. It does not rewrite the item name, icon, description, or an unrelated battle function merely because those values appear in the same detail panel.
 
+Sell price is a derived view of the stored Buy price: `Sell = floor(Buy / 2)`. Buy `451` therefore displays Sell `225`; an odd stored Buy value is valid. A changed Sell-only import stores twice the entered Sell because that view cannot encode odd parity, while an unchanged displayed Sell value is skipped and preserves the stored Buy value.
+
 Battle boost fields are not exposed as mapped controls. Their presence in the source does not make a nearby item field a safe substitute.
 
 ## How Evolution Items Work

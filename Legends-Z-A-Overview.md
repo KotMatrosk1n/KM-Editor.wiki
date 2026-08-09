@@ -52,7 +52,9 @@ Wild Encounters also owns primary scripted-boss selector editing. The encounter'
 
 Items can restore a selected record from verified vanilla data, while physical TM move changes migrate Pokemon compatibility and synchronize the disc icon. Gift and Trade editors change received Pokemon payloads; script-owned request or encounter behavior remains outside those rows.
 
-Text Viewer loads supported Z-A message tables for the selected text language, keeps the message key and source context visible, and uses English fallback data where the workflow allows it. Writable message rows still enter the normal Changes review; viewing or searching text alone does not create output.
+Text Viewer independently selects any of 11 Z-A game-text languages and exposes all 427 DAT message tables in each language. Search and the 12 verified source categories cover the complete inventory through 500-row pages; English contains 76,810 editable lines. DAT values are writable, while paired TBL keys and source context remain read only. Writable rows still enter the normal Changes review; browsing another language does not change KM Editor's interface.
+
+Game Dump can export one explicit Z-A Text language or all 11 in one language-bearing output and uses the complete unpaged inventory. Its separate Scripted Bosses category exports all 27 nested controller profiles with Battle Stages, HP Phases, selector actions, runtime variants, availability, and editability.
 
 ## Output Choices
 

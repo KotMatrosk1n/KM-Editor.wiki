@@ -112,15 +112,23 @@ An editable selector changes only its move target. Action membership, action ord
 
 Selector ownership can be global. If several profiles use one selector cell, one staged replacement updates every owner and the pending summary lists the shared scope. The replacement must have an unambiguous battle payload and matching timing profile for the exact Normal, Plus, or Boss variant carried by that selector. An invalid active reference can remain repairable when the base owner and replacement catalog are still verified.
 
-The original 16 mapped controller families show their verified health bands:
+All 27 primary controller profiles have a verified stage and HP-band model. Keep the two terms separate:
 
-| Phase | Health range |
+* **Battle Stage** is a chained battle or form segment, such as Kyogre followed by Primal Kyogre.
+* **HP Phase** is a health band inside one stage.
+
+Ordinary stages use two phases:
+
+| HP Phase | Health range |
 | --- | --- |
-| Phase 1 | `70% < HP <= 100%` |
-| Phase 2 | `40% < HP <= 70%` |
-| Phase 3 | `0% < HP <= 40%` |
+| HP Phase 1 | `50% < HP <= 100%` |
+| HP Phase 2 | `0% < HP <= 50%` |
 
-An action's badges show when the controller can schedule that slot, not a guaranteed use. A replacement inherits the same schedule. The 11 additional special and transformed controller families have verified selector ownership but no safely mapped phase or form schedule, so KM Editor shows no inferred phase locks for them.
+Exact 50 percent belongs to HP Phase 2. No verified live boss spawner uses a third HP phase.
+
+Kyogre, Groudon, Rayquaza, and Darkrai instead show one `0% < HP <= 100%` band in each chained form stage. Zygarde shows the two 50/50 HP Phases separately in each of its three form stages. The action pool is stage-local: the editor does not display a persistent union of every form's moves.
+
+An action's badges show when the controller can schedule that slot, not a guaranteed use. A replacement inherits the same stage and phase schedule. Banette's two HP bands are verified, but its selector scheduling remains marked unverified because the native warp dispatch cannot be phase-traced safely. The exact event that advances a chained Battle Stage and whether HP carries or resets remain unclaimed.
 
 ## Temporary Partner Lucario
 

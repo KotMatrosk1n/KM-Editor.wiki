@@ -100,9 +100,9 @@ This is used when an executable patch or tightly owned workflow should not mix w
 
 ## Imports And Exports
 
-[[Dump Importer]] previews rows before staging accepted changes into an edit session. Rejected rows remain outside the session. Imported edits still go through validation and output review.
+[[Dump Importer]] currently supports item-price files. A valid preview replaces only the pending price batch owned by the previous Dump Importer preview, then stages accepted rows into the shared session. Rejected rows are atomic and stage none of their fields. Unrelated editor-owned pending changes remain. A file or header failure before a valid table leaves the previous session unchanged. Imported edits still go through validation and output review.
 
-[[Game Dump]] is an export tool. It writes readable files to its destination and does not create pending changes.
+[[Game Dump]] is an export tool. It builds every selected category in staging, promotes the manifest last, and attempts to restore every touched target if the run fails. It writes readable files to its separate destination and does not create pending changes.
 
 ## Recovery Rules
 

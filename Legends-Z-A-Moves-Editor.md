@@ -67,6 +67,25 @@ Each verified player-damage value accepts an integer from 0 through 999. A move 
 
 The technical descriptor under each control lists its owning Attack ID and active bullet consumers. A row remains visible but cannot be edited if no active consumer invokes it or if the active and verified base shapes disagree. This prevents a plausible-looking number from being written to an Attack row that no longer has the verified gameplay link.
 
+### Controller Schedule Versus Timeline Condition
+
+Two independent conditions can govern one damage row:
+
+```mermaid
+flowchart LR
+    A["Boss controller action slot"] --> B["Owner-specific Battle Stage and HP Phase schedule"]
+    B --> C["Effect timeline is reached"]
+    C --> D["Exact Shoot action local condition"]
+    D --> E["Bullet invokes one Attack ID"]
+    E --> F["Raw player HP damage"]
+```
+
+The controller schedule says where one boss can choose that action slot. The effect timeline then decides whether each exact Shoot step launches. **Runs when reached** means that Shoot step has no local condition; it does not mean the whole move is globally active. **Before HP Phase 2 transition completes** and **After HP Phase 2 transition completes** are local transition checks. Other readable badges describe controller patterns, boss/species/form identity, or choreography. Raw condition tags remain secondary technical detail rather than the user-facing schedule.
+
+Outrage shows why these scopes must stay separate. Dragonite can schedule its Outrage slot in both HP Phases, Tyranitar only in HP Phase 2, and Rayquaza in both full-health Battle Stages. Attack ID 2110 contributes 60 player damage through two distinct Runs-when-reached launches; Attack ID 2784 contributes 80 through one. The alternate timeline contains both components, so they are not phase-based power alternatives, and the exact owner that selects that alternate timeline is not claimed.
+
+Some verified Attack rows have an active BulletParam consumer but no reachable exact Shoot action. Those rows keep their controller schedule where known and state the no-timeline boundary instead of inventing a local phase condition.
+
 ## Scripted Boss Owners
 
 When Boss Move is selected, the owner panel shows verified scripted-boss controller profiles that currently reference the move through writable selector data. This is a reverse link for context; selecting Boss Move does not by itself prove that a particular controller uses it.

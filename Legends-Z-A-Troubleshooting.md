@@ -55,6 +55,18 @@ Balanced mode is the normal choice. Performance mode keeps more recently used ed
 
 Foreground edits, saves, and output take priority over warmup. If responsiveness remains poor, switch to Balanced, clear the cache, and validate again. Pending changes and dirty drafts are protected during cache cleanup and eviction, so keep or cancel them deliberately rather than expecting cleanup to discard them.
 
+## Z-A Text Shows Too Few Lines Or The Wrong Language
+
+Z-A Text has its own game-text language and source-category controls. It is not limited to KM Editor's interface language. Choose **All** to search every one of the selected language's 427 source tables, then use Previous and Next to move through 500-row result pages. The verified English inventory contains 76,810 editable lines.
+
+If a language resolves to English, read the source diagnostic and confirm that the requested DAT/TBL language folder exists in the validated project. DAT stores editable values; TBL keys are read-only metadata. A line missing from a guessed Gym or Rival category is not necessarily missing from the editor, because Z-A categories follow source-file ownership rather than individual dialogue subjects.
+
+## Game Dump Fails Or Leaves Unexpected Files
+
+Read `manifest.json` only after a successful generation. Game Dump stages the complete selected run, promotes the manifest last, and attempts to restore every touched destination file if a category or promotion fails. If Windows blocks a restore, the run fails and KM Editor retains recovery copies for the affected transaction.
+
+With a trusted schema-2 manifest for the same game, selected categories replace their prior files and only complete unselected categories are carried forward. A trusted snapshot for another game is replaced as a whole. Every selected category also overwrites its exact fixed output path when the previous manifest is absent or untrusted; those manifests cannot authorize deletion of other stale files they claim. Use a dedicated destination to avoid path collisions and whenever the folder should contain only the generated snapshot. For Z-A Text, confirm whether **All languages** or one explicit language is selected; the manifest's requested language, resolved language, fallback state, and fallback reason identify any substitution. The Scripted Bosses category should report 27 nested profiles.
+
 ## Names Are Missing, Numbered, Or Overly Broad
 
 KM Editor uses text and context from the active project. A numbered move, trainer, or item label usually means the matching text could not be resolved. A broad encounter or trainer label means the row is available but a more specific public label was not proven.
@@ -102,7 +114,9 @@ If an action is locked, read its state:
 * timing-only movement helpers and script-only mechanics are intentionally read only;
 * a selector can be editable only when its exact Normal, Plus, or Boss battle and timing target is verified;
 * a broken active selector may be repairable when its immutable base owner is still exact;
-* profiles with no mapped phase or transformed-form schedule show no phase locks by design.
+* every one of the 27 primary profiles has a verified Battle Stage and HP Phase model, but Banette selector scheduling can still be unverified inside its two known HP bands.
+
+Ordinary boss stages use HP Phase 1 above 50 percent and HP Phase 2 at or below 50 percent. Kyogre, Groudon, Rayquaza, and Darkrai use one full-health band in each chained form stage; Zygarde uses two 50/50 phases in each of three stages. If the panel shows a third HP phase, an unexpected threshold, or no stage model for one of the 27 profiles, reload the current project and keep the diagnostic for a bug report.
 
 A shared-selector notice means the selector cell has more than one controller owner. One replacement must be valid for every owner and is applied globally. This is not a duplicate pending edit.
 

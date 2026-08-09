@@ -1,6 +1,6 @@
 # Dump Importer
 
-Dump Importer previews supported CSV, TSV, or JSON files and stages accepted rows into the normal edit session. This shared page covers Sword and Shield plus Scarlet and Violet; Legends Z-A uses [[Legends Z-A Dump Importer]]. Profiles are game scoped, so the selected game decides which columns and row rules are available.
+Dump Importer previews supported CSV, TSV, or JSON item-price files and stages accepted rows into the normal edit session. This shared page covers Sword and Shield plus Scarlet and Violet; Legends Z-A uses [[Legends Z-A Dump Importer]]. The selected game automatically chooses its single current Items-price profile.
 
 ## Before You Start
 
@@ -14,37 +14,45 @@ Validate a writable project and keep the source file outside the Output Root. Pr
 4. Review accepted, skipped, and rejected rows plus diagnostics.
 5. Continue to [[Changes and Apply]] for accepted edits.
 
-Preview the file first; the accepted import category appears with the preview results.
+There is no profile selector or separate Stage action. A successful preview with valid headers stages its accepted rows immediately for review in Changes.
 
 ## Preview Pipeline
 
-Preview separates file parsing, profile selection, row checks, and staging. A file that parses successfully can still contain rows that do not satisfy the selected game's profile.
+Preview separates table validation, row checks, and staging. A file that parses successfully can still contain rows that do not satisfy the selected game's Items-price rules.
 
 ```mermaid
 flowchart LR
-    A["CSV, TSV, or JSON"] --> B["Parse source"]
-    B --> C["Match game-scoped profile"]
-    C --> D["Normalize supported headers"]
-    D --> E{"Check each row"}
-    E -->|"Changed and valid"| F["Accepted"]
-    E -->|"Blank or unchanged"| G["Skipped"]
-    E -->|"Invalid or conflicting"| H["Rejected with reason"]
-    F --> I["Pending edit session"]
+    A["CSV, TSV, or JSON"] --> B["Parse and validate headers"]
+    B -->|Invalid| C["Keep previous pending session"]
+    B -->|Valid| D["Remove prior Dump Importer price batch"]
+    D --> E{"Validate each row"}
+    E -->|Changed and valid| F["Stage current accepted row"]
+    E -->|Blank or unchanged| G["Skip"]
+    E -->|Invalid or conflicting| H["Reject complete row"]
+    F --> I["Current pending edit session"]
 ```
 
 This is deliberately narrower than Game Dump. Exporters can describe many categories, while an importer profile exists only where KM Editor can map external columns back to verified record fields and run the same range and relationship checks as the editor.
 
 ## Supported Item Price Profiles
 
-Every current source needs an `ItemId` column and at least one supported price column. A row is accepted only when it contains at least one valid changed value. Header matching ignores capitalization and non-letter separators such as spaces, hyphens, and underscores.
+Every current Items-price profile needs an `ItemId` column and at least one supported price column. A row is accepted only when it contains at least one valid changed value. Header matching ignores capitalization and non-letter separators such as spaces, hyphens, and underscores.
 
 | Game family | Canonical price columns | Important rule |
 | --- | --- | --- |
-| Sword and Shield | `BuyPrice`, `SellPrice`, `WattsPrice`, `AlternatePrice` | Buy and Sell share one stored value. If both change, Buy must equal Sell multiplied by 2. |
-| Scarlet and Violet | `BuyPrice`, `SellPrice`, `WattsPrice` | Buy and Sell share one stored value and use the same 2 to 1 relationship. |
+| Sword and Shield | `BuyPrice`, `SellPrice`, `WattsPrice`, `AlternatePrice` | Buy and Sell share one stored value. When both are supplied, `SellPrice = floor(BuyPrice / 2)`. |
+| Scarlet and Violet | `BuyPrice`, `SellPrice`, `WattsPrice` | Buy and Sell share one stored value and use the same floor rule. |
 | Legends Z-A | `Price`, `SellPrice`, `MegaShardPrice`, `ColorfulScrewPrice` | `BuyPrice`, `WattsPrice`, and `AlternatePrice` are supported aliases. See [[Legends Z-A Dump Importer]]. |
 
 `id`, `itemid`, and `item` are accepted aliases for `ItemId`. Sword and Shield also accepts `Buy` or `Price`, `Sell`, `Watts`, and `Alternate` or `AltPrice`. Scarlet and Violet also accepts `Buy` or `Price`, `Sell`, and `BP`, `BPPrice`, or `Watts`. Legends Z-A also accepts `BuyPrice`, `WattsPrice`, and `AlternatePrice` as described on its importer page. Blank cells are ignored. Values outside the selected game's editable range are rejected during preview.
+
+Buy and Sell are two views of one stored price. Sell is derived with integer division:
+
+```text
+SellPrice = floor(BuyPrice / 2)
+```
+
+An odd Buy price is valid, so Buy `451` displays Sell `225`. When an import row supplies both columns, that exact floor relationship must hold. A changed Sell-only edit cannot encode whether the original Buy price was even or odd, so it stores twice the entered Sell. An unchanged Sell-only value is skipped and preserves the current stored Buy value, including odd parity.
 
 ```csv
 ItemId,BuyPrice,SellPrice
@@ -58,7 +66,7 @@ JSON may use an array of objects with the same field names.
 [
   {
     "ItemId": 1,
-    "BuyPrice": 450,
+    "BuyPrice": 451,
     "SellPrice": 225
   }
 ]
@@ -68,17 +76,21 @@ Header normalization affects spelling, not meaning. `buy_price`, `Buy Price`, an
 
 ### Worked Preview
 
-Using the CSV above against a project where item 1 already costs 450 produces a skipped row for item 1. If item 2 currently costs 300, its `250` and `125` values form a consistent 2 to 1 pair and can be accepted. A third row with Buy 250 and Sell 200 would be rejected because both values claim the same stored relationship but disagree.
+Using the CSV above against a project where item 1 already costs 450 produces a skipped row for item 1. If item 2 currently costs 300, its `250` and `125` values form a consistent pair and can be accepted. A row with Buy `451` and Sell `225` is also valid. Buy `451` with Sell `226` is rejected because both values claim the same stored relationship but disagree. At the shared Sword/Shield and S/V upper boundary, Buy `999999` with Sell `499999` is valid.
 
 Accepted means ready to join the pending session, not written. Open Changes, review the item identities and output targets, then apply through the normal workflow.
 
 ## Output And Safety
 
-Accepted rows stage only valid changed values. Blank or unchanged rows are skipped. Rejected rows stage nothing and explain the problem in Diagnostics.
+Accepted rows stage only valid changed values. Blank or unchanged rows are skipped. A rejected row stages none of its fields and explains the problem in Diagnostics.
+
+A successfully parsed preview with valid headers is a replacement snapshot for Dump Importer's own Items-price batch. KM Editor removes only the pending price edits owned by the previous Dump Importer preview, then stages the current accepted rows. Rows removed from the file, rejected in the new preview, or changed back to their source values no longer leave hidden edits from an older preview. Pending changes created manually in an editor, including unrelated fields on the same item, remain in the session. An accepted import that targets the same stored price field becomes that field's pending edit, so it is not treated as unrelated work.
+
+If path, read, parse, or header validation fails before a valid table exists, KM Editor leaves the entire previous pending session unchanged.
 
 ## Common Problems Or Limits
 
-- **No profile appears:** preview the source first and confirm the selected game supports it.
+- **You cannot choose a profile:** this is intentional. Confirm the selected game; its current Items-price profile is automatic.
 - **Every row is skipped:** values may match the project or contain no editable columns.
 - **Rows are rejected:** check headers, IDs, ranges, and duplicate fields.
 - **A Game Dump category cannot be imported:** not every export has an import profile.
