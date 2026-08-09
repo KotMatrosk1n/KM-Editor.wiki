@@ -44,5 +44,3 @@ Cache files are disposable. Missing, stale, unreadable, or incompatible cache st
 [[Settings]] shows mode, maximum size, current size, progress, refresh, and clear controls. Older reusable cache data can be evicted as the configured limit is approached. The active project remains readable even when a payload is not retained, because the source archive is still the authority.
 
 Use **Clear Cache** after replacing a Base RomFS archive in place or when base data still proves stale. Do not use it as the first response to a value intentionally coming from the Output Root layer.
-
-This compatibility page remains available so older wiki links and bookmarks continue to work.

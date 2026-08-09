@@ -1,6 +1,6 @@
 # Wild Encounters Editor
 
-The unprefixed Wild Encounters page covers Sword and Shield route, Wild Area, weather, surfing, flying, fishing, tree, Symbol, and Hidden encounter tables.
+This page covers Sword and Shield route, Wild Area, weather, surfing, flying, fishing, tree, Symbol, and Hidden encounter tables.
 
 ## Before You Start
 

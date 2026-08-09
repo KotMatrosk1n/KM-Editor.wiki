@@ -5,7 +5,7 @@ The Static Encounters Editor handles scripted overworld Pokemon from two distinc
 - Fixed Symbols from `world/data/field/fixed_symbol/fixed_symbol_table/fixed_symbol_table_array.bin`.
 - Coin Symbols from `world/data/event/pokedata/eventBattlePokemon/eventBattlePokemon_array.bin`.
 
-They are kept out of [[Placement|Scarlet-and-Violet-Placement-Editor]] so Pokemon data and item placement do not share one edit domain.
+Use this editor for Fixed and Coin Symbol Pokemon; [[Placement|Scarlet-and-Violet-Placement-Editor]] handles item-related world data.
 
 Choose the source category, select an existing encounter row, edit its mapped Pokemon fields, then stage it in [[Changes and Apply]]. Scene context helps identify the encounter but is not arbitrary scene data that the writer can change.
 

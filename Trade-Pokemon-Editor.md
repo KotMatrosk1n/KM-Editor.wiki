@@ -1,6 +1,6 @@
 # Trade Pokemon Editor
 
-Trade Pokemon edits supported in-game trades for Sword and Shield plus Scarlet and Violet. Legends Z-A uses [[Legends Z-A Trade Pokemon Editor]]. The shared UI routes to a separate game-family reader and writer.
+Trade Pokemon edits supported in-game trades for Sword and Shield plus Scarlet and Violet. Legends Z-A uses [[Legends Z-A Trade Pokemon Editor]]. The selected game determines the supported trade format and fields.
 
 ## Before You Start
 
@@ -33,11 +33,11 @@ flowchart LR
 
 These are related at runtime but remain separate ownership domains in the editor.
 
-Sword and Shield trade records normally come from `romfs/bin/script_event_data/field_trade.bin`; the reader can also recognize the older `field_trade_data.bin` path. Staging retains the actual selected source and uses the Sword and Shield writer for that record. It does not rename or migrate an unrelated game-family file.
+Sword and Shield trade records normally come from `romfs/bin/script_event_data/field_trade.bin`. The older `field_trade_data.bin` path is also recognized; staging preserves the selected source and does not rename or migrate unrelated files.
 
 ## Output And Safety
 
-Only fields represented by the selected game's record are staged. Staging several fields uses that game's own writer and preserves the record data that was not exposed or changed.
+Only represented fields are staged; unexposed and unchanged record data is preserved.
 
 ## Common Problems Or Limits
 

@@ -29,7 +29,7 @@ Advanced groups cover:
 
 Numeric inputs are bounded to verified game storage and behavior ranges, while enum-like fields use closed choices. Runtime power accepts 0 through 255, accuracy accepts 0 through 100 percent, and cooldown accepts 0 through 60 seconds in 0.1-second steps. Projectile selectors use IDs found in the active project. Minimum and maximum pairs must remain ordered, and each projectile replacement requires both an original and a replacement value.
 
-The selected row also shows source and layer information. Missing text falls back to a numbered move label so the record remains identifiable. Unsupported values remain preserved, and unsafe shapes fail closed instead of being rebuilt.
+The selected row also shows source and layer information. Unsupported values remain preserved, and unsafe shapes fail closed instead of being rebuilt.
 
 ## Runtime Variants And Timing
 

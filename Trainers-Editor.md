@@ -1,6 +1,6 @@
 # Trainers Editor
 
-The unprefixed Trainers editor page covers Sword and Shield trainer records, teams, battle setup, items, stored money, AI flags, and Dynamax-related fields. Other game families use their own trainer pages.
+This page covers Sword and Shield trainer records, teams, battle setup, items, stored money, AI flags, and Dynamax-related fields. Other game families use their own trainer pages.
 
 ## Before You Start
 

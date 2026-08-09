@@ -1,6 +1,6 @@
 # Static Encounters Editor
 
-Static Encounters edits supported fixed, scripted, and overworld encounter records. The unprefixed page describes Sword and Shield; Scarlet and Violet has its own game-specific page.
+This page covers Sword and Shield fixed, scripted, and overworld encounter records. Scarlet and Violet has its own game-specific page.
 
 ## Before You Start
 
@@ -41,7 +41,7 @@ Removing an eligible shiny lock changes the record's stored shiny rule. It does 
 
 ## Output And Safety
 
-Only mapped fields are editable. KM Editor preserves the rest of the record and refreshes retained Placement labels after related output is applied.
+Only mapped fields are editable. KM Editor preserves the rest of the record.
 
 ## Common Problems Or Limits
 

@@ -1,6 +1,6 @@
 # Type Chart
 
-The unprefixed Type Chart page covers Sword and Shield's 18 by 18 type-effectiveness table. Scarlet and Violet and Legends Z-A use their game-specific Type Chart pages.
+This page covers Sword and Shield's 18 by 18 type-effectiveness table. Scarlet and Violet and Legends Z-A use their game-specific Type Chart pages.
 
 ## Before You Start
 

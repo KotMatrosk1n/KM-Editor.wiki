@@ -1,6 +1,6 @@
 # Text Viewer
 
-Text Viewer searches and edits supported message entries for Sword and Shield, Scarlet and Violet, and Legends Z-A. The visible surface is shared, while each game family keeps its own text format and writer.
+Text Viewer searches and edits supported message entries for Sword and Shield, Scarlet and Violet, and Legends Z-A. The screen is shared, but each game family uses its own message format.
 
 ## Before You Start
 
@@ -24,7 +24,7 @@ After raising a move's power, search for the matching description in the intende
 
 ```mermaid
 flowchart LR
-    A["Selected game family"] --> B["Matching message reader and writer"]
+    A["Selected game family"] --> B["Matching message format and encoding"]
     C["Interface language"] --> D["Requested message folder"]
     D --> E["English fallback when needed"]
     B --> F["Selected file and line index"]
@@ -36,7 +36,7 @@ Control tokens are structured parts of a message, not ordinary visible character
 
 ## Output And Safety
 
-Only changed entries are staged. KM Editor keeps game-family text writers separate and uses strict Unicode bridge transport so non-ASCII project paths and text do not corrupt pending changes.
+Only changed entries are staged. Non-ASCII project paths and message text are supported without changing unrelated entries.
 
 ## Common Problems Or Limits
 

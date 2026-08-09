@@ -64,13 +64,9 @@ Supported species and forms show the **Current** and **Vanilla** Alpha Move valu
 
 Choices are limited to verified physical TMs that each matching personal row can learn and that have verified Plus Move runtime data. Missing or unverified mappings remain visible and read only. KM Editor patches existing assignments and does not invent new Alpha Move rows.
 
-Technically, Alpha Moves use a separate ordered species-and-form mapping rather than a Personal Data field. Runtime lookup uses the first exact species and form match. KM Editor therefore changes only the first verified materialized move value and preserves any later shadow entry instead of normalizing the table.
+Alpha Moves use a separate ordered species-and-form mapping. Only the first exact runtime mapping is writable; later duplicate mappings remain unchanged.
 
 An Alpha Move can share a reviewed Pokemon session with ordinary Pokemon fields when validation accepts the combination. A form change, conflicting TM compatibility change, or Pokédex placement change must be applied separately from the affected Alpha Move. Alpha Move work cannot share a session with Items, Moves, or another editor domain.
-
-## Forms And Display Names
-
-Raichu form 2 is shown as **Mega X** and form 3 as **Mega Y**. This corrects display names only. Stored species and form IDs are unchanged.
 
 ## Pokédex Placement
 

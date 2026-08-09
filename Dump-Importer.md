@@ -14,7 +14,7 @@ Validate a writable project and keep the source file outside the Output Root. Pr
 4. Review accepted, skipped, and rejected rows plus diagnostics.
 5. Continue to [[Changes and Apply]] for accepted edits.
 
-The import category appears after preview because it comes from the backend profile that accepted the source.
+Preview the file first; the accepted import category appears with the preview results.
 
 ## Preview Pipeline
 

@@ -105,7 +105,7 @@ flowchart LR
     C --> D["Reviewed runtime variant plus base move ID"]
     D --> E["Exact battle and timing rows"]
     F["Phase or form schedule"] -.->|Locked context| B
-    G["Encounter WazaList"] -.->|Storage, not controller action pool| A
+    G["Four stored encounter moves"] -.->|Storage, not controller action pool| A
 ```
 
 An editable selector changes only its move target. Action membership, action order, weights, conditions, phase or transformed-form schedule, movement, positioning, and choreography remain fixed. Timing-only Bounce and Splash helpers plus script-only clone, nightmare, or other controller mechanics remain locked.

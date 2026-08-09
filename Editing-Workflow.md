@@ -69,7 +69,7 @@ Changing the selected game, base paths, or Output Root is different. Those actio
 
 Changes groups pending rows by editor. Each row identifies the record, field, new value, record key, field key, and source where available. You can reopen the owning editor or remove one row without discarding the rest of the session.
 
-Related fields may be staged as one logical record update. This lets the backend validate and write them together instead of leaving a record half changed.
+Related fields may be staged as one logical record update. This lets KM Editor validate and write them together instead of leaving a record half changed.
 
 ### Why A Review Can Become Stale
 

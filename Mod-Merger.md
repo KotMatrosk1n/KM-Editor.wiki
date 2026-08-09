@@ -1,6 +1,6 @@
 # Mod Merger
 
-The unprefixed Mod Merger page covers Sword and Shield RomFS folders. Scarlet and Violet and Legends Z-A use separate archive-aware merger pages.
+This page covers the Sword and Shield Mod Merger for RomFS folders. Scarlet and Violet and Legends Z-A use separate archive-aware merger pages.
 
 ## Before You Start
 

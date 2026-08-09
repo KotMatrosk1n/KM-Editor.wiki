@@ -81,7 +81,7 @@ Selecting another game resets project-scoped data. After changing any project pa
 ## What KM Editor Protects
 
 * Base RomFS and ExeFS files are read, not overwritten.
-* Sword and Shield, Scarlet and Violet, and Legends Z-A use separate project services and record models.
+* Project data and edit sessions are isolated by game family.
 * Normal edits are staged before output.
 * Record provenance shows whether data came from the clean base or the current output layer.
 * Validation catches missing files, wrong game selections, invalid values, and known output conflicts before writing.

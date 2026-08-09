@@ -1,6 +1,6 @@
 # Fashion Unlock
 
-The unprefixed Fashion Unlock page covers Sword and Shield. It makes verified runtime ownership checks report clothing as unlocked while the output is active. Scarlet and Violet uses [[Fashion Unlock|Scarlet-and-Violet-Fashion-Unlock]].
+This page covers Sword and Shield Fashion Unlock. It makes verified runtime ownership checks report clothing as unlocked while the output is active. Scarlet and Violet uses [[Fashion Unlock|Scarlet-and-Violet-Fashion-Unlock]].
 
 ## Before You Start
 

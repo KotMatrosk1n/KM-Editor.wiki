@@ -49,7 +49,7 @@ Read the first project diagnostic carefully. Later missing-file messages are oft
 
 **Example: an editor opens with the other version's records**
 
-Check the selected game before changing files. A correct-looking folder is not enough when the project selection routes version-specific readers and executable layouts. Select the intended game, validate, then reopen the editor.
+Check the selected game before changing files. A correct-looking folder is not enough because each version uses its own data formats and executable layouts. Select the intended game, validate, then reopen the editor.
 
 ## Editor Shows Missing, Old, Or Wrong Records
 
@@ -82,7 +82,7 @@ Atomic editors reject the whole requested batch so they cannot leave a partial p
 
 **Symptom: the draft remains after staging**
 
-KM Editor clears a draft only after the backend acknowledges the exact field and value. Review Diagnostics; a stale or mismatched response is intentionally not treated as success.
+A draft clears only after KM Editor accepts the exact field and value. Review Diagnostics; a stale or mismatched result is not treated as success.
 
 ## Output Applied But The Game Is Unchanged
 

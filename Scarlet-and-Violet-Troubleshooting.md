@@ -74,10 +74,9 @@ Do not apply a change whose record name, field summary, ID, or target file does 
 1. Remove the suspect pending row or cancel the session.
 2. Reopen the source editor and confirm the selected record and source layer.
 3. Make one small edit and validate again.
-4. Confirm that item based evolutions show the assigned item ID and name, not an unrelated label or `n/a`.
-5. Apply only when the plan targets the expected files and review has no blocking errors.
+4. Apply only when the plan targets the expected files and review has no blocking errors.
 
-Display names are labels. Numeric record IDs and mapped fields drive output. Repeated review should not duplicate, expand, or mutate a pending edit. If it does, stop before apply and include the plan and diagnostics in a bug report.
+Repeated review should not duplicate, expand, or mutate a pending edit. If it does, stop before apply and include the plan and diagnostics in a bug report.
 
 ## Placement, Static, Wild, Or Raid Data Looks Missing
 

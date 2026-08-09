@@ -1,6 +1,6 @@
 # ExeFS Patches
 
-The old generic ExeFS patch list has been replaced by feature-specific Sword and Shield tools. Each feature now explains what it owns, checks the selected game's build, and restores only its own output.
+Sword and Shield executable patches are documented by feature. Each feature explains its owned output, build checks, and restore behavior.
 
 Use the page for the feature you actually want:
 

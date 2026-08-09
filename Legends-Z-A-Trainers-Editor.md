@@ -43,7 +43,7 @@ This is a batch convenience, not a separate stat system. It creates ordinary slo
 
 ## Names, Classes, And Stat Previews
 
-Names and classes prefer localized text from the active project, with stable record context used when useful text is unavailable. Hyperspace trainer names stay numbered so similar rows remain distinguishable; their Class column uses the matching localized character classification when present and a generic fallback otherwise.
+Names and classes come from active project text; stable record context remains searchable when a label is broad.
 
 Projected HP, Attack, Defense, Special Attack, Special Defense, and Speed update as party fields change. These values are a team building preview, not extra fields written to the trainer record.
 
@@ -69,9 +69,5 @@ flowchart TD
 Choosing explicit Male or Female disables the runtime choice. KM Editor then limits the stored form to the matching normal or Mega form and updates the paired draft. A direct mismatch is rejected instead of leaving an explicit gender with the wrong form.
 
 In vanilla, shared-rival Meowstic first appears in the Mission 8 boss team at level 55 in slot 3 and moves to slot 1 in later teams. If you add Meowstic to an earlier shared row or another slot, Trainer-dependent behavior still follows the active rival.
-
-## Names And Generated Trainers
-
-Ordinary names and classes use localized project text when it can be resolved safely. Hyperspace trainer names remain numbered so generated rows stay distinguishable; their Class value uses the matching localized character classification when available. A broad fallback label means the row is editable but a more specific name or class was not proven.
 
 See also: [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]], [[Moves Editor|Legends-Z-A-Moves-Editor]], [[Changes and Apply]], and [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]].

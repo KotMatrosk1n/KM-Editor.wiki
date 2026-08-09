@@ -1,6 +1,6 @@
 # Legends Z-A Data Cache
 
-Legends Z-A cache controls now live on [[Settings]]. Use that page to choose a cache mode, inspect its current state, change its size limit, refresh it, or clear it safely.
+Legends Z-A cache controls are on [[Settings]]. Use that page to choose a cache mode, inspect its current state, change its size limit, refresh it, or clear it safely.
 
 ## What The Cache Does
 
@@ -54,4 +54,4 @@ This is not a full archive copy. The visible total is derived from supported pat
 
 If warmup cannot read one optional entry, the affected workflow may load on demand or report its own diagnostic while unrelated workflows remain usable. If the editor is slow, Balanced is the best first baseline; use Performance when repeated loads justify the extra disk use.
 
-This compatibility page remains available so older wiki links and bookmarks continue to work. [[Settings]] is the authoritative page for current modes, limits, and cleanup behavior.
+[[Settings]] is the authoritative page for current modes, limits, and cleanup behavior.

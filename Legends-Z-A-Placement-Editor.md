@@ -18,7 +18,7 @@ A simple edit can change only Position X while preserving Position Y, Position Z
 
 The groups and tabs are navigation aids; staging still targets the exact underlying spawner row.
 
-Numbered Wild Zones use one stable **Spawner N** order across Placement and Wild Encounters. Wild Zones and their numbered spawners sort naturally, while transform-only rows keep a descriptive fallback instead of receiving a guessed number.
+Numbered Wild Zones use one stable **Spawner N** order across Placement and Wild Encounters.
 
 ## What You Can Edit
 

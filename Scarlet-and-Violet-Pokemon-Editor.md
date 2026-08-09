@@ -4,7 +4,7 @@ The Pokemon Editor changes personal data, evolutions, learnsets, and machine com
 
 `avalon/data/personal_array.bin`
 
-The list omits internal or nonpresent personal rows that are not useful as editable species entries.
+The editable list follows the selected game's present-in-game flag; regional Pokedex membership is not required.
 
 Select a species and form, edit the mapped fields or child rows, then stage the result. The editor can write more than one related table, so use the output plan as the final statement of what the change owns.
 

@@ -152,7 +152,7 @@ Set Alpha chance to 0 to disable the Alpha result, or reduce level or bonus unti
 
 Trainer gender value **Random / species default** enables trainer-dependent Meowstic form selection. The stored form is then a placeholder and the active trainer actor chooses male or female at runtime.
 
-With explicit Male, use male normal form 0 or male Mega form 2. With explicit Female, use female normal form 1 or female Mega form 3. KM Editor updates the paired form draft in the normal UI, but a direct caller that submits a mismatched explicit gender and form is rejected.
+With explicit Male, use male normal form 0 or male Mega form 2. With explicit Female, use female normal form 1 or female Mega form 3. KM Editor keeps explicit gender and form paired; a mismatched combination is rejected.
 
 ## Change Will Not Stage Or Validate
 

@@ -18,11 +18,11 @@ Items Editor changes Z-A item records, prices, bag behavior, use effects, and ma
 * healing, stat boost, experience, friendship, and EV values;
 * whether the item is an evolution item.
 
-Mapped prices include the base shop value, Mega Shard price, and Colorful Screw price where the selected row stores them. High-numbered machines remain ordinary real Z-A item records; the machine controls follow the selected item's current assignment rather than assuming another game's TM numbering.
+Mapped prices include the base shop value, Mega Shard price, and Colorful Screw price where the selected row stores them. High-numbered machines remain ordinary real Z-A item records, and the machine controls use the selected item's current assignment.
 
 **Can use on Pokemon** is a read only result derived from the item's actual effects. It is not a general purpose switch. **Evolution item** is the editable control for direct use evolution behavior.
 
-Normal type `7` rows are displayed as Pokemon Item. Mega Stones remain identifiable through their Mega Stones bag category; the type value alone does not make every type `7` row a Mega Stone.
+Item type `7` identifies a Pokemon Item. Mega Stones are distinguished by the Mega Stones bag pocket, not item type alone.
 
 ## Custom Evolution Items
 
@@ -51,7 +51,7 @@ The mapping translates runtime direct-use behavior back to the real item ID show
 
 ## Machine Items And Prices
 
-Machine controls are available only on machine item records. Their labels follow the selected record's current move assignment. Selected TM details show the current move, verified base move, and number of compatible Pokemon rows when that ownership can be resolved safely. Manual price edits and accepted [[Dump Importer|Legends-Z-A-Dump-Importer]] rows use the same Changes review and output path.
+Machine controls are available only on machine item records. Selected TM details show the current move, verified base move, and number of compatible Pokemon rows when that ownership can be resolved safely. Manual price edits and accepted [[Dump Importer|Legends-Z-A-Dump-Importer]] rows use the same Changes review and output path.
 
 Price and Sell price share one stored base value. Editing either keeps the 2 to 1 Price-to-Sell relationship synchronized.
 

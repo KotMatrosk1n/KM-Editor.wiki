@@ -30,7 +30,7 @@ flowchart LR
     F --> G["Category folders plus manifest"]
 ```
 
-Export is a projection, not a byte-for-byte backup. A TSV row can make a mapped field easy to compare while omitting internal structure that the production writer still preserves. Keep the original clean sources and Output Root even when you also keep a readable dump.
+Export is a projection, not a byte-for-byte backup. A TSV row can make a mapped field easy to compare while omitting internal structure that KM Editor preserves when editing the original format. Keep the original clean sources and Output Root even when you also keep a readable dump.
 
 ## Game Differences
 

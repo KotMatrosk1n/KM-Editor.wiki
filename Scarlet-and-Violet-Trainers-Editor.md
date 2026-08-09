@@ -1,6 +1,6 @@
 # Scarlet And Violet Trainers Editor
 
-The Trainers Editor changes Scarlet and Violet trainer setup and party rows. It does not reuse the trainer layout from another game family.
+The Trainers Editor changes Scarlet and Violet trainer setup and party rows.
 
 Select a trainer, edit the trainer-level battle settings or one of its six party slots, then stage the result. Names, classes, locations, and source labels help identify the row, while the controls show the fields that can be written safely.
 
