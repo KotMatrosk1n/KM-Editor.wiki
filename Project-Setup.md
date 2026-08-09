@@ -28,6 +28,24 @@ The base folders should remain clean. The Output Root is the editable layer. If 
 
 Do not select the clean dump itself as the Output Root. That defeats the safety model and makes conflicts much harder to untangle.
 
+### Source Precedence Is Per File
+
+KM Editor chooses the effective source separately for each supported file. One editor can therefore load an existing loose output file while another still reads its clean base source.
+
+```mermaid
+flowchart TD
+    A["Editor requests a virtual file"] --> B{"Supported loose output exists?"}
+    B -->|"Yes"| C["Read Output Root copy"]
+    B -->|"No"| D{"Loose base copy exists?"}
+    D -->|"Yes"| E["Read loose base copy"]
+    D -->|"No"| F["Read supported base archive"]
+    C --> G["Show record and source layer"]
+    E --> G
+    F --> G
+```
+
+For example, an Output Root may already contain a custom move table but no custom item table. Moves loads from output; Items falls back to base. Applying an item edit does not flatten the entire project into one newly generated tree. It writes the reviewed item targets and leaves the existing move output alone.
+
 ## Validate Paths
 
 Press **Validate Paths** after selecting a game or changing any project path. Validation checks that:
@@ -79,11 +97,13 @@ Use **Open Output Root** when you want to inspect the generated file tree after 
 
 Paths are remembered separately for each supported game. Remembered does not mean validated forever. KM Editor checks again when the active project identity changes.
 
+The validated identity binds the selected game, clean sources, effective output layer, and supported file graph. Editors reuse that identity until you deliberately validate a changed project. This avoids one page reading an old folder while another page reads a new one.
+
 ## Archive Data Cache
 
-Scarlet, Violet, and Legends Z-A can build a reusable data cache after validation. It reduces repeated archive work and does not alter the base or Output Root.
+Sword and Shield, Scarlet and Violet, and Legends Z-A can build a reusable family-specific data cache after validation. It reduces repeated indexing, catalog, or archive work and does not alter the base or Output Root.
 
-Cache settings are separate for the S/V and Z-A cache families. See [[Settings]] for cache modes, size limits, size refresh, clearing behavior, and warmup details.
+Cache settings are separate for Sword/Shield, S/V, and Z-A. See [[Settings]] for cache modes, size limits, size refresh, clearing behavior, and warmup details.
 
 ## Output Choices
 

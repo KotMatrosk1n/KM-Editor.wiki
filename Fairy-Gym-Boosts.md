@@ -17,6 +17,27 @@ Supported outcomes are no effect; Attack plus Sp. Atk up or down by one or two s
 
 The displayed right-answer and wrong-answer labels describe vanilla dialogue. They do not prevent you from assigning a different supported outcome.
 
+## Example
+
+You can make one of Opal's normally wrong answers lower Speed by two stages while leaving its dialogue unchanged. The label still tells you how the original quiz treats the answer; the staged outcome controls the supported battle-sequence command at that answer slot.
+
+## Technical Details
+
+An answer is not stored as an arbitrary list of stat operations. It points to a known command shape in one of the six mapped BSEQ files. The editor substitutes only another verified shape, which is why paired Attack and Sp. Atk outcomes are offered together and unsupported mixtures are not.
+
+## BSEQ Ownership
+
+| Owner | Trainer ID | Managed BSEQ files |
+| --- | ---: | --- |
+| Annette | `113` | `romfs/bin/battle/waza/sequence/bk143.bseq` |
+| Teresa | `114` | `romfs/bin/battle/waza/sequence/bk144.bseq` |
+| Theodora | `115` | `romfs/bin/battle/waza/sequence/bk145.bseq` |
+| Opal | `108` | `bk171.bseq`, `bk173.bseq`, and `bk174.bseq` in the same sequence folder |
+
+Each file is expected to be `0x4A10` bytes and contain one supported quiz-result command with its payload at file offset `0x1550`. The editor owns the first two eight-byte answer slots at `0x1550..0x155F`. Each slot stores two little-endian 32-bit values: an effect preset ID and a result value.
+
+Effect ID `0` means no effect. IDs `1` and `2` mean the Attack plus Sp. Atk group at magnitude 1 or 2, IDs `3` and `4` mean the Defense plus Sp. Def group at magnitude 1 or 2, and IDs `5` and `6` mean Speed at magnitude 1 or 2. The result value is `0` for no effect, `1` for increase, or `2` for decrease. Staging changes only the selected eight-byte slot and requires the output length to remain unchanged.
+
 ## Output And Safety
 
 The editor changes only known answer slots in six Fairy Gym BSEQ files. It does not edit save data or `exefs/main`. **Restore to Vanilla** stages the original outcome for every mapped answer while preserving unrelated script data.

@@ -12,27 +12,43 @@ If no update is already known, **Check for Updates** performs a manual refresh. 
 
 When the native updater is available, **Install Update** downloads the signed update, reports download and installation progress, and normally restarts the app. If the installation succeeds but the automatic restart fails, Settings offers **Restart KM Editor** so the installed version can finish loading.
 
-Before downloading, KM Editor clears its disposable Scarlet/Violet and Legends Z-A caches and releases clean loaded editor data so an old cache does not follow the new build. Source folders and Output Root files are not application cache and are not deleted. Finish or cancel pending editor work before installing an update because the application restarts.
+Before downloading, KM Editor clears its disposable Sword/Shield, Scarlet/Violet, and Legends Z-A caches and releases clean loaded editor data so an old cache does not follow the new build. Source folders and Output Root files are not application cache and are not deleted. Finish or cancel pending editor work before installing an update because the application restarts.
 
-If the native updater is unavailable, KM Editor can fall back to the official GitHub release and keep **Open Release** available for a manual install. See [[Installing And Updating]] for installer choices, the complete update flow, and troubleshooting.
+If the native updater is unavailable, KM Editor can fall back to the official GitHub release and keep **Open Release** available for a manual install. See [[Installing And Updating]] for setup behavior, the complete update flow, and troubleshooting.
 
 ## Game Data Cache
 
 The cache controls follow the selected game family:
 
+* Sword and Shield use a dedicated Sword/Shield cache family.
 * Scarlet and Violet share the S/V cache family.
 * Pokemon Legends Z-A uses a separate Z-A cache family.
-* Sword and Shield do not expose a user-configurable data cache in Settings, so this subsection is hidden for those games.
 
-Only the selected family's settings and current size are shown. Changing one family does not change the other. These caches keep disposable copies of reusable Base RomFS archive information so supported editors can avoid repeating the same archive and decompression work across loads.
+Only the selected family's settings and current size are shown. Changing one family does not change either of the others. These caches keep disposable, verified base artifacts so supported editors can avoid repeating expensive indexing, catalog, or decompression work across loads.
+
+### Cache Data Flow
+
+The persistent cache accelerates clean base lookups. It is not a snapshot of the layered project and never becomes an output source.
+
+```mermaid
+flowchart LR
+    A["Base project identity"] --> B["Reusable verified base cache"]
+    C["Current Output Root"] --> D["Effective file selection"]
+    B --> D
+    D --> E["Editor record"]
+    E --> F["Reviewed output"]
+    F --> C
+```
+
+The key distinction is the line from Output Root directly to effective file selection. If a loose output file changes, the editor reads that live layer instead of serving an older output copy from persistent cache. A cache entry can still accelerate the clean base comparison underneath it.
 
 ### Cache Modes
 
 | Mode | Persistent contents | Best fit |
 | --- | --- | --- |
-| Minimal | No persistent Trinity data cache | Lowest disk use, with more work repeated when editors load |
-| Balanced | Reusable archive indexes, metadata, and warmup state without full editor payloads | Recommended for most projects |
-| Performance | Balanced data plus selected decompressed editor payloads | Fastest repeated loads when more disk space is acceptable |
+| Minimal | No persistent project data cache | Lowest disk use, with more work repeated when editors load |
+| Balanced | Verified family-specific indexes or catalogs plus warmup state | Recommended for most projects |
+| Performance | Balanced data plus additional verified reusable payloads when supported | Fastest repeated loads when more disk space is acceptable |
 
 Warmup prepares commonly used paths in small background batches after a valid project is available. Foreground editor work takes priority, completed entries are skipped, and data outside the selected policy can be released when the mode changes.
 
@@ -44,13 +60,22 @@ Warmup prepares commonly used paths in small background batches after a valid pr
 
 Reducing the size limit or changing modes can remove entries that no longer fit the selected policy. The next editor load may take longer while required data is rebuilt.
 
+### Choosing A Mode By Example
+
+* Use **Minimal** for a one-off project or a machine where disk use matters more than repeated load time.
+* Use **Balanced** when you move among several editors and want verified archive discovery or the Sword/Shield Placement catalog reused without retaining every larger eligible payload.
+* Use **Performance** when you repeatedly reopen data-heavy editors in the same supported project and can spare the configured cache space. The exact extra retained data remains game-family specific.
+
+The size limit is still authoritative in Performance mode. If a useful payload does not fit, KM Editor loads it on demand; it does not treat the limit as a suggestion.
+
 ### What The Cache Owns
 
 The persistent cache can contain:
 
-* Base archive indexes used to locate virtual files.
+* Base archive indexes used to locate virtual files for S/V and Z-A.
+* The verified Sword/Shield Placement catalog in supported modes.
 * Warmup metadata and status manifests.
-* Selected decompressed Base RomFS payloads in Performance mode.
+* Selected decompressed or parsed base payloads when the game family and mode support them.
 
 It does not own:
 
@@ -108,6 +133,17 @@ Selecting a language updates KM Editor's interface immediately and remembers the
 
 Game names are looked up from supported message tables, not machine translated. If the matching table is unavailable, English game text or a raw value can remain on screen. This can legitimately produce translated controls beside English or technical game data.
 
+```mermaid
+flowchart LR
+    A["Selected interface language"] --> B["KM-owned labels and messages"]
+    C["Selected project language data"] --> D["Pokemon, move, item, trainer, and game text"]
+    B --> E["Rendered editor"]
+    D --> E
+    F["Raw IDs, paths, and stored values"] --> E
+```
+
+For example, a French interface can show a translated **Stage** button beside an English move name when the project does not provide the matching French message table. The button belongs to KM Editor; the move name belongs to the selected project. Changing the interface language must not rewrite either the move ID or the project message data.
+
 If a normal KM Editor button or heading remains in the wrong language, report the screen and selected language. If only an editable game value remains unchanged, that is usually expected. [[Text Viewer]] can be used to inspect actual game message data, and [[Error Codes And Diagnostics]] explains why technical values remain raw in reports.
 
 ## Related Pages
@@ -115,5 +151,7 @@ If a normal KM Editor button or heading remains in the wrong language, report th
 * [[Installing And Updating]]
 * [[Project Setup]]
 * [[Editing Workflow]]
+* [[Scarlet And Violet Data Cache|Scarlet-and-Violet-Data-Cache]]
+* [[Legends Z-A Data Cache|Legends-Z-A-Data-Cache]]
 * [[Text Viewer]]
 * [[Error Codes And Diagnostics]]

@@ -14,6 +14,8 @@ The short version: bring clean game files, choose a separate output folder, make
 
 Each overview explains the files that game needs, the editor groups it supports, its output choices, and the advanced features that deserve extra attention.
 
+Editor pages are written in layers. The opening and **How To Use It** sections are enough for a first edit. Keep reading for field ownership, source files, stored-value rules, worked examples, and the limits that make an edit safe. Technical detail is there when you want it, not standing in the doorway with a clipboard.
+
 ## The Normal Workflow
 
 ```mermaid
@@ -28,13 +30,31 @@ flowchart LR
 ```
 
 1. Choose the exact game you are editing.
-2. Set the clean Base RomFS in [[Project Setup]], plus Base ExeFS when the selected workflow requires executable data.
+2. Set clean Base RomFS and Base ExeFS folders in [[Project Setup]]. Both are required for a validated project, even when the editor you plan to use reads only RomFS data.
 3. Set a separate Output Root for generated mod files.
 4. Press **Validate Paths**. Editors remain locked if the project does not match the selected game.
 5. Open **Workflows**, search for the editor you need, choose **Start Editing**, make a change, and stage it in the current session.
 6. Open [[Changes and Apply]], choose **Review**, inspect the target files, and choose the output action offered for that game.
 
 Most editors use this shared workflow. Some advanced editors keep staging, validation, and output inside their own page because their patch must be handled as one unit. The page will make that clear.
+
+## How Data Moves Through KM Editor
+
+KM Editor treats a project as layers, not as one folder to rewrite. For each supported source, an existing Output Root copy takes precedence over the clean base copy. Your draft then becomes a reviewed change on top of that effective source.
+
+```mermaid
+flowchart LR
+    A["Clean base source"] --> C{"Output copy exists?"}
+    B["Existing Output Root"] --> C
+    C -->|"Yes"| D["Load output-layer record"]
+    C -->|"No"| E["Load base record"]
+    D --> F["Edit and stage"]
+    E --> F
+    F --> G["Review exact targets"]
+    G --> H["Write owned output"]
+```
+
+For example, suppose a Pokemon record already has a custom stat in the Output Root. KM Editor loads that custom row, not the clean row underneath it. Changing one ability stages a difference against the custom row, and the output writer preserves the stat while updating the owned ability field. The source label and output plan let you verify that chain before writing.
 
 ## Find The Right Tool
 
@@ -65,6 +85,7 @@ Selecting another game resets project-scoped data. After changing any project pa
 * Normal edits are staged before output.
 * Record provenance shows whether data came from the clean base or the current output layer.
 * Validation catches missing files, wrong game selections, invalid values, and known output conflicts before writing.
+* Writers preserve fields and bytes outside the editor's verified ownership whenever the format supports targeted editing.
 
 This does not make every combination of mods compatible. If two mods replace the same file, review the plan and use the appropriate Mod Merger where one is available.
 

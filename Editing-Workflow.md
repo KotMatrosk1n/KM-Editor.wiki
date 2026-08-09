@@ -45,11 +45,23 @@ Only actual differences should enter the session. Opening a record and staging i
 
 The Workflows page lists supported editor workflows for the selected game and keeps matching entries visible while you search. Its pending-work shortcut opens Changes when staged edits are waiting for review. Standalone tools remain available from the sidebar.
 
+### Worked Example: One Session, Two Editors
+
+Imagine changing a Pokemon's base HP and the price of an item:
+
+1. Start editing the Pokemon, change HP, and stage that record.
+2. Open the Items editor, change the price, and stage the item.
+3. Changes now holds two logical edits grouped under their owning editors.
+4. Review resolves both edits against the same project revision and lists every physical target file.
+5. Apply writes the combined reviewed plan.
+
+The session does not copy an entire editor screen. It records meaningful field operations with record identity and source context. That is why removing the price row leaves the Pokemon edit intact, and why changing the project paths invalidates the session instead of silently retargeting it.
+
 ## Leaving An Editor
 
-KM Editor warns before leaving when the current editor has a dirty draft or the shared session has pending work.
+KM Editor warns before leaving when the current editor has a dirty draft, or when the destination cannot safely share or own the pending session. Compatible normal editors can participate in the same shared session, so moving between them does not require discarding pending work.
 
-**Switch and Revert** discards the local draft or pending session named by the warning, but keeps the validated project open. You can immediately open another editor without validating paths again.
+When a warning offers **Switch and Revert**, that action discards the local draft or pending session named by the warning but keeps the validated project open. Use it only when you intend to abandon that work. You can then open the destination without validating paths again.
 
 Changing the selected game, base paths, or Output Root is different. Those actions can change the effective source files. Select **Validate Paths** afterward; validation clears project-scoped data and reloads the selected project.
 
@@ -58,6 +70,20 @@ Changing the selected game, base paths, or Output Root is different. Those actio
 Changes groups pending rows by editor. Each row identifies the record, field, new value, record key, field key, and source where available. You can reopen the owning editor or remove one row without discarding the rest of the session.
 
 Related fields may be staged as one logical record update. This lets the backend validate and write them together instead of leaving a record half changed.
+
+### Why A Review Can Become Stale
+
+A reviewed plan belongs to one exact pending set and one exact project state. Editing another value, changing an output mode, refreshing a source, or selecting a different Output Root can change the files or byte ranges the plan would own. KM Editor therefore requires another review rather than applying an old answer to new inputs.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Draft
+    Draft --> Pending: Stage
+    Pending --> Reviewed: Review
+    Reviewed --> Pending: Session or source changes
+    Reviewed --> Applied: Apply exact plan
+    Applied --> [*]
+```
 
 ## Advanced Editor Flow
 

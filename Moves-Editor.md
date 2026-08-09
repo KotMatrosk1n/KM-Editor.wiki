@@ -13,11 +13,23 @@ Validate a writable Sword or Shield project. Plan any matching description chang
 3. Edit the enabled values, then stage the move.
 4. Review the staged update in [[Changes and Apply]].
 
+## Example
+
+Changing a move from 80 to 90 power is a data edit to that move row. Its description does not update automatically, so any text that states the old power remains a separate [[Text Viewer]] edit. Changing a flag or secondary-effect value also cannot create runtime behavior that the battle engine does not already understand.
+
 ## Important Fields
 
 Mapped records can include type, category, power, accuracy, PP, priority, critical stage, Max Move power, target, hit count, recoil, healing, flinch, status or effect data, stat changes, and boolean behavior flags.
 
 Not every numeric combination is sensible in battle. KM Editor validates storage ranges, but it cannot balance the move for you.
+
+Each move is a keyed record with scalar values, effect references, and behavior flags. The editor stages only fields whose mapping and storage range are known. A target, effect, or flag can influence how another number is interpreted, which is why technical edits should be reviewed as a group rather than as isolated labels.
+
+## Data Ownership
+
+Move records are loose files under `romfs/bin/pml/waza/`. The canonical record for move ID `123` is named `waza0123.wazabin`; supported nested `.wazabin` sources are also indexed when present. Staging retains the selected source path so two records with similar labels are not collapsed into one output target.
+
+Names come from `wazaname.dat`, descriptions from `wazainfo.dat`, and type labels from `typename.dat` in the selected message folder. Those files are lookup and display sources here. Editing the move record never rewrites them implicitly.
 
 ## Output And Safety
 

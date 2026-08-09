@@ -15,9 +15,17 @@ Validate the selected game and a writable Output Root. Confirm the gift's source
 
 **Remove Gift Shiny Lock** stages eligible shiny-rule changes after confirmation.
 
+## Example
+
+For a Sword and Shield gift, changing species, level, and Dynamax level updates only the mapped fields in that gift record. If its dialogue still names the original Pokemon, edit the separate message entry in [[Text Viewer]]. The event script can also keep its existing progression requirement.
+
 ## Game Differences
 
 Sword and Shield can expose Dynamax level, Gigantamax state, and a special move. Scarlet and Violet can expose four move slots, Tera type, and scale. The visible controls come from the selected game's record, so a field available in one family may not appear in the other.
+
+The shared screen does not imply a shared binary format. Project selection routes the draft to the matching game-family reader and writer, and the selected record determines which optional fields have real storage.
+
+For Sword and Shield, the record source is `romfs/bin/script_event_data/add_poke.bin`. The writer uses the selected zero-based entry and patches its mapped gift fields. Message files and the event scripts that call the gift remain separate ownership domains.
 
 ## Output And Safety
 

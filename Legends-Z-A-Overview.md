@@ -12,12 +12,32 @@ Legends Z-A is an independent KM Editor game family with its own validation, cac
 
 The Output Root is layered over the clean base project. When more than one supported loose layout contains the same virtual file, KM Editor uses the newest copy. It then falls back to a supported output archive, loose base files, and finally base archive data. Changing the Output Root and validating paths reloads editor data from the new project without requiring a game switch.
 
+## The Z-A Editing Model
+
+The editor always separates source resolution from output writing. It reads the effective project view, creates local drafts, turns saved drafts into pending changes, and only writes after a reviewed Output Plan is applied.
+
+```mermaid
+flowchart LR
+    A["Newest supported loose output"] --> E["Effective project view"]
+    B["Supported output archive"] --> E
+    C["Loose base data"] --> E
+    D["Base archive data"] --> E
+    E --> F["Editor draft"]
+    F --> G["Pending Changes"]
+    G --> H["Reviewed Output Plan"]
+    H --> I["Output Root only"]
+```
+
+The arrows into the effective view are precedence choices, not files being merged blindly. The first supported source that owns a virtual file supplies that file. Editors then preserve fields or bytes outside their verified ownership when they prepare output.
+
+A practical example is a TM move reassignment. The Items editor owns the item row, but the complete reviewed operation can also migrate Pokemon compatibility and update the disc icon. The editor plans those verified owners together; it does not treat the visible dropdown as an isolated number change.
+
 ## Editors
 
 | Area | Pages |
 | --- | --- |
 | Pokemon data | [Pokemon](Legends-Z-A-Pokemon-Editor), [Trainers](Legends-Z-A-Trainers-Editor), [Moves](Legends-Z-A-Moves-Editor), [Items](Legends-Z-A-Items-Editor) |
-| Encounters | [Wild](Legends-Z-A-Wild-Encounters-Editor), [Gift](Legends-Z-A-Gift-Pokemon-Editor), [Trade](Legends-Z-A-Trade-Pokemon-Editor) |
+| Encounters | [Wild](Legends-Z-A-Wild-Encounters-Editor), [Gift](Legends-Z-A-Gift-Pokemon-Editor), [Trade](Legends-Z-A-Trade-Pokemon-Editor), [Static encounter boundary](Legends-Z-A-Static-Encounters-Editor) |
 | World and economy | [Placement](Legends-Z-A-Placement-Editor), [Shops](Legends-Z-A-Shops-Editor), [[Text Viewer]] |
 | Tools | [Game Dump](Legends-Z-A-Game-Dump), [Dump Importer](Legends-Z-A-Dump-Importer), [Mod Merger](Legends-Z-A-Mod-Merger), [[Settings]] |
 | Advanced | [Ange Fight](Legends-Z-A-Ange-Fight), [Dex Layout](Legends-Z-A-Dex-Layout), [Type Chart](Legends-Z-A-Type-Chart) |
@@ -26,7 +46,13 @@ Pokemon Data shows all real personal rows, including Pokemon not marked present.
 
 Wild Encounters separates shared Pokemon record editing from placement and spawner settings. It supports held items, traits, levels, Alpha settings, IVs, and moves while keeping unknown structural conditions and drop data visible and read only.
 
-Moves edits runtime battle and timing data with separate Normal Move, Plus Move, and Boss Move variants. Timing profiles remain isolated inside their owning variant, and bounded advanced controls plus complete selected-move restoration preserve every verified profile and occurrence. Items can restore a selected record from verified vanilla data, while physical TM move changes migrate Pokemon compatibility and synchronize the disc icon.
+Moves edits runtime battle and timing data with separate Normal Move, Plus Move, and Boss Move variants. Timing profiles remain isolated inside their owning variant. Verified Boss Player Damage rows are separate again from Boss Move power, and the Boss owner panel links move data back to scripted controller selectors without pretending the move table owns controller choreography.
+
+Wild Encounters also owns primary scripted-boss selector editing. The encounter's four stored move fields are hidden on those primary rows because they do not control the scripted action pool. Verified selector cells can change their Normal, Plus, or Boss target, while controller membership, phase or form scheduling, movement helpers, and script-only mechanics remain locked.
+
+Items can restore a selected record from verified vanilla data, while physical TM move changes migrate Pokemon compatibility and synchronize the disc icon. Gift and Trade editors change received Pokemon payloads; script-owned request or encounter behavior remains outside those rows.
+
+Text Viewer loads supported Z-A message tables for the selected text language, keeps the message key and source context visible, and uses English fallback data where the workflow allows it. Writable message rows still enter the normal Changes review; viewing or searching text alone does not create output.
 
 ## Output Choices
 
@@ -46,4 +72,17 @@ Ange Fight, Type Chart, and Mod Merger use their own stage, review, and apply fl
 
 Editors preserve untouched data, validate mapped values before writing, and fail closed when a layout or required source cannot be proven safe. Existing rows are patched in place where possible. Documented growth operations rebuild the required structure while retaining untouched data. Read the diagnostics and Output Plan before applying.
 
-See also: [[Project Setup]] · [[Editing Workflow]] · [[Changes and Apply]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]
+This ownership model is why similarly named controls can have different scope:
+
+| Change | Owner and effect |
+| --- | --- |
+| Move a Pokemon spawner | Placement transform only. Encounter Pokemon data is unchanged. |
+| Edit a shared wild Pokemon row | Every linked placement that references that row sees the shared result. |
+| Edit Weight | Selected spawner slot only. |
+| Edit Overall Min or Max Count | Owning spawner population, including its mapped appearance objects. |
+| Edit a primary boss action selector | Every verified controller profile sharing that selector cell receives the same target. |
+| Swap Pokédex slots | Two occupied species exchange placement while both Pokédexes remain complete. |
+
+When an editor cannot prove the owner, it shows the value as read only or blocks the operation instead of assigning a likely-looking file or row.
+
+See also: [[Project Setup]], [[Editing Workflow]], [[Changes and Apply]], and [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]].

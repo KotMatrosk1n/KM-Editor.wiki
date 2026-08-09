@@ -2,6 +2,18 @@
 
 Start with the symptom you can see. Avoid deleting output or replacing whole files until you know which layer owns the problem.
 
+Most problems become easier to isolate when you separate the four layers involved:
+
+```mermaid
+flowchart LR
+    A["Clean base input"] --> B["KM Editor project view"]
+    B --> C["Generated Output Root"]
+    C --> D["Active mod layer in game"]
+    E["Another mod or runtime script"] --> D
+```
+
+If the project view is wrong, inspect selection, base paths, output paths, and validation. If the generated file is wrong, inspect the staged plan and ownership diagnostics. If the generated file is correct but the game is unchanged, inspect the active mod layer and competing files. If the file loads and a value is still replaced, inspect runtime script or AI ownership.
+
 ```mermaid
 flowchart TD
     A["What is wrong?"] --> B{"Project will not validate"}
@@ -35,6 +47,10 @@ flowchart TD
 
 Read the first project diagnostic carefully. Later missing-file messages are often consequences of the first bad path.
 
+**Example: an editor opens with the other version's records**
+
+Check the selected game before changing files. A correct-looking folder is not enough when the project selection routes version-specific readers and executable layouts. Select the intended game, validate, then reopen the editor.
+
 ## Editor Shows Missing, Old, Or Wrong Records
 
 **Symptom: the editor still shows data from the previous Output Root**
@@ -50,7 +66,7 @@ Run **Validate Paths** after changing the root. KM Editor rebuilds the project g
 
 **Symptom: opening several editors increases memory use**
 
-KM Editor retains a limited set of recent workflows for responsive switching and evicts older clean payloads. Sword and Shield does not use the visible Scarlet/Violet or Legends Z-A disk-cache controls. If memory does not settle after leaving large editors or changing projects, record which editors were opened and report it.
+KM Editor retains a limited set of recent workflows for responsive switching and evicts older clean payloads. Sword and Shield also has its own selectable persistent cache family, including the verified Placement catalog in supported modes. Its cache is separate from Scarlet/Violet and Legends Z-A. Check the selected family's mode and current size in [[Settings]], and clear only that family when its diagnostics indicate stale or unreadable cache data. If memory does not settle after leaving large editors or changing projects, record which editors were opened and report it.
 
 ## Edits Are Slow Or Do Not Stage
 
@@ -85,6 +101,10 @@ The object may be controlled by a script or AI after Placement loads. KM Editor 
 
 Text and gameplay records are separate. Update both workflows when the visible description or dialogue must match a data edit.
 
+**Example: a move shows the new power but old description**
+
+The move-data output is loading, while the message entry is either unchanged or replaced by another output layer. Inspect the move in [[Moves Editor]], then locate the corresponding message in [[Text Viewer]]. Treat the two files as separate evidence instead of restaging the same move repeatedly.
+
 ## Mod Merge Or File Conflict
 
 **Symptom: Mod Merger says Needs Choice**
@@ -98,6 +118,10 @@ Validate a clean Base RomFS. The merger needs base, Mod 1, and Mod 2 to identify
 **Symptom: 60FPS timing changed after a merge**
 
 The merge replaced a managed RomFS timing file. When KM's timing should win, apply the merge first and reinstall [[60FPS Patch]].
+
+**Example: Smart Merge reports one record conflict and several automatic merges**
+
+The automatic entries are changes the three-way comparison can keep from both mods. The one conflict means both sources changed the same owned data differently. Resolve that entry only; do not switch to whole-file priority unless you intend one source to replace every conflicting change in that file.
 
 ## ExeFS Or Hook Feature Is Blocked
 
@@ -121,6 +145,10 @@ Stage the current Royal Candy installation again to refresh all 29 verified acqu
 **Symptom: uninstall removed the feature but not its effect on the save**
 
 Executable and script cleanup cannot reverse items or progression already stored in a save. Restore a backup when you need to undo save-side consequences.
+
+**Example: removing IV Screen while Catch Cap is installed**
+
+Use IV Screen's own uninstall action. A recognized current executable lets KM Editor restore the IV Screen ranges while preserving Catch Cap. If the IV Screen range is foreign, stop at the ownership diagnostic; replacing the whole executable could also erase the valid Catch Cap output.
 
 ## Editor-Specific Checks
 

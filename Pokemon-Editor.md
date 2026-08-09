@@ -13,6 +13,10 @@ Validate a writable Sword or Shield project. Select the form-specific record you
 3. Edit personal fields, evolution rows, learnset rows, or compatibility.
 4. Stage the Pokemon, then review all pending values in [[Changes and Apply]].
 
+## Example
+
+To change when a Pokemon evolves, select the correct form-specific personal record, edit the mapped evolution method or argument and target, then stage that Pokemon. If you also add a level-up move, both changes can be reviewed together even though they belong to separate linked tables.
+
 ## Important Fields And Behavior
 
 - Base stats, types, abilities, held-item slots, catch rate, base experience, growth, size, gender, and form metadata where mapped.
@@ -21,6 +25,32 @@ Validate a writable Sword or Shield project. Select the form-specific record you
 - Compatibility toggles grouped by their source table.
 
 The evolution item selector uses the actual Sword and Shield item ID. Existing custom values are preserved and displayed by ID and name when a matching item can be resolved.
+
+## Linked Record Model
+
+```mermaid
+flowchart LR
+    A["Selected Pokemon and form"] --> B["Personal data"]
+    A --> C["Evolution rows"]
+    A --> D["Level-up learnset"]
+    A --> E["Compatibility groups"]
+    B --> F["One staged Pokemon change set"]
+    C --> F
+    D --> F
+    E --> F
+```
+
+The editor groups these records by Pokemon for workflow purposes, but it does not collapse forms into one row. This is why confirming the form before staging is important.
+
+## Data Files
+
+| Domain | Virtual path |
+| --- | --- |
+| Personal rows and compatibility bits | `romfs/bin/pml/personal/personal_total.bin` |
+| Level-up learnsets | `romfs/bin/pml/waza_oboe/wazaoboe_total.bin` |
+| Evolution sets | `romfs/bin/pml/evolution/evo_###.bin`, keyed by personal ID |
+
+One staged Pokemon change set can therefore produce more than one output file. Personal and learnset tables are shared files, while an evolution set has its own personal-ID filename. The plan groups them for review without pretending they have one storage layout.
 
 ## Output And Safety
 

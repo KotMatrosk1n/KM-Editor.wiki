@@ -2,9 +2,31 @@
 
 Wild Encounters starts from spawner ownership, then groups existing Pokemon slots into readable locations and event contexts. Tabs inside each group identify the pool, point, phase, floor, rank, mission, chapter, or other source bucket that owns the row.
 
+## Typical Workflow
+
+1. Open **Wild Encounters** and choose the readable location or event group.
+2. Select the spawner tab, then the exact Pokemon slot or boss row.
+3. Review the linked placements and ownership summaries before editing.
+4. Choose **Start Editing**, change the supported fields, and save the local draft.
+5. Review every shared row, slot, spawner, selector, or partner target in **Changes** before applying.
+
 Every selected Pokemon entry shows its placement table, including entries with only one linked placement. Each row identifies the exact spawner and slot and shows Weight, time, weather, phase conditions, Alpha chance, and map role when available.
 
 The editor groups fields into Pokemon, Traits, Levels, Alpha, IVs, Moves, Spawner Slot, and Spawner Population. Staging shared Pokemon fields updates every linked placement that points to the entry. Weight and Slot Max Count remain specific to the selected placement, while Overall Min Count and Overall Max Count belong to its spawner.
+
+```mermaid
+flowchart TD
+    A["Readable group and tab"] --> B["Exact spawner"]
+    B --> C["Selected placement slot"]
+    C --> D["Shared Pokemon encounter row"]
+    C --> E["Weight and Slot Max Count"]
+    B --> F["Overall Min and Max Count"]
+    D --> G["Species, traits, levels, Alpha, IVs, moves"]
+    H["Primary boss controller lineage"] --> I["Shared action selector cells"]
+    I --> J["Normal, Plus, or Boss runtime move target"]
+```
+
+This hierarchy explains the scope shown in the pending summary. Editing a shared Pokemon field can affect several placements. Editing Weight affects only the selected slot. Editing Overall Min Count affects the owning spawner and its mapped appearance objects. A shared boss selector can affect several controller profiles even though you opened it from one encounter.
 
 ## Organization
 
@@ -55,14 +77,65 @@ Weight is a raw relative selection value and does not need to total 100. Its lis
 
 When a stored Weight, Slot Max Count, or appearance count is omitted as a default, the field remains read only rather than being rebuilt unsafely. Time, weather, phase, and other placement-specific conditions remain inspection values. Each linked placement rolls the shared Alpha chance independently. Adding and removing slots is not supported.
 
+## Boss Strength Multipliers
+
+Verified boss placements with an existing six-stat Strengthen block expose HP, Attack, Defense, Special Attack, Special Defense, and Speed multipliers. These values belong to the shared encounter row, so every placement that references that row receives the same result.
+
+The stored unit is tenths: `10` means 1.0x and `220` means 22.0x. A stored value of `0` disables that stat override. HP accepts 0 through 65535; the other five stats accept 0 through 255.
+
+For example, setting HP to `220` and Speed to `0` requests a 22.0x HP override while leaving the Speed override disabled. It does not set Speed to a literal zero stat.
+
+Strength controls stay read only on ordinary encounters, on boss rows with no materialized Strengthen block, or when all six stored values cannot be represented safely. KM Editor does not create a missing block merely because the selected group is labeled as a boss.
+
 **Apply to Entire Zone** stages the selected row's minimum and maximum levels for every editable encounter row in the current zone. Shared rows are updated once, and unrelated drafts remain staged.
+
+## Primary Scripted Boss Actions
+
+Primary scripted bosses have two different move surfaces:
+
+* The encounter row's four stored moves are ordinary encounter storage.
+* The boss controller chooses its effective action pool through separate selector cells, then invokes an exact Normal, Plus, or Boss runtime move and timing profile.
+
+For every known primary controller lineage, KM Editor follows the immutable spawner/controller identity rather than the editable species or form. Changing the spawned Pokemon therefore does not turn one boss controller into another. On these primary rows, the four encounter move controls are hidden because changing them would not replace the scripted action pool.
+
+```mermaid
+flowchart LR
+    A["Primary boss controller"] --> B["Fixed action membership and choreography"]
+    B --> C["Writable selector cell"]
+    C --> D["Reviewed runtime variant plus base move ID"]
+    D --> E["Exact battle and timing rows"]
+    F["Phase or form schedule"] -.->|Locked context| B
+    G["Encounter WazaList"] -.->|Storage, not controller action pool| A
+```
+
+An editable selector changes only its move target. Action membership, action order, weights, conditions, phase or transformed-form schedule, movement, positioning, and choreography remain fixed. Timing-only Bounce and Splash helpers plus script-only clone, nightmare, or other controller mechanics remain locked.
+
+Selector ownership can be global. If several profiles use one selector cell, one staged replacement updates every owner and the pending summary lists the shared scope. The replacement must have an unambiguous battle payload and matching timing profile for the exact Normal, Plus, or Boss variant carried by that selector. An invalid active reference can remain repairable when the base owner and replacement catalog are still verified.
+
+The original 16 mapped controller families show their verified health bands:
+
+| Phase | Health range |
+| --- | --- |
+| Phase 1 | `70% < HP <= 100%` |
+| Phase 2 | `40% < HP <= 70%` |
+| Phase 3 | `0% < HP <= 40%` |
+
+An action's badges show when the controller can schedule that slot, not a guaranteed use. A replacement inherits the same schedule. The 11 additional special and transformed controller families have verified selector ownership but no safely mapped phase or form schedule, so KM Editor shows no inferred phase locks for them.
+
+## Temporary Partner Lucario
+
+The base Absol story fight exposes a separate **Temporary Partner Lucario** card for the player's level 28 battle partner. It can edit the fixed level, species, form, held item, gender, ability, nature, shiny mode, four moves, and IV settings stored on that exact partner row.
+
+This is not the level 50 Gift Lucario. The partner and gift use separate Pokemon rows, and changing or restoring one leaves the other unchanged. The partner card appears only when the exact Absol fight and partner identity can be verified.
+
+Changing the partner's species, form, or held item can disrupt scripted Mega Evolution behavior. KM Editor warns about that relationship but keeps the bounded fields available. **Revert to Vanilla** on the partner card restores every supported partner field through the same reviewed Changes flow.
 
 ## Advanced Encounter Data
 
 Unknown structural values remain visible and read only:
 
 * raw talent scale and talent V count;
-* raw strengthen values;
+* strengthen values when the selected row is not an editable materialized boss owner;
 * explicit or automatic move storage state;
 * shared encounter row conditions;
 * item drop records.
@@ -77,9 +150,11 @@ Existing affected KM Editor output is repaired the next time any Wild Encounters
 
 ## Revert A Selected Encounter To Vanilla
 
-Choose **Start Editing**, then choose **Revert to Vanilla** to stage the verified base values for the selected encounter. This restores species, form, held item, gender, ability, nature, shiny behavior, levels, Alpha settings, moves, IVs, the selected slot's Weight and Slot Max Count, and the selected spawner's Overall Min Count and Overall Max Count.
+Choose **Start Editing**, then choose **Revert to Vanilla** to stage the verified base values for the selected encounter. This restores species, form, held item, gender, ability, nature, shiny behavior, levels, Alpha settings, moves, IVs, editable boss Strengthen values, the selected slot's Weight and Slot Max Count, and the selected spawner's Overall Min Count and Overall Max Count.
 
 Shared encounter-row values return to vanilla for every linked placement that uses that row, including the exact raw talent encoding behind its IV settings. Weight and Slot Max Count remain limited to the selected slot. Overall Min Count and Overall Max Count return to vanilla for the owning spawner without changing sibling slot values.
+
+Boss action selectors are a separate owner. Reverting the encounter row does not cancel or restore staged selector replacements. Restore or change those selector cells explicitly from the Boss Actions panel.
 
 The action uses the normal Review and Apply workflow and never writes output directly. A local draft on the selected encounter must be staged or discarded first. Unrelated pending edits and drafts remain in place, and selecting an encounter that is already vanilla clears only its matching pending values.
 
@@ -87,4 +162,4 @@ Numbered Wild Zone spawners use the same **Spawner N** order here and in Placeme
 
 Alpha backed rows referenced by wild spawners stay in Wild Encounters. If a spawner reference cannot be resolved to a loaded encounter row, KM Editor reports it and does not pretend the row is safe to edit.
 
-See also: [[Changes and Apply]] · [[Placement Editor|Legends-Z-A-Placement-Editor]] · [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]
+See also: [[Changes and Apply]], [[Placement Editor|Legends-Z-A-Placement-Editor]], [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]], [[Moves Editor|Legends-Z-A-Moves-Editor]], and [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]].

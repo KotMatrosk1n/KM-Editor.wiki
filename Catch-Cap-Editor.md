@@ -14,6 +14,47 @@ Validate clean Base ExeFS for the selected game and a writable Output Root. Swor
 
 Eight badges remain fixed at level 100. Obedience is a different rule and is not changed here.
 
+The vanilla ladder is:
+
+| Badges | Cap |
+| ---: | ---: |
+| 0 | 20 |
+| 1 | 25 |
+| 2 | 30 |
+| 3 | 35 |
+| 4 | 40 |
+| 5 | 45 |
+| 6 | 50 |
+| 7 | 55 |
+| 8 | 100 |
+
+## Example
+
+You can set the zero-badge cap to 20 and the one-badge cap to 30 while leaving the later badge values unchanged. The Trainer Card and the actual capture check will then use the same staged ladder. Catch Cap does not change obedience.
+
+## Technical Model
+
+The editor treats the values for badge counts 0 through 7 as one logical ladder, but the display and runtime checks live in separate owned executable ranges. A current plan updates both ranges together:
+
+```mermaid
+flowchart LR
+    A["Eight editable cap values"] --> B["Trainer Card display range"]
+    A --> C["Runtime capture-gate range"]
+    B --> D["One consistent cap ladder"]
+    C --> D
+```
+
+The stored table is a nine-byte payload. Each byte is one level cap from 1 through 100, and byte 8 is normalized to 100. The adjacent `CCHv1` marker identifies the current layout; the display hook, runtime gate, return paths, and fixed cave slots complete the owned feature state.
+
+The primary per-game locations are:
+
+| Game | Display hook | Cap table | Runtime capture gate |
+| --- | ---: | ---: | ---: |
+| Sword 1.3.2 | `main.text+0x013AE3AC` | `main.text+0x013AE3B0` | `main.text+0x013AE3DC` |
+| Shield 1.3.2 | `main.text+0x013AE3DC` | `main.text+0x013AE3E0` | `main.text+0x013AE40C` |
+
+Older display-only KM output is a recognized migration source. Staging the ladder again adds the runtime gate that consumes the same table. A branch at the hook site without the KM marker, or unknown bytes in the owned gate and cave regions, is foreign rather than a safe migration.
+
 ## Output And Safety
 
 Catch Cap writes only its reserved ranges in `exefs/main`. It can be installed, changed, or removed during a playthrough because it does not grant items or write save data.

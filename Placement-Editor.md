@@ -14,6 +14,10 @@ Validate the exact Sword or Shield Output Root you intend to edit. Placement loa
 4. Edit enabled fields and choose **Stage Changes**.
 5. Review the exact pending values in [[Changes and Apply]].
 
+## Example
+
+For the Isle of Armor Wailord, you can stage stored Position X, Y, or Z changes. Scale and rotation remain controlled by its script, so exposing those values as writable would create output that the game immediately replaces. The inspector still shows context that helps identify the object.
+
 ## Important Behavior
 
 - Stored Position X, Position Y, Position Z, and Rotation Y values are editable where the selected record carries them.
@@ -24,6 +28,26 @@ Validate the exact Sword or Shield Output Root you intend to edit. Placement loa
 - `StaticObject` links show the matching zero-based Static Encounter record when it can be resolved.
 
 Some values are owned by game scripts at runtime. For example, the Isle of Armor Wailord's position can be changed, while its script-controlled scale and rotation stay locked because the game reapplies them.
+
+## Object And Runtime Layers
+
+```mermaid
+flowchart TD
+    A["Placement record"] --> B["Stored transform or item-pool fields"]
+    A --> C["IDs, links, bounds, and technical context"]
+    B --> D["Field-level staged output"]
+    E["Event script or AI"] --> F["Runtime override"]
+    D --> G["Object loads in game"]
+    G --> F
+```
+
+An editable stored value can therefore be technically written and still lose to later runtime logic. Read-only context helps you tell those ownership layers apart.
+
+## Data Ownership
+
+Placement output is stored in `romfs/bin/archive/field/resident/placement.gfpak`. The archive contains many flattened object families, so the editor carries the object key, archive member, source layer, and linked-row identity through staging.
+
+Visible and hidden items can also resolve item hashes through `romfs/bin/pml/item/item_hash_to_index.dat`. Static links resolve into `romfs/bin/script_event_data/event_encount_data.bin`. Those files provide identity and cross-links; changing a Placement transform does not rewrite the item hash table or Static Encounter record.
 
 ## Output And Safety
 

@@ -13,6 +13,10 @@ Validate a writable Sword or Shield project. Use [[Shops Editor]] when you only 
 3. Change the required fields and stage the item.
 4. Review the staged values in [[Changes and Apply]].
 
+## Example
+
+To make an existing medicine cheaper, change its price and leave its effect fields alone. To change what the medicine does, review its applicable use flags and effect values together. Adding the same item to a store is a separate edit in [[Shops Editor]].
+
 ## Important Fields
 
 Depending on the item, KM Editor can expose:
@@ -26,6 +30,30 @@ Depending on the item, KM Editor can expose:
 Controls and valid ranges come from the loaded item schema. Fields that do not apply to a record stay disabled or read only.
 
 Buy and Sell are two views of one stored value. Editing either keeps the 2 to 1 Buy-to-Sell relationship synchronized.
+
+## Technical Model
+
+An item row contains several domains that the interface groups for readability, but staging still targets one item ID:
+
+```mermaid
+flowchart LR
+    A["Selected item ID"] --> B["Price and bag metadata"]
+    A --> C["Use flags and effects"]
+    A --> D["Battle and medicine values"]
+    A --> E["TM or TR link"]
+    B --> F["One atomic item update"]
+    C --> F
+    D --> F
+    E --> F
+```
+
+Storage-range validation answers whether a value can be encoded. It does not prove that every novel combination has meaningful runtime code behind it.
+
+## Data Ownership
+
+The item table is `romfs/bin/pml/item/item.dat`. It combines an item-ID index with raw item rows, which means the displayed item ID identifies the logical record even when multiple IDs or custom output involve row indirection. The editor resolves that mapping before it stages the selected record.
+
+Message tables supply item and move labels but are not rewritten by an item-data change. TM and TR controls store move references inside the item record; the move's own power, type, and effects remain in [[Moves Editor]].
 
 ## Output And Safety
 

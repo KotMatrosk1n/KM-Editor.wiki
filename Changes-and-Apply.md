@@ -33,6 +33,8 @@ Review checks field ranges, record relationships, output ownership, and workflow
 
 If you edit the session after review, choose **Review** again. A plan describes one exact pending set, not whatever happens to be in the list later.
 
+Review is also where logical edits become physical ownership. A field such as Base HP is useful to a person; the writer still needs the source record, target file, output layout, and exact structure that owns that value. Changes keeps both views available so you can reason about intent and output together.
+
 ### Output Plan
 
 The plan names every target file and explains whether KM Editor will create, replace, or patch it. Validation initially builds the normal standalone plan. For Scarlet, Violet, and Legends Z-A, that plan may include an archive descriptor companion even when the visible edit belongs to one loose data file. Choosing **Output for Trinity Mod Manager** or **Output for Trinity Bypass** rebuilds the plan for that layout before apply; those layouts intentionally omit the descriptor.
@@ -42,6 +44,22 @@ Before output, check three things:
 1. The record and new value are the ones you intended.
 2. The target files belong to the feature you edited.
 3. Another installed mod does not already own those files unless the workflow explicitly merges them.
+
+### Worked Review
+
+Suppose you stage a Scarlet or Violet Pokemon Base HP change. The pending row names the Pokemon and field. Review then resolves that operation to `avalon/data/personal_array.bin` and, for standalone output, may also plan the archive descriptor that makes the loose file active. Selecting Trinity Mod Manager rebuilds the same logical edit for its RomFS-relative layout and omits that descriptor.
+
+```mermaid
+flowchart LR
+    A["Pokemon Base HP = 95"] --> B["Record and field identity"]
+    B --> C["Personal data writer"]
+    C --> D{"Selected output mode"}
+    D -->|"Standalone"| E["Loose data plus descriptor plan"]
+    D -->|"Mod Manager"| F["RomFS-relative data plan"]
+    D -->|"Bypass"| G["Loose data without descriptor"]
+```
+
+This is why the output mode is part of review. The edit can stay the same while the physical plan changes.
 
 ### Diagnostics
 
@@ -72,6 +90,8 @@ Self-contained advanced workflows, including Ange Fight and executable patches, 
 The Apply Result lists written files and any final diagnostics. Open the Output Root if you want to inspect the generated tree.
 
 Applying again updates the files owned by the new plan. It does not clean unrelated files from the Output Root. That is intentional because the folder may contain other parts of your mod.
+
+The Apply Result is a write receipt, not a promise that every mod in the folder is mutually compatible. Compare its written files with the reviewed targets. If a write fails, keep the complete result visible and correct the named condition before reviewing again.
 
 ## When The Button Is Disabled
 

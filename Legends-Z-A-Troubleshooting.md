@@ -13,6 +13,19 @@ flowchart TD
     F -->|Yes, but not seen| H["Check output layout and descriptor ownership"]
 ```
 
+## Read The Failure At Its Boundary
+
+Z-A diagnostics normally identify four different boundaries:
+
+| Boundary | What it usually means | First response |
+| --- | --- | --- |
+| Source or availability | A required file, row, controller, or clean comparison could not be resolved safely. | Revalidate paths and read the editor's source state. |
+| Field or relationship | The draft value is out of range or conflicts with another projected field. | Correct the local draft and stage again. |
+| Reviewed plan | A source, dependency, destination, or ownership fingerprint changed after Review. | Reopen the editor and create a fresh plan. |
+| Output | The reviewed result could not be promoted to the Output Root. | Check the exact target, access, and rollback message. |
+
+For example, a stale-plan error is not repaired by repeatedly selecting Apply. The reviewed inputs are no longer the current inputs, so the safe recovery is to reload, inspect the new effective state, and review again. See [[Error Codes And Diagnostics]] for the stable incident-code model used by unexpected failures.
+
 ## Project Will Not Validate
 
 * Base RomFS and Base ExeFS must be different, readable directories.
@@ -80,6 +93,33 @@ Ange Fight needs verified Support Folder data, a writable Output Root, and its o
 
 The workflow uses Standalone output so its data members and descriptor can be reviewed together. A foreign, missing, or ambiguous source remains blocked rather than being overwritten.
 
+## Boss Actions Are Missing, Locked, Or Shared
+
+The Boss Actions panel appears only for a verified primary scripted-boss controller lineage. Support and follower rows can look boss-related without owning the primary controller, so they do not receive selector controls.
+
+If an action is locked, read its state:
+
+* timing-only movement helpers and script-only mechanics are intentionally read only;
+* a selector can be editable only when its exact Normal, Plus, or Boss battle and timing target is verified;
+* a broken active selector may be repairable when its immutable base owner is still exact;
+* profiles with no mapped phase or transformed-form schedule show no phase locks by design.
+
+A shared-selector notice means the selector cell has more than one controller owner. One replacement must be valid for every owner and is applied globally. This is not a duplicate pending edit.
+
+The four stored encounter moves do not control a primary boss's scripted action pool. Use the Boss Actions selector for controller actions and [[Moves Editor|Legends-Z-A-Moves-Editor]] for runtime battle or timing values.
+
+## Boss Player Damage Is Read Only
+
+Boss Player Damage requires an exact canonical Attack ID, matching current and verified base row shape, and at least one active bullet consumer. It is separate from Boss Move power. A move with no verified player-damage Attack row correctly shows no control.
+
+Select Boss Move, read the descriptor below the disabled field, and check whether it reports a missing consumer, changed shape, or unavailable catalog. Do not substitute the Power field when your intended target is raw damage to the player.
+
+## Temporary Partner Lucario Is Missing
+
+The partner card is limited to the exact base Absol story fight and its verified level 28 partner row. It does not appear on the separate Gift Lucario or on a lookalike encounter. Revalidate the project and read the partner diagnostic; a changed or ambiguous identity remains blocked instead of being guessed.
+
+If the card is present but a species, form, or item change warns about Mega Evolution behavior, that warning is about the fight's script contract. Restore the partner from its card when you want the exact supported vanilla fields.
+
 ## Spawner Count Changes Are Blocked
 
 Overall Min Count cannot be greater than Overall Max Count. Weight is relative and does not need to total 100, but a zero Weight or zero Slot Max Count may prevent the selected slot from contributing a spawn.
@@ -95,6 +135,24 @@ Some sources omit Weight or count fields when they use a default. Those values r
 * Review validation for a conflicting item function or unavailable mapping capacity.
 
 If unrelated items become selectable on Pokemon, stop using that output. Open Items Editor and look for a recovery diagnostic. Apply only after the intended item is enabled and unrelated item use values are shown as unchanged. Ambiguous damage is blocked rather than repaired automatically.
+
+## Pokemon Yield Bulk Action Is Blocked
+
+Remove EXP Yield must be encodable through Z-A's signed EXP addend for every real Pokemon row. Restore EXP or EV Yield also requires a complete clean base table whose species and form identities match the effective rows.
+
+Apply or discard Form changes before a yield restore. If Base EXP is the blocker, inspect projected base stats and Evolution Stage: both change the formula base and therefore the exact encodable Base EXP range.
+
+## Restoration Gift Alpha Settings Will Not Save
+
+Alpha chance and Alpha level bonus are editable only on supported fossil restoration gifts with whole-number stored values. Both controls accept 0 through 100. When Alpha chance is above 0, gift level plus Alpha level bonus must be at most 100.
+
+Set Alpha chance to 0 to disable the Alpha result, or reduce level or bonus until the final Alpha level is valid. Other gifts preserve their Alpha data without exposing these controls.
+
+## Trainer Meowstic Form Is Rejected
+
+Trainer gender value **Random / species default** enables trainer-dependent Meowstic form selection. The stored form is then a placeholder and the active trainer actor chooses male or female at runtime.
+
+With explicit Male, use male normal form 0 or male Mega form 2. With explicit Female, use female normal form 1 or female Mega form 3. KM Editor updates the paired form draft in the normal UI, but a direct caller that submits a mismatched explicit gender and form is rejected.
 
 ## Change Will Not Stage Or Validate
 
@@ -137,4 +195,4 @@ For a confused archive or descriptor state, select a fresh empty Output Root and
 5. Reopen and verify the value in KM Editor before testing it.
 6. Reintroduce older changes in small reviewed groups.
 
-See also: [[Z-A Overview|Legends-Z-A-Overview]] · [[Project Setup]] · [[Settings]] · [[Changes and Apply]]
+See also: [[Z-A Overview|Legends-Z-A-Overview]], [[Project Setup]], [[Settings]], and [[Changes and Apply]].

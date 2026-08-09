@@ -2,6 +2,8 @@
 
 Start with the symptom, then isolate one layer at a time. Do not replace or edit the clean Base RomFS or Base ExeFS while diagnosing a project.
 
+The fastest checks are usually the selected game, source layer, reviewed target files, output mode, and final mod priority. Cache cleanup is useful for a replaced base archive, but it is not the first answer to an intentional loose Output Root override.
+
 ```mermaid
 flowchart TD
     A["What is wrong?"] --> B{"Editor will not open?"}
@@ -21,7 +23,7 @@ flowchart TD
 4. Confirm that Scarlet and Violet data support reports ready before opening a normal data editor.
 5. For an Advanced Editor, also confirm that Base ExeFS contains a supported `main` build for the selected game.
 
-If project diagnostics say Scarlet and Violet data support is missing, choose the required support folder in Project Setup and validate again. Keep that folder separate from Base RomFS and Output Root.
+If project diagnostics say Scarlet and Violet data support is missing, choose the external user-selected dependency folder in Project Setup and validate again. Keep that folder separate from Base RomFS and Output Root.
 
 Do not combine the descriptor from one dump with the archive data from another. A pair can exist at the expected paths and still be invalid if its files came from different versions.
 
@@ -65,7 +67,7 @@ For S/V Mod Merger sources:
 
 If a source opens outside KM Editor but not in the merger, unpack it to a folder and retry. This separates archive packaging trouble from the RomFS files themselves.
 
-## Pending Change Validation Looks Wrong
+## A Pending Change Or Review Looks Wrong
 
 Do not apply a change whose record name, field summary, ID, or target file does not match what you edited.
 
@@ -73,9 +75,9 @@ Do not apply a change whose record name, field summary, ID, or target file does 
 2. Reopen the source editor and confirm the selected record and source layer.
 3. Make one small edit and validate again.
 4. Confirm that item based evolutions show the assigned item ID and name, not an unrelated label or `n/a`.
-5. Apply only when the plan targets the expected files and validation is clean.
+5. Apply only when the plan targets the expected files and review has no blocking errors.
 
-Display names are labels. Numeric record IDs and mapped fields drive output. Repeated validation should not duplicate, expand, or mutate a pending edit. If it does, stop before apply and include the plan and diagnostics in a bug report.
+Display names are labels. Numeric record IDs and mapped fields drive output. Repeated review should not duplicate, expand, or mutate a pending edit. If it does, stop before apply and include the plan and diagnostics in a bug report.
 
 ## Placement, Static, Wild, Or Raid Data Looks Missing
 
@@ -98,6 +100,24 @@ Confirm the selected output mode and inspect the output plan:
 * Advanced executable editors write `exefs/main` and offer only **Output as Standalone**.
 
 Then confirm that the generated folder is the one being loaded and that a later mod is not replacing the same file. A successful write only proves that KM Editor created the planned files, not that another mod cannot override them afterward.
+
+For a normal data edit, the expected shape differs by mode:
+
+```text
+Standalone
+  romfs/<virtual game path>
+  romfs/arc/data.trpfd
+
+Trinity Mod Manager
+  <virtual game path>
+  no descriptor patch
+
+Trinity Bypass
+  romfs/<virtual game path>
+  no descriptor patch
+```
+
+An advanced executable editor instead writes `exefs/main` and uses only Standalone output. If the right file exists but has no effect, verify that this exact Output Root is installed and that no later source owns the same virtual path or executable.
 
 ## Two Mods Change The Same File
 

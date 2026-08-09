@@ -16,6 +16,24 @@ Choose the intended interface language in Settings, then validate the project. W
 
 Supported control tokens can be inserted with the editor's token controls. Text Viewer edits the actual selected message entry; it does not machine-translate project text.
 
+## Example
+
+After raising a move's power, search for the matching description in the intended language, confirm the file and line index, and update the number in that entry. The move data and message entry remain two separately reviewed changes.
+
+## Technical Model
+
+```mermaid
+flowchart LR
+    A["Selected game family"] --> B["Matching message reader and writer"]
+    C["Interface language"] --> D["Requested message folder"]
+    D --> E["English fallback when needed"]
+    B --> F["Selected file and line index"]
+    E --> F
+    F --> G["Changed message entry only"]
+```
+
+Control tokens are structured parts of a message, not ordinary visible characters. Use the token controls so the writer can preserve the selected game's expected encoding.
+
 ## Output And Safety
 
 Only changed entries are staged. KM Editor keeps game-family text writers separate and uses strict Unicode bridge transport so non-ASCII project paths and text do not corrupt pending changes.

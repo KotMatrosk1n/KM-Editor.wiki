@@ -5,12 +5,29 @@ KM Editor's Sword and Shield workspace is for people building LayeredFS-style da
 ## What You Need
 
 - A clean Base RomFS folder.
-- A clean Base ExeFS folder for tools that inspect or patch the executable.
+- A clean Base ExeFS folder. Every project validates it; tools that inspect or patch the executable also require a supported build.
 - A separate writable Output Root.
 - The correct game selection: Sword and Shield use different files and some different executable layouts.
 - A save file only for viewers or tools that explicitly ask for one.
 
 Start with [[Project Setup]], choose the game, enter the paths, and use **Validate Paths**. Validate again whenever the Output Root changes.
+
+## The Project Model
+
+KM Editor reads clean base data, then overlays any existing generated output when it builds the project view. A draft is only an interface value. Staging turns supported draft fields into pending changes, and Apply writes the reviewed override files.
+
+```mermaid
+flowchart LR
+    A["Clean Base RomFS and Base ExeFS"] --> C["Validated project view"]
+    B["Existing Output Root overrides"] --> C
+    C --> D["Editor draft"]
+    D --> E["Staged field or feature changes"]
+    E --> F["Reviewed change plan"]
+    F --> G["Generated Output Root files"]
+    G --> C
+```
+
+This model explains two important behaviors. Changing a draft does not write a file, and changing Output Root requires validation because the current source layer may have changed.
 
 ## How The Workspace Is Organized
 
@@ -30,6 +47,8 @@ Normal editors stage changed records into one edit session. Review them in [[Cha
 
 Some tools and advanced editors have their own stage, review, and apply panels because they own coordinated file sets. Standalone tools such as Randomizer and 60FPS Patch clearly show their direct output flow.
 
+For a first edit, choose one record with an obvious result, change one field, stage it, and read the plan before applying. For example, change one shop's ordered item list in [[Shops Editor]]. The plan should name that shop change; item prices and behavior should remain outside it. That small test confirms the selected game, source layer, and Output Root before you build a larger mod.
+
 KM Editor never needs to modify clean Base RomFS or Base ExeFS. The Output Root represents the generated override layer. Existing output is read as part of the project, so changing that root changes what the editors should display after validation.
 
 ## Executable And Hook Caution
@@ -39,6 +58,8 @@ Sword and Shield use build-specific executable layouts. KM Editor verifies the g
 Use each feature's own install and uninstall action. Do not replace generated `exefs/main` or a build-specific patch with another mod without resolving the overlap. [[Hook Architecture]] explains the ownership model.
 
 Bag Hook is a separate shared dependency for Royal Candy and Starting Items. Those startup grants can affect a save, so keep backups and treat them as install-and-keep features for an active playthrough.
+
+Feature pages include their actual ownership boundary. A table editor usually owns rows or fields in RomFS data. A hook feature can own executable byte ranges, AMX cells, or a coordinated set of files. When two mods target the same boundary, merge order or an explicit conflict choice matters more than which tool was run first during editing.
 
 ## Where To Go Next
 

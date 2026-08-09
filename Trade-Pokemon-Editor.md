@@ -15,9 +15,25 @@ Validate the selected game and confirm both the requested Pokemon and the Pokemo
 
 **Remove Trade Shiny Lock** stages eligible shiny-rule changes after confirmation.
 
+## Example
+
+For a Sword and Shield trade, changing the requested Pokemon and the received Pokemon updates the mapped trade record. If the NPC still asks for the original species in dialogue, update that message separately. Any event or progression gate also remains in its script.
+
 ## Game Differences
 
 Sword and Shield can expose Dynamax, Gigantamax, requested-nature, relearn-move, and memory data. Scarlet and Violet can expose four move slots, Tera type, and scale, while showing its event labels for identification. The selected game receives only fields from its own trade schema.
+
+```mermaid
+flowchart LR
+    A["Trade record"] --> B["Requested Pokemon rules"]
+    A --> C["Received Pokemon data"]
+    D["Dialogue entry"] --> E["What the NPC says"]
+    F["Event script"] --> G["When the trade can run"]
+```
+
+These are related at runtime but remain separate ownership domains in the editor.
+
+Sword and Shield trade records normally come from `romfs/bin/script_event_data/field_trade.bin`; the reader can also recognize the older `field_trade_data.bin` path. Staging retains the actual selected source and uses the Sword and Shield writer for that record. It does not rename or migrate an unrelated game-family file.
 
 ## Output And Safety
 

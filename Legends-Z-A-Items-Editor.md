@@ -2,6 +2,14 @@
 
 Items Editor changes Z-A item records, prices, bag behavior, use effects, and machine assignments. Names and selectors use the real item IDs from the active project.
 
+## Typical Workflow
+
+1. Open **Items**, search by name or item ID, and select the exact record.
+2. Review its current source state and choose **Start Editing**.
+3. Change only the fields you intend, then save the local item draft.
+4. Open **Changes** and review every affected owner. A TM move change can include item, compatibility, and icon data.
+5. Apply the reviewed output and reopen Items to confirm the effective record.
+
 ## What You Can Edit
 
 * item type, bag pocket, sort order, stack cap, and prices;
@@ -10,7 +18,11 @@ Items Editor changes Z-A item records, prices, bag behavior, use effects, and ma
 * healing, stat boost, experience, friendship, and EV values;
 * whether the item is an evolution item.
 
+Mapped prices include the base shop value, Mega Shard price, and Colorful Screw price where the selected row stores them. High-numbered machines remain ordinary real Z-A item records; the machine controls follow the selected item's current assignment rather than assuming another game's TM numbering.
+
 **Can use on Pokemon** is a read only result derived from the item's actual effects. It is not a general purpose switch. **Evolution item** is the editable control for direct use evolution behavior.
+
+Normal type `7` rows are displayed as Pokemon Item. Mega Stones remain identifiable through their Mega Stones bag category; the type value alone does not make every type `7` row a Mega Stone.
 
 ## Custom Evolution Items
 
@@ -26,17 +38,51 @@ KM Editor protects existing behavior:
 
 A clean stock project has room for up to 78 safe custom mappings. Existing output, protected rows, or earlier custom mappings can reduce the remaining capacity. The validation message is the authoritative result for the active project.
 
+```mermaid
+flowchart LR
+    A["Selected item row"] --> B{"Evolution item enabled?"}
+    B -->|No| C["No direct-use evolution behavior"]
+    B -->|Yes| D["Verified direct-use mapping"]
+    D --> E["Pokemon evolution picker uses the real item ID"]
+    F["Conflicting behavior or no safe capacity"] --> G["Stage is blocked"]
+```
+
+The mapping translates runtime direct-use behavior back to the real item ID shown in Pokemon evolutions. Disabling the flag removes direct use but keeps the reserved mapping so an existing evolution row does not silently point at a different item later.
+
 ## Machine Items And Prices
 
 Machine controls are available only on machine item records. Their labels follow the selected record's current move assignment. Selected TM details show the current move, verified base move, and number of compatible Pokemon rows when that ownership can be resolved safely. Manual price edits and accepted [[Dump Importer|Legends-Z-A-Dump-Importer]] rows use the same Changes review and output path.
 
 Price and Sell price share one stored base value. Editing either keeps the 2 to 1 Price-to-Sell relationship synchronized.
 
+For example, setting Price to `3000` projects Sell price as `1500`. Setting Sell price to `900` projects Price as `1800`. A dump row that supplies both columns must describe the same relationship.
+
 The **TM number** control manages the visible number, stored sort number, and machine index as one assignment. The sort number matches the displayed TM number, while the machine index remains one less. Choosing a number already owned by another TM stages a reciprocal swap. It does not change either item's identity, taught move, or name resources.
 
 Every supported TM number must have exactly one owner after staging. A project with duplicate, missing, or out-of-range assignments can be repaired only when the complete staged result restores one unique owner for every number.
 
 Changing the move taught by a physical TM migrates Pokemon compatibility references in place without resizing or reordering the compatibility data. The item's disc icon is synchronized to the taught move's type in the same reviewed output. Ambiguous TM ownership or incompatible source data blocks output instead of guessing. This move migration is separate from the **TM number** control and does not change the item's identity or name resources.
+
+### TM Ownership Model
+
+```mermaid
+flowchart TD
+    A["Physical TM item"] --> B["Taught move ID"]
+    A --> C["Displayed TM number and sort number"]
+    B --> D["Pokemon compatibility references"]
+    B --> E["Disc icon from runtime move type"]
+    C --> F["Reciprocal number swap when occupied"]
+    D --> G["One reviewed multi-owner output"]
+    E --> G
+    B --> G
+```
+
+These are two different edits:
+
+* Choosing another **TM number** exchanges numbering ownership with the item that currently owns that number. It leaves both taught moves and both item identities unchanged.
+* Choosing another **taught move** keeps the selected item identity, replaces compatible move references in their existing positions, and updates the disc icon. It does not renumber the TM.
+
+For example, assigning number 25 to the item currently numbered 12 makes the former number-25 owner take 12. Assigning a different taught move to that same item is a separate staged operation with separate compatibility checks.
 
 ## Revert A Selected Item To Vanilla
 
@@ -48,4 +94,4 @@ The action uses the normal Review and Apply workflow and never writes output dir
 
 If unrelated items suddenly target Pokemon, or a converted item says it will have no effect, stop and follow the item recovery steps in troubleshooting before producing more output.
 
-See also: [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]] · [[Dump Importer|Legends-Z-A-Dump-Importer]] · [[Changes and Apply]] · [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]
+See also: [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]], [[Dump Importer|Legends-Z-A-Dump-Importer]], [[Changes and Apply]], and [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]].

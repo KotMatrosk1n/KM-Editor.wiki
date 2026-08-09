@@ -15,9 +15,29 @@ Validate a writable project and confirm the selected zero-based record index. Ev
 
 **Remove Static Shiny Lock** stages eligible shiny-rule changes after confirmation.
 
+## Example
+
+If Placement shows a `StaticObject` link to index 12, open zero-based Static Encounter record 12 before changing its species or level. The object can still be gated or adjusted by an event script, so a table change does not remove story conditions.
+
 ## Important Behavior
 
 The displayed index matches the underlying zero-based Sword and Shield record position. [[Placement Editor]] uses that same index when it resolves `StaticObject` links.
+
+```mermaid
+flowchart LR
+    A["Placement StaticObject link"] --> B["Zero-based static record index"]
+    B --> C["Pokemon-instance fields"]
+    D["Event script and progression"] --> E["Runtime encounter"]
+    C --> E
+```
+
+The record supplies mapped Pokemon data while the surrounding script can supply when, where, or under which story state it is used.
+
+## Data Ownership
+
+Sword and Shield static records live in `romfs/bin/script_event_data/event_encount_data.bin`. The selected zero-based index is the record key used by the writer and by Placement cross-links. Staging patches that record's mapped fields and preserves the rest of the serialized entry.
+
+Removing an eligible shiny lock changes the record's stored shiny rule. It does not scan event scripts for additional forced or blocked behavior.
 
 ## Output And Safety
 

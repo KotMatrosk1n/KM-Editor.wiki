@@ -19,6 +19,10 @@ Rental Pokemon opens through the supported desktop workflow only after Base RomF
 5. Open **Changes**, review the grouped Rental Pokemon edits, and choose **Review** to create the one-file change plan.
 6. Confirm the target and diagnostics, then choose **Apply**. The completed result lists the generated file.
 
+## Example
+
+To turn one rental into a level 50 support Pokemon, select its exact record, choose a legal species and form, set the level, moves, ability, and EV spread, then stage it. If the six EVs would exceed 510, the draft cannot be staged. Other rental records remain unchanged.
+
 ## Editable Fields
 
 The current editor exposes:
@@ -30,6 +34,23 @@ The current editor exposes:
 - An IV preset plus individual HP, Attack, Defense, Special Attack, Special Defense, and Speed IVs when **Custom** is selected.
 
 Species choices are limited to Pokemon present in Sword and Shield data, and species or form changes are checked against the loaded personal table. Move choices use the game's usable move data. Ability choices follow the selected species and form.
+
+## Record Model
+
+```mermaid
+flowchart LR
+    A["Selected rental index"] --> B["Identity and level"]
+    A --> C["Held item, Ball, ability, nature, and gender"]
+    A --> D["Four move slots"]
+    A --> E["Six IVs and six EVs"]
+    B --> F["One staged record delta"]
+    C --> F
+    D --> F
+    E --> F
+    F --> G["Generated rental.bin"]
+```
+
+The editor preserves the record's identifiers and hashes. Species or form selection changes mapped Pokemon fields; it does not re-key the record or rewrite references in other files.
 
 ## IV And EV Rules
 

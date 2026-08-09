@@ -1,19 +1,36 @@
 # Scarlet And Violet Overview
 
-Scarlet and Violet use a dedicated editor family in KM Editor. Their data layout, cache, validation, and output rules are separate from the other supported games, so the project should always be opened with the matching game selected.
+Scarlet and Violet use a dedicated editor family in KM Editor. Select the matching game, connect clean base data, choose an Output Root, and validate the project before opening an editor. Normal editors stage changes for one shared review. Advanced executable editors review and apply inside their own pages.
 
-## Start With A Valid Project
+## Start Here
 
 For normal data editors, provide:
 
 * A clean Base RomFS with both `arc/data.trpfd` and `arc/data.trpfs`.
-* An Output Root where KM Editor may read existing layered files and write new output.
+* A separate clean Base ExeFS. Project validation requires both base folders even when the selected data editor reads only RomFS records.
+* The external user-selected dependency folder used for optional Scarlet and Violet data support.
+* An Output Root where KM Editor can read existing loose output and write the next result.
 * Scarlet or Violet selected as the game.
-* A successful **Validate Paths** result with Scarlet and Violet data support ready.
+* A successful **Validate Paths** result.
 
-Advanced executable editors also require a clean Base ExeFS containing a supported `main` build. Keep base files separate from generated output.
+Advanced executable editors additionally require that Base ExeFS contains a supported `main` build. Keep both base sources separate from generated output.
 
-## Editor Groups
+The normal editing path is:
+
+```mermaid
+flowchart LR
+    A["Clean Base RomFS"] --> C["Resolve the current source row"]
+    B["Newest supported loose file in Output Root"] --> C
+    C --> D["Edit mapped fields"]
+    D --> E["Stage in Changes"]
+    E --> F["Review records and target files"]
+    F --> G{"Choose output mode"}
+    G --> H["Standalone"]
+    G --> I["Trinity Mod Manager"]
+    G --> J["Trinity Bypass"]
+```
+
+## Find The Right Editor
 
 | Area | Workflows |
 | --- | --- |
@@ -23,29 +40,41 @@ Advanced executable editors also require a clean Base ExeFS containing a support
 | Project tools | [[Settings]], [Mod Merger](Scarlet-and-Violet-Mod-Merger), [[Game Dump]], [[Dump Importer]] |
 | Advanced executable editors | [Type Chart](Scarlet-and-Violet-Type-Chart), [Fashion Unlock](Scarlet-and-Violet-Fashion-Unlock), [Hyperspace Bypass](Hyperspace-Bypass) |
 
-## Base Data, Layered Data, And Cache
+## How Source Layers Work
 
-Normal editors read virtual game paths from the Base RomFS. If the Output Root contains supported loose copies of the same path in more than one output layout, the newest copy takes precedence. This lets an existing project continue from its current output instead of silently reverting to base data or an older loose file.
+Normal editors request a virtual RomFS path. KM Editor resolves that path from the current project instead of assuming the clean archive is always the active source:
 
-The Scarlet and Violet cache accelerates base archive access. Output Root data is intentionally outside the persistent cache key, so changing or applying output cannot leave a cached layered file behind. See [[Settings]] for the available modes and cleanup behavior.
+1. A supported loose copy in the Output Root takes precedence.
+2. If more than one supported output layout contains that path, the newest loose copy wins.
+3. A loose copy in the Base RomFS is considered next.
+4. Otherwise the file is read from the clean archive pair.
+
+For example, if the Output Root already contains a modified `avalon/data/waza_array.bin`, the Moves Editor opens that layered file. A new edit therefore builds on the current mod instead of silently reverting the move table to its clean base value. The source and layer labels tell you which copy supplied the selected record.
+
+The Scarlet and Violet cache accelerates clean archive access. It does not make Output Root files persistent cache inputs, so a newly applied loose file can become the active layer without an old cached output copy taking its place. See [[Settings]] for cache modes, limits, status, and cleanup.
 
 ## Output Modes
 
-| App action | What KM Editor writes | Best fit |
-| --- | --- | --- |
-| Output as Standalone | Loose files under `romfs/...` plus a patched `romfs/arc/data.trpfd` | A self contained output folder |
-| Output for Trinity Mod Manager | RomFS relative files such as `world/data/...` without a descriptor patch | A folder to process through Trinity Mod Manager |
-| Output for Trinity Bypass | Loose files under `romfs/...` without a descriptor patch | A project where Trinity Bypass is already installed |
+The output mode changes the package layout, not the logical edit:
 
-Normal data edits are staged in [[Changes and Apply]] and can be reviewed before output. Advanced executable editors use their own local review and apply controls, offer only **Output as Standalone**, and preserve other supported executable edits in the same generated `main`.
+| App action | Written layout | Descriptor behavior | Use it when |
+| --- | --- | --- | --- |
+| **Output as Standalone** | Loose files below `romfs/...` | Writes a matching `romfs/arc/data.trpfd` | The Output Root should be self-contained |
+| **Output for Trinity Mod Manager** | RomFS-relative files such as `world/data/...` | Does not write a descriptor patch | Another tool will package the RomFS-relative files |
+| **Output for Trinity Bypass** | Loose files below `romfs/...` | Does not write a descriptor patch | A compatible bypass is already installed |
+
+Normal edits use [[Changes and Apply]]. A single logical edit may require more than one file; item-based evolutions are one example. Always review the complete output plan, not only the first file listed.
+
+Advanced executable editors are different. They offer only **Output as Standalone**, write `exefs/main`, and keep their own stage, review, apply, and uninstall controls. Supported executable edits share one generated `main` through feature ownership, so uninstalling one feature preserves the others.
 
 ## Safe Working Habits
 
-* Keep an untouched Base RomFS and Base ExeFS.
-* Review source and layer labels before changing shared tables.
-* Use a clean Output Root when diagnosing a conflict.
-* Validate after changing the selected game or any project path.
-* Review pending changes before applying them.
-* Use an editor's uninstall action for advanced executable patches instead of deleting or replacing `main` by hand.
+* Keep untouched Base RomFS and Base ExeFS sources.
+* Treat the Output Root as the current layered state, not as a disposable copy of the base.
+* Read source and layer labels before changing a shared table.
+* Revalidate after changing the game or any project path.
+* Review pending records, diagnostics, and every target file before output.
+* Use a clean Output Root to isolate a conflict.
+* Use an advanced editor's uninstall action instead of replacing its generated `main` by hand.
 
-For symptom based recovery steps, see [[Scarlet And Violet Troubleshooting|Scarlet-and-Violet-Troubleshooting]].
+For symptom-based recovery steps, see [[Scarlet And Violet Troubleshooting|Scarlet-and-Violet-Troubleshooting]].

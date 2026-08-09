@@ -6,15 +6,26 @@ The Pokemon Editor changes personal data, evolutions, learnsets, and machine com
 
 The list omits internal or nonpresent personal rows that are not useful as editable species entries.
 
+Select a species and form, edit the mapped fields or child rows, then stage the result. The editor can write more than one related table, so use the output plan as the final statement of what the change owns.
+
 ## Personal Data
 
 Mapped fields include:
 
-* Base stats, types, abilities, growth rate, catch rate, and base friendship.
-* Base experience, EV yields, gender ratio, hatch cycles, evolution stage, and egg groups.
-* Form, model, color, height, weight, present-in-game state, and Paldea, Kitakami, or Blueberry Pokedex indexes.
+- Base stats, types, abilities, growth rate, catch rate, and base friendship.
+- Base experience, EV yields, gender ratio, hatch cycles, evolution stage, and egg groups.
+- Form, model, color, height, weight, present-in-game state, and Paldea, Kitakami, or Blueberry Pokedex indexes.
 
-Base experience is shown as the final Base EXP value even though the source stores part of it as a signed addend. KM Editor performs that conversion in both directions so the value entered in the editor is the value users expect to reason about.
+### Base EXP And The Stored Addend
+
+Base experience is shown as the final **Base EXP** value even though the source stores a signed addend. The conversion is:
+
+```text
+formula base = ceil(base stat total * (1 + 3 * evolution stage) / 20)
+displayed Base EXP = formula base + signed addend
+```
+
+When you enter a Base EXP value, KM Editor solves for the signed addend and checks that it fits the stored range. If Base EXP is staged alongside base stats or evolution stage, the encoded addend is calculated against the final reviewed row.
 
 ## Evolutions
 
@@ -24,13 +35,42 @@ Evolution rows can be added, updated, or removed. Each row carries its method, t
 
 This conversion is why the editor displays the assigned item ID and name instead of treating the argument as a direct item index. Items marked as evolution items in the [[Items Editor|Scarlet-and-Violet-Items-Editor]] are kept synchronized with that conversion data when output is built.
 
+```mermaid
+flowchart LR
+    A["Evolution row"] --> B{"Method"}
+    B -->|Level or another direct method| C["Interpret the mapped argument for that method"]
+    B -->|Use Item| D["Resolve internal parameter through conversion table"]
+    D --> E["Item ID and name"]
+    C --> F["Target species and form"]
+    E --> F
+```
+
 Default and custom evolution rows use the same item resolution path. An argument that cannot be resolved remains visible as a numeric value rather than being guessed as an unrelated item.
+
+Held Item evolution methods use ordinary held item choices. The conversion-table translation applies to direct Use Item methods; it is not a universal remapping for every item-based condition.
+
+For a custom Use Item evolution, first make the chosen item eligible in the Items Editor. Then return here, select it by name, and review every target file. A Pokemon row without its matching conversion assignment is incomplete.
 
 ## Learnsets And Compatibility
 
 Level-up move rows can also be added, updated, or removed. Machine compatibility choices use the real Scarlet and Violet machine item mapping rather than assuming every item or move has a machine slot.
 
 Removing or changing a compatibility entry updates the underlying vector safely. Unrelated entries and unknown row data are preserved.
+
+Machine numbers come from the resolved machine item catalog and localized `TM###` item names, not from an item's Group ID. If a move has no real machine item mapping, numeric proximity does not make it a supported machine choice.
+
+## Global Yield Actions
+
+The Pokemon page also provides reviewed batch actions:
+
+| Action | Staged result |
+| --- | --- |
+| **Remove EXP Yield** | Sets every editable Pokemon Base EXP yield to `0` |
+| **Restore EXP Yield** | Copies every Pokemon Base EXP yield from clean personal data |
+| **Remove EV Yield** | Sets all six EV yield fields to `0` for every editable Pokemon |
+| **Restore EV Yield** | Copies all six EV yield fields from clean personal data |
+
+Each action creates a normal Pokemon pending change and writes nothing until review and apply. Restore is a full vanilla restore for that yield family, so it replaces custom yield values already staged or present in the active output.
 
 ## Stage And Output
 
@@ -40,7 +80,9 @@ Standalone output writes loose files and updates the Scarlet and Violet archive 
 
 ## Boundaries
 
-* The editor changes mapped data rows. It does not rewrite unrelated scripts that may impose additional behavior.
-* Source and layer labels matter. Existing output can override the Base RomFS version of the same file.
-* Keep species, form, evolution method, and argument values internally consistent. Validation catches mapped range and reference errors but cannot prove every custom gameplay design.
-* Use [[Static Encounters|Scarlet-and-Violet-Static-Encounters-Editor]], [[Wild Encounters|Scarlet-and-Violet-Wild-Encounters-Editor]], or [[Tera Raids|Scarlet-and-Violet-Tera-Raids-Editor]] for encounter specific Pokemon.
+- The editor changes mapped data rows. It does not rewrite unrelated scripts that may impose additional behavior.
+- Source and layer labels matter. Existing output can override the Base RomFS version of the same file.
+- The visible list follows the Scarlet and Violet present flag, not only regional Pokedex membership. Transferable or expansion Pokemon can therefore appear without a regional index.
+- Keep species, form, evolution method, and argument values internally consistent. Review catches mapped range and reference errors but cannot prove every custom gameplay design.
+- Machine compatibility is the supported editable compatibility group. Empty non-machine compatibility groups are not an invitation to insert arbitrary entries.
+- Use [[Static Encounters|Scarlet-and-Violet-Static-Encounters-Editor]], [[Wild Encounters|Scarlet-and-Violet-Wild-Encounters-Editor]], or [[Tera Raids|Scarlet-and-Violet-Tera-Raids-Editor]] for encounter-specific Pokemon.

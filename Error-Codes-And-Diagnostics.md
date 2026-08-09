@@ -54,6 +54,32 @@ flowchart TB
 
 For example, a known timing profile problem can report `KM-ZA-MOVES-TIMING-PROFILE-MISSING`. If the same operation also fails unexpectedly, the report can add a separate `KM-INCIDENT-BRIDGE-*` fingerprint and request IDs.
 
+## How A Failure Becomes A Report
+
+Known project and workflow failures keep structured context such as the game area, safe virtual path, selected source layer, and recovery action. Unexpected bridge failures are classified into a stable failure area when possible, then receive an incident fingerprint after unsafe local detail has been removed.
+
+```mermaid
+flowchart LR
+    A["Workflow or bridge failure"] --> B["Classify failure area"]
+    B --> C["Preserve safe project context"]
+    C --> D["Create user-facing message"]
+    D --> E["Attach semantic code when known"]
+    D --> F["Attach incident fingerprint when unexpected"]
+    D --> G["Keep request correlation"]
+```
+
+The identifiers answer different questions:
+
+| Report part | Question it answers |
+| --- | --- |
+| Message and recovery guidance | What should I correct now? |
+| Semantic code | Which known product condition is this? |
+| Incident fingerprint | Have other unexpected failures followed the same sanitized shape? |
+| Request IDs | Which interface request and backend response belong together? |
+| Safe virtual path and source layer | Which project resource was being read or written without exposing the full local path? |
+
+Two reports can share a semantic code but have different record context. Two repeated unexpected incidents can share a fingerprint while carrying different request IDs. Include the complete set instead of treating one identifier as a substitute for the rest.
+
 ## Before Reporting A Problem
 
 Use the troubleshooting page for your selected game first:

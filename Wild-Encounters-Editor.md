@@ -13,6 +13,10 @@ Validate the correct game. Sword and Shield have separate vanilla availability m
 3. Select a slot and edit species, form, probability, or level range.
 4. Stage the slot and review it in [[Changes and Apply]].
 
+## Example
+
+If a condition has two active slots weighted 60 and 40, clearing the 40-weight slot leaves an invalid active total until you redistribute that probability. Copying the edited level range to all conditions changes only compatible tables that actually exist for the selected version.
+
 ## Important Behavior
 
 - Empty vanilla placeholder subtables are hidden instead of presented as real encounters.
@@ -21,6 +25,31 @@ Validate the correct game. Sword and Shield have separate vanilla availability m
 - **Clear Slot** writes species `0`, form `0`, and probability `0` for a Sword or Shield slot.
 
 The edited probability table must still form a valid total. Clearing a weighted slot usually means redistributing its weight.
+
+## Table Hierarchy
+
+```mermaid
+flowchart TD
+    A["Location"] --> B["Symbol encounters"]
+    A --> C["Hidden encounters"]
+    B --> D["Available weather or method condition"]
+    C --> E["Available weather or method condition"]
+    D --> F["Weighted Pokemon slots"]
+    E --> G["Weighted Pokemon slots"]
+```
+
+Copy actions traverse this hierarchy only where a compatible destination exists. They do not create missing vanilla condition tables.
+
+## Archive Members
+
+Wild encounter members live inside `romfs/bin/archive/field/resident/data_table.gfpak`:
+
+| Game | Symbol member | Hidden member |
+| --- | --- | --- |
+| Sword | `encount_symbol_k.bin` | `encount_k.bin` |
+| Shield | `encount_symbol_t.bin` | `encount_t.bin` |
+
+Each slot stores species, form, weight, minimum level, and maximum level inside its condition table. A touched table must have ordered level bounds, no active weight on an empty species, and a valid total. Multi-condition actions build one atomic archive-member update so a later invalid destination does not leave earlier tables staged.
 
 ## Output And Safety
 
