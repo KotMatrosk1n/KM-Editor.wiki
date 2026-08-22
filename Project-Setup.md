@@ -99,6 +99,14 @@ Paths are remembered separately for each supported game. Remembered does not mea
 
 The validated identity binds the selected game, clean sources, effective output layer, and supported file graph. Editors reuse that identity until you deliberately validate a changed project. This avoids one page reading an old folder while another page reads a new one.
 
+## Output Profiles And Project Relocation
+
+[[Workbench]] can save private output profiles for frequently used project layouts. Activating a profile is treated as project relocation, not as a casual text-field change. KM Editor previews the new paths, current project identity, output state, and private workspace documents before applying the switch.
+
+An identity-changing relocation requires a new or safely empty Output Root. Existing output ownership, recovery records, history, and checkpoints are not silently assigned to another project. Supported private notes, saved views, drafts, and research annotations can move only through the reviewed relocation flow.
+
+Resolve any [[Output Safety And Recovery]] blocker before relocation. A failed move keeps the original project authoritative and removes only destination private documents that the failed operation can prove it created.
+
 ## Archive Data Cache
 
 Sword and Shield, Scarlet and Violet, and Legends Z-A can build a reusable family-specific data cache after validation. It reduces repeated indexing, catalog, or archive work and does not alter the base or Output Root.

@@ -85,6 +85,14 @@ Self-contained advanced workflows, including Ange Fight and executable patches, 
 
 [[Dex Layout|Legends-Z-A-Dex-Layout]] is the advanced exception that finishes here. An exact move within one Pokédex writes only its data changes. A resize or cross-Dex move also updates standard `exefs/main`; the selected output mode changes RomFS packaging only.
 
+## Output Safety
+
+The compact Output Safety panel shows recovery state, integrity scans, reviewed cleanup, apply history, checkpoints, privacy-safe support reports, and project relocation. A healthy project keeps the panel collapsed. An unresolved recovery state expands it and blocks another apply until the interrupted operation is finished, rolled back, or reconciled.
+
+Cleanup and checkpoint restore distinguish proven KM-managed files from unchanged base content, foreign edits, stale output, and conflicts. Every destructive action rechecks the reviewed output revision under the project lock. A file whose ownership or current fingerprint cannot be proven is preserved and reported instead of being removed or replaced.
+
+See [[Output Safety And Recovery]] for the full ownership, fingerprint, recovery, checkpoint, and relocation model.
+
 ## After Applying
 
 The Apply Result lists written files and any final diagnostics. Open the Output Root if you want to inspect the generated tree.

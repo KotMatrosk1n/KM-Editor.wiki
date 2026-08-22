@@ -84,6 +84,14 @@ These are two different edits:
 
 For example, assigning number 25 to the item currently numbered 12 makes the former number-25 owner take 12. Assigning a different taught move to that same item is a separate staged operation with separate compatibility checks.
 
+## TM162 Bug Buzz Test Extension
+
+Eligible source layouts expose one KM-owned `TM162 Bug Buzz` record for item ID 2222 and move 405. This is an intentional test extension, not a correction to the retail 1 through 160 TM table. The projected record is read only until an edit, Pokemon compatibility change, or Shops lineup actually requires it.
+
+KM Editor offers the extension only when the source proves unique item IDs, the complete 1 through 160 TM ownership permutation, the expected TM161 template, and no existing claim on item 2222, internal name `WAZAMASIN162`, TM number 162, or Bug Buzz. A foreign or future row keeps its own identity and suppresses KM provisioning instead of being overwritten.
+
+The first accepted Items edit materializes one new row with locked item type, pocket, taught move, TM number, machine index, internal name, and icon. Editable values such as price can then follow the normal Items workflow. Legacy TM recovery remains authoritative and must be applied first when the project reports that requirement.
+
 ## Revert A Selected Item To Vanilla
 
 Choose **Start Editing**, then choose **Revert to Vanilla** to stage the complete verified base record for the selected item, including values that are visible but not individually editable.

@@ -22,6 +22,10 @@ Item selectors use real records from the active Z-A Items workflow, including ma
 
 Add, remove, and field changes are staged in the normal Changes session so row count changes can be reviewed before output. More complex condition groups and free form condition rewrites are not currently exposed.
 
+Display order must remain one exact 1 through N permutation after add, remove, reorder, preview, and apply. Each row keeps its condition data when moved. A duplicated, skipped, or ambiguous order is blocked instead of being normalized silently.
+
+Eligible projects can select `TM162 Bug Buzz`. If the final lineup references that projected item and no physical owned row exists yet, the reviewed plan includes both lineup and item data and applies them atomically. A foreign item 2222 remains an ordinary item and cannot trigger KM provisioning.
+
 ## Inventory And Condition Ownership
 
 ```mermaid

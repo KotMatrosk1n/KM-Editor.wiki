@@ -7,8 +7,19 @@
 * [[Project Setup]]
 * [[Editing Workflow]]
 * [[Changes And Apply]]
+* [[Output Safety And Recovery]]
+* [[Workbench]]
 * [[Error Codes And Diagnostics]]
 * [[Settings]]
+
+### Workbench Tools
+
+* [[Semantic Explore]]
+* [[Balance Lab]]
+* [[Guided Design]]
+* [[Semantic Merge And Recipes]]
+* [[Game Tools]]
+* [[Research Lab]]
 
 ## Sword And Shield
 

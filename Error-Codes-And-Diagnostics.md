@@ -21,6 +21,8 @@ Diagnostics appear beside the workflow that owns the action:
 
 * [[Project Setup]] shows path and project health problems.
 * [[Changes and Apply]] shows normal session, plan, and output problems.
+* [[Output Safety And Recovery]] shows integrity, recovery, cleanup, checkpoint, and relocation problems.
+* [[Workbench]] tools show coverage, stale-query, comparison, and guarded-navigation problems.
 * Self contained advanced editors show their own staging and apply diagnostics.
 * Import, export, merger, cache, and patch tools report inside their own page.
 

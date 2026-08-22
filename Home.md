@@ -16,6 +16,8 @@ Each overview explains the files that game needs, the editor groups it supports,
 
 Editor pages are written in layers. The opening and **How To Use It** sections are enough for a first edit. Keep reading for field ownership, source files, stored-value rules, worked examples, and the limits that make an edit safe. Technical detail is there when you want it, not standing in the doorway with a clipboard.
 
+[[Workbench]] is the shared project hub for recents, pins, bookmarks, saved views, notes, output profiles, read-only exploration, balance studies, guided proposals, supported semantic merging, game-specific analysis, and dump comparison. Each tool states whether its current project coverage is complete, partial, or unavailable.
+
 ## The Normal Workflow
 
 ```mermaid
@@ -66,6 +68,8 @@ For example, suppose a Pokemon record already has a custom stat in the Output Ro
 | Supported spawner or object transforms, Pokemon positions, or item pickups | Placement |
 | Executable behavior such as frame rate, limits, or special mechanics | Advanced Editors and ExeFS pages |
 | A readable export, an imported dataset, or combined mods | Game Dump, Dump Importer, Randomizer, or Mod Merger |
+| Search records, compare layers, study balance, or inspect two dumps | [[Workbench]] and its analysis tools |
+| Check managed output, recover an interrupted write, or restore a checkpoint | [[Output Safety And Recovery]] |
 | A problem that refuses to explain itself politely | Your game's Troubleshooting page, then [[Error Codes And Diagnostics]] |
 
 **Workflows** is the searchable hub for supported editor workflows in the selected game. It keeps matching workflows visible while you search, shows pending work, and provides direct access to supported viewers and advanced editors. The sidebar remains the full catalogue, including standalone tools and utility destinations.
@@ -86,6 +90,7 @@ Selecting another game resets project-scoped data. After changing any project pa
 * Record provenance shows whether data came from the clean base or the current output layer.
 * Validation catches missing files, wrong game selections, invalid values, and known output conflicts before writing.
 * Writers preserve fields and bytes outside the editor's verified ownership whenever the format supports targeted editing.
+* Output Safety tracks proven KM-managed files separately from foreign, changed, or uncertain output and blocks destructive actions when ownership cannot be rechecked.
 
 This does not make every combination of mods compatible. If two mods replace the same file, review the plan and use the appropriate Mod Merger where one is available.
 
@@ -100,4 +105,6 @@ Installed desktop builds check for updates after launch and mark Settings when a
 * [[Project Setup]] for paths, validation, and output modes.
 * [[Editing Workflow]] for drafts, sessions, and advanced editor behavior.
 * [[Changes and Apply]] for validation, plans, and writing output.
+* [[Workbench]] for project tools, read-only analysis, and guided proposals.
+* [[Output Safety And Recovery]] for integrity, recovery, cleanup, checkpoints, and relocation.
 * [[Error Codes And Diagnostics]] when a normal diagnostic is not enough.

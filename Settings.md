@@ -110,6 +110,16 @@ Focused adapts standard record editors plus the Pokemon, Dex Layout, ExeFS, Dump
 
 Changing the layout updates the interface immediately and is remembered across launches. It does not stage a project change or rewrite project files. Both layouts continue to stack responsively in narrow windows.
 
+## Personalization And Workspace Preferences
+
+Settings can adjust high contrast, color-safe status cues, reduced motion, type scale, and interface density. These are presentation preferences only. They do not change game data, output formats, stored record values, or editor validation.
+
+The workspace also supports customizable shortcuts, private notes, bookmarks, saved views, output profiles, and a replayable feature tour. Project-scoped items stay with the validated project identity. Application-scoped preferences, recent projects, and shortcuts can survive restart.
+
+Community locale packs can replace KM-owned interface text only after they pass schema, key, placeholder, Unicode, and size checks. They do not become a game-text language and never rewrite message data in a project. An invalid pack is isolated without discarding unrelated settings.
+
+Performance diagnostics are opt-in and session-only. They summarize allowlisted command timing and outcomes without recording project contents or sending telemetry. Raw copy support is available for the same bounded local samples.
+
 ## Interface Language
 
 The included interface languages are English, Spanish, French, German, Russian, Ukrainian, and Simplified Chinese. English is the fallback when translated interface text is unavailable.
@@ -156,6 +166,7 @@ If a normal KM Editor button or heading remains in the wrong language, report th
 * [[Installing And Updating]]
 * [[Project Setup]]
 * [[Editing Workflow]]
+* [[Workbench]]
 * [[Scarlet And Violet Data Cache|Scarlet-and-Violet-Data-Cache]]
 * [[Legends Z-A Data Cache|Legends-Z-A-Data-Cache]]
 * [[Text Viewer]]

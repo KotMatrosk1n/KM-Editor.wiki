@@ -17,6 +17,8 @@ Validate the intended project first. Sword and Shield and Scarlet and Violet use
 
 Supported control tokens can be inserted with the editor's token controls. Line breaks appear as real lines in the selected editor and as a return marker in the one-line results table, while the staged value keeps the game's canonical control. Text Viewer edits the actual selected message entry; it does not machine-translate project text.
 
+The toolbar inserts `\c` and `\r` as standalone controls. Add `\n` separately only when the message should continue on a new line, producing `\c\n` or `\r\n` by deliberate composition.
+
 ## Example
 
 After raising a move's power, search for the matching description in the intended language, confirm the file and line index, and update the number in that entry. The move data and message entry remain two separately reviewed changes.

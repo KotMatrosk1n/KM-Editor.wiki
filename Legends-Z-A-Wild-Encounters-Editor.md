@@ -130,6 +130,12 @@ Kyogre, Groudon, Rayquaza, and Darkrai instead show one `0% < HP <= 100%` band i
 
 An action's badges show when the controller can schedule that slot, not a guaranteed use. A replacement inherits the same stage and phase schedule. Banette's two HP bands are verified, but its selector scheduling remains marked unverified because the native warp dispatch cannot be phase-traced safely. The exact event that advances a chained Battle Stage and whether HP carries or resets remain unclaimed.
 
+## Follower Actions And Fixed-Perch Spawns
+
+Kakuna, Beedrill, and Banette clone placements use separate follower ownership rules. Kakuna and Beedrill expose their verified dedicated controller selectors. Banette clone actions mirror the five effective primary Rogue Mega Banette moves and remain read only on the clone; change those shared selectors from the primary encounter.
+
+The special-spawn compatibility layer recognizes all four Squawkabilly plumage forms as safe fixed-perch replacements. When one of those forms occupies a supported perch, KM Editor preserves or restores the base perch action and tags. Other incompatible replacements lose only the verified physical attachment behavior and keep unrelated encounter and placement data.
+
 ## Temporary Partner Lucario
 
 The base Absol story fight exposes a separate **Temporary Partner Lucario** card for the player's level 28 battle partner. It can edit the fixed level, species, form, held item, gender, ability, nature, shiny mode, four moves, and IV settings stored on that exact partner row.

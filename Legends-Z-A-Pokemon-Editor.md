@@ -41,6 +41,8 @@ Some combinations must be applied separately when one change would invalidate an
 
 Other Z-A editors offer only species marked present. If a Pokemon appears here but not in a trainer or encounter picker, check its present state.
 
+Eligible projects can expose `TM162 Bug Buzz` once in machine compatibility while still storing compatibility by move ID 405. Enabling or disabling that compatibility can materialize the exact KM-owned item when it does not yet exist. The reviewed plan then includes Pokemon personal data and item data in one atomic output batch. A foreign TM that already teaches Bug Buzz remains ordinary source data and is never converted into KM's owned extension.
+
 ## EXP And EV Yields
 
 Z-A stores Base EXP as a calculated value plus a signed addend:

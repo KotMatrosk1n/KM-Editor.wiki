@@ -14,7 +14,7 @@ Trainers Editor changes mapped trainer settings and parties of up to six Pokemon
 
 Trainer fields:
 
-* rank and money rate;
+* rank and Base prize money rate;
 * AI flags;
 * Mega Evolution and Last hand flags.
 
@@ -25,6 +25,12 @@ Party fields:
 * gender, ability mode, nature, EVs, IVs, and shiny state.
 
 Species choices come from Pokemon marked present in Z-A Pokemon Data.
+
+EVs accept 0 through 252 per stat and no more than 510 across all six stats. IVs accept `-1` for random or default behavior, or 0 through 31 for a fixed value. The editor shows live EV and IV totals from the current draft. Invalid individual values and an EV total above 510 remain visible for correction but cannot be copied, staged, reviewed, or applied.
+
+Base prize money shows the payout calculated from the highest projected party level. Drafted level changes, cleared slots, and pasted party drafts update the preview immediately. KM Editor writes only the stored unsigned rate; player bonuses and separate scripted rewards are outside this field.
+
+Party slots can copy and paste a complete editable draft. A paste into an empty slot shows the drafted species, form, sprite, label, and level before staging, and marks the slot as a Draft. Pasting remains local until **Stage Party** is chosen.
 
 **MAX IV** stages all six IVs at 31 for every occupied party slot on the selected trainer. Empty slots are skipped, and IVs already at 31 do not create extra pending fields.
 
@@ -45,7 +51,7 @@ This is a batch convenience, not a separate stat system. It creates ordinary slo
 
 Names and classes come from active project text; stable record context remains searchable when a label is broad.
 
-Projected HP, Attack, Defense, Special Attack, Special Defense, and Speed update as party fields change. These values are a team building preview, not extra fields written to the trainer record.
+Projected HP, Attack, Defense, Special Attack, Special Defense, and Speed update as party fields change. EV, IV, and Base prize money summaries use the same projected party. These values are a team building preview, not extra fields written to the trainer record.
 
 Staging records mapped trainer and party changes in the normal Changes session. Search includes stable record context, so localized or broadly named rows remain findable.
 

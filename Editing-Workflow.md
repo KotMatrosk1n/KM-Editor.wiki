@@ -85,6 +85,12 @@ stateDiagram-v2
     Applied --> [*]
 ```
 
+## Workbench And Read-Only Analysis
+
+[[Workbench]] navigation, [[Semantic Explore]], [[Balance Lab]], [[Game Tools]], and [[Research Lab]] do not create pending edits. They can open an exact supported record in its owning editor, but drafting and staging still begin only inside that editor.
+
+[[Guided Design]] and [[Semantic Merge And Recipes]] can produce bounded proposals or disabled imports. They do not write output directly. Named Change Set management is hidden in 2.5.0, so a disabled imported set is not a complete apply route in this release.
+
 ## Advanced Editor Flow
 
 Some advanced editors keep staging, diagnostics, review, and output inside their own page.
