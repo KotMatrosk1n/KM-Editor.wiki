@@ -33,6 +33,8 @@ Review checks field ranges, record relationships, output ownership, and workflow
 
 If you edit the session after review, choose **Review** again. A plan describes one exact pending set, not whatever happens to be in the list later.
 
+Review also binds the plan to the current source files and output preimages. If either changes before apply, KM Editor blocks the write and requires **Review** again.
+
 Review is also where logical edits become physical ownership. A field such as Base HP is useful to a person; the writer still needs the source record, target file, output layout, and exact structure that owns that value. Changes keeps both views available so you can reason about intent and output together.
 
 ### Output Plan
