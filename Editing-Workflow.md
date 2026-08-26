@@ -6,7 +6,7 @@ KM Editor separates typing a value from writing a mod. Most editors stage change
 
 | State | Where it exists | Written to output? |
 | --- | --- | --- |
-| Local draft | The editor currently on screen | No |
+| Local draft | The current editor and, for supported ordinary editors, private project draft storage | No |
 | Pending change | The shared edit session | No |
 | Applied output | The selected Output Root | Yes |
 
@@ -56,6 +56,22 @@ Imagine changing a Pokemon's base HP and the price of an item:
 5. Apply writes the combined reviewed plan.
 
 The session does not copy an entire editor screen. It records meaningful field operations with record identity and source context. That is why removing the price row leaves the Pokemon edit intact, and why changing the project paths invalidates the session instead of silently retargeting it.
+
+## Protected Drafts And Record Tabs
+
+Items, Moves, Pokemon, Trainers, and Text use durable per-record drafts. A draft is stored in KM Editor's private project workspace with its exact game, record identity, adapter version, and source revision. It can be restored after navigation or a later launch when the source is still the one that was edited.
+
+If the source changed, KM Editor does not silently attach the saved values to the new row. It asks you to discard the draft or explicitly reconcile it. A storage failure keeps the in-window values protected and cancels navigation that could lose them. Record tabs carrying a protected draft cannot be closed until the draft is safely stored, staged, or discarded.
+
+These drafts are not pending changes and are not part of game output. Staging still creates the reviewed edit-session operations described above.
+
+## Row Copy And Paste
+
+Right-click a supported row, or press **Shift+F10**, to open its copy and paste actions. Row clipboard support covers Pokemon learnset rows, encounter slots, and trainer party members for the supported Sword and Shield, Scarlet and Violet, and Legends Z-A profiles.
+
+The clipboard stores named fields under a versioned row schema instead of treating the row as unstructured text. Paste requires the same active project, game profile, compatible editor row type, and current destination revision. Unsupported fields are not invented, and a destination editor still applies its own field, species, move, value, and slot validation.
+
+Learnset rows can use supported replace or append behavior. Encounter and trainer rows replace one compatible destination row or slot. A pasted trainer party member remains a local draft until **Stage Party** is chosen.
 
 ## Leaving An Editor
 

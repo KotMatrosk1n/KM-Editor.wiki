@@ -13,6 +13,8 @@ Validate Base RomFS, matching Sword or Shield Base ExeFS, and a writable Output 
 3. Edit only the enabled fields.
 4. Stage the row, review its dedicated plan, and apply it before moving to another row.
 
+Use **Route Planner** separately when you want to preview or search seeds. Route planning does not stage an Adventure table edit.
+
 Identity changes should plan both the Adventure table and `exefs/main`. Scalar-only changes normally need only the table.
 
 ## Example
@@ -78,7 +80,13 @@ KM Editor patches normal rows in place rather than rebuilding the whole table. T
 
 Final bosses, boss moves and metadata, ball, version, shiny, capture, story, OT-gender, route, and session projections remain blocked.
 
-Seed planning and save-seed writing are not part of the current public desktop workflow.
+## Route Planner And Save Seed
+
+Route Planner can preview one supported seed as six rental choices and ten encounter choices. You can set the NPC teammate count from zero through three, require one or more known encounter row numbers, and search a bounded consecutive seed range for matches.
+
+Writing a seed requires a Sword or Shield save configured in [[Project Setup]]. KM Editor confirms the action, verifies the selected save and current seed, creates a backup, replaces the save atomically, and verifies the written seed and checksums. If replacement fails, it attempts to restore the previous save and reports whether a recovery copy is available.
+
+Close the game before writing. Start a fresh Dynamax Adventure afterward because continuing an active route may keep older route state. The planner supports the verified route table and save layouts only; it is not a boss editor, an unbounded seed search, or a general save editor.
 
 ## Common Problems Or Limits
 

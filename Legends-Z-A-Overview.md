@@ -38,7 +38,8 @@ A practical example is a TM move reassignment. The Items editor owns the item ro
 | --- | --- |
 | Pokemon data | [Pokemon](Legends-Z-A-Pokemon-Editor), [Trainers](Legends-Z-A-Trainers-Editor), [Moves](Legends-Z-A-Moves-Editor), [Items](Legends-Z-A-Items-Editor) |
 | Encounters | [Wild](Legends-Z-A-Wild-Encounters-Editor), [Gift](Legends-Z-A-Gift-Pokemon-Editor), [Trade](Legends-Z-A-Trade-Pokemon-Editor), [Static encounter boundary](Legends-Z-A-Static-Encounters-Editor) |
-| World and economy | [Placement](Legends-Z-A-Placement-Editor), [Shops](Legends-Z-A-Shops-Editor), [[Text Viewer]] |
+| World and economy | [Placement](Legends-Z-A-Placement-Editor), [Shops](Legends-Z-A-Shops-Editor), Fashion Catalog, [[Text Viewer]] |
+| Trainer systems | [Trainer identity and parties](Legends-Z-A-Trainers-Editor), Trainer Pools |
 | Tools | [Game Dump](Legends-Z-A-Game-Dump), [Dump Importer](Legends-Z-A-Dump-Importer), [Mod Merger](Legends-Z-A-Mod-Merger), [[Settings]] |
 | Advanced | [Ange Fight](Legends-Z-A-Ange-Fight), [Dex Layout](Legends-Z-A-Dex-Layout), [Type Chart](Legends-Z-A-Type-Chart) |
 
@@ -55,6 +56,14 @@ Items can restore a selected record from verified vanilla data, while physical T
 Text Viewer independently selects any of 11 Z-A game-text languages and exposes all 427 DAT message tables in each language. Search and the 12 verified source categories cover the complete inventory through 500-row pages; English contains 76,810 editable lines. DAT values are writable, while paired TBL keys and source context remain read only. Writable rows still enter the normal Changes review; browsing another language does not change KM Editor's interface.
 
 Game Dump can export one explicit Z-A Text language or all 11 in one language-bearing output and uses the complete unpaged inventory. Its separate Scripted Bosses category exports all 27 nested controller profiles with Battle Stages, HP Phases, selector actions, runtime variants, availability, and editability.
+
+## Trainer Identity, Pools, And Fashion
+
+The Trainers editor can open the exact localized text entry used by a trainer name, class label, or Hyperspace archetype. It warns when one text entry is shared by several trainers. For trainers with a verified existing battle class pair, it can stage a two-field reassignment to another proven pair. This does not replace trainer appearance, models, introductions, throws, loss behavior, cameras, or music.
+
+**Trainer Pools** displays synchronized Story and Infinity pool mirrors and stages fixed-count identity swaps between compatible pool families. A swap changes exact trainer references across every verified mirror while preserving pool size, row order, weights, tags, conditions, appearance IDs, AI data, and unknown fields. It cannot add or remove members, resize a pool, or promise a particular runtime selection.
+
+**Fashion Catalog** edits existing dress-up items, dress-up groups, hair and makeup entries, dress-up lineups, and salon lineups. Search and labels make existing rows readable, while reference fields accept only options proven by the loaded catalogs. Lineup replacement preserves shop identity, activation metadata, lineup size, conditions, and unexposed bytes. Creating new catalog rows or growing lineups is outside this workflow.
 
 ## Output Choices
 

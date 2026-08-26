@@ -16,7 +16,7 @@ Each overview explains the files that game needs, the editor groups it supports,
 
 Editor pages are written in layers. The opening and **How To Use It** sections are enough for a first edit. Keep reading for field ownership, source files, stored-value rules, worked examples, and the limits that make an edit safe. Technical detail is there when you want it, not standing in the doorway with a clipboard.
 
-[[Workbench]] is the shared project hub for recents, pins, bookmarks, saved views, notes, output profiles, read-only exploration, balance studies, guided proposals, supported semantic merging, game-specific analysis, and dump comparison. Each tool states whether its current project coverage is complete, partial, or unavailable.
+[[Workbench]] is the shared project hub for recents, pins, bookmarks, saved views, notes, output profiles, read-only exploration, balance studies, guided proposals, supported semantic merging, game-specific analysis, and dump comparison. Shared analysis data can prepare in the background, and opened tools retain their selected internal tabs while you navigate elsewhere. Each tool states whether its current project coverage is complete, partial, or unavailable.
 
 ## The Normal Workflow
 
@@ -67,6 +67,9 @@ For example, suppose a Pokemon record already has a custom stat in the Output Ro
 | Shops, raid rewards, or starting inventory | Economy or Advanced Editors |
 | Supported spawner or object transforms, Pokemon positions, or item pickups | Placement |
 | Executable behavior such as frame rate, limits, or special mechanics | Advanced Editors and ExeFS pages |
+| Plan a Max Lair route or edit Battle Cafe rewards | [[Dynamax Adventures]] and [[Sword and Shield Overview|Sword-and-Shield-Overview]] |
+| Control S/V TM availability or edit verified Pokedex habitat map cells | [[Scarlet and Violet Overview|Scarlet-and-Violet-Overview]] |
+| Swap Z-A trainer pool members or edit trainer identity and fashion data | [[Legends Z-A Overview|Legends-Z-A-Overview]] and [[Legends Z-A Trainers Editor|Legends-Z-A-Trainers-Editor]] |
 | A readable export, an imported dataset, or combined mods | Game Dump, Dump Importer, Randomizer, or Mod Merger |
 | Search records, compare layers, study balance, or inspect two dumps | [[Workbench]] and its analysis tools |
 | Check managed output, recover an interrupted write, or restore a checkpoint | [[Output Safety And Recovery]] |
@@ -87,10 +90,12 @@ Selecting another game resets project-scoped data. After changing any project pa
 * Base RomFS and ExeFS files are read, not overwritten.
 * Project data and edit sessions are isolated by game family.
 * Normal edits are staged before output.
+* Supported ordinary editor drafts are stored privately per project and bound to exact record and source identity.
+* Row copy and paste accepts only compatible, project-scoped row schemas and revalidates the destination before committing an update.
 * Record provenance shows whether data came from the clean base or the current output layer.
 * Validation catches missing files, wrong game selections, invalid values, and known output conflicts before writing.
 * Writers preserve fields and bytes outside the editor's verified ownership whenever the format supports targeted editing.
-* Output Safety tracks proven KM-managed files separately from foreign, changed, or uncertain output and blocks destructive actions when ownership cannot be rechecked.
+* Output Safety tracks proven KM-managed files separately from foreign, changed, or uncertain output, coordinates supported writers through one project output boundary, and blocks destructive actions when ownership cannot be rechecked.
 
 This does not make every combination of mods compatible. If two mods replace the same file, review the plan and use the appropriate Mod Merger where one is available.
 

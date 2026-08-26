@@ -51,6 +51,10 @@ This is a batch convenience, not a separate stat system. It creates ordinary slo
 
 Names and classes come from active project text; stable record context remains searchable when a label is broad.
 
+**Edit name text** and **Edit class text** open the exact localized Text entry when one exists. Hyperspace trainers open their archetype text instead. A warning shows how many trainers share the same entry because editing shared text changes every user of that entry. Generated names without a dedicated message row remain unavailable.
+
+The **Battle class pair** selector can stage another verified existing pair for supported trainers. It updates the exact two stored class fields through the normal Changes session. Hyperspace archetypes and unresolved pairs cannot use this reassignment. Class-pair storage is verified, but this action does not promise a matching model, intro, throw, loss animation, camera, or music change. Appearance and model replacement remain unavailable.
+
 Projected HP, Attack, Defense, Special Attack, Special Defense, and Speed update as party fields change. EV, IV, and Base prize money summaries use the same projected party. These values are a team building preview, not extra fields written to the trainer record.
 
 Staging records mapped trainer and party changes in the normal Changes session. Search includes stable record context, so localized or broadly named rows remain findable.
@@ -75,5 +79,9 @@ flowchart TD
 Choosing explicit Male or Female disables the runtime choice. KM Editor then limits the stored form to the matching normal or Mega form and updates the paired draft. A direct mismatch is rejected instead of leaving an explicit gender with the wrong form.
 
 In vanilla, shared-rival Meowstic first appears in the Mission 8 boss team at level 55 in slot 3 and moves to slot 1 in later teams. If you add Meowstic to an earlier shared row or another slot, Trainer-dependent behavior still follows the active rival.
+
+## Trainer Pools
+
+Trainer Pools is a separate workflow for fixed-count swaps across verified Story and Infinity pool mirrors. It swaps two compatible trainer identities without moving or rewriting their Trainer party records. Pool size, positions, weights, tags, conditions, appearance IDs, AI data, and unknown fields are preserved. Only one dedicated pool swap can be staged at a time.
 
 See also: [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]], [[Moves Editor|Legends-Z-A-Moves-Editor]], [[Changes and Apply]], and [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]].

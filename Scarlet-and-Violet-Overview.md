@@ -38,7 +38,7 @@ flowchart LR
 | Encounters | [Wild Encounters](Scarlet-and-Violet-Wild-Encounters-Editor), [Static Encounters](Scarlet-and-Violet-Static-Encounters-Editor), [Tera Raids](Scarlet-and-Violet-Tera-Raids-Editor), [[Gift Pokemon Editor]], [[Trade Pokemon Editor]] |
 | World and economy | [Placement](Scarlet-and-Violet-Placement-Editor), [Shops](Scarlet-and-Violet-Shops-Editor) |
 | Project tools | [[Settings]], [Mod Merger](Scarlet-and-Violet-Mod-Merger), [[Game Dump]], [[Dump Importer]] |
-| Advanced executable editors | [Type Chart](Scarlet-and-Violet-Type-Chart), [Fashion Unlock](Scarlet-and-Violet-Fashion-Unlock), [Hyperspace Bypass](Hyperspace-Bypass) |
+| Advanced workflows | [Type Chart](Scarlet-and-Violet-Type-Chart), [Fashion Unlock](Scarlet-and-Violet-Fashion-Unlock), [Hyperspace Bypass](Hyperspace-Bypass), TM Machine Controls, Habitat Coordinates |
 
 ## How Source Layers Work
 
@@ -52,6 +52,16 @@ Normal editors request a virtual RomFS path. KM Editor resolves that path from t
 For example, if the Output Root already contains a modified `avalon/data/waza_array.bin`, the Moves Editor opens that layered file. A new edit therefore builds on the current mod instead of silently reverting the move table to its clean base value. The source and layer labels tell you which copy supplied the selected record.
 
 The Scarlet and Violet cache accelerates clean archive access. It does not make Output Root files persistent cache inputs, so a newly applied loose file can become the active layer without an old cached output copy taking its place. See [[Settings]] for cache modes, limits, status, and cleanup.
+
+## TM Machine Controls And Habitat Coordinates
+
+Both workflows require a verified Scarlet or Violet 4.0.0 source layout.
+
+**TM Machine Controls** manages two independent policies. Recipe availability can follow normal progression or make all 229 TM recipes available, while material names can remain discovery-gated or always appear in the tracking window. Each control reports its exact source and current policy. Unsupported or customized source shapes remain blocked instead of being normalized by guesswork.
+
+**Habitat Coordinates** searches Paldea, Kitakami, and Blueberry habitat rows by Pokemon, form, Pokedex number, or Pokedex map cell. The editor labels the selected Pokemon and source row and can stage a different map cell only when that cell already exists in the exact loaded region source. It does not create arbitrary coordinates, move an overworld encounter, or infer a new habitat cell from a visual map position.
+
+Both workflows bind edits to the loaded source revision and require review before output. A missing DLC region remains unavailable without blocking supported regions.
 
 ## Output Modes
 

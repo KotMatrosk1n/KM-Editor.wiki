@@ -7,10 +7,12 @@ Workbench is the project hub for navigation, personal organization, read-only an
 1. Validate the intended project in [[Project Setup]].
 2. Open **Workbench** from the sidebar.
 3. Use recents, pins, bookmarks, saved views, or the command palette to reach a known target.
-4. Open a tool only when you need it. Workbench does not index every project system at startup.
+4. Watch **Analysis preparation** when the project is still preparing shared read-only data.
 5. Read each tool's coverage and source confidence before treating a result as complete.
 
-Workbench tools are lazy. Opening the hub does not start Balance Lab, Game Tools, Guided Design, Semantic Merge, or Research Lab. Closing a tool releases its active view and returns focus to its launcher.
+Workbench prepares one verified shared project snapshot, then reuses it across Balance Lab, Guided Design, Semantic Merge, Game Tools, and Research Lab. The selected loading mode controls when tool preparation begins. Foreground work takes priority, and completed preparation remains valid until a project source or completed output changes.
+
+Opened tool workspaces stay mounted while you move among them or leave Workbench. Returning to a tool restores its selected internal tab and loaded results instead of starting the same load again. Changing the validated project or producing new output resets the retained analysis state so it cannot describe an older source.
 
 ## Navigation And Personal Tools
 
@@ -18,7 +20,7 @@ Workbench tools are lazy. Opening the hub does not start Balance Lab, Game Tools
 | --- | --- |
 | Back and Forward | Move through committed workspace locations while pruning targets that are no longer available. |
 | Command palette | Search available commands and supported semantic entities without duplicating ordinary sidebar navigation. |
-| Record tabs | Keep exact stable records available while the current editor can still verify their identity. |
+| Record tabs | Keep exact stable records available while the current editor can still verify their identity, and block closing a tab whose draft is not safely stored or discarded. |
 | Recents, pins, and bookmarks | Reopen project-scoped targets through the same guarded navigation used by editors. |
 | Saved views | Store a supported Workbench view and its bounded configuration. |
 | Notes | Attach private text to an exact stable target. |
@@ -56,6 +58,18 @@ Every supported target is bound to the selected game, project, build, source lay
 Personal tools are stored in bounded private application or project documents. Notes, saved views, shortcuts, output profiles, and research annotations are not written into the mod. Project relocation copies only the allowlisted private documents after checking both the old and new project state.
 
 External comparison folders are registered behind temporary opaque handles. Workbench does not return their absolute paths in result records, diagnostics, saved views, or recipes.
+
+## Analysis Preparation
+
+The progress panel reports shared project data plus the preparation state of each analysis system. [[Settings]] provides three plain-language modes:
+
+| Mode | Behavior |
+| --- | --- |
+| Reduced resource use | Prepare shared project data at project open, then prepare each tool the first time it is opened. |
+| Balanced | Prepare tools one at a time during available idle time. This is the recommended default. |
+| Fastest loading | Queue preparation immediately and use more processor and memory capacity until the tools are ready. |
+
+The modes change when work starts, not what the tools are allowed to read. Preparation is bounded and shared rather than running duplicate loads for the same project.
 
 ## Limits
 

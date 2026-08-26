@@ -35,11 +35,19 @@ This model explains two important behaviors. Changing a draft does not write a f
 | --- | --- | --- |
 | Core editors | Pokemon, moves, items, trainers, text, behavior, and overworld objects | [[Pokemon Editor]], [[Items Editor]], [[Placement Editor]] |
 | Encounters and Pokemon sources | Wild, fixed, gifted, traded, rental, and raid Pokemon | [[Wild Encounters Editor]], [[Static Encounters Editor]], [[Rental Pokemon Editor]], [[Raid Battles Editor]] |
-| Economy | Shops and regular or bonus raid rewards | [[Shops Editor]], [[Raid Rewards Editor]] |
+| Economy | Shops, regular or bonus raid rewards, and Battle Cafe rewards | [[Shops Editor]], [[Raid Rewards Editor]], Battle Cafe Rewards |
 | Tools | Standalone generation, merging, filtering, and export/import work | [[Randomizer]], [[Mod Merger]], [[Game Dump]] |
 | Hooks and advanced editors | Coordinated script or executable behavior | [[Bag Hook]], [[Catch Cap Editor]], [[Royal Candy]] |
 
 The sidebar lists the public workflows supported for the selected game. A workflow that cannot use the current project may stay visible with a diagnostic, while a workflow marked unavailable is hidden. Standalone tools such as Randomizer remain visible and explain any missing requirements on their own pages. A missing editor is not enabled by a hidden switch.
+
+## Battle Cafe Rewards
+
+Battle Cafe Rewards edits the verified 23-row reward table. Each row can choose one supported item and separate percentages for Dwight, Bernard, and Richard. Partial drafts can be staged, but review requires each owner's complete percentage total to equal 100 and every reward row to use a unique item.
+
+The editor identifies exact trainer-owner branches rather than inventing city labels. It does not claim complete runtime scene availability. Source revision, row identity, and the reviewed output target are rechecked before writing.
+
+[[Dynamax Adventures]] also includes a bounded Route Planner for previewing Max Lair seeds, searching for required encounter rows, and safely writing a reviewed seed to a configured save.
 
 ## Editing And Output
 

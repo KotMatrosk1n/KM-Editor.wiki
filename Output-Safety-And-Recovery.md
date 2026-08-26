@@ -46,6 +46,10 @@ For example, if a managed file was replaced by another tool after the checkpoint
 
 Z-A normal editor applies use durable transaction recovery records for coordinated file promotion. Sword and Shield and Scarlet and Violet participate in the same recovery lock but retain their game-family output manifests and writers, so the exact reconstruction and restore options can differ by family.
 
+## Shared Output Boundary
+
+Normal Changes applies and supported advanced workflow writers coordinate through the same project output lock and recovery state. A writer cannot begin while another output operation owns that boundary, and completed writes invalidate prepared project analysis before it can be reused.
+
 ## Project Relocation
 
 Relocation revalidates the selected game, source identity, candidate paths, Output Root, and private workspace document versions. A move that changes project identity requires a new or safely empty Output Root. Existing ownership and history are not silently assigned to a different project.

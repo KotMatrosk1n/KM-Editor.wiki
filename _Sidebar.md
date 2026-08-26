@@ -56,6 +56,7 @@
 * [[Shops Editor]]
 * [[Raid Rewards Editor]]
 * [[Raid Bonus Rewards Editor]]
+* [Battle Cafe Rewards](Sword-and-Shield-Overview#battle-cafe-rewards)
 
 ### Tools
 
@@ -126,6 +127,8 @@
 * [[Type Chart|Scarlet-and-Violet-Type-Chart]]
 * [[Fashion Unlock|Scarlet-and-Violet-Fashion-Unlock]]
 * [[Hyperspace Bypass]]
+* [TM Machine Controls](Scarlet-and-Violet-Overview#tm-machine-controls-and-habitat-coordinates)
+* [Habitat Coordinates](Scarlet-and-Violet-Overview#tm-machine-controls-and-habitat-coordinates)
 
 ## Legends Z-A
 
@@ -142,6 +145,8 @@
 * [[Items Editor|Legends-Z-A-Items-Editor]]
 * [[Placement Editor|Legends-Z-A-Placement-Editor]]
 * [[Text Viewer]]
+* [Trainer Pools](Legends-Z-A-Overview#trainer-identity-pools-and-fashion)
+* [Fashion Catalog](Legends-Z-A-Overview#trainer-identity-pools-and-fashion)
 
 ### Encounters And Pokemon Sources
 

@@ -99,6 +99,20 @@ Use **Refresh Cache Size** when you only need an up-to-date size reading. Use **
 
 If data still looks stale, confirm the selected game, Base RomFS, and Output Root, then use **Validate Paths** in [[Project Setup]]. A supported loose file in Output Root takes precedence over base archive data. If the source archive itself changed and the correct layer is still not shown, clear that family's cache and reopen the editor.
 
+## Analysis Loading
+
+Analysis loading controls when Workbench prepares Balance Lab, Guided Design, Semantic Merge, Game Tools, Research Lab, and their shared semantic project snapshot.
+
+| Mode | What users should expect |
+| --- | --- |
+| Reduced resource use | Shared data loads when the project opens. Each analysis tool prepares the first time it is opened. |
+| Balanced | Tools prepare one at a time during available idle time. This is the recommended default. |
+| Fastest loading | Tool preparation is queued immediately and can use more processor and memory capacity until it finishes. |
+
+Foreground work takes priority. Opening a tool never launches a second copy of an identical project load, and switching among prepared tools retains their selected tabs and results.
+
+The **Analysis preparation** progress panel appears with the project cache status and reports each system as waiting, loading, ready, or failed. Prepared data remains valid until launch state, the validated project source, or completed output changes. Pending editor changes can update lightweight overlays without forcing the shared source data to be decoded again.
+
 ## Editor Layout
 
 The **Layout** setting offers two arrangements:

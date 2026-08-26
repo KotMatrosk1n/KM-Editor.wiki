@@ -15,15 +15,13 @@ The comparison table keeps shared fact columns sticky and identifies duplicate n
 
 ## Available Modules
 
-| Game family | Available module | What it studies |
+| Game family | Verified read-only modules | Important limit |
 | --- | --- | --- |
-| Scarlet and Violet | Tera Raid Analysis | Verified raid records and supported source-backed facts. |
-| Legends Z-A | Scripted Boss Timeline | Verified controller stages, phases, action context, and owning encounters or moves. |
-| Legends Z-A | Trainer Archetypes | Verified trainer and party patterns without inferring unsupported story order. |
-| Legends Z-A | Wild Spawn Explorer | Verified encounter, spawner, and placement facts. |
-| Legends Z-A | Move Variant Comparison | Supported Normal, Plus, and Boss move variant facts. |
+| Sword and Shield | Reward Ecosystem, ExeFS Compatibility, Dynamax Adventures Analysis, Royal Candy Progression, Battle Cafe Rewards, and BGM and Event Assignments | Runtime acquisition order, patch interactions, complete route generation, complete progression evaluation, scene availability, and script-level audio resolution are not claimed. |
+| Scarlet and Violet | Tera Raid Analysis, Packed and Loose Sources, Event Data Comparison, Scene Placement Fields, and Type Effectiveness State | Progression and rotation, decoded arbitrary source content, unmapped event fields, unowned scene fields, Stellar behavior, and runtime effect resolution remain outside coverage. |
+| Legends Z-A | Scripted Boss Timeline, Trainer Archetypes, Wild Spawn Explorer, Encounter Compatibility, Alpha Move Distribution, Dex Layout Planning, Move Variant Comparison, Trainer Pool Switching, and Type Effectiveness State | Each module reports its own gaps in runtime ordering, reachability, presentation, selection behavior, or consumer coverage. |
 
-The catalog also lists research-gated or unavailable areas for Sword and Shield, Scarlet and Violet, and Legends Z-A. Their presence is a capability statement, not a claim that results exist.
+Stellar Behavior remains visible as unavailable because its mechanics are not proven independently of the stored S/V type chart. The other listed modules are verified but intentionally partial. An individual module can still be unavailable when its required source or exact build is missing.
 
 ```mermaid
 flowchart LR
@@ -39,7 +37,7 @@ flowchart LR
 
 Each query binds to the current project revision and source snapshot. Paging and filtering use query-bound continuation state. If the project, source, or requested module changes, late results do not commit into the new view.
 
-Game Tools uses lean read-only projections and does not require the complete editing model when a smaller verified analysis reader is sufficient. This does not expand writer ownership.
+Game Tools uses lean read-only projections and does not require the complete editing model when a smaller verified analysis reader is sufficient. Shared project data is reused across modules, and reopening a prepared module retains its selected view until the project source or completed output changes. This does not expand writer ownership.
 
 ## Limits
 
