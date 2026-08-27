@@ -41,7 +41,7 @@ A practical example is a TM move reassignment. The Items editor owns the item ro
 | World and economy | [Placement](Legends-Z-A-Placement-Editor), [Shops](Legends-Z-A-Shops-Editor), Fashion Catalog, [[Text Viewer]] |
 | Trainer systems | [Trainer identity and parties](Legends-Z-A-Trainers-Editor), Trainer Pools |
 | Tools | [Game Dump](Legends-Z-A-Game-Dump), [Dump Importer](Legends-Z-A-Dump-Importer), [Mod Merger](Legends-Z-A-Mod-Merger), [[Settings]] |
-| Advanced | [Ange Fight](Legends-Z-A-Ange-Fight), [Dex Layout](Legends-Z-A-Dex-Layout), [Type Chart](Legends-Z-A-Type-Chart) |
+| Advanced | [Ange Fight](Legends-Z-A-Ange-Fight), [Dex Layout](Legends-Z-A-Dex-Layout), [Type Chart](Legends-Z-A-Type-Chart), [[Gameplay Settings]] |
 
 Pokemon Data shows all real personal rows, including Pokemon not marked present. It edits personal rows, Pokédex placement, evolutions, learnsets, compatibility, and verified Alpha Moves for existing species and form mappings. Species pickers in trainers and encounter editors show only Pokemon marked present, so availability is managed in one place.
 
@@ -56,6 +56,8 @@ Items can restore a selected record from verified vanilla data, while physical T
 Text Viewer independently selects any of 11 Z-A game-text languages and exposes all 427 DAT message tables in each language. Search and the 12 verified source categories cover the complete inventory through 500-row pages; English contains 76,810 editable lines. DAT values are writable, while paired TBL keys and source context remain read only. Writable rows still enter the normal Changes review; browsing another language does not change KM Editor's interface.
 
 Game Dump can export one explicit Z-A Text language or all 11 in one language-bearing output and uses the complete unpaged inventory. Its separate Scripted Bosses category exports all 27 nested controller profiles with Battle Stages, HP Phases, selector actions, runtime variants, availability, and editability.
+
+[[Gameplay Settings]] appears under Beta Editors for the exact Legends Z-A 2.0.2 executable. Its Experience Share, Experience Rate, and bounded Level Cap controls affect the two verified battle award paths; candy, scripted, and other unlisted awards retain retail behavior.
 
 ## Trainer Identity, Pools, And Fashion
 

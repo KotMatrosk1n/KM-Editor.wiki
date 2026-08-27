@@ -21,6 +21,10 @@
 * [[Game Tools]]
 * [[Research Lab]]
 
+### Beta Editors
+
+* [[Gameplay Settings]]
+
 ## Sword And Shield
 
 ### Start Here

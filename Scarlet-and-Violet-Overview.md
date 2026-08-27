@@ -38,7 +38,7 @@ flowchart LR
 | Encounters | [Wild Encounters](Scarlet-and-Violet-Wild-Encounters-Editor), [Static Encounters](Scarlet-and-Violet-Static-Encounters-Editor), [Tera Raids](Scarlet-and-Violet-Tera-Raids-Editor), [[Gift Pokemon Editor]], [[Trade Pokemon Editor]] |
 | World and economy | [Placement](Scarlet-and-Violet-Placement-Editor), [Shops](Scarlet-and-Violet-Shops-Editor) |
 | Project tools | [[Settings]], [Mod Merger](Scarlet-and-Violet-Mod-Merger), [[Game Dump]], [[Dump Importer]] |
-| Advanced workflows | [Type Chart](Scarlet-and-Violet-Type-Chart), [Fashion Unlock](Scarlet-and-Violet-Fashion-Unlock), [Hyperspace Bypass](Hyperspace-Bypass), TM Machine Controls, Habitat Coordinates |
+| Advanced workflows | [Type Chart](Scarlet-and-Violet-Type-Chart), [Fashion Unlock](Scarlet-and-Violet-Fashion-Unlock), [Hyperspace Bypass](Hyperspace-Bypass), TM Machine Controls, Habitat Coordinates, [[Gameplay Settings]] |
 
 ## How Source Layers Work
 
@@ -62,6 +62,8 @@ Both workflows require a verified Scarlet or Violet 4.0.0 source layout.
 **Habitat Coordinates** searches Paldea, Kitakami, and Blueberry habitat rows by Pokemon, form, Pokedex number, or Pokedex map cell. The editor labels the selected Pokemon and source row and can stage a different map cell only when that cell already exists in the exact loaded region source. It does not create arbitrary coordinates, move an overworld encounter, or infer a new habitat cell from a visual map position.
 
 Both workflows bind edits to the loaded source revision and require review before output. A missing DLC region remains unavailable without blocking supported regions.
+
+[[Gameplay Settings]] appears under Beta Editors for exact Scarlet and Violet 4.0.0 executables. Its Experience Share, Experience Rate, and bounded Level Cap controls affect only the verified normal battle paths stated in that editor; Picnic, auto-battle, candy, item, scripted, and other unlisted sources remain unchanged.
 
 ## Output Modes
 
