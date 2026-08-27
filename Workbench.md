@@ -7,10 +7,10 @@ Workbench is the project hub for navigation, personal organization, read-only an
 1. Validate the intended project in [[Project Setup]].
 2. Open **Workbench** from the sidebar.
 3. Use recents, pins, bookmarks, saved views, or the command palette to reach a known target.
-4. Watch **Analysis preparation** when the project is still preparing shared read-only data.
+4. Watch **Project data cache** and **Analysis preparation** while the project is preparing shared read-only data.
 5. Read each tool's coverage and source confidence before treating a result as complete.
 
-Workbench prepares one verified shared project snapshot, then reuses it across Balance Lab, Guided Design, Semantic Merge, Game Tools, and Research Lab. The selected loading mode controls when tool preparation begins. Foreground work takes priority, and completed preparation remains valid until a project source or completed output changes.
+Workbench prepares one verified shared project snapshot, then reuses it across Balance Lab, Guided Design, Semantic Merge, Game Tools, and Research Lab. Project data caching and analysis preparation are independent pipelines that can advance in parallel. Both panels stay mounted from project open, so one appearing or completing does not reset the other. The selected loading mode controls when tool preparation begins. Foreground work takes priority, and completed preparation remains valid until a project source or completed output changes.
 
 Opened tool workspaces stay mounted while you move among them or leave Workbench. Returning to a tool restores its selected internal tab and loaded results instead of starting the same load again. Changing the validated project or producing new output resets the retained analysis state so it cannot describe an older source.
 
@@ -61,7 +61,11 @@ External comparison folders are registered behind temporary opaque handles. Work
 
 ## Analysis Preparation
 
-The progress panel reports shared project data plus the preparation state of each analysis system. Its completed count and percentage advance only when a real preparation unit finishes, and Ready appears only after every required unit is ready. [[Settings]] provides three plain-language modes:
+The **Project data cache** and **Analysis preparation** panels remain visible from project open and report separate completed and total units. The cache begins in **Checking**, can report **Setup required** when its source is unavailable, and advances only from backend-reported cache work. Analysis waits until KM Editor resolves the authoritative project source revision, then prepares the shared project data and each required analysis system. Cache warmup does not postpone analysis once that revision is available.
+
+Both percentages are determinate. They remain below 100 percent until every required unit completes, and **Ready** uses the same completed and total values shown to the user. Navigation, returning to an earlier tool tab, or the other progress panel appearing does not restart either pipeline.
+
+A validated project or source change, cache setting change, explicit cache clear, or completed output revision can start the appropriate new preparation scope. Ordinary navigation and foreground editor work do not invalidate completed preparation. [[Settings]] provides three plain-language modes:
 
 | Mode | Behavior |
 | --- | --- |

@@ -1,10 +1,10 @@
 # Gameplay Settings
 
-Gameplay Settings provides build-guarded Experience Share, Experience Rate, and Level Cap controls for supported Sword and Shield, Scarlet and Violet, and Legends Z-A projects. It appears under **Beta Editors** because every control is intentionally limited to the executable paths KM Editor can verify for that game and build.
+Gameplay Settings provides two build-guarded ways to control Experience Share, Experience Rate, and Supported EXP Level Cap for supported Sword and Shield, Scarlet and Violet, and Legends Z-A projects. The static editor writes fixed settings into the executable. The separate Beta **KM Gameplay Panel** prepares settings that a compatible in-game manager can change while the game is running.
 
-This is an Output Root editor. It never modifies Base ExeFS, and it does not add an in-game menu. The generated settings are fixed in the resulting `exefs/main` until you review and apply another configuration.
+Both workflows write only to Output Root and never modify Base ExeFS. Every control is limited to the exact game build and executable paths KM Editor can verify. Neither workflow injects a stock pause menu or Options page.
 
-## How To Use It
+## Static Settings
 
 1. Select the exact game and validate clean Base RomFS, clean Base ExeFS, and a separate Output Root in [[Project Setup]].
 2. Open **Beta Editors > Gameplay Settings**.
@@ -15,9 +15,38 @@ This is an Output Root editor. It never modifies Base ExeFS, and it does not add
 
 If Base ExeFS or Output Root is missing, the editor routes back to Project Setup. If the output needs recovery, finish that recovery in [[Output Safety And Recovery]] before reviewing another settings change.
 
+Static settings are fixed in the resulting `exefs/main` until you review and apply another configuration.
+
+## KM Gameplay Panel
+
+The Beta KM Gameplay Panel prepares an exact-build package for a compatible in-game cheat or overlay manager. It supports Sword and Shield 1.3.2, Scarlet and Violet 4.0.0, and Legends Z-A 2.0.2.
+
+The package provides:
+
+- Experience Share On or Off.
+- Experience Rate from 0 through 500 percent in 10 percent steps.
+- Supported EXP Level Cap at Off, levels 1 through 10, or levels 15 through 95 in steps of 5.
+
+Before installing the package, return the static settings to Share On, Rate 100 percent, and Cap Off. The two systems cannot be layered over each other. Static controls remain locked while a package is installed or while KM Editor detects an incomplete, unmanaged, conflicting, or invalid package state.
+
+Use the package panel to review and install the package through the guarded Output Root workflow. It can also upgrade an owned package while preserving recognized selections, or remove all files owned by that package without deleting unrelated output. Reviews are single use and fail closed if the game build, source, output inventory, ownership, or reviewed content changes.
+
+A new installation leaves every optional KM selection disabled. Its always-active support section starts from Share On, Rate 100 percent, and Supported EXP Level Cap Off, so installing the package does not activate every preset.
+
+The generated files include:
+
+```text
+atmosphere/contents/<TITLE_ID>/cheats/<BUILD_ID_16>.txt
+atmosphere/contents/<TITLE_ID>/cheats/toggles.txt
+```
+
+Fully close the game, merge the generated `atmosphere` folder into the console SD card root, relaunch the game, and use a compatible manager to select values. Enable no more than one Experience Rate preset and one Supported EXP Level Cap preset at a time.
+
+KM Editor does not bundle or own the external manager or a runtime binary. The exact executable mapping, generated package, ownership, mutable toggle inventory, and removal plan are verified. Physical-console behavior remains Beta while title-specific runtime canaries are completed. Unmanaged targets, malformed state, stale reviews, and path or ownership collisions are blocked instead of overwritten.
+
 ## Supported Builds
 
-| Game | Supported build | Experience Share | Experience Rate | Level Cap |
+| Game | Supported build | Experience Share | Experience Rate | Supported EXP Level Cap |
 | --- | --- | --- | --- | --- |
 | Sword and Shield | 1.3.2 | Battle and catch recipients that use the verified retail Share decision | Final battle and catch awards after the retail calculator and modifiers | Final battle and catch awards on the same verified path |
 | Scarlet and Violet | 4.0.0 | Eligible nonparticipants on the verified additional-party normal battle path | Awards returned by the verified normal battle calculator | Standard local-player party recipients on the verified normal battle award path |
@@ -43,15 +72,15 @@ Experience Rate accepts 0 through 500 percent in 10 percent steps. It scales onl
 - Large calculations saturate instead of wrapping.
 - Returning the rate to 100 percent removes the owned rate patch.
 
-### Level Cap
+### Supported EXP Level Cap
 
-Level Cap accepts levels 1 through 100. It limits the final supported award so that the recipient does not advance beyond the selected level. A recipient already above the cap is not lowered, and the cap uses that Pokemon's retail species and form growth rule.
+Supported EXP Level Cap accepts levels 1 through 100. It limits the final supported award so that the recipient does not advance beyond the selected level. A recipient already above the cap is not lowered, and the cap uses that Pokemon's retail species and form growth rule.
 
 The cap is deliberately bounded. Candy, item, scripted, Camp, Poke Jobs, Picnic, auto-battle, and other unlisted award sources keep retail behavior. The editor states the applicable exclusions for the selected game.
 
 Enabled level 100 is a recognized pass-through installed state. A disabled cap at level 100 is canonical vanilla.
 
-## Review And Output Ownership
+## Static Review And Output Ownership
 
 ```mermaid
 flowchart LR
@@ -72,19 +101,21 @@ Returning every available setting to vanilla restores the exact owned base regio
 
 ## Worked Example
 
-Suppose a Sword 1.3.2 project uses Experience Share off, Experience Rate 50 percent, and Level Cap 50.
+Suppose a Sword 1.3.2 project uses Experience Share off, Experience Rate 50 percent, and Supported EXP Level Cap 50.
 
 1. The review lists all three changed values and one managed `exefs/main` target.
 2. Apply changes only the verified battle and catch award paths.
 3. Camp, Poke Jobs, candy, and scripted awards remain unchanged.
-4. Setting Share on, Rate to 100 percent, and Level Cap off creates the verified inverse.
+4. Setting Share on, Rate to 100 percent, and Supported EXP Level Cap off creates the verified inverse.
 5. If no other managed executable feature remains, the redundant output executable is removed instead of leaving a vanilla copy.
 
 ## Important Limits
 
 - Generated executable output is locked to the exact supported game build. Remove or disable an old executable override before updating the game, then regenerate only after KM Editor supports the new build.
 - Unknown changes inside protected hooks or owned code regions block the editor. KM Editor does not guess how to merge foreign executable code.
-- This page describes static Output Root settings. There is no title-native menu, runtime settings file, or injected runtime module.
+- Static controls remain fixed executable edits. The KM Gameplay Panel is a separate compatible-manager package, and the two systems cannot be layered over each other.
+- The KM Gameplay Panel is not a stock pause-menu or Options-page injection and does not bundle an external manager or runtime binary.
+- Physical-console behavior for the KM Gameplay Panel remains Beta pending title-specific runtime canaries.
 - The controls cover only the paths listed above. A visible setting must not be interpreted as a global rule for every possible Experience source.
 
 See also [[ExeFS Patches]], [[Editing Workflow]], and [[Output Safety And Recovery]].
