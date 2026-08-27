@@ -61,7 +61,7 @@ External comparison folders are registered behind temporary opaque handles. Work
 
 ## Analysis Preparation
 
-The progress panel reports shared project data plus the preparation state of each analysis system. [[Settings]] provides three plain-language modes:
+The progress panel reports shared project data plus the preparation state of each analysis system. Its completed count and percentage advance only when a real preparation unit finishes, and Ready appears only after every required unit is ready. [[Settings]] provides three plain-language modes:
 
 | Mode | Behavior |
 | --- | --- |

@@ -56,7 +56,7 @@ Enabled level 100 is a recognized pass-through installed state. A disabled cap a
 ```mermaid
 flowchart LR
     A["Verified Base ExeFS main"] --> C["Recognize current settings"]
-    B["Recognized managed Output Root main"] --> C
+    B["Recognized effective Output Root main"] --> C
     C --> D["Create single-use review"]
     D --> E["Recheck source, output, and ownership"]
     E --> F["Write or delete managed exefs/main"]
@@ -64,9 +64,11 @@ flowchart LR
 
 Load, review, and apply each verify the clean base, current effective executable, output target, and ownership state. A review expires after ten minutes and can be used only once. A changed base, changed output, different project, stale output inventory, or recovery state requires a new review.
 
-Gameplay Settings can compose with compatible KM-managed executable features. It changes only its recognized hooks and owned code, preserving unrelated recognized content and other active ownership claims. An existing `exefs/main` without matching project ownership is unmanaged and is not adopted or overwritten.
+Gameplay Settings can compose with compatible KM-managed executable features. It changes only its recognized hooks and owned code, preserving unrelated recognized content and other active ownership claims.
 
-Returning every available setting to vanilla restores the exact owned base regions. If Gameplay Settings was the only reason KM Editor created the executable and the result matches the verified base byte for byte, Apply removes the redundant Output Root override and its ownership record. If another compatible feature still needs the file, its claims and bytes remain.
+A pre-existing `exefs/main` without matching project ownership is editable only when the exact game-build analyzer recognizes the complete effective image. The first reviewed apply then records bounded Gameplay Settings ownership while preserving unrelated bytes. Adopted files are not eligible for whole-file deletion. An unknown build, malformed image, protected-target conflict, or unrecognized patch remains blocked and is never adopted or overwritten.
+
+Returning every available setting to vanilla restores the exact owned base regions. If Gameplay Settings was the only reason KM Editor created the executable and the result matches the verified base byte for byte, Apply removes the redundant Output Root override and its ownership record. A safely adopted pre-existing file remains in place even when its recognized settings return to vanilla. If another compatible feature still needs the file, its claims and bytes remain.
 
 ## Worked Example
 

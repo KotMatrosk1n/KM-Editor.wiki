@@ -1,6 +1,6 @@
 # 60FPS Patch
 
-60FPS Patch is a Sword and Shield tool that updates supported battle, animation, camera, interface, demo, and field timing so the game can run correctly at 60 frames per second.
+60FPS Patch is a Sword and Shield tool that installs the required executable timing core and lets you choose which verified battle, animation, camera, interface, demo, and recovery timing groups are synchronized for 60 frames per second.
 
 ## Before You Start
 
@@ -16,11 +16,12 @@ If another mod changes battle sequences, camera files, or the same executable ti
 ## How To Use It
 
 1. Open **Tools > 60FPS Patch**.
-2. Review the detected status, managed file count, and conflicts.
-3. Choose **Install**.
-4. Reopen or refresh the tool to confirm the installed status.
+2. Review the detected status, managed file count, input problems, and conflicts for each timing group.
+3. Set each group to **Synchronize for 60FPS** or **Remove KM timing**.
+4. Choose **Apply configuration**.
+5. Reopen or refresh the tool to confirm the installed status.
 
-Use **Uninstall** to remove only KM-owned 60FPS output.
+Use **Remove KM output** to restore the owned executable sites and remove every recognized KM-owned timing group. Changed or unowned files are preserved and reported.
 
 ## How The Patch Fits Together
 
@@ -28,10 +29,12 @@ The executable and RomFS sides solve different parts of the same timing problem:
 
 ```mermaid
 flowchart LR
-    A["Install 60FPS Patch"] --> B["Patch owned timing bytes in exefs/main"]
-    A --> C["Write the managed RomFS timing set"]
+    A["Apply configuration"] --> B["Patch owned timing bytes in exefs/main"]
+    A --> C["Write selected RomFS timing groups"]
+    A --> G["Remove owned timing from deselected groups"]
     B --> D["Runtime advances at the new rate"]
     C --> E["Sequences, cameras, and animations use matching timing"]
+    G --> H["Preserve changed or unowned files"]
     D --> F["Complete 60 FPS output"]
     E --> F
 ```
@@ -43,9 +46,9 @@ For example, a battle-camera file from another mod can coexist with the executab
 The patch combines two kinds of output:
 
 - Targeted timing changes in `exefs/main`.
-- Managed RomFS overlays for supported battle sequences, cameras, interface animations, opening/demo timing, selected object animations, and recovery animation data.
+- Independently selectable managed RomFS groups for battle sequences, battle cameras, battle interface, battle models, opening and demos, and recovery animation.
 
-Both parts matter. Installing only one can produce animation, camera, or interface timing that no longer matches the new frame rate.
+The executable core is required while any 60FPS configuration is installed. The RomFS groups are independent choices, but a deselected group retains vanilla or external timing and may not match the new frame rate in that subsystem.
 
 The managed RomFS set is format-aware rather than a folder-wide speed change:
 
@@ -58,7 +61,7 @@ The managed RomFS set is format-aware rather than a folder-wide speed change:
 | Demo sequences | Supported `romfs/bin/demo/sequence/*.bseq` files | Scales scripted demo timelines and applies the opening sequence correction. |
 | Opening crowd | `romfs/bin/archive/demo/share/anime/a_pl0110.gfpak` | Expands `TranslateV0` flipbook data in the two managed animation clips and doubles their stored frame rate and keyframe span for 60 FPS sampling. |
 | Recovery object | `romfs/bin/archive/field/model/unit_obj_pc_recovery01.gfpak` | Sets the three managed recovery clips to frame rate 24. |
-| Ownership manifest | `.km-editor/60fps-patch-manifest.json` | Records recognized generated RomFS output for status and uninstall. |
+| Ownership manifest | `.km-editor/60fps-patch-manifest.json` | Records the selected groups and recognized generated RomFS output for status, migration, and removal. |
 
 ## Stored Timing Rules
 
@@ -72,17 +75,21 @@ The executable side owns verified presentation, fixed-duration, battle-scheduler
 
 ## Output And Compatibility
 
-The installer validates owned bytes and managed files before writing. Uninstall restores only the feature's executable bytes and removes only its recognized RomFS overlays. Other supported ExeFS features remain intact.
+Apply validates the complete selected configuration before writing. It installs the executable core, writes selected groups, removes recognized KM timing from deselected groups, updates ownership, and commits the whole reviewed operation together. A failed ordinary commit rolls back. An uncertain recovery state blocks another output operation until [[Output Safety And Recovery]] is resolved.
+
+Remove KM output preflights the same executable restoration, managed file removals, legacy cleanup, ownership update, and mutation limit used by execution. It is available only when that complete operation is safe, including manifest-only cleanup after an external file is preserved.
 
 For RomFS files, recognized ownership means the bytes match current deterministic output, an earlier recorded KM output, or an exact legacy output the tool knows how to clean up. A custom file at a managed path is preserved and reported as a conflict. The path alone is never enough to authorize deletion.
+
+A conflict blocks Apply only while its group is selected. Deselecting that group preserves the external file and allows unrelated verified groups to proceed. A selected group with missing or invalid required Base RomFS input is blocked instead of being recorded as an enabled no-op.
 
 [[Mod Merger]] ignores ExeFS but can replace a managed 60FPS RomFS file. If that happens, merge first and reinstall 60FPS Patch afterward when its timing should win.
 
 ## Common Problems Or Limits
 
-- **Status is blocked:** the build is unsupported or another mod changed an owned region.
-- **Animations are still too fast or slow:** confirm both ExeFS and managed RomFS output are loading.
+- **Status is blocked:** the build is unsupported, an enabled group lacks verified input, or another mod changed an owned region.
+- **Animations are still too fast or slow:** confirm the relevant timing group is selected and both ExeFS and its managed RomFS output are loading.
 - **A particular battle or cinematic remains imperfect:** only the verified managed set is supported; unverified experiments are intentionally excluded.
-- **Another mod's camera or sequence disappeared:** the two outputs overlap and need an explicit merge order.
+- **Another mod owns a camera or sequence:** deselect that timing group to preserve the external file, or merge the outputs and apply KM timing last when KM should win.
 
 Related: [[Mod Merger]], [[Hook Architecture]], [[Sword and Shield Troubleshooting]]
