@@ -43,7 +43,7 @@ flowchart LR
 
 Only actual differences should enter the session. Opening a record and staging it unchanged is not a useful mod, no matter how committed you felt while clicking.
 
-The Workflows page lists supported editor workflows for the selected game and keeps matching entries visible while you search. Its pending-work shortcut opens Changes when staged edits are waiting for review. Standalone tools remain available from the sidebar. [[Gameplay Settings]] keeps its build-specific review and single-use apply flow inside the Beta editor because it writes a coordinated executable change rather than ordinary pending records.
+The Workflows page lists supported editor workflows for the selected game and keeps matching entries visible while you search. Its pending-work shortcut opens Changes when staged edits are waiting for review. Standalone tools remain available from the sidebar. [[Gameplay Settings]] keeps its exact-build review and single-use apply flow inside the Beta editor because it writes one coordinated target-specific ExeFS, RomFS, settings journal, and ownership manifest rather than ordinary pending records.
 
 ### Worked Example: One Session, Two Editors
 

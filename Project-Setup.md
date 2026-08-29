@@ -107,11 +107,15 @@ An identity-changing relocation requires a new or safely empty Output Root. Exis
 
 Resolve any [[Output Safety And Recovery]] blocker before relocation. A failed move keeps the original project authoritative and removes only destination private documents that the failed operation can prove it created.
 
-## Archive Data Cache
+## Project Preparation
 
-Sword and Shield, Scarlet and Violet, and Legends Z-A can build a reusable family-specific data cache after validation. It reduces repeated indexing, catalog, or archive work and does not alter the base or Output Root.
+After a project is validated, Project Setup is the single place that shows **Project data cache** and **Analysis preparation** status. The two pipelines are independent and report backend-completed units rather than animated estimates.
 
-Cache settings are separate for Sword/Shield, S/V, and Z-A. See [[Settings]] for cache modes, size limits, size refresh, clearing behavior, and warmup details.
+Cache checking, cache warmup, shared semantic data, and individual analysis systems can advance in parallel when their dependencies allow it. Preparation continues in the background when you leave Project Setup. Opening Workbench or switching tools does not restart completed work.
+
+A validated project or source change, cache setting change, explicit cache clear, or completed output revision can start a new preparation scope. Ordinary navigation and pending editor drafts do not invalidate the completed shared source data.
+
+Cache settings are separate for Sword/Shield, S/V, and Z-A. See [[Settings]] for cache limits and the Reduced resource use, Balanced, and Fastest loading modes.
 
 ## Output Choices
 

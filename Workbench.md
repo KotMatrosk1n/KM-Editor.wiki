@@ -7,12 +7,11 @@ Workbench is the project hub for navigation, personal organization, read-only an
 1. Validate the intended project in [[Project Setup]].
 2. Open **Workbench** from the sidebar.
 3. Use recents, pins, bookmarks, saved views, or the command palette to reach a known target.
-4. Watch **Project data cache** and **Analysis preparation** while the project is preparing shared read-only data.
-5. Read each tool's coverage and source confidence before treating a result as complete.
+4. Read each tool's coverage and source confidence before treating a result as complete.
 
-Workbench prepares one verified shared project snapshot, then reuses it across Balance Lab, Guided Design, Semantic Merge, Game Tools, and Research Lab. Project data caching and analysis preparation are independent pipelines that can advance in parallel. Both panels stay mounted from project open, so one appearing or completing does not reset the other. The selected loading mode controls when tool preparation begins. Foreground work takes priority, and completed preparation remains valid until a project source or completed output changes.
+Workbench reuses one verified shared project snapshot across Balance Lab, Guided Design, Semantic Merge, Game Tools, and Research Lab. Cache and analysis preparation continue in the background after project validation, but their status appears only in Project Setup so Workbench remains focused on navigation and tools.
 
-Opened tool workspaces stay mounted while you move among them or leave Workbench. Returning to a tool restores its selected internal tab and loaded results instead of starting the same load again. Changing the validated project or producing new output resets the retained analysis state so it cannot describe an older source.
+Opening Workbench or returning to a prepared tool does not start a duplicate load. Opened tool workspaces retain their selected internal tab and results until the validated project source or completed output changes.
 
 ## Navigation And Personal Tools
 
@@ -61,19 +60,7 @@ External comparison folders are registered behind temporary opaque handles. Work
 
 ## Analysis Preparation
 
-The **Project data cache** and **Analysis preparation** panels remain visible from project open and report separate completed and total units. The cache begins in **Checking**, can report **Setup required** when its source is unavailable, and advances only from backend-reported cache work. Analysis waits until KM Editor resolves the authoritative project source revision, then prepares the shared project data and each required analysis system. Cache warmup does not postpone analysis once that revision is available.
-
-Both percentages are determinate. They remain below 100 percent until every required unit completes, and **Ready** uses the same completed and total values shown to the user. Navigation, returning to an earlier tool tab, or the other progress panel appearing does not restart either pipeline.
-
-A validated project or source change, cache setting change, explicit cache clear, or completed output revision can start the appropriate new preparation scope. Ordinary navigation and foreground editor work do not invalidate completed preparation. [[Settings]] provides three plain-language modes:
-
-| Mode | Behavior |
-| --- | --- |
-| Reduced resource use | Prepare shared project data at project open, then prepare each tool the first time it is opened. |
-| Balanced | Prepare tools one at a time during available idle time. This is the recommended default. |
-| Fastest loading | Queue preparation immediately and use more processor and memory capacity until the tools are ready. |
-
-The modes change when work starts, not what the tools are allowed to read. Preparation is bounded and shared rather than running duplicate loads for the same project.
+Project Setup shows the separate **Project data cache** and **Analysis preparation** progress panels. Preparation continues while you work elsewhere, and completed data is shared by every supported analysis tool. See [[Project Setup]] for progress behavior and [[Settings]] for the three loading modes.
 
 ## Limits
 

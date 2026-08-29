@@ -49,7 +49,7 @@ This is a batch convenience, not a separate stat system. It creates ordinary slo
 
 ## Names, Classes, And Stat Previews
 
-Names and classes come from active project text; stable record context remains searchable when a label is broad.
+Trainers and Trainer Pools resolve display names and class labels through the same active project text and trainer identity rules. Search can use those readable labels, while stable record context remains authoritative when a label is shared or unavailable.
 
 **Edit name text** and **Edit class text** open the exact localized Text entry when one exists. Hyperspace trainers open their archetype text instead. A warning shows how many trainers share the same entry because editing shared text changes every user of that entry. Generated names without a dedicated message row remain unavailable.
 
@@ -82,6 +82,8 @@ In vanilla, shared-rival Meowstic first appears in the Mission 8 boss team at le
 
 ## Trainer Pools
 
-Trainer Pools is a separate workflow for fixed-count swaps across verified Story and Infinity pool mirrors. It swaps two compatible trainer identities without moving or rewriting their Trainer party records. Pool size, positions, weights, tags, conditions, appearance IDs, AI data, and unknown fields are preserved. Only one dedicated pool swap can be staged at a time.
+Trainer Pools is a separate workflow for fixed-count swaps across verified Story and Infinity pool mirrors. Pool entries use the same readable trainer names shown by Trainers. The labels follow the active localized project text, but the stored trainer identity still determines every mirrored reference changed by a swap.
+
+The workflow swaps two compatible trainer identities without moving or rewriting their Trainer party records. Pool size, positions, weights, tags, conditions, appearance IDs, AI data, and unknown fields are preserved. Only one dedicated pool swap can be staged at a time.
 
 See also: [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]], [[Moves Editor|Legends-Z-A-Moves-Editor]], [[Changes and Apply]], and [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]].

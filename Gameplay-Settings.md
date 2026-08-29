@@ -1,8 +1,8 @@
 # Gameplay Settings
 
-Gameplay Settings offers two build-guarded ways to control Experience Share, Experience Rate, and Supported EXP Level Cap. **Fixed executable values** apply one reviewed configuration until you patch again. The Beta **Native Gameplay Menu** adds the supported controls to a game-owned in-game menu so values can be changed during play and kept across launches.
+Gameplay Settings installs the Beta Native Gameplay Menu for exact supported builds. It adds Experience Share, Experience Rate, and Supported EXP Level Cap to a game-owned menu, uses the game's normal navigation and apply behavior, and saves the selected values across launches. It does not require a cheat manager or external overlay.
 
-Both methods write only to Output Root and never modify Base ExeFS or Base RomFS. They control the same verified gameplay paths, so KM Editor prevents them from being installed together.
+KM Editor writes only a target-specific package under Output Root. Base ExeFS and Base RomFS remain unchanged.
 
 ## Supported Builds
 
@@ -14,14 +14,20 @@ Both methods write only to Output Root and never modify Base ExeFS or Base RomFS
 
 The selected edition must match its own exact executable profile. A supported version number is not enough when the executable identity, layout, or protected bytes differ.
 
-## Choose How The Settings Are Applied
+## Install Or Refresh
 
-Open **Beta Editors > Gameplay Settings**, then choose one method:
+1. Validate the intended project in [[Project Setup]].
+2. Open **Beta Editors > Gameplay Settings**.
+3. Choose Console, Ryujinx or Ryubing, or Eden as the installation target.
+4. Confirm that the package is ready to install, ready with the existing executable, ready to upgrade, or ready to refresh.
+5. Select the offered review action and inspect the executable source, preserved input, settings journal, and complete target inventory.
+6. Confirm and apply the single-use review.
+7. Fully close the game, copy the generated files to the exact destination shown for the selected target, and relaunch.
+8. Change the supported values from the added in-game controls.
 
-- **Fixed executable values** writes the selected values into `exefs/main`. They remain fixed until another reviewed apply or a return to vanilla.
-- **Native in-game controls** installs an exact-build ExeFS and RomFS package. It adds native rows or a page to an existing game-owned menu and uses the game's normal navigation, focus, apply, and back behavior.
+An installation starts with Experience Share On, Experience Rate 100 percent, and Supported EXP Level Cap Off unless KM Editor migrates an exactly recognized earlier Gameplay Settings configuration. A refresh regenerates the current package when its content or selected target layout has changed without presenting it as a newer package version.
 
-The Native Gameplay Menu does not use a cheat manager or external overlay. Its settings are changed in game and saved in the KM settings journal.
+Use **Review removal** to remove a complete KM-managed package. Removal deletes only the exact owned package inventory and preserves unrelated output files.
 
 ## Available Controls
 
@@ -47,162 +53,119 @@ Supported EXP Level Cap accepts Off or any level from 1 through 100. It limits t
 
 The cap is deliberately bounded to the verified battle EXP paths. Candy, item, scripted, Camp, Poke Jobs, Picnic, auto-battle, and other unlisted award sources keep retail behavior. The editor shows the applicable exclusions for the selected game.
 
-## Fixed Executable Values
+## What KM Editor Creates
 
-1. Select the exact game and validate clean Base RomFS, clean Base ExeFS, and a separate Output Root in [[Project Setup]].
-2. Open **Beta Editors > Gameplay Settings** and select **Fixed executable values**.
-3. Read the scope shown on each control. An available control has matched the selected game, supported build, executable layout, and owned instruction regions.
-4. Acknowledge the Beta warning, choose the settings, and select **Review Changes**.
-5. Confirm the exact before and after values in the single-use review.
-6. Select **Apply Settings**.
+The selected installation target changes the actual package layout under Output Root. Use only one target-specific package for a title at a time.
 
-Static settings stay fixed in the resulting `exefs/main`. To remove the supported changes, select **Set Vanilla Values**, review the inverse changes, and apply them.
+### Console
 
-If Base ExeFS or Output Root is missing, the editor routes back to Project Setup. If the output needs recovery, finish that recovery in [[Output Safety And Recovery]] before reviewing another settings change.
-
-## Native Gameplay Menu
-
-The Beta Native Gameplay Menu installs an exact-build guest module, derived executable files, and transformed stock-menu data. It provides:
-
-- Experience Share On or Off.
-- Experience Rate from 0 through 500 percent in 10 percent steps.
-- Supported EXP Level Cap Off or any level from 1 through 100.
-
-Before installation, apply the fixed values at Experience Share On, Experience Rate 100 percent, and Supported EXP Level Cap Off. A pending fixed-values draft must be applied or reset first. Fixed controls remain locked while a native package is installed or when KM Editor detects an incomplete, unmanaged, conflicting, or invalid package state.
-
-### Install Or Upgrade
-
-1. Select **Native in-game controls**.
-2. Confirm that the package status is **Ready to install**, **Ready to install with your existing executable**, or **Upgrade available**.
-3. Select the installation target to see its exact copy paths.
-4. Select **Review installation** or **Review upgrade**.
-5. Review every source fingerprint, dependency, preserved input, and generated target.
-6. Confirm the single-use review and apply the operation.
-7. Fully close the game before copying the generated files to their destination.
-
-An installation starts with Experience Share On, Experience Rate 100 percent, and Supported EXP Level Cap Off. Change those values from the added in-game controls after launching the game.
-
-Use **Review removal** to remove a complete KM-managed package. Removal deletes only the exact owned package inventory and preserves unrelated output files.
-
-### Generated Package
-
-KM Editor always writes one console-shaped package under Output Root:
+Generated title layer:
 
 ```text
-atmosphere/contents/<TITLE_ID>/exefs/main
-atmosphere/contents/<TITLE_ID>/exefs/main.npdm
-atmosphere/contents/<TITLE_ID>/exefs/subsdk9
-atmosphere/contents/<TITLE_ID>/romfs/...
-config/km-editor/gameplay-settings/<TITLE_ID>/settings.bin
-config/km-editor/gameplay-settings/<TITLE_ID>/bundle.manifest
+<Output Root>/atmosphere/contents/<TITLE_ID>/exefs
+<Output Root>/atmosphere/contents/<TITLE_ID>/romfs
 ```
 
-The derived `main` and `main.npdm` contain the exact-build hooks and permissions needed by the native menu. `subsdk9` is KM's guest module. The transformed RomFS files add the menu rows and labels. `settings.bin` stores the selections, and `bundle.manifest` records ownership and integrity information.
-
-No SDK DLL, cheat file, cheat manager, or overlay is required. The guest module resolves the game's existing runtime functions only after the exact executable checks pass.
-
-Choosing an installation target changes the copy instructions, not the generated package. KM Editor never writes directly into a console SD card or emulator data folder.
-
-### Console Installation
-
-Fully close the game. Copy the generated `atmosphere` and `config` folders from Output Root into the console SD card root, merge folders when prompted, and relaunch the game.
-
-The title layer goes to:
+Copy those folders into:
 
 ```text
 <Console SD card root>/atmosphere/contents/<TITLE_ID>/exefs
 <Console SD card root>/atmosphere/contents/<TITLE_ID>/romfs
 ```
 
-The settings journal goes to:
+### Ryujinx Or Ryubing
+
+Generated title layer:
 
 ```text
-<Console SD card root>/config/km-editor/gameplay-settings/<TITLE_ID>/settings.bin
+<Output Root>/mods/contents/<TITLE_ID>/KM-Gameplay-Settings/exefs
+<Output Root>/mods/contents/<TITLE_ID>/KM-Gameplay-Settings/romfs
 ```
 
-### Ryujinx And Ryubing Installation
-
-Fully close the game. Use **Open Mods Directory**, create a folder named `KM Gameplay Settings`, and copy the generated title-layer folders to:
+Fully close the game, use **Open Mods Directory**, and copy the generated `exefs` and `romfs` folders into:
 
 ```text
-<Emulator data folder>/mods/contents/<TITLE_ID>/KM Gameplay Settings/exefs
-<Emulator data folder>/mods/contents/<TITLE_ID>/KM Gameplay Settings/romfs
+<Emulator data folder>/mods/contents/<TITLE_ID>/KM-Gameplay-Settings/exefs
+<Emulator data folder>/mods/contents/<TITLE_ID>/KM-Gameplay-Settings/romfs
 ```
 
-Copy the generated `config` folder into the configured emulated SD root. Its default settings destination is:
+Enable the mod before relaunching.
+
+### Eden
+
+Generated title layer:
 
 ```text
-<Emulator data folder>/sdcard/config/km-editor/gameplay-settings/<TITLE_ID>/settings.bin
+<Output Root>/load/<TITLE_ID>/KM-Gameplay-Settings/exefs
+<Output Root>/load/<TITLE_ID>/KM-Gameplay-Settings/romfs
 ```
 
-Enable the mod before relaunching the game.
-
-### Eden Installation
-
-Fully close the game. Use **Open Mod Data Location**, create a folder named `KM Gameplay Settings`, and copy the generated title-layer folders to:
+Fully close the game, use **Open Mod Data Location**, and copy the generated `exefs` and `romfs` folders into:
 
 ```text
-<Eden data folder>/load/<TITLE_ID>/KM Gameplay Settings/exefs
-<Eden data folder>/load/<TITLE_ID>/KM Gameplay Settings/romfs
-```
-
-Copy the generated `config` folder into Eden's configured emulated SD root. Its default settings destination is:
-
-```text
-<Eden data folder>/sdmc/config/km-editor/gameplay-settings/<TITLE_ID>/settings.bin
+<Eden data folder>/load/<TITLE_ID>/KM-Gameplay-Settings/exefs
+<Eden data folder>/load/<TITLE_ID>/KM-Gameplay-Settings/romfs
 ```
 
 Enable the mod under **Configure Game > Add-ons** before relaunching.
 
+### Settings Journal
+
+Every target also creates:
+
+```text
+<Output Root>/config/km-editor/gameplay-settings/<TITLE_ID>/settings.bin
+<Output Root>/config/km-editor/gameplay-settings/<TITLE_ID>/bundle.manifest
+```
+
+For a console, copy the generated `config` folder to the SD card root. For an emulator, copy it into the configured emulated SD root. The common defaults are:
+
+```text
+<Emulator data folder>/sdcard/config/km-editor/gameplay-settings/<TITLE_ID>/settings.bin
+<Eden data folder>/sdmc/config/km-editor/gameplay-settings/<TITLE_ID>/settings.bin
+```
+
+The target layer contains a derived `main`, a capability-adjusted `main.npdm`, the `subsdk9` guest module, and transformed RomFS menu assets. `settings.bin` stores the active choices. `bundle.manifest` binds the exact package inventory, integrity state, and ownership needed for refresh, removal, and recovery.
+
+No SDK DLL, cheat file, cheat manager, or external overlay is required. The guest module resolves the game's existing runtime functions only after the exact executable checks pass.
+
+KM Editor never writes directly into a console SD card or emulator data folder.
+
 ## Compatible Existing Executables
 
-The Native Gameplay Menu can compose with a compatible non-vanilla `exefs/main` when the current KM ownership ledger proves that the executable is safe to preserve. The existing standalone executable is treated as a read-only composition source. KM Editor creates the package's derived title-layer executable without rewriting that source.
+KM Editor can build from the verified Base executable, a standalone executable identical to Base, or a compatible existing KM executable that passes the complete ownership and semantic checks for its exact game and build. The standalone executable is a read-only composition source. KM writes a derived executable inside the selected native-menu package and leaves the source untouched.
 
-Composition is allowed only when all of these checks succeed:
+Current KM-managed output must match its ownership ledger and preservation contract. Older known KM output can be accepted without a current ledger only when its complete feature state exactly matches an accepted KM output. A change at the same location as a known edit is not enough by itself.
 
-- The executable belongs to the selected title and exact supported build.
-- The current KM ledger owns the standalone executable and identifies its source.
-- The complete source length and fingerprint match the reviewed input.
-- Every native-menu preimage and reserved region is still exact.
-- Existing edits do not overlap the regions required by the native menu.
-- No incompatible guest runtime slot or package target is occupied.
+An exactly recognized legacy fixed Gameplay Settings executable is migrated rather than layered. KM restores the retired fixed hooks in the derived executable and initializes the native settings journal with the recognized Experience Share, Experience Rate, and Level Cap values. The original standalone executable remains unchanged.
 
-Compatible edits outside the native-menu regions are preserved byte for byte. The source fingerprint, protected preimages, exact regions, package inventory, and output state are bound to the single-use review. If any input changes before apply, KM Editor rejects the stale review without changing package files.
+Unknown bytes, malformed output, a stale ownership record, an occupied native runtime slot, a protected-region overlap, or an ambiguous legacy state blocks installation. KM does not guess which bytes are safe.
 
-An unmanaged executable, unsupported build, malformed image, changed owned region, missing ledger claim, occupied runtime slot, or ambiguous source fails closed. KM Editor does not guess, overwrite, discard, or silently adopt those edits.
-
-## Review, Ownership, And Recovery
-
-Native package install, upgrade, and removal use a complete reviewed target inventory. KM Editor verifies the selected game, exact build, Base ExeFS, Base RomFS, current output, source fingerprints, package manifest, settings journal, and ownership state before the write and again when applying it.
-
-The operation is rejected if the review expires, is reused, or no longer matches the project. Package writes use the guarded Output Root workflow. A failed write is rolled back; if recovery is required, no further package operation is available until [[Output Safety And Recovery]] resolves it.
-
-Unknown files are not deleted during removal. Changed, missing, unmanaged, malformed, or conflicting package files produce a diagnostic instead of being overwritten.
-
-## Static Output Ownership
+Compatible edits outside the native-menu regions are preserved byte for byte. The source fingerprint, protected preimages, exact regions, package inventory, selected installation target, and output state are bound to the single-use review. If an input changes before apply, KM Editor rejects the stale review without changing package files.
 
 ```mermaid
 flowchart LR
-    A["Verified Base ExeFS main"] --> C["Recognize current settings"]
-    B["Recognized effective Output Root main"] --> C
-    C --> D["Create single-use review"]
-    D --> E["Recheck source, output, and ownership"]
-    E --> F["Write or delete managed exefs/main"]
+    A["Verified Base executable"] --> C["Compatibility and ownership review"]
+    B["Optional recognized standalone executable"] --> C
+    C --> D["Derived native-menu executable"]
+    C --> E["Initial settings journal"]
+    D --> F["Selected target package"]
+    E --> F
 ```
 
-Static load, review, and apply each verify the clean base, current effective executable, output target, and ownership state. A changed base, changed output, different project, stale output inventory, or recovery state requires a new review.
+## Review, Ownership, And Recovery
 
-Static Gameplay Settings can compose with compatible KM-managed executable features. It changes only its recognized hooks and owned code while preserving unrelated recognized content and other active ownership claims.
+Install, upgrade, refresh, and removal use a complete reviewed target inventory. KM Editor verifies the selected game, exact build, Base ExeFS, Base RomFS, executable source, package manifest, settings journal, target layout, and ownership state before the write and again when applying it.
 
-A pre-existing `exefs/main` without matching project ownership is editable only when the exact game-build analyzer recognizes the complete effective image. The first reviewed apply records bounded Gameplay Settings ownership while preserving unrelated bytes. Adopted files are not eligible for whole-file deletion. An unknown build, malformed image, protected-target conflict, or unrecognized patch remains blocked.
+The operation is rejected if the review expires, is reused, or no longer matches the project. Package writes use the guarded Output Root workflow. A failed write is rolled back. If recovery is required, no further package operation is available until [[Output Safety And Recovery]] resolves it.
 
-Returning every available setting to vanilla restores the exact owned base regions. If Gameplay Settings was the only reason KM Editor created the executable and the result matches the verified base byte for byte, Apply removes the redundant Output Root override and its ownership record. A safely adopted pre-existing file remains in place even when its recognized settings return to vanilla. If another compatible feature still needs the file, its claims and bytes remain.
+Unknown files are not deleted during removal. Changed, missing, unmanaged, malformed, conflicting, or second-target package files produce a diagnostic instead of being overwritten.
 
 ## Important Limits
 
-- The Native Gameplay Menu remains Beta while emulator and physical-console runtime canaries are completed for every supported game and build. Exact executable mapping, package generation, and ownership checks do not replace those runtime canaries.
-- Generated executable output is locked to the exact supported game build. Remove the native package before updating the game, then regenerate it only after KM Editor supports the new build.
-- Fixed executable values and the Native Gameplay Menu control the same hooks and cannot be layered together.
+- The Native Gameplay Menu remains Beta while emulator and physical-console runtime testing is completed for every supported game and build.
+- Generated executable output is locked to the exact supported game build. Remove the package before updating the game, then regenerate it only after KM Editor supports the new build.
+- Only one installation-target layout may exist for a title at a time.
 - The controls cover only the verified award paths listed above. A visible setting is not a global rule for every possible Experience source.
 - Unknown changes inside protected hooks or owned code regions remain blocked. KM Editor does not guess how to merge foreign executable code.
 

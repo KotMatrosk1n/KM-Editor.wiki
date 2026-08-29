@@ -57,13 +57,13 @@ Text Viewer independently selects any of 11 Z-A game-text languages and exposes 
 
 Game Dump can export one explicit Z-A Text language or all 11 in one language-bearing output and uses the complete unpaged inventory. Its separate Scripted Bosses category exports all 27 nested controller profiles with Battle Stages, HP Phases, selector actions, runtime variants, availability, and editability.
 
-[[Gameplay Settings]] appears under Beta Editors for the exact Legends Z-A 2.0.2 executable. Its Experience Share, Experience Rate, and bounded Level Cap controls affect the two verified battle award paths; candy, scripted, and other unlisted awards retain retail behavior.
+[[Gameplay Settings]] installs Beta native in-game controls for the exact Legends Z-A 2.0.2 executable. Experience Share, Experience Rate, and bounded Level Cap affect the two verified battle award paths. Candy, scripted, and other unlisted awards retain retail behavior.
 
 ## Trainer Identity, Pools, And Fashion
 
 The Trainers editor can open the exact localized text entry used by a trainer name, class label, or Hyperspace archetype. It warns when one text entry is shared by several trainers. For trainers with a verified existing battle class pair, it can stage a two-field reassignment to another proven pair. This does not replace trainer appearance, models, introductions, throws, loss behavior, cameras, or music.
 
-**Trainer Pools** displays synchronized Story and Infinity pool mirrors and stages fixed-count identity swaps between compatible pool families. A swap changes exact trainer references across every verified mirror while preserving pool size, row order, weights, tags, conditions, appearance IDs, AI data, and unknown fields. It cannot add or remove members, resize a pool, or promise a particular runtime selection.
+**Trainer Pools** displays synchronized Story and Infinity pool mirrors and stages fixed-count identity swaps between compatible pool families. Trainer Pools and Trainers resolve their readable names from the same active project text and class data. Stable trainer identities, not display labels, determine the records that a swap changes. A swap changes exact trainer references across every verified mirror while preserving pool size, row order, weights, tags, conditions, appearance IDs, AI data, and unknown fields. It cannot add or remove members, resize a pool, or promise a particular runtime selection.
 
 **Fashion Catalog** edits existing dress-up items, dress-up groups, hair and makeup entries, dress-up lineups, and salon lineups. Search and labels make existing rows readable, while reference fields accept only options proven by the loaded catalogs. Lineup replacement preserves shop identity, activation metadata, lineup size, conditions, and unexposed bytes. Creating new catalog rows or growing lineups is outside this workflow.
 

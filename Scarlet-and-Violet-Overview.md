@@ -63,7 +63,7 @@ Both workflows require a verified Scarlet or Violet 4.0.0 source layout.
 
 Both workflows bind edits to the loaded source revision and require review before output. A missing DLC region remains unavailable without blocking supported regions.
 
-[[Gameplay Settings]] appears under Beta Editors for exact Scarlet and Violet 4.0.0 executables. Its Experience Share, Experience Rate, and bounded Level Cap controls affect only the verified normal battle paths stated in that editor; Picnic, auto-battle, candy, item, scripted, and other unlisted sources remain unchanged.
+[[Gameplay Settings]] installs Beta native in-game controls for exact Scarlet and Violet 4.0.0 executables. Experience Share, Experience Rate, and bounded Level Cap affect only the verified normal battle paths stated in that editor. Picnic, auto-battle, candy, item, scripted, and other unlisted sources remain unchanged.
 
 ## Output Modes
 

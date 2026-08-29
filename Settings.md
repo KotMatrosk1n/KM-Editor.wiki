@@ -111,7 +111,7 @@ Analysis loading controls when Workbench prepares Balance Lab, Guided Design, Se
 
 Foreground work takes priority. Opening a tool never launches a second copy of an identical project load, and switching among prepared tools retains their selected tabs and results.
 
-The **Analysis preparation** progress panel appears with the project cache status and reports each system as waiting, loading, ready, or failed. Prepared data remains valid until launch state, the validated project source, or completed output changes. Pending editor changes can update lightweight overlays without forcing the shared source data to be decoded again.
+Project Setup shows the **Analysis preparation** panel beside the selected project's cache status. It reports each system as waiting, loading, ready, or failed while preparation continues in the background. Prepared data remains valid until launch state, the validated project source, or completed output changes. Pending editor changes can update lightweight overlays without forcing the shared source data to be decoded again.
 
 ## Editor Layout
 

@@ -20,7 +20,9 @@ The remaining feature pages in this list are Sword and Shield specific.
 
 ## How Feature Patches Work
 
-Most of these tools synthesize one generated `exefs/main` from clean base bytes, existing recognized KM output, and the requested feature state. Each feature compares only its owned ranges. [[Gym Uniform Removal]] is the exception in this list: it writes a separate build-specific patch file.
+Most executable feature editors synthesize one standalone `exefs/main` from clean Base bytes, recognized current output, and the requested feature state. Gameplay Settings is different: it creates a coordinated target-specific ExeFS, RomFS, settings journal, and ownership manifest for its Beta native in-game menu. [[Gym Uniform Removal]] is another exception in this list: it writes a separate build-specific patch file.
+
+Gameplay Settings can derive its package executable from a strictly recognized compatible standalone `exefs/main` while preserving that source. Other feature editors continue to share standalone executable ownership as described below.
 
 ```mermaid
 flowchart LR
@@ -31,7 +33,7 @@ flowchart LR
     C --> F["Blocked if an owned range is foreign"]
 ```
 
-For example, restoring Gameplay Settings to vanilla from an executable that also contains a compatible managed feature restores the Gameplay Settings ranges and leaves the other feature intact. Likewise, uninstalling IV Screen from an executable that also contains Catch Cap restores the IV Screen ranges and leaves the Catch Cap ranges intact. Replacing the whole generated executable outside KM Editor bypasses that guarantee.
+For example, uninstalling IV Screen from an executable that also contains Catch Cap restores the IV Screen ranges and leaves the Catch Cap ranges intact. Replacing the whole generated executable outside KM Editor bypasses that guarantee.
 
 Status words are about ownership, not only whether bytes differ from base. An installed state matches the feature's current known output, and a vanilla state matches base semantics. A foreign state contains bytes the feature will not claim. A blocked state means the tool cannot safely form a plan, which can also happen when the build is unsupported or required input is missing.
 
