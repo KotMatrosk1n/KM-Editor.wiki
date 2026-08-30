@@ -68,9 +68,9 @@ For example, suppose a Pokemon record already has a custom stat in the Output Ro
 | Supported spawner or object transforms, Pokemon positions, or item pickups | Placement |
 | Build-guarded Experience Share, Experience Rate, or Level Cap behavior | [[Gameplay Settings]] under Beta Editors |
 | Other executable behavior such as frame rate, limits, or special mechanics | Advanced Editors and [[ExeFS Patches]] |
-| Plan a Max Lair route or edit Battle Cafe rewards | [[Dynamax Adventures]] and [[Sword and Shield Overview|Sword-and-Shield-Overview]] |
-| Control S/V TM availability or edit verified Pokedex habitat map cells | [[Scarlet and Violet Overview|Scarlet-and-Violet-Overview]] |
-| Swap Z-A trainer pool members or edit trainer identity and fashion data | [[Legends Z-A Overview|Legends-Z-A-Overview]] and [[Legends Z-A Trainers Editor|Legends-Z-A-Trainers-Editor]] |
+| Plan a Max Lair route or edit Battle Cafe rewards | [[Dynamax Adventures]] and [Sword and Shield Overview](Sword-and-Shield-Overview) |
+| Control S/V TM availability or edit verified Pokedex habitat map cells | [Scarlet and Violet Overview](Scarlet-and-Violet-Overview) |
+| Swap Z-A trainer pool members or edit trainer identity and fashion data | [Legends Z-A Overview](Legends-Z-A-Overview) and [Legends Z-A Trainers Editor](Legends-Z-A-Trainers-Editor) |
 | A readable export, an imported dataset, or combined mods | Game Dump, Dump Importer, Randomizer, or Mod Merger |
 | Search records, compare layers, study balance, or inspect two dumps | [[Workbench]] and its analysis tools |
 | Check managed output, recover an interrupted write, or restore a checkpoint | [[Output Safety And Recovery]] |
