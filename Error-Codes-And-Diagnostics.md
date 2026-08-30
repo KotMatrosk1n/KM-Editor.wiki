@@ -28,6 +28,12 @@ Diagnostics appear beside the workflow that owns the action:
 
 Record IDs, field keys, archive paths, and output paths stay visible because they are often the useful part of a report. A local path can reveal your account or folder names, so redact that prefix before posting publicly.
 
+## Interpreting Performance Outcomes
+
+Settings groups local performance samples into **Successful**, **Expected rejection**, and **Unexpected failure**. Expected rejections include canceled, superseded, unsupported, and safely blocked requests. They are useful lifecycle evidence, not proof that output was damaged. Unexpected failures may need investigation when the requested action did not complete.
+
+**Copy raw summary** produces a session-only, content-blind schema-2 report containing command names, rounded timing aggregates, and outcome counts. It contains no response payloads, exception details, record identities, or project contents and is never uploaded automatically.
+
 ## Quick Decision Flow
 
 ```mermaid

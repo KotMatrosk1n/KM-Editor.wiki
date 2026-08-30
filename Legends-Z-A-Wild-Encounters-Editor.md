@@ -134,6 +134,8 @@ An action's badges show when the controller can schedule that slot, not a guaran
 
 Kakuna, Beedrill, and Banette clone placements use separate follower ownership rules. Kakuna and Beedrill expose their verified dedicated controller selectors. Banette clone actions mirror the five effective primary Rogue Mega Banette moves and remain read only on the clone; change those shared selectors from the primary encounter.
 
+The native Binacle followers in the Barbaracle boss battle expose three dedicated Normal-move controller selectors. The selectors are shared by both Binacle follower pools across Story, Simulation, Simulation 2, Rematch, and Rush. Their stored four-move encounter list does not control the scripted attacks and remains hidden. Replacements keep the existing targeting, timing, positioning, and choreography. The primary Barbaracle controller and arbitrary follower species replacement remain outside this ownership.
+
 The special-spawn compatibility layer recognizes all four Squawkabilly plumage forms as safe fixed-perch replacements. When one of those forms occupies a supported perch, KM Editor preserves or restores the base perch action and tags. Other incompatible replacements lose only the verified physical attachment behavior and keep unrelated encounter and placement data.
 
 ## Temporary Partner Lucario

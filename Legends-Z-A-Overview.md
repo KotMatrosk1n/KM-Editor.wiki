@@ -38,9 +38,9 @@ A practical example is a TM move reassignment. The Items editor owns the item ro
 | --- | --- |
 | Pokemon data | [Pokemon](Legends-Z-A-Pokemon-Editor), [Trainers](Legends-Z-A-Trainers-Editor), [Moves](Legends-Z-A-Moves-Editor), [Items](Legends-Z-A-Items-Editor) |
 | Encounters | [Wild](Legends-Z-A-Wild-Encounters-Editor), [Gift](Legends-Z-A-Gift-Pokemon-Editor), [Trade](Legends-Z-A-Trade-Pokemon-Editor), [Static encounter boundary](Legends-Z-A-Static-Encounters-Editor) |
-| World and economy | [Placement](Legends-Z-A-Placement-Editor), [Shops](Legends-Z-A-Shops-Editor), Fashion Catalog, [[Text Viewer]] |
+| World and economy | [Placement](Legends-Z-A-Placement-Editor), [Shops](Legends-Z-A-Shops-Editor), [[Text Viewer]] |
 | Trainer systems | [Trainer identity and parties](Legends-Z-A-Trainers-Editor), Trainer Pools |
-| Tools | [Game Dump](Legends-Z-A-Game-Dump), [Dump Importer](Legends-Z-A-Dump-Importer), [Mod Merger](Legends-Z-A-Mod-Merger), [[Settings]] |
+| Tools | [Game Dump](Legends-Z-A-Game-Dump), [Dump Importer](Legends-Z-A-Dump-Importer), [Mod Merger](Legends-Z-A-Mod-Merger), Fashion Catalog, [[Settings]] |
 | Advanced | [Ange Fight](Legends-Z-A-Ange-Fight), [Dex Layout](Legends-Z-A-Dex-Layout), [Type Chart](Legends-Z-A-Type-Chart), [[Gameplay Settings]] |
 
 Pokemon Data shows all real personal rows, including Pokemon not marked present. It edits personal rows, Pokédex placement, evolutions, learnsets, compatibility, and verified Alpha Moves for existing species and form mappings. Species pickers in trainers and encounter editors show only Pokemon marked present, so availability is managed in one place.
@@ -55,7 +55,7 @@ Items can restore a selected record from verified vanilla data, while physical T
 
 Text Viewer independently selects any of 11 Z-A game-text languages and exposes all 427 DAT message tables in each language. Search and the 12 verified source categories cover the complete inventory through 500-row pages; English contains 76,810 editable lines. DAT values are writable, while paired TBL keys and source context remain read only. Writable rows still enter the normal Changes review; browsing another language does not change KM Editor's interface.
 
-Game Dump can export one explicit Z-A Text language or all 11 in one language-bearing output and uses the complete unpaged inventory. Its separate Scripted Bosses category exports all 27 nested controller profiles with Battle Stages, HP Phases, selector actions, runtime variants, availability, and editability.
+Game Dump can export one explicit Z-A Text language or all 11 in one language-bearing output and uses the complete unpaged inventory. Its separate Scripted Bosses category exports 30 verified profiles: 27 primary boss controllers plus dedicated Kakuna, Beedrill, and Binacle follower profiles. The complete catalog contains 149 actions and 325 action-phase cells.
 
 [[Gameplay Settings]] installs Beta native in-game controls for the exact Legends Z-A 2.0.2 executable. Experience Share, Experience Rate, and bounded Level Cap affect the two verified battle award paths. Candy, scripted, and other unlisted awards retain retail behavior.
 
@@ -65,7 +65,7 @@ The Trainers editor can open the exact localized text entry used by a trainer na
 
 **Trainer Pools** displays synchronized Story and Infinity pool mirrors and stages fixed-count identity swaps between compatible pool families. Trainer Pools and Trainers resolve their readable names from the same active project text and class data. Stable trainer identities, not display labels, determine the records that a swap changes. A swap changes exact trainer references across every verified mirror while preserving pool size, row order, weights, tags, conditions, appearance IDs, AI data, and unknown fields. It cannot add or remove members, resize a pool, or promise a particular runtime selection.
 
-**Fashion Catalog** edits existing dress-up items, dress-up groups, hair and makeup entries, dress-up lineups, and salon lineups. Search and labels make existing rows readable, while reference fields accept only options proven by the loaded catalogs. Lineup replacement preserves shop identity, activation metadata, lineup size, conditions, and unexposed bytes. Creating new catalog rows or growing lineups is outside this workflow.
+**Fashion Catalog** is listed under Tools and continues to edit existing dress-up items, dress-up groups, hair and makeup entries, dress-up lineups, and salon lineups. Selected-language labels come from the exact paired `common/dressup_item_name` and `common/dressup` message data. Dress item names follow loaded group and color relationships, while hair and makeup rows use their stored label keys. If the requested-language pair is absent, KM Editor tries English. Missing or malformed optional labels warn and fall back to stored identities. Selectors include every distinct value in the loaded source; category, color, group, or variant codes without one verified meaning remain internal and read only. Lineup replacement preserves shop identity, activation metadata, lineup size, conditions, and unexposed bytes. Creating new catalog rows or growing lineups remains unsupported.
 
 ## Output Choices
 

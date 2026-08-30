@@ -143,6 +143,10 @@ Unknown bytes, malformed output, a stale ownership record, an occupied native ru
 
 Compatible edits outside the native-menu regions are preserved byte for byte. The source fingerprint, protected preimages, exact regions, package inventory, selected installation target, and output state are bound to the single-use review. If an input changes before apply, KM Editor rejects the stale review without changing package files.
 
+KM Editor verifies recognized standalone executables by decoded content and registered feature ownership, not by compressed file length alone. Recompression can add zero-only padding between or after encoded segments. That serialization difference is accepted only when the original opaque bytes remain an exact prefix and the decoded segments, headers, hashes, registered feature inverses, owned preimages, NPDM, and runtime-slot checks still pass. Shortened padding, changed prefix bytes, and nonzero extensions remain blocked.
+
+This allows verified Z-A Dex Layout and Type Chart output, supported Scarlet and Violet executable combinations, and supported Sword and Shield executable combinations to remain present when Gameplay Settings derives its package. A Sword and Shield Dynamax Adventures executable without its paired Adventure data remains blocked because `main` alone cannot prove the combined feature state. Valid same-project preservation ownership remains supported.
+
 ```mermaid
 flowchart LR
     A["Verified Base executable"] --> C["Compatibility and ownership review"]

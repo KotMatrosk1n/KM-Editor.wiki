@@ -40,6 +40,8 @@ References are included only when the current game provider proves the relations
 
 The adaptive inspector can show Compare, References, Impact, Provenance, and Notes tabs when the selected record supports them. These views explain current evidence; they do not claim a complete strategy graph, acquisition route, script consumer graph, or cross-game field model.
 
+Automatic semantic Inspector loading is limited to root Items, Pokemon, and Moves records when the active provider advertises entity coverage for that domain. Child records and unsupported editor kinds do not send automatic semantic requests. Explicit Semantic Explore remains available for user-requested queries.
+
 ## External Mod Comparison
 
 External comparison accepts one user-selected mod folder for the initial request. Later pages use a temporary comparison handle. The selected path is not retained in the interface, and a project revision change or expired comparison requires selecting the folder again.

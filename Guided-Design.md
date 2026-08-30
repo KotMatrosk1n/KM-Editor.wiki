@@ -24,6 +24,8 @@ The preview binds to the current project, source revision, output mode, output p
 
 Only eligible real rows enter a proposal. A provider reports partial or unavailable coverage when it cannot prove a writable slice.
 
+Every finite field choice comes from the complete verified provider catalog for the active game and proposal. Fixed proposals retain their complete required field set. Pokemon base-stat shuffle can use a verified subset of HP, Attack, Defense, Special Attack, Special Defense, and Speed, but at least two fields must remain selected. Comma-separated technical field keys are not accepted.
+
 ## Pins And Seeds
 
 Pins preserve exact requested choices inside the generated proposal. The seed makes the supported design operation deterministic against the same verified inputs. It is not a promise that the same seed will produce the same proposal after the project source, eligible target set, or constraints change.
@@ -41,7 +43,7 @@ flowchart LR
 
 ## Import Boundary
 
-When import is offered, Guided Design creates one ordinary disabled, nonactive named change set. It does not apply output. Named Change Set management is currently hidden in 2.5.0, so an imported proposal is not a complete user-facing apply path in this release.
+When import is offered, Guided Design creates one ordinary disabled, nonactive named change set. It does not apply output. Named Change Set management is currently hidden, so an imported proposal is not a complete user-facing apply path.
 
 Race export is unavailable because the current format does not provide a reviewed replay and spoiler-hiding contract.
 

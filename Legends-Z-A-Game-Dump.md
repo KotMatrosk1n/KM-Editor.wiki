@@ -29,7 +29,7 @@ For example, export Items as TSV plus JSON when you want a spreadsheet-friendly 
 
 Table categories can export TSV, CSV, JSON, or TSV plus JSON. Text can export TXT, JSON, or TXT plus JSON. Each selected category receives its own folder, and the dump includes a manifest describing the files and any diagnostics.
 
-**Scripted Bosses** exports exactly 27 verified controller profiles. Each nested profile describes Battle Stages, HP Phases, controller actions, selectors, Normal/Plus/Boss runtime variants, availability, and editability. JSON is the clearest format when you need to retain that nested relationship; tabular formats are useful for sorting projected rows.
+**Scripted Bosses** exports 30 verified profiles: 27 primary boss controllers and dedicated Kakuna, Beedrill, and Binacle follower controllers. The complete catalog contains 149 actions and 325 action-phase cells. The primary-boss scope remains 140 actions and 316 cells. Each nested profile describes Battle Stages, HP Phases, controller actions, selectors, Normal/Plus/Boss runtime variants, availability, and editability. JSON is the clearest format when you need to retain that nested relationship; tabular formats are useful for sorting projected rows.
 
 ## Text Languages And Coverage
 

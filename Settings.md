@@ -1,6 +1,6 @@
 # Settings
 
-Settings brings together KM Editor's application version, update controls, disposable game data caches, and interface language. Open **Settings** from the utility section of the sidebar.
+Settings brings together KM Editor's application version, update controls, editor layout, visual themes, disposable game data caches, analysis loading, interface language, and personalization. Open **Settings** from the utility section of the sidebar. The page uses tabs for **Updates**, **Layout**, **Themes**, the selected game's **Data Cache** when available, **Analysis loading**, **Language and localization**, and **Personalization**.
 
 ## Installed Version And Updates
 
@@ -105,24 +105,32 @@ Analysis loading controls when Workbench prepares Balance Lab, Guided Design, Se
 
 | Mode | What users should expect |
 | --- | --- |
-| Reduced resource use | Shared data loads when the project opens. Each analysis tool prepares the first time it is opened. |
+| Minimal | Shared project analysis loads when the project opens. Each individual tool prepares the first time it is opened. |
 | Balanced | Tools prepare one at a time during available idle time. This is the recommended default. |
-| Fastest loading | Tool preparation is queued immediately and can use more processor and memory capacity until it finishes. |
+| Performance | After shared project analysis is ready, all independent tools can prepare without the one-at-a-time idle limit. This can use more processor and memory capacity until preparation finishes. |
+
+The analysis loading choice is one persistent application-wide preference. It is not stored separately for each game. Game data cache mode and size remain separate for each game family.
 
 Foreground work takes priority. Opening a tool never launches a second copy of an identical project load, and switching among prepared tools retains their selected tabs and results.
 
-Project Setup shows the **Analysis preparation** panel beside the selected project's cache status. It reports each system as waiting, loading, ready, or failed while preparation continues in the background. Prepared data remains valid until launch state, the validated project source, or completed output changes. Pending editor changes can update lightweight overlays without forcing the shared source data to be decoded again.
+Project Setup shows the **Analysis Tools** panel beside the selected project's cache status. It reports each system as waiting, loading, ready, or failed while preparation continues in the background. Prepared data remains valid until launch state, the validated project source, or completed output changes. Pending editor changes can update lightweight overlays without forcing the shared source data to be decoded again.
 
 ## Editor Layout
 
 The **Layout** setting offers two arrangements:
 
-* **Classic** keeps the original side-by-side editor layout and is the default for new installations.
+* **Classic** keeps list and detail panes beside each other while both remain usable, then stacks dense editors before either pane becomes cramped. It is the default for new installations.
 * **Focused** places the searchable record browser above the selected record so details and editing controls can use the full editor width.
 
 Focused adapts standard record editors plus the Pokemon, Dex Layout, ExeFS, Dump Importer, and Royal Candy surfaces. Workflow pages that already use a purpose-built horizontal structure keep that arrangement.
 
-Changing the layout updates the interface immediately and is remembered across launches. It does not stage a project change or rewrite project files. Both layouts continue to stack responsively in narrow windows.
+Changing the layout updates the interface immediately and is remembered across launches. It does not stage a project change or rewrite project files. Both layouts continue to stack responsively in narrow windows. Editor tables keep horizontal scrolling inside their own surface instead of widening the page.
+
+## Themes
+
+Classic is the original deep navy, gold, and violet appearance and remains the default. Renegade uses black and graphite surfaces with crimson accents. Royal uses ivory and porcelain surfaces with champagne and gold details.
+
+Theme changes apply immediately, persist across sessions, and require no restart. High contrast, color-safe cues, reduced motion, and forced colors continue to compose with or override the selected theme.
 
 ## Personalization And Workspace Preferences
 
@@ -132,7 +140,9 @@ The workspace also supports customizable shortcuts, private notes, bookmarks, sa
 
 Community locale packs can replace KM-owned interface text only after they pass schema, key, placeholder, Unicode, and size checks. They do not become a game-text language and never rewrite message data in a project. An invalid pack is isolated without discarding unrelated settings.
 
-Performance diagnostics are opt-in and session-only. They summarize allowlisted command timing and outcomes without recording project contents or sending telemetry. Raw copy support is available for the same bounded local samples.
+Performance diagnostics are opt-in and session-only. They classify each request as **Successful**, **Expected rejection**, or **Unexpected failure**. Canceled, superseded, unsupported, and safely blocked requests are expected rejections and do not by themselves indicate damaged output.
+
+**Copy raw summary** creates a content-blind schema-2 summary with command names, rounded timing aggregates, and outcome counts. It includes no project payloads or error details and is never sent automatically.
 
 ## Interface Language
 

@@ -6,7 +6,7 @@ Semantic Merge compares supported field-level changes from two user-owned Sword 
 
 1. Validate a Sword and Shield project and open **Workbench > Semantic Merge**.
 2. Select two physically separate user-owned mod folders.
-3. Choose the supported domain and exact records to compare.
+3. Choose the supported domain, select fields from its complete active capability catalog, and choose the exact records to compare.
 4. Review Base, Mod A, Mod B, current, Pending, and proposed values.
 5. Choose a supported resolution for each conflict.
 6. Export a `.kmrecipe` when the provider offers a fresh portable recipe.
@@ -27,13 +27,15 @@ flowchart LR
 
 A row appears only when the owning provider can identify the same field and prove its writable meaning. Human-readable names do not establish identity. Unsupported rows stay outside the merge instead of being copied as opaque bytes.
 
+The field selector is built from the complete active capability domain, not only the currently loaded result page. Recipe compatibility filtering includes **Compatible**, **Already applied**, **Conflict**, and **Unsupported** when those states are present.
+
 ## Recipe Files
 
 A `.kmrecipe` contains fresh provider-backed scalar operations from one supported domain. It omits absolute paths, project identities, timestamps, source bytes, and private workspace metadata.
 
 Before import, KM Editor checks the schema, canonical paths, duplicate targets, exact Base preimages, and current project preimages. A compatible recipe creates a disabled named change set and does not write output.
 
-Named Change Set management is currently hidden in 2.5.0, so recipe import is not a complete user-facing apply path in this release. Recipe export remains useful for reviewing and carrying supported field intent without bundling a mod folder.
+Named Change Set management is currently hidden, so recipe import is not a complete user-facing apply path. Recipe export remains useful for reviewing and carrying supported field intent without bundling a mod folder.
 
 ## Source Privacy And Freshness
 

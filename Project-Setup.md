@@ -73,11 +73,13 @@ After validation, Project Setup reports whether read-only workflows and write wo
 
 | State | What it means |
 | --- | --- |
-| Read-only enabled | The clean base project is valid, but a writable Output Root is missing, so editor write workflows remain unavailable. |
+| Read-only enabled | The clean base project is valid, but no accepted writable Output Root is available, so editor write workflows remain unavailable. |
 | Write workflows enabled | The project is ready to stage and apply supported edits. |
 | Disabled | One or more required paths failed validation. Check the status beside each path. |
 
 An optional support folder can disable only the archive-backed workflows that need it. It does not invalidate the clean base paths or unrelated tools.
+
+Read-only analysis uses the last accepted project health snapshot. A missing or unavailable Output Root is treated as no layered output for analysis, while write and recovery actions remain unavailable until a valid writable Output Root is accepted. Automatic recovery checks run only for an editable project with matching valid Base and Output Root paths.
 
 ## Creating An Output Root
 
@@ -107,15 +109,15 @@ An identity-changing relocation requires a new or safely empty Output Root. Exis
 
 Resolve any [[Output Safety And Recovery]] blocker before relocation. A failed move keeps the original project authoritative and removes only destination private documents that the failed operation can prove it created.
 
-## Project Preparation
+## Analysis Tools
 
-After a project is validated, Project Setup is the single place that shows **Project data cache** and **Analysis preparation** status. The two pipelines are independent and report backend-completed units rather than animated estimates.
+After a project is validated, Project Setup is the single place that shows **Project data cache** and **Analysis Tools** status. The two pipelines are independent and report backend-completed units rather than animated estimates.
 
 Cache checking, cache warmup, shared semantic data, and individual analysis systems can advance in parallel when their dependencies allow it. Preparation continues in the background when you leave Project Setup. Opening Workbench or switching tools does not restart completed work.
 
 A validated project or source change, cache setting change, explicit cache clear, or completed output revision can start a new preparation scope. Ordinary navigation and pending editor drafts do not invalidate the completed shared source data.
 
-Cache settings are separate for Sword/Shield, S/V, and Z-A. See [[Settings]] for cache limits and the Reduced resource use, Balanced, and Fastest loading modes.
+Cache settings are separate for Sword/Shield, S/V, and Z-A. See [[Settings]] for cache limits and the Minimal, Balanced, and Performance modes.
 
 ## Output Choices
 

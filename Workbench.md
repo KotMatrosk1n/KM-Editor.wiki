@@ -19,14 +19,17 @@ Opening Workbench or returning to a prepared tool does not start a duplicate loa
 | --- | --- |
 | Back and Forward | Move through committed workspace locations while pruning targets that are no longer available. |
 | Command palette | Search available commands and supported semantic entities without duplicating ordinary sidebar navigation. |
-| Record tabs | Keep exact stable records available while the current editor can still verify their identity, and block closing a tab whose draft is not safely stored or discarded. |
+| Record tabs | Keep up to 12 eligible records in most-recent-first order, use human record names, and protect tabs that still own an unsafe draft. |
+| Inspector | Show the selected record's human name, localized game and editor scope, and a verified record summary when available. |
 | Recents, pins, and bookmarks | Reopen project-scoped targets through the same guarded navigation used by editors. |
 | Saved views | Store a supported Workbench view and its bounded configuration. |
 | Notes | Attach private text to an exact stable target. |
 | Output profiles | Remember project output choices and activate them through reviewed project relocation. |
 | Capability discovery | Show whether a project feature is available, blocked, partial, or unavailable. |
 
-Text currently supports section navigation rather than record tabs because its writable identity includes an exact source file and line that the shared workspace location does not yet store.
+Selecting or activating an eligible record moves its tab to the left without duplication. A Pokemon evolution view or Trainer party view reuses its parent record tab. Typing in a record search does not select intermediate results, create or promote tabs, clear the search, remount the editor, or scroll the page. Promoting a tab scrolls only the tab rail.
+
+Record tabs are available only when KM Editor can verify a stable identity and protect the editor draft. Other locations continue to use Back, Forward, recents, pins, and bookmarks. Stable record IDs remain navigation identities and are not used as the visible Inspector target title.
 
 ## Analysis And Design Tools
 
@@ -58,9 +61,9 @@ Personal tools are stored in bounded private application or project documents. N
 
 External comparison folders are registered behind temporary opaque handles. Workbench does not return their absolute paths in result records, diagnostics, saved views, or recipes.
 
-## Analysis Preparation
+## Analysis Tools
 
-Project Setup shows the separate **Project data cache** and **Analysis preparation** progress panels. Preparation continues while you work elsewhere, and completed data is shared by every supported analysis tool. See [[Project Setup]] for progress behavior and [[Settings]] for the three loading modes.
+Project Setup shows the separate **Project data cache** and **Analysis Tools** progress panels. Preparation continues while you work elsewhere, and completed data is shared by every supported analysis tool. See [[Project Setup]] for progress behavior and [[Settings]] for the three loading modes.
 
 ## Limits
 

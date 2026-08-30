@@ -13,12 +13,12 @@ Items Editor changes Z-A item records, prices, bag behavior, use effects, and ma
 ## What You Can Edit
 
 * item type, bag pocket, sort order, stack cap, and prices;
-* machine move assignment and TM number on machine item records;
+* machine move assignment and, for ordinary physical machines, TM number;
 * mapped use flags and effects;
 * healing, stat boost, experience, friendship, and EV values;
 * whether the item is an evolution item.
 
-Mapped prices include the base shop value, Mega Shard price, and Colorful Screw price where the selected row stores them. High-numbered machines remain ordinary real Z-A item records, and the machine controls use the selected item's current assignment.
+Mapped prices include the base shop value, Mega Shard price, and Colorful Screw price where the selected row stores them. Physical and projected machine slots use the selected item's current assignment. Ordinary physical machines and KM-owned extensions follow the separate numbering and materialization rules below.
 
 **Can use on Pokemon** is a read only result derived from the item's actual effects. It is not a general purpose switch. **Evolution item** is the editable control for direct use evolution behavior.
 
@@ -57,9 +57,9 @@ Price and Sell price share one stored base value. Sell uses integer division: `S
 
 For example, setting Price to `3001` projects Sell price as `1500`. Setting Sell price to a changed `900` projects Price as `1800`, because the Sell view cannot encode odd parity. If the displayed Sell already equals the imported Sell-only value, the unchanged cell is skipped and preserves the current Price. A dump row that supplies both columns must satisfy `SellPrice = floor(Price / 2)`.
 
-The **TM number** control manages the visible number, stored sort number, and machine index as one assignment. The sort number matches the displayed TM number, while the machine index remains one less. Choosing a number already owned by another TM stages a reciprocal swap. It does not change either item's identity, taught move, or name resources.
+For ordinary physical machines, the **TM number** control manages the visible number, stored sort number, and machine index as one assignment. The sort number matches the displayed TM number, while the machine index remains one less. Choosing a number already owned by another TM stages a reciprocal swap. It does not change either item's identity, taught move, or name resources.
 
-Every supported TM number must have exactly one owner after staging. A project with duplicate, missing, or out-of-range assignments can be repaired only when the complete staged result restores one unique owner for every number.
+Physical TM1 through TM160 must remain one exact one-to-one numbering permutation. Materialized KM-owned extensions keep their fixed TM162 through TM201 number and machine-index identity and cannot be renumbered. A project with duplicate, missing, or out-of-range ordinary assignments can be repaired only when the complete staged result restores one unique owner for every base number.
 
 Changing the move taught by a physical TM migrates Pokemon compatibility references in place without resizing or reordering the compatibility data. The item's disc icon is synchronized to the taught move's type in the same reviewed output. Ambiguous TM ownership or incompatible source data blocks output instead of guessing. This move migration is separate from the **TM number** control and does not change the item's identity or name resources.
 
@@ -84,13 +84,17 @@ These are two different edits:
 
 For example, assigning number 25 to the item currently numbered 12 makes the former number-25 owner take 12. Assigning a different taught move to that same item is a separate staged operation with separate compatibility checks.
 
-## TM162 Bug Buzz Test Extension
+**Show Unused Items** remains selected while you browse or edit different item records. It no longer resets when another item is selected. Physical TM compatibility shows Pokemon marked present in game by default. **Show all Pokemon** reveals every loaded Personal row without changing compatibility data.
 
-Eligible source layouts expose one KM-owned `TM162 Bug Buzz` record for item ID 2222 and move 405. This is an intentional test extension, not a correction to the retail 1 through 160 TM table. The projected record is read only until an edit, Pokemon compatibility change, or Shops lineup actually requires it.
+## Unassigned TM162 Through TM201
 
-KM Editor offers the extension only when the source proves unique item IDs, the complete 1 through 160 TM ownership permutation, the expected TM161 template, and no existing claim on item 2222, internal name `WAZAMASIN162`, TM number 162, or Bug Buzz. A foreign or future row keeps its own identity and suppresses KM provisioning instead of being overwritten.
+Supported sources project 40 KM-owned slots, TM162 through TM201, as **Unassigned**. They map to item IDs 2222 through 2261 and are not physical item rows until assigned. Blank slots do not appear in Pokemon compatibility or Shops and do not create output.
 
-The first accepted Items edit materializes one new row with locked item type, pocket, taught move, TM number, machine index, internal name, and icon. Editable values such as price can then follow the normal Items workflow. Legacy TM recovery remains authoritative and must be applied first when the project reports that requirement.
+Assign one nonzero move in Items, stage and apply the item change, then reload the project. The first apply materializes only that exact item row and its canonical elemental disc icon. Compatibility and Shops become available only after reload. Bug Buzz and move 405 have no privileged slot.
+
+An existing exact owned extension is ordinary source data. Setting its TM move back to **Unassigned** removes only that owned row after all Shop references are removed. It does not rewrite Pokemon compatibility. Ordinary TM1 through TM160 rows cannot be removed through this workflow. Foreign rows are preserved instead of being relabeled or overwritten.
+
+While a slot remains projected, only its TM move can be assigned. Its item type, pocket, TM number, machine index, and internal identity stay fixed. After apply and reload, supported ordinary item fields such as price can follow the normal Items workflow. Legacy TM recovery remains authoritative and must be applied first when the project reports that requirement.
 
 ## Revert A Selected Item To Vanilla
 
