@@ -11,7 +11,8 @@ Validate the correct game and Output Root. Trainer names and classes come from t
 1. Open **Editors > Trainers** and search for a trainer.
 2. Confirm the class, battle type, source, and team size.
 3. Edit trainer setup or one of the six party slots.
-4. Stage the trainer and review all pending fields in [[Changes and Apply]].
+4. Continue with other trainer records or party slots as needed, then choose **Stage Trainer Changes** once.
+5. Review the combined pending fields in [[Changes and Apply]] before applying.
 
 ## Example
 
@@ -52,7 +53,9 @@ Trainer setup and party records are keyed separately even though the screen pres
 
 ## Output And Safety
 
-Trainer and party changes stage together for the selected record. Empty party slots can be filled or cleared only through supported fields.
+**Stage Trainer Changes** submits ordinary trainer fields and party drafts retained across trainers in one ordered batch. A failed Stage keeps the drafts; a successful Stage clears only the values that were submitted. **MAX IV** remains a separate action for the selected trainer.
+
+A copied party member stays reusable for compatible slots. Fill empty slots consecutively: a valid local draft in the preceding slot permits the next paste without staging in between, but a genuine gap remains invalid. For example, copy an occupied first slot, paste into slots 2 and 3, adjust their levels, then stage the team once. Empty species-zero slots are not Egg records.
 
 ## Common Problems Or Limits
 

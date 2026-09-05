@@ -28,6 +28,21 @@ Diagnostics appear beside the workflow that owns the action:
 
 Record IDs, field keys, archive paths, and output paths stay visible because they are often the useful part of a report. A local path can reveal your account or folder names, so redact that prefix before posting publicly.
 
+## When Final Review Fails
+
+An editor's valid pending-change message proves its field checks passed. Final Review still has to verify the complete session, current sources, output preimages, and target ownership. A failure at that stage keeps output blocked and shows **Needs fixes** even if earlier messages said the individual edits were valid.
+
+For Scarlet and Violet and Legends Z-A source verification, read the reason, relative resource, and recovery guidance shown above technical details:
+
+| Failure | What it means | Next step |
+| --- | --- | --- |
+| Invalid source fingerprint or review metadata | KM Editor could not bind an internally generated plan to its sources. This alone does not prove the game files are unreadable. | Stage the affected changes again and Review. If it repeats on the current release, report the code and affected resource. |
+| Missing or inaccessible source or output preimage | A required current resource could not be read. | Correct access or the named source condition, then review again. |
+| Unsupported or invalid data | The loaded resource does not satisfy that reader's supported format. | Check the selected game, data support, and source layer. Preserve the original files. |
+| Source or output changed after Review | The saved plan no longer describes current bytes. | Reload the affected editor and create a fresh Review before Apply. |
+
+For example, another program holding the named output file open can block a fresh preimage read. Closing that handle and reviewing again addresses a different problem from malformed internal metadata. Use the diagnostic's recovery action; do not delete output history or replace clean sources simply because both failures occurred during Review.
+
 ## Interpreting Performance Outcomes
 
 Settings groups local performance samples into **Successful**, **Expected rejection**, and **Unexpected failure**. Expected rejections include canceled, superseded, unsupported, and safely blocked requests. They are useful lifecycle evidence, not proof that output was damaged. Unexpected failures may need investigation when the requested action did not complete.

@@ -166,7 +166,7 @@
 * [[Game Dump|Legends-Z-A-Game-Dump]]
 * [[Dump Importer|Legends-Z-A-Dump-Importer]]
 * [[Mod Merger|Legends-Z-A-Mod-Merger]]
-* [Fashion Catalog](Legends-Z-A-Overview#trainer-identity-pools-and-fashion)
+* [[Fashion Catalog|Legends-Z-A-Fashion-Catalog]]
 
 ### Advanced Editors
 

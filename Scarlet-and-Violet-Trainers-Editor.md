@@ -2,7 +2,7 @@
 
 The Trainers Editor changes Scarlet and Violet trainer setup and party rows.
 
-Select a trainer, edit the trainer-level battle settings or one of its six party slots, then stage the result. Names, classes, locations, and source labels help identify the row, while the controls show the fields that can be written safely.
+Select a trainer, edit the trainer-level battle settings or its party slots, then choose **Stage Trainer Changes**. You can retain edits across several trainers before submitting them together. Names, classes, locations, and source labels help identify the row, while the controls show the fields that can be written safely.
 
 ## Trainer Setup
 
@@ -61,6 +61,10 @@ The editor can preview projected HP, Attack, Defense, Special Attack, Special De
 ## Stage Behavior
 
 Staging records trainer and party field changes in [[Changes and Apply]]. Validation checks mapped ranges and references before output. It cannot prove that a custom team is balanced or that battle scripts outside the trainer row will select a particular party action.
+
+**Stage Trainer Changes** submits the complete retained ordinary trainer and party draft as one ordered batch. Failure keeps every draft available, and success clears only the submitted values. **MAX IV** remains a separate action for the selected trainer.
+
+Copied party members remain reusable across compatible destinations. A valid local draft in slot 2 lets you paste into slot 3 without staging slot 2 first; an empty or invalid slot 2 still blocks that continuation. For example, copy the first member, paste into the next two slots, adjust the new levels and moves, and stage once. Species-zero slots remain empty rather than representing an Egg.
 
 Existing loose output may supply the active trainer table. Check the source layer when a party differs from the clean game data, and review the trainer ID, slot number, field summary, and target file before apply.
 

@@ -38,6 +38,8 @@ flowchart LR
 5. Open **Workflows**, search for the editor you need, choose **Start Editing**, make a change, and stage it in the current session.
 6. Open [[Changes and Apply]], choose **Review**, inspect the target files, and choose the output action offered for that game.
 
+Staged work can move to Changes without being discarded. Unstaged drafts remain separate and must be staged, kept, or deliberately discarded when navigation requires it. Trainer and party drafts can span several trainers before one **Stage Trainer Changes** action submits them together. See [[Editing Workflow]] for the draft and session boundaries.
+
 Most editors use this shared workflow. Some advanced editors keep staging, validation, and output inside their own page because their patch must be handled as one unit. The page will make that clear.
 
 ## How Data Moves Through KM Editor
@@ -71,6 +73,8 @@ For example, suppose a Pokemon record already has a custom stat in the Output Ro
 | Plan a Max Lair route or edit Battle Cafe rewards | [[Dynamax Adventures]] and [Sword and Shield Overview](Sword-and-Shield-Overview) |
 | Control S/V TM availability or edit verified Pokedex habitat map cells | [Scarlet and Violet Overview](Scarlet-and-Violet-Overview) |
 | Swap Z-A trainer pool members or edit trainer identity and fashion data | [Legends Z-A Overview](Legends-Z-A-Overview) and [Legends Z-A Trainers Editor](Legends-Z-A-Trainers-Editor) |
+| Edit existing Z-A clothing prices or shop lineup references | [Fashion Catalog](Legends-Z-A-Fashion-Catalog) |
+| Inspect Z-A map markers, named flag definitions, or Pokemon resource references | [Game Tools](Game-Tools) |
 | A readable export, an imported dataset, or combined mods | Game Dump, Dump Importer, Randomizer, or Mod Merger |
 | Search records, compare layers, study balance, or inspect two dumps | [[Workbench]] and its analysis tools |
 | Check managed output, recover an interrupted write, or restore a checkpoint | [[Output Safety And Recovery]] |

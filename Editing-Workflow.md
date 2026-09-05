@@ -71,11 +71,15 @@ Right-click a supported row, or press **Shift+F10**, to open its copy and paste 
 
 The clipboard stores named fields under a versioned row schema instead of treating the row as unstructured text. Paste requires the same active project, game profile, compatible editor row type, and current destination revision. Unsupported fields are not invented, and a destination editor still applies its own field, species, move, value, and slot validation.
 
-Learnset rows can use supported replace or append behavior. Encounter and trainer rows replace one compatible destination row or slot. A pasted trainer party member remains a local draft until **Stage Party** is chosen.
+Learnset rows can use supported replace or append behavior. Encounter and trainer rows replace one compatible destination row or slot. A copied trainer party member can be reused across compatible destinations. Pasted members remain local drafts until **Stage Trainer Changes** submits the retained trainer and party edits together.
+
+Trainer drafting can span several trainers and party slots before staging. Fill new slots consecutively: a valid draft in the preceding slot counts, but an empty or invalid gap still blocks the next slot. One Stage action submits the ordered batch; a failure keeps the drafts available for correction. A successful Stage clears only the submitted values, preserving newer input.
 
 ## Leaving An Editor
 
 KM Editor warns before leaving when the current editor has a dirty draft, or when the destination cannot safely share or own the pending session. Compatible normal editors can participate in the same shared session, so moving between them does not require discarding pending work.
+
+Opening **Changes** from an editor with staged work and no local draft does not require a revert. If unstaged input remains, the warning distinguishes that draft from the already staged session. Discarding the named local draft leaves the staged session ready for Review. Drafts retained under another record, filter, page, or party slot still count; hiding a row is not a way to discard its input.
 
 When a warning offers **Switch and Revert**, that action discards the local draft or pending session named by the warning but keeps the validated project open. Use it only when you intend to abandon that work. You can then open the destination without validating paths again.
 
@@ -86,6 +90,8 @@ Changing the selected game, base paths, or Output Root is different. Those actio
 Changes groups pending rows by editor. Each row identifies the record, field, new value, record key, field key, and source where available. You can reopen the owning editor or remove one row without discarding the rest of the session.
 
 Related fields may be staged as one logical record update. This lets KM Editor validate and write them together instead of leaving a record half changed.
+
+Each editor validates and updates the changes it owns while keeping other editors' pending work in the shared session. If a batch fails, it does not publish a partially staged result. For example, a Pokemon compatibility edit and a Trainer team edit can remain together through Stage, Review, and Apply without either editor interpreting the other's field keys.
 
 ### Why A Review Can Become Stale
 

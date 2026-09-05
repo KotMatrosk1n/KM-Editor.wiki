@@ -21,7 +21,7 @@ The summary reports:
 * **Pending changes:** logical edits waiting in the session.
 * **Target files:** files required by the current output plan.
 * **Written files:** files reported by the most recent apply result.
-* **Validation:** whether the current pending set still needs validation.
+* **Validation:** whether the pending set needs validation, is valid, or **Needs fixes** because validation or the current final Review blocks output.
 
 Pending rows are grouped by their owning editor. Each row includes readable context plus stable record and field keys. Source information helps distinguish a record loaded from the clean base from one already owned by the Output Root. Use **Open** on a group to return to that editor.
 
@@ -34,6 +34,8 @@ Review checks field ranges, record relationships, output ownership, and workflow
 If you edit the session after review, choose **Review** again. A plan describes one exact pending set, not whatever happens to be in the list later.
 
 Review also binds the plan to the current source files and output preimages. If either changes before apply, KM Editor blocks the write and requires **Review** again.
+
+Successful per-editor validation or preview messages do not override a failed final Review. The combined plan must be applicable before output becomes available. This includes sessions that combine Legends Z-A Gift Pokemon with Pokemon, Trainers, Moves, Encounters, or Shops.
 
 Review is also where logical edits become physical ownership. A field such as Base HP is useful to a person; the writer still needs the source record, target file, output layout, and exact structure that owns that value. Changes keeps both views available so you can reason about intent and output together.
 
@@ -72,6 +74,8 @@ This is why the output mode is part of review. The edit can stay the same while 
 | Error | Output is blocked until the problem is corrected. |
 
 After a successful apply, KM Editor removes the validation and preview diagnostics that belonged only to the reviewed plan. New information or warnings produced by the write remain visible. If the apply reports an error, the complete result stays visible so the failure does not lose its context.
+
+Source verification failures show the classified reason, affected relative resource, and corrective guidance before technical details are expanded. Invalid internal review metadata is different from an unreadable source file: follow the named editor or resource guidance rather than assuming every source failure requires changing Project Setup. See [[Error Codes And Diagnostics]] for recovery examples.
 
 ## Output Buttons
 

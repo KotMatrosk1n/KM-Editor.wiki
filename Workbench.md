@@ -31,6 +31,8 @@ Selecting or activating an eligible record moves its tab to the left without dup
 
 Record tabs are available only when KM Editor can verify a stable identity and protect the editor draft. Other locations continue to use Back, Forward, recents, pins, and bookmarks. Stable record IDs remain navigation identities and are not used as the visible Inspector target title.
 
+Recent records form an ordered list with the active destination identified. Enabled interactive editor rows can be activated with Enter or Space, and searchable finite selectors expose their choices inside KM Editor. Disabled choices remain unavailable; keyboard navigation does not bypass a draft or field restriction.
+
 ## Analysis And Design Tools
 
 | Tool | Main use | Writes game output? |

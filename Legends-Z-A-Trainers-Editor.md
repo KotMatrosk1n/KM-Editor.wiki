@@ -7,7 +7,7 @@ Trainers Editor changes mapped trainer settings and parties of up to six Pokemon
 1. Open **Trainers**, search by name, class, or stable record context, and select a trainer.
 2. Choose **Start Editing**.
 3. Edit trainer-wide fields or select a party slot and edit its Pokemon.
-4. Save the local draft, review the pending Trainer fields in **Changes**, and apply them.
+4. Continue drafting other trainers or slots as needed, choose **Stage Trainer Changes** once, then review and apply the pending fields in **Changes**.
 5. Reopen the trainer to confirm the effective party and projected stats.
 
 ## What You Can Edit
@@ -30,7 +30,9 @@ EVs accept 0 through 252 per stat and no more than 510 across all six stats. IVs
 
 Base prize money shows the payout calculated from the highest projected party level. Drafted level changes, cleared slots, and pasted party drafts update the preview immediately. KM Editor writes only the stored unsigned rate; player bonuses and separate scripted rewards are outside this field.
 
-Party slots can copy and paste a complete editable draft. A paste into an empty slot shows the drafted species, form, sprite, label, and level before staging, and marks the slot as a Draft. Pasting remains local until **Stage Party** is chosen.
+Party slots can copy and paste a complete editable draft. A paste into an empty slot shows the drafted species, form, sprite, label, and level before staging, and marks the slot as a Draft. The copied member remains reusable for compatible destinations. Pasting stays local until **Stage Trainer Changes** is chosen.
+
+Fill new slots consecutively. A valid draft in the preceding slot permits the next paste without an intervening Stage, but an empty or invalid gap blocks it. For example, copy slot 1, paste into slots 2 and 3, change their levels or moves, and stage once. An empty species-zero slot has no Pokemon artwork and is not an Egg.
 
 **MAX IV** stages all six IVs at 31 for every occupied party slot on the selected trainer. Empty slots are skipped, and IVs already at 31 do not create extra pending fields.
 
@@ -57,7 +59,7 @@ The **Battle class pair** selector can stage another verified existing pair for 
 
 Projected HP, Attack, Defense, Special Attack, Special Defense, and Speed update as party fields change. EV, IV, and Base prize money summaries use the same projected party. These values are a team building preview, not extra fields written to the trainer record.
 
-Staging records mapped trainer and party changes in the normal Changes session. Search includes stable record context, so localized or broadly named rows remain findable.
+**Stage Trainer Changes** submits mapped trainer and party drafts retained across trainers in one ordered batch. A failed Stage preserves those drafts, while success clears only the exact submitted values. **MAX IV** and the dedicated trainer identity actions keep their separate scope. Search includes stable record context, so localized or broadly named rows remain findable.
 
 ## Shared Urbain And Taunie Rosters
 

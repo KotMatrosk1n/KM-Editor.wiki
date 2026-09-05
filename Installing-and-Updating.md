@@ -12,6 +12,8 @@ Download it only from the [official KM Editor Releases page](https://github.com/
 
 KM Editor 2.4.0 introduced the current setup. Releases through 2.3.6 used the older EXE and MSI packages. The current setup can detect supported older installations and upgrade them without asking you to keep choosing between package formats.
 
+Users on 2.5.8 should update to 2.5.9 or later before continuing large or combined editing sessions. The newer release fixes draft and Trainer staging failures, long-request hangs, output transaction issues, and Legends Z-A Gift Review failures. Updating the application does not repair previously generated mod files automatically; inspect existing output and use [[Output Safety And Recovery]] when a write was interrupted or remains blocked.
+
 ## First Installation
 
 1. Close any running KM Editor window.

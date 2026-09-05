@@ -79,7 +79,7 @@ After validation, Project Setup reports whether read-only workflows and write wo
 
 An optional support folder can disable only the archive-backed workflows that need it. It does not invalidate the clean base paths or unrelated tools.
 
-Read-only analysis uses the last accepted project health snapshot. A missing or unavailable Output Root is treated as no layered output for analysis, while write and recovery actions remain unavailable until a valid writable Output Root is accepted. Automatic recovery checks run only for an editable project with matching valid Base and Output Root paths.
+Read-only analysis uses the last accepted project health snapshot. When an optional Output Root or its initial metadata layout is unavailable before source observation begins, analysis can continue from sources whose revision it can verify. This does not silently discard a readable output layer: check the source shown by the tool. An active output lock, a failed source read, unresolved recovery, or a later safety failure is still blocking. Write and recovery actions remain unavailable until their complete output checks pass. Automatic recovery checks run only for an editable project with matching valid Base and Output Root paths.
 
 ## Creating An Output Root
 

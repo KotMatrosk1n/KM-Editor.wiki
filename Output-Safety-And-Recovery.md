@@ -44,11 +44,15 @@ KM Editor stores its output metadata in a reserved project namespace that is exc
 
 For example, if a managed file was replaced by another tool after the checkpoint, its current hash no longer matches the reviewed precondition. Restore preserves the foreign version and reports a conflict instead of replacing it with the checkpoint copy.
 
-Z-A normal editor applies use durable transaction recovery records for coordinated file promotion. Sword and Shield and Scarlet and Violet participate in the same recovery lock but retain their game-family output manifests and writers, so the exact reconstruction and restore options can differ by family.
+Scarlet and Violet and Legends Z-A reviewed workflow output commits through one coordinated transaction, including multi-file and deletion-only plans. Durable committed or failed records preserve the evidence needed for recovery. Sword and Shield also coordinates writes through the shared output boundary; file ownership and reconstruction rules remain specific to each game.
+
+For example, a standalone data edit that also needs an archive descriptor is one reviewed output operation. The data file and descriptor are not separate successful applies. If promotion is interrupted, use the recovery state to finish, roll back, or reconcile the operation before writing again. Do not delete recovery metadata to make the blocker disappear.
 
 ## Shared Output Boundary
 
 Normal Changes applies and supported advanced workflow writers coordinate through the same project output lock and recovery state. A writer cannot begin while another output operation owns that boundary, and completed writes invalidate prepared project analysis before it can be reused.
+
+Read-only analysis can proceed from valid source data when an optional Output Root is unavailable before observation starts. This does not authorize output, bypass an active lock, ignore a failed source read, or clear unresolved recovery state. Apply and recovery keep their full output checks.
 
 ## Project Relocation
 

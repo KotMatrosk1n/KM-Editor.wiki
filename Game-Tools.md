@@ -19,7 +19,7 @@ The comparison table keeps shared fact columns sticky and identifies duplicate n
 | --- | --- | --- |
 | Sword and Shield | Reward Ecosystem, ExeFS Compatibility, Dynamax Adventures Analysis, Royal Candy Progression, Battle Cafe Rewards, and BGM and Event Assignments | Runtime acquisition order, patch interactions, complete route generation, complete progression evaluation, scene availability, and script-level audio resolution are not claimed. |
 | Scarlet and Violet | Tera Raid Analysis, Packed and Loose Sources, Event Data Comparison, Scene Placement Fields, and Type Effectiveness State | Progression and rotation, decoded arbitrary source content, unmapped event fields, unowned scene fields, Stellar behavior, and runtime effect resolution remain outside coverage. |
-| Legends Z-A | Scripted Boss Timeline, Trainer Archetypes, Wild Spawn Explorer, Encounter Compatibility, Alpha Move Distribution, Dex Layout Planning, Move Variant Comparison, Trainer Pool Switching, and Type Effectiveness State | Each module reports its own gaps in runtime ordering, reachability, presentation, selection behavior, or consumer coverage. |
+| Legends Z-A | Scripted Boss Timeline, Trainer Archetypes, Wild Spawn Explorer, Encounter Compatibility, Alpha Move Distribution, Dex Layout Planning, Move Variant Comparison, Trainer Pool Switching, Type Effectiveness State, Static Map Markers, Named Flag and Work Catalog, and Pokemon Resource Catalog | Each module reports its own gaps in runtime ordering, reachability, presentation, selection behavior, or consumer coverage. Catalogs describe stored data, not live save state or complete runtime behavior. |
 
 Stellar Behavior remains visible as unavailable because its mechanics are not proven independently of the stored S/V type chart. The other listed modules are verified but intentionally partial. An individual module can still be unavailable when its required source or exact build is missing.
 
@@ -32,6 +32,20 @@ flowchart LR
     C --> F["Compare selected facts"]
     F --> G["Open exact owning record"]
 ```
+
+## Legends Z-A Catalogs
+
+These three catalogs expose existing source records without granting write ownership:
+
+| Catalog | Stored facts | Source and limits |
+| --- | --- | --- |
+| Static Map Markers | Point type, name, physical row, and finite X, Y, Z coordinates | Reads `world/ik_scene/ui/map_icon_scene_point_/map_icon_scene_point_0.trscn`. A stored marker does not prove that an icon is currently visible, reachable, or active. |
+| Named Flag and Work Catalog | Flag or work-variable kind, stored name, physical row, and source file | Reads the event, system, temporary, quest-work, system-work, temporary-work, and Momiji-work catalogs under `ik_event/bin/flag/`. Names are definitions, not current save values or a proven list of script consumers. |
+| Pokemon Resource Catalog | Species, form, gender, model, material, configuration, animation, locator, icon, and defense references where stored | Reads supported version 6 of `ik_pokemon/catalog/catalog/poke_resource_table.trpmcatalog`. A path reference does not prove that the referenced asset exists or is used in a particular scene. |
+
+For example, select a Pokemon resource row by species, form, and gender, then compare its model and animation references with another row. This can reveal that two identities refer to different assets, but it does not add the form to Pokemon Data or replace its model. Likewise, finding a named flag gives you its catalog identity, not permission to toggle progression.
+
+The readers reject unsupported schema shapes, invalid offsets, unsafe paths, non-finite coordinates, and oversized collections where applicable. An unavailable catalog reports its own source failure without disabling unrelated Game Tools.
 
 ## Source And Revision Model
 

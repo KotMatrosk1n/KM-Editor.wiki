@@ -174,6 +174,12 @@ Read the field level diagnostic first. Common causes are an unavailable species,
 
 Cancel the failed edit, reopen the record from the validated project, and make the smallest change needed. Do not repeatedly validate a visibly malformed pending row.
 
+## Gift Changes Validate But Final Review Fails
+
+In KM Editor 2.5.8, a Gift Pokemon edit could cause final Review to report that it could not read current sources or output preimages even when those files were readable. The same defect blocked otherwise valid combined sessions containing a Gift edit. Update to 2.5.9 or later, stage the affected changes again, and Review.
+
+Current releases distinguish invalid internal review metadata from missing, inaccessible, unsupported, or changed resources. Read the classified reason and affected relative file. **Needs fixes** means the final plan is blocked regardless of earlier successful editor previews. Preserve your base data and output history; a generic Review failure is not a reason to delete either. See [[Error Codes And Diagnostics]] for the recovery paths.
+
 ## Apply Is Disabled Or The Output Plan Is Incomplete
 
 An existing Output Root that does not overlap either base path is required. Normal editor changes must validate before apply.

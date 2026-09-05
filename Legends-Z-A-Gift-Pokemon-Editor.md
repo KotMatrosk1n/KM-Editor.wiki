@@ -46,6 +46,16 @@ Supported fossil restoration gifts also expose **Alpha chance** and **Alpha leve
 
 For example, a level 70 restoration gift can use an Alpha level bonus of 30, but a bonus of 31 is rejected while Alpha chance is enabled. These controls belong only to verified restoration gifts; other gifts preserve their Alpha fields without presenting unsafe controls.
 
+## Shared Review And Output
+
+Gift edits can share a normal Changes session with other supported editors. Stage the Gift fields and any Pokemon, Trainer, Move, Encounter, or Shop edits, then Review the complete session once before output.
+
+The received Pokemon data is owned by `world/ik_data/field/pokemon/pokemon_data/pokemon_data/pokemon_data_array.bin`. Standalone output places the changed data under `romfs` and includes the matching `romfs/arc/data.trpfd` descriptor. Trinity Mod Manager and Trinity Bypass use their respective data layouts without that descriptor. The mode changes packaging, not the Gift field values or verified starter linkage.
+
+For example, change one ordinary gift's level and stage a Trainer team edit. Changes keeps separate logical rows for each editor and resolves their physical targets together. A valid Gift edit must not block that combined plan merely because it shares the session. Source and output changes after Review still require a fresh plan.
+
+KM Editor 2.5.8 had an internal Gift fingerprint defect that could block both Gift-only and combined Review with a generic source-read message. Use 2.5.9 or later for this workflow. If final Review still fails, follow the affected resource and recovery guidance in [[Error Codes And Diagnostics]].
+
 ## Similar Pokemon In Other Editors
 
 Gift Lucario is the separate level 50 received reward. The level 28 Lucario used temporarily in the Absol story fight is edited from that fight in [[Wild Encounters Editor|Legends-Z-A-Wild-Encounters-Editor]]. Changing one does not change the other.
