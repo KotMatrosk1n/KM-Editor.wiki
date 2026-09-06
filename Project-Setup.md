@@ -89,6 +89,8 @@ Use **Open Output Root** when you want to inspect the generated file tree after 
 
 ## Changing A Project
 
+Opening a game from the [[Welcome Hub]] restores its saved paths but waits for **Validate Paths** before loading game data or preparing caches. A configured badge in the hub is not a new validation result.
+
 | Action | What KM Editor does |
 | --- | --- |
 | Change game | Restores that game's remembered paths, then requires validation. |
@@ -99,13 +101,15 @@ Use **Open Output Root** when you want to inspect the generated file tree after 
 
 Paths are remembered separately for each supported game. Remembered does not mean validated forever. KM Editor checks again when the active project identity changes.
 
+Existing output remains editable after app updates and changes to source or support folders. Select the same exact game and Output Root, correct the paths, then validate to read the current project. Prior configuration identifiers do not invalidate that output's ownership, [[History]], or checkpoints.
+
 The validated identity binds the selected game, clean sources, effective output layer, and supported file graph. Editors reuse that identity until you deliberately validate a changed project. This avoids one page reading an old folder while another page reads a new one.
 
 ## Output Profiles And Project Relocation
 
 [[Workbench]] can save private output profiles for frequently used project layouts. Activating a profile is treated as project relocation, not as a casual text-field change. KM Editor previews the new paths, current project identity, output state, and private workspace documents before applying the switch.
 
-An identity-changing relocation requires a new or safely empty Output Root. Existing output ownership, recovery records, history, and checkpoints are not silently assigned to another project. Supported private notes, saved views, drafts, and research annotations can move only through the reviewed relocation flow.
+The dedicated relocation flow for moving private workspace documents requires a new or safely empty Output Root when project identity changes. This is separate from correcting paths for an existing output in Project Setup. Supported private notes, saved views, drafts, and research annotations move only through the reviewed relocation flow; an ordinary support-folder correction does not require discarding output or history.
 
 Resolve any [[Output Safety And Recovery]] blocker before relocation. A failed move keeps the original project authoritative and removes only destination private documents that the failed operation can prove it created.
 

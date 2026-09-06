@@ -3,10 +3,12 @@
 ### Start Here
 
 * [[Home]]
+* [[Welcome Hub]]
 * [[Installing And Updating]]
 * [[Project Setup]]
 * [[Editing Workflow]]
 * [[Changes And Apply]]
+* [[History]]
 * [[Output Safety And Recovery]]
 * [[Workbench]]
 * [[Error Codes And Diagnostics]]
@@ -24,6 +26,7 @@
 ### Beta Editors
 
 * [[Gameplay Settings]]
+* [[3D Model Viewer]]
 
 ## Sword And Shield
 

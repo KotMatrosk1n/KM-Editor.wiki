@@ -42,6 +42,12 @@ flowchart LR
 
 The editor groups these records by Pokemon for workflow purposes, but it does not collapse forms into one row. This is why confirming the form before staging is important.
 
+## Compatibility Groups
+
+Use **Enable All**, **Disable All**, or **Restore Vanilla** for a supported compatibility group. These actions include eligible entries hidden by search. The changes remain in the local draft until staged; Cancel discards them and a failed stage preserves the draft for correction.
+
+TM and TR compatibility uses each machine's exact bit position. Two machines teaching the same move remain separate compatibility choices.
+
 ## Data Files
 
 | Domain | Virtual path |

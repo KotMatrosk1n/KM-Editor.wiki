@@ -45,6 +45,10 @@ For example, another program holding the named output file open can block a fres
 
 ## Interpreting Performance Outcomes
 
+Successful output retires informational messages about pending validation and plan previews. Repeated preview messages should not accumulate after a combined apply. Warnings, errors, and current output instructions remain visible. Applied changes can be inspected separately in [[History]].
+
+For app-specific RAM and VRAM readings, header options, and unavailable values, see [[Settings#diagnostics-and-memory]]. A memory reading covers this app and its workers, not the whole system.
+
 Settings groups local performance samples into **Successful**, **Expected rejection**, and **Unexpected failure**. Expected rejections include canceled, superseded, unsupported, and safely blocked requests. They are useful lifecycle evidence, not proof that output was damaged. Unexpected failures may need investigation when the requested action did not complete.
 
 **Copy raw summary** produces a session-only, content-blind schema-2 report containing command names, rounded timing aggregates, and outcome counts. It contains no response payloads, exception details, record identities, or project contents and is never uploaded automatically.

@@ -69,6 +69,8 @@ These drafts are not pending changes and are not part of game output. Staging st
 
 Right-click a supported row, or press **Shift+F10**, to open its copy and paste actions. Row clipboard support covers Pokemon learnset rows, encounter slots, and trainer party members for the supported Sword and Shield, Scarlet and Violet, and Legends Z-A profiles.
 
+With a supported row focused, **Ctrl+C** and **Ctrl+V** use the same internal row clipboard. Inside a text input, those shortcuts keep their normal text-editing behavior. External clipboard text cannot be pasted as a game record.
+
 The clipboard stores named fields under a versioned row schema instead of treating the row as unstructured text. Paste requires the same active project, game profile, compatible editor row type, and current destination revision. Unsupported fields are not invented, and a destination editor still applies its own field, species, move, value, and slot validation.
 
 Learnset rows can use supported replace or append behavior. Encounter and trainer rows replace one compatible destination row or slot. A copied trainer party member can be reused across compatible destinations. Pasted members remain local drafts until **Stage Trainer Changes** submits the retained trainer and party edits together.

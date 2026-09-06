@@ -1,6 +1,6 @@
 # Settings
 
-Settings brings together KM Editor's application version, update controls, editor layout, visual themes, disposable game data caches, analysis loading, interface language, and personalization. Open **Settings** from the utility section of the sidebar. The page uses tabs for **Updates**, **Layout**, **Themes**, the selected game's **Data Cache** when available, **Analysis loading**, **Language and localization**, and **Personalization**.
+Open **Settings** from the sidebar or [[Welcome Hub]]. The tabs are **Updates**, **Language and Localization**, **Layout and Themes**, **Data Cache**, **Diagnostics**, and **Beta Editors**. Game-specific cache controls follow the selected game, including while Settings is open in the welcome hub.
 
 ## Installed Version And Updates
 
@@ -17,6 +17,8 @@ Before downloading, KM Editor clears its disposable Sword/Shield, Scarlet/Violet
 If the native updater is unavailable, KM Editor can fall back to the official GitHub release and keep **Open Release** available for a manual install. See [[Installing And Updating]] for setup behavior, the complete update flow, and troubleshooting.
 
 ## Game Data Cache
+
+Open **Data Cache** for the selected family's cache controls and the separate **Analysis Loading** section. Grouping them in one tab does not merge their preferences: cache settings remain per family, while analysis loading remains application-wide.
 
 The cache controls follow the selected game family:
 
@@ -105,7 +107,7 @@ Analysis loading controls when Workbench prepares Balance Lab, Guided Design, Se
 
 | Mode | What users should expect |
 | --- | --- |
-| Minimal | Shared project analysis loads when the project opens. Each individual tool prepares the first time it is opened. |
+| Minimal | After Validate Paths, shared project analysis loads. Each individual tool prepares the first time it is opened. |
 | Balanced | Tools prepare one at a time during available idle time. This is the recommended default. |
 | Performance | After shared project analysis is ready, all independent tools can prepare without the one-at-a-time idle limit. This can use more processor and memory capacity until preparation finishes. |
 
@@ -116,6 +118,8 @@ Foreground work takes priority. Opening a tool never launches a second copy of a
 Project Setup shows the **Analysis Tools** panel beside the selected project's cache status. It reports each system as waiting, loading, ready, or failed while preparation continues in the background. Prepared data remains valid until launch state, the validated project source, or completed output changes. Pending editor changes can update lightweight overlays without forcing the shared source data to be decoded again.
 
 ## Editor Layout
+
+Layout controls appear above the theme choices in **Layout and Themes**.
 
 The **Layout** setting offers two arrangements:
 
@@ -130,19 +134,33 @@ Changing the layout updates the interface immediately and is remembered across l
 
 Classic is the original deep navy, gold, and violet appearance and remains the default. Renegade uses black and graphite surfaces with crimson accents. Royal uses ivory and porcelain surfaces with champagne and gold details.
 
+Additional choices are **Sovereign**, **Arcane**, **Relic**, **Sword and Shield**, **Scarlet and Violet**, and **Legends Z-A**. Themes change presentation; selecting a game-themed palette does not switch the active project.
+
 Theme changes apply immediately, persist across sessions, and require no restart. High contrast, color-safe cues, reduced motion, and forced colors continue to compose with or override the selected theme.
 
 ## Personalization And Workspace Preferences
 
-Settings can adjust high contrast, color-safe status cues, reduced motion, type scale, and interface density. These are presentation preferences only. They do not change game data, output formats, stored record values, or editor validation.
+Below the themes, appearance controls adjust high contrast, color-safe status cues, reduced motion, type scale, and interface density. There is no separate Personalization tab. These preferences do not change game data, output formats, stored record values, or editor validation.
 
 The workspace also supports customizable shortcuts, private notes, bookmarks, saved views, output profiles, and a replayable feature tour. Project-scoped items stay with the validated project identity. Application-scoped preferences, recent projects, and shortcuts can survive restart.
 
 Community locale packs can replace KM-owned interface text only after they pass schema, key, placeholder, Unicode, and size checks. They do not become a game-text language and never rewrite message data in a project. An invalid pack is isolated without discarding unrelated settings.
 
+## Diagnostics And Memory
+
+**Diagnostics** shows private RAM, committed memory, and GPU-local VRAM attributed to this KM Editor instance, its workers, and the interface renderer. These are application readings, not total machine or adapter usage. Unsupported measurements appear unavailable; on integrated graphics, GPU-local memory can come from shared system memory.
+
+Independent checkboxes show RAM and VRAM in the page header. When both are enabled, VRAM appears below RAM beside the page title while the selected game remains centered. The header and Diagnostics share one sampler, which pauses while hidden.
+
+Disposable idle worker caches can be released sooner under memory pressure and reload when needed. Pending work, session state, and active operations are retained; a lower idle memory reading does not mean staged edits were discarded.
+
 Performance diagnostics are opt-in and session-only. They classify each request as **Successful**, **Expected rejection**, or **Unexpected failure**. Canceled, superseded, unsupported, and safely blocked requests are expected rejections and do not by themselves indicate damaged output.
 
 **Copy raw summary** creates a content-blind schema-2 summary with command names, rounded timing aggregates, and outcome counts. It includes no project payloads or error details and is never sent automatically.
+
+## Beta Editors
+
+**Show Beta Editors** is saved between launches and defaults to off. Enable it to reveal applicable Beta pages, including the Scarlet and Violet [[3D Model Viewer]]. Each Beta editor still documents its supported games and limitations. This preference controls navigation visibility; it does not change game data.
 
 ## Interface Language
 

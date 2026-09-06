@@ -13,6 +13,8 @@ Balance Lab is a read-only Workbench tool for comparing supported trainer, encou
 
 Charts, value labels, and records share one keyboard-accessible horizontal region when the selected comparison is wider than the panel.
 
+Record search covers the complete prepared study, including choices outside the visible page. Metric counts describe that prepared catalog; full record details load when selected. This does not extend a study beyond the source coverage listed below.
+
 ## Studies
 
 | Study | Examples of covered facts | Important limit |

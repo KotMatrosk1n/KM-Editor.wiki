@@ -31,7 +31,7 @@ flowchart LR
     G --> H["Write mod output"]
 ```
 
-1. Choose the exact game you are editing.
+1. Choose the exact game in the [[Welcome Hub]], then open it.
 2. Set clean Base RomFS and Base ExeFS folders in [[Project Setup]]. Both are required for a validated project, even when the editor you plan to use reads only RomFS data.
 3. Set a separate Output Root for generated mod files.
 4. Press **Validate Paths**. Editors remain locked if the project does not match the selected game.
@@ -68,6 +68,7 @@ For example, suppose a Pokemon record already has a custom stat in the Output Ro
 | Wild, static, gift, trade, rental, or raid Pokemon | Encounters And Pokemon Sources |
 | Shops, raid rewards, or starting inventory | Economy or Advanced Editors |
 | Supported spawner or object transforms, Pokemon positions, or item pickups | Placement |
+| Preview Scarlet and Violet models and animations | [[3D Model Viewer]] under Beta Editors |
 | Build-guarded Experience Share, Experience Rate, or Level Cap behavior | [[Gameplay Settings]] under Beta Editors |
 | Other executable behavior such as frame rate, limits, or special mechanics | Advanced Editors and [[ExeFS Patches]] |
 | Plan a Max Lair route or edit Battle Cafe rewards | [[Dynamax Adventures]] and [Sword and Shield Overview](Sword-and-Shield-Overview) |
@@ -78,6 +79,7 @@ For example, suppose a Pokemon record already has a custom stat in the Output Ro
 | A readable export, an imported dataset, or combined mods | Game Dump, Dump Importer, Randomizer, or Mod Merger |
 | Search records, compare layers, study balance, or inspect two dumps | [[Workbench]] and its analysis tools |
 | Check managed output, recover an interrupted write, or restore a checkpoint | [[Output Safety And Recovery]] |
+| Browse completed output operations and recorded edits | [[History]] |
 | A problem that refuses to explain itself politely | Your game's Troubleshooting page, then [[Error Codes And Diagnostics]] |
 
 **Workflows** is the searchable hub for supported editor workflows in the selected game. It keeps matching workflows visible while you search, shows pending work, and provides direct access to supported viewers and advanced editors. The sidebar remains the full catalogue, including standalone tools and utility destinations.

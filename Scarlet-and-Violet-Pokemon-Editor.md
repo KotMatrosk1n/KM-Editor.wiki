@@ -57,6 +57,8 @@ Level-up move rows can also be added, updated, or removed. Machine compatibility
 
 Removing or changing a compatibility entry updates the underlying vector safely. Unrelated entries and unknown row data are preserved.
 
+**Enable All**, **Disable All**, and **Restore Vanilla** apply to the eligible compatibility group, including entries hidden by search. Changes stay in the local draft until staged. Cancel discards the draft, while a failed stage preserves it for correction.
+
 Machine numbers come from the resolved machine item catalog and localized `TM###` item names, not from an item's Group ID. If a move has no real machine item mapping, numeric proximity does not make it a supported machine choice.
 
 ## Global Yield Actions

@@ -86,6 +86,12 @@ For example, assigning number 25 to the item currently numbered 12 makes the for
 
 **Show Unused Items** remains selected while you browse or edit different item records. It no longer resets when another item is selected. Physical TM compatibility shows Pokemon marked present in game by default. **Show all Pokemon** reveals every loaded Personal row without changing compatibility data.
 
+## Editing TM Compatibility
+
+For a physical TM, change individual Pokemon entries or use **Enable All**, **Disable All**, and **Restore Vanilla**. Group actions include entries hidden by search and follow **Show all Pokemon**. Compatibility stays in the item draft until saved; canceling or failing validation does not leave partial edits.
+
+When enabling moves, KM Editor reserves a distinct free position for each new compatibility entry and grows the compatibility list when necessary. For example, enabling two new moves when a Pokemon has one empty position keeps both additions instead of overwriting the first. Existing entries and unrelated Pokemon fields are preserved in every supported output mode.
+
 ## Unassigned TM162 Through TM201
 
 Supported sources project 40 KM-owned slots, TM162 through TM201, as **Unassigned**. They map to item IDs 2222 through 2261 and are not physical item rows until assigned. Blank slots do not appear in Pokemon compatibility or Shops and do not create output.

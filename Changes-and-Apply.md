@@ -93,6 +93,12 @@ Self-contained advanced workflows, including Ange Fight and executable patches, 
 
 ## Output Safety
 
+Successful output removes pending-validation and preview information from the completed result, including repeated messages from combined editor batches. Current apply instructions and warnings remain visible. Review failures retain their diagnostics so the failed operation can be understood.
+
+Completed operations are also available on the dedicated [[History]] page. Changing a support folder or updating the app does not prevent further edits to the selected game's existing output.
+
+Staged shop inventory removals can be undone individually on Changes. Undoing one removal preserves other removals, additions, replacements, and ordering; duplicate items are distinguished by their occurrence.
+
 The compact Output Safety panel shows recovery state, integrity scans, reviewed cleanup, apply history, checkpoints, privacy-safe support reports, and project relocation. A healthy project keeps the panel collapsed. An unresolved recovery state expands it and blocks another apply until the interrupted operation is finished, rolled back, or reconciled.
 
 Cleanup and checkpoint restore distinguish proven KM-managed files from unchanged base content, foreign edits, stale output, and conflicts. Every destructive action rechecks the reviewed output revision under the project lock. A file whose ownership or current fingerprint cannot be proven is preserved and reported instead of being removed or replaced.

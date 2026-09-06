@@ -31,6 +31,12 @@ Controls and valid ranges come from the loaded item schema. Fields that do not a
 
 Buy and Sell are two views of one stored value. Sell uses integer division: `Sell = floor(Buy / 2)`. An odd Buy value is valid, so Buy `451` displays Sell `225`. Editing Sell to a changed value stores twice that value and therefore cannot preserve odd parity; leaving the displayed Sell unchanged preserves the current stored Buy value.
 
+## TM And TR Compatibility
+
+Select a TM or TR to review compatible Pokemon and change individual entries. **Enable All**, **Disable All**, and **Restore Vanilla** act on the eligible group, including entries hidden by search. **Show all Pokemon** controls whether Pokemon outside the default in-game list are included.
+
+Compatibility changes stay in the item draft until it is saved. Canceling the draft or failing validation does not leave partial compatibility edits behind. Each TM or TR uses its own compatibility bit, so two machines that teach the same move can still have different compatible Pokemon.
+
 ## Technical Model
 
 An item row contains several domains that the interface groups for readability, but staging still targets one item ID:
@@ -57,7 +63,7 @@ Message tables supply item and move labels but are not rewritten by an item-data
 
 ## Output And Safety
 
-Staging creates one atomic item update. KM Editor writes the item ID represented by the selected record and preserves unrelated item rows.
+Ordinary item fields stage an atomic update to the selected item record and preserve unrelated item rows. TM or TR compatibility also stages the affected Pokemon Data records; it does not change the move's own stats.
 
 Shop inventory and item behavior are separate. Changing an item here does not automatically add it to a shop.
 

@@ -33,14 +33,16 @@ flowchart TB
 | Recovery status | Shows whether an interrupted operation can finish, roll back, or needs explicit reconciliation. |
 | Integrity scan | Compares managed entries with their recorded existence, primary-stream length, and SHA-256 fingerprint. |
 | Reviewed cleanup | Removes only output whose ownership and current state are proven for the reviewed action. |
-| Apply history | Records bounded project-scoped output actions and their owned targets. |
+| Apply history | Records output actions and their targets; the dedicated [[History]] page adds date/editor grouping and paged change details. |
 | Checkpoints | Captures exact managed state and restores only when current ownership and conflicts allow it. |
 | Support report | Produces a bounded report that avoids full local paths and source contents. |
 | Project relocation | Previews a project path change, checks identity and output state, and moves only allowlisted private workspace data. |
 
 ## Ownership And Preservation
 
-KM Editor stores its output metadata in a reserved project namespace that is excluded from ordinary mod payload discovery. A managed file is not removed merely because its path once appeared in history. Cleanup and restore recheck the current file, reviewed revision, ownership, and Output Root under the project output lock.
+KM Editor stores durable output metadata in a private application workspace separated by exact game and physical output location. History, ownership, checkpoints, and legacy Mod Merger records are not part of the installed mod payload. Existing metadata is migrated with its records preserved.
+
+App updates and source or support-folder changes do not lock existing output to its old configuration. Its history and checkpoints remain available when using the same game and Output Root. A managed file is not removed merely because its path once appeared in history: cleanup and restore still recheck the current file, reviewed revision, and requested operation under the output lock.
 
 For example, if a managed file was replaced by another tool after the checkpoint, its current hash no longer matches the reviewed precondition. Restore preserves the foreign version and reports a conflict instead of replacing it with the checkpoint copy.
 
@@ -56,11 +58,13 @@ Read-only analysis can proceed from valid source data when an optional Output Ro
 
 ## Project Relocation
 
-Relocation revalidates the selected game, source identity, candidate paths, Output Root, and private workspace document versions. A move that changes project identity requires a new or safely empty Output Root. Existing ownership and history are not silently assigned to a different project.
+The dedicated relocation tool revalidates the selected game, candidate paths, Output Root, and private workspace documents before moving those documents. Its identity-changing document move requires a new or safely empty destination. Correcting source or support paths for an existing output in [[Project Setup]] is a separate operation and preserves that output's history and checkpoints.
 
 Only allowlisted private documents, such as supported drafts, personal state, and research annotations, can move with the project. A failed relocation compensates destination writes that it can prove it created and leaves the source state authoritative.
 
 ## Limits
+
+FAT, FAT32, and exFAT output locations keep durable recovery journals in the private workspace while temporary working files remain on the output volume. Interrupted operations still use the same recovery workflow. Volume limits continue to apply, including FAT32's single-file size limit.
 
 The current fingerprint contract proves file existence, primary-stream length, and SHA-256. Metadata-only changes such as alternate streams, extended attributes, or access-control changes are outside that content fingerprint.
 

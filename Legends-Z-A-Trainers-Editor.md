@@ -26,6 +26,10 @@ Party fields:
 
 Species choices come from Pokemon marked present in Z-A Pokemon Data.
 
+AI controls expose **Basic**, **Strong**, **Expert**, and **Change**, preserving other stored flags. **Enable Change for All** includes loaded trainers hidden by filters. Confirm the group action, then review and stage its changes before output.
+
+A move assignment of zero appears as **Not specified**. This is the stored assignment, not a prediction of the moves the game will choose in battle. Explicit move IDs and zero values keep their existing storage meaning.
+
 EVs accept 0 through 252 per stat and no more than 510 across all six stats. IVs accept `-1` for random or default behavior, or 0 through 31 for a fixed value. The editor shows live EV and IV totals from the current draft. Invalid individual values and an EV total above 510 remain visible for correction but cannot be copied, staged, reviewed, or applied.
 
 Base prize money shows the payout calculated from the highest projected party level. Drafted level changes, cleared slots, and pasted party drafts update the preview immediately. KM Editor writes only the stored unsigned rate; player bonuses and separate scripted rewards are outside this field.

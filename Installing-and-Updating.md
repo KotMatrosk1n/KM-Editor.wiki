@@ -20,8 +20,10 @@ Users on 2.5.8 should update to 2.5.9 or later before continuing large or combin
 2. Download one installer from the latest release.
 3. Run the setup. A fresh installation is registered for the current user.
 4. Choose whether to create Start menu and desktop shortcuts, then select **Install**.
-5. Open KM Editor and confirm the installed version in **Settings**.
-6. Set up your first project through [[Project Setup]].
+5. Open KM Editor and confirm the installed version in the [[Welcome Hub]] or **Settings > Updates**.
+6. Choose your game, open it, and set up your first project through [[Project Setup]].
+
+Saved configurations remain usable after an app update. Opening a game restores its saved paths and waits for **Validate Paths** before loading game data. Existing output history and checkpoints remain available for the same game and output folder, including after correcting source or support paths.
 
 If Windows shows a reputation warning, first confirm the file came directly from the official release and that its name and checksum match. Do not approve a copy from an unknown mirror just because the filename looks convincing.
 

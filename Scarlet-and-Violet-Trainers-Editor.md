@@ -14,6 +14,8 @@ The editable trainer-level fields are:
 
 Trainer name, class, location, and source information remain visible for identification. The current Scarlet and Violet writer does not expose class, class ball, trainer items, gift, or healing fields as editable controls.
 
+AI choices edit the selected trainer's stored flags while preserving unrelated bits. **Double** represents one shared flag; there is no separate Raid choice for that same bit.
+
 ## Party Pokemon
 
 Each of the six party slots can be filled or edited through supported fields:

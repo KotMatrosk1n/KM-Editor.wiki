@@ -43,6 +43,8 @@ Other Z-A editors offer only species marked present. If a Pokemon appears here b
 
 Blank TM162 through TM201 projections do not appear in machine compatibility. Assign a nonzero move in Items, apply, and reload before the physical TM can be enabled or disabled here. Pokemon compatibility never materializes an unused TM slot, and a foreign high-numbered TM remains ordinary source data.
 
+**Enable All**, **Disable All**, and **Restore Vanilla** apply to the eligible compatibility group, including entries hidden by search. These remain draft changes until staged; Cancel discards them and failed staging preserves the input. Enabling multiple new moves reserves separate positions and grows the compatibility list when needed, preserving existing entries and other Pokemon fields.
+
 ## EXP And EV Yields
 
 Z-A stores Base EXP as a calculated value plus a signed addend:

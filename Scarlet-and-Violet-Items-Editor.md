@@ -67,6 +67,12 @@ The machine move selector is enabled only for records that are actual Scarlet an
 
 The machine catalog requires the machine pocket, machine field function, machine item type, a positive move assignment, and a localized `TM###` item name. **Group ID** is not treated as a machine number, so an otherwise valid ungrouped machine can remain editable while an ordinary item with a nearby ID stays excluded.
 
+## TM Compatibility
+
+Select a TM to review compatible Pokemon and change individual entries. **Enable All**, **Disable All**, and **Restore Vanilla** act on the eligible group, including entries hidden by search. **Show all Pokemon** controls whether Pokemon outside the default in-game list are included.
+
+These changes remain in the item draft until saved. Canceling the draft or failing validation leaves no partial compatibility edits. Compatibility is stored in Pokemon Data, separately from the item record's taught move assignment, so both owners can appear in the output plan.
+
 ## Stage And Output
 
 Staging adds the item edit in [[Changes and Apply]]. An evolution item change can also stage its conversion table update, so the plan may contain more than one target file.
