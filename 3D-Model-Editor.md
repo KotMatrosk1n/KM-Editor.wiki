@@ -1,0 +1,82 @@
+# 3D Model Editor
+
+The 3D Model Editor lets you inspect models and animations, recolor supported textures, edit supported materials, and restore original assets. It is the first entry under **Tools** for Sword, Shield, Scarlet, Violet, and Legends Z-A.
+
+## How To Use It
+
+1. Open your game and validate its source folders in [[Project Setup]].
+2. Open **Tools > 3D Model Editor**, choose a category, and search for a model. Expand a Pokemon group to select a form or supported variant.
+3. Select the model to load its preview. Choose an animation or Rest pose, then orbit, pan, or zoom to inspect it.
+4. Choose **Edit Model** beside the selected name to open the editing workspace.
+5. Select a part, material, or texture, make supported changes, and stage them. Review the resulting targets in [[Changes and Apply]] before writing output.
+
+Browsing, camera movement, playback, selection, and preview display modes do not write game files. Editing does not change the clean Base RomFS.
+
+The catalog includes Pokemon, Trainers, NPCs, Objects and props, Environment, and Other or unclassified entries when supported assets exist. A catalog entry identifies a loadable asset, not a complete assembly of every related character part or effect.
+
+## Workspace And Playback
+
+The toolbar sits above the viewport. The inspector has **Parts**, **Materials**, **Textures**, and **Scene** tabs, with animation controls below the model. Narrow windows stack the controls and allow scrolling.
+
+| Action | Purpose |
+| --- | --- |
+| Orbit, pan, zoom, and Reset camera | Position the preview without changing the model |
+| Standard and orthographic views | Inspect proportions and alignment |
+| Parts, visibility, and isolation | Focus on selected meshes |
+| Wireframe and selection outlines | Inspect geometry; selection uses amber and wireframe uses blue |
+| Play, pause, restart, loop, and seek | Inspect supported animation tracks |
+| Frame steps and playback range | Examine an exact point or section of a clip |
+| Original and Edited | Compare original game assets with the current edit preview |
+| Undo and redo | Move through the current model draft history |
+
+Animation support includes verified skeletal, visibility, color, and texture coordinate tracks. Some clips contain only material animation. Shorter supported curves retain their final value for the rest of the clip. Shared clips use tracks belonging to the selected model rather than assembling every companion object.
+
+## Texture And Material Ownership
+
+Each game family uses its own readers, source resolution, and writers. A model can depend on several geometry, material, texture, and animation resources. A visible model is therefore not necessarily one replaceable file.
+
+```mermaid
+flowchart LR
+    A["Base assets and supported output overrides"] --> B["Selected model and dependencies"]
+    B --> C["Material or texture draft"]
+    C --> D["Preview and compare"]
+    D --> E["Stage supported edits"]
+    E --> F["Review owned output targets"]
+    F --> G["Write selected game format"]
+```
+
+Texture recoloring preserves the source container, channel format, dimensions, mip levels, and supported alpha behavior. BC4 and BC5 data textures remain read only for recoloring. They carry data channels and must not be treated as ordinary RGB artwork.
+
+Material controls expose only supported values, bindings, and sampler fields. Writers preserve unrelated fields and resources. A texture shared by several model parts can affect all parts that use it; inspect the linked parts before applying a recolor.
+
+For example, changing one supported body color stages the recolor for that texture resource. Rotating the model, hiding its eyes in the preview, or enabling wireframe adds no output edit. The review lists the actual written resources, which can also be used by other parts of the model.
+
+## Original Values And Restoration
+
+An individual field reset returns to the value loaded for that editing session. **Restore Vanilla** restores supported assets from the original game source for the selected model and stages them through the normal output review.
+
+Those operations differ when the Output Root already contains a mod. A field reset can return to that loaded mod value, while vanilla restoration uses the clean base assets. Restoration follows the known dependency graph and preserves independent output owners.
+
+Original and Edited comparison keeps the current camera and pauses playback. It does not write either preview to disk. Staging creates a boundary in the model draft history; output transactions are recorded separately in [[History]].
+
+## Texture Inspection And PNG Export
+
+The texture inspector loads the selected full size source image and applies the current supported recolor rules. It provides RGBA channel views, a transparency checkerboard, zoom, pan, and UV overlays.
+
+PNG export writes the full resolution edited RGBA image. Channel isolation, UV lines, the checkerboard, and the 3D preview resolution setting are excluded from the exported image. UV lines show mesh coordinates, which may differ from the final coordinates used by a specialized game shader. PNG import and brush painting are not supported.
+
+## Lighting, Resolution, And Caches
+
+The native viewport uses DX12 with automatic adapter selection. **Studio** provides a movable light independent of the camera. **In Game** approximates neutral outdoor lighting; it does not reproduce extracted scene lights, shadows, weather, or time of day. Saved backgrounds offer a solid color or Studio grid.
+
+**Settings > Data Cache > 3D Model Resolution** offers Quarter, Half, and Full resolution. These reduce texture width and height in the preview, not geometry, saved texture dimensions, or PNG export dimensions. A 1024 by 1024 texture previews at 256 by 256 in Quarter mode and still exports at 1024 by 1024.
+
+Bounded caches reuse unchanged model dependencies and decoded resources. Source hashes are checked when reusing a model, so a changed file is not accepted merely because its size or timestamp stayed the same. Closing a preview releases its active graphics resources.
+
+## Limits And Recovery
+
+Geometry, skeleton, and animation authoring are not included. Effects, morph targets, arbitrary assemblies of character parts, and some specialized materials remain unsupported or approximate. Picking tests visible triangles rather than transparent texels, so a transparent portion of a textured mesh may still be selected.
+
+Missing optional animations may leave supported geometry viewable with a warning. An unsupported model format or unavailable DX12 adapter can prevent the preview from loading. Check the selected game and source folders, then use **Reload catalog** after correcting them. See [[Error Codes And Diagnostics]] for reporting an unsupported asset.
+
+Related: [[Sound Studio]], [[Settings]], [[Project Setup]], and [[Changes and Apply]].

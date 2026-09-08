@@ -1,0 +1,45 @@
+# Sound Studio
+
+Sound Studio browses and plays discovered game recordings without changing game data. It appears under **Tools**, below 3D Model Editor, for Sword, Shield, Scarlet, Violet, and Legends Z-A.
+
+## How To Use It
+
+1. Validate the selected game in [[Project Setup]].
+2. Open **Tools > Sound Studio** and choose a category or enter a search.
+3. Select a recording to prepare it. Selection does not start playback.
+4. Use Play, Pause, Stop, the seek control, volume, and mute to audition it. Enable repeat or an available embedded loop when needed.
+
+Categories include music, cries, battle effects, interface sounds, ambience, and other discovered content. Names are shown where a reliable mapping exists. Bank names and media identifiers remain available when no readable name is known.
+
+## Recordings, Banks, And Events
+
+The catalog distinguishes a recording from an event that references one or more recordings. Sound packages and banks can contain media directly or refer to media elsewhere in the selected game's source graph.
+
+```mermaid
+flowchart LR
+    A["Game audio packages and banks"] --> B["Catalog records and references"]
+    B --> C{"Playable recording?"}
+    C -->|"Yes"| D["Decode selected media"]
+    D --> E["Player, volume, and meters"]
+    C -->|"No"| F["Original identifier and explanation"]
+```
+
+For example, a battle event may reference several sound effects. Playing one of its recordings auditions that sample; it does not recreate the event's timing, random selection, layers, spatial effects, or other game logic. Procedural audio may have no standalone recording to play.
+
+Unsupported formats, missing references, and unresolved events stay discoverable with an explanation. A category describes the available evidence, not a promise that every item is a complete song or a playable event.
+
+## Playback And Analysis
+
+The player supports seeking, repeat, embedded sample loops, and remembered volume and mute. Peak and RMS meters measure the current audio after app volume. Clipping indication and peak hold help identify loud recordings. The optional spectrum follows the playing audio and respects reduced motion preferences.
+
+Stop returns playback to its initial position. Navigation or a project change stops playback and releases the active player resources. Only the selected recording is decoded, with bounded scheduled audio instead of decoding the entire catalog. Individual recordings above 64 MiB are rejected. Multichannel recordings use a stereo auditioning mix.
+
+## Source Checks And Limits
+
+Catalog identities belong to the selected project and source state. Loading checks that the recording still belongs to that catalog and that its source has not changed. After changing source files or project paths, reload the catalog before selecting the recording again.
+
+The bundled decoder supports the observed Vorbis, PTADPCM, Opus, PCM, and ADPCM formats. This does not guarantee playback for every future bank version or codec layout. No game audio is bundled with KM Editor.
+
+Sound Studio is read only. It does not replace, export, or edit audio, write output, or reconstruct complete interactive events. Decoder licenses are available from the player details and in the application assets.
+
+Related: [[3D Model Editor]], [[Project Setup]], and [[Error Codes And Diagnostics]].

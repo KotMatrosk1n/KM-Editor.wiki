@@ -36,7 +36,7 @@ This model explains two important behaviors. Changing a draft does not write a f
 | Core editors | Pokemon, moves, items, trainers, text, behavior, and overworld objects | [[Pokemon Editor]], [[Items Editor]], [[Placement Editor]] |
 | Encounters and Pokemon sources | Wild, fixed, gifted, traded, rental, and raid Pokemon | [[Wild Encounters Editor]], [[Static Encounters Editor]], [[Rental Pokemon Editor]], [[Raid Battles Editor]] |
 | Economy | Shops, regular or bonus raid rewards, and Battle Cafe rewards | [[Shops Editor]], [[Raid Rewards Editor]], Battle Cafe Rewards |
-| Tools | Standalone generation, merging, filtering, and export/import work | [[Randomizer]], [[Mod Merger]], [[Game Dump]] |
+| Tools | Model editing, audio playback, generation, merging, and export/import work | [[Randomizer]], [[Mod Merger]], [[Game Dump]], [3D Model Editor](3D-Model-Editor), [Sound Studio](Sound-Studio) |
 | Hooks and advanced editors | Coordinated script or executable behavior | [[Bag Hook]], [[Catch Cap Editor]], [[Royal Candy]] |
 
 The sidebar lists the public workflows supported for the selected game. A workflow that cannot use the current project may stay visible with a diagnostic, while a workflow marked unavailable is hidden. Standalone tools such as Randomizer remain visible and explain any missing requirements on their own pages. A missing editor is not enabled by a hidden switch.

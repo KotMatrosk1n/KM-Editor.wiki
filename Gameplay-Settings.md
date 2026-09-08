@@ -2,7 +2,7 @@
 
 Gameplay Settings installs the Beta Native Gameplay Menu for exact supported builds. It adds Experience Share, Experience Rate, and Supported EXP Level Cap to a game-owned menu, uses the game's normal navigation and apply behavior, and saves the selected values across launches. It does not require a cheat manager or external overlay.
 
-KM Editor writes only a target-specific package under Output Root. Base ExeFS and Base RomFS remain unchanged.
+KM Editor installs directly into a selected emulator data folder or generates a Console package under Output Root. Base ExeFS and Base RomFS remain unchanged.
 
 ## Supported Builds
 
@@ -16,14 +16,14 @@ The selected edition must match its own exact executable profile. A supported ve
 
 ## Install Or Refresh
 
-1. Validate the intended project in [[Project Setup]].
+1. Close the game and validate the intended project in [[Project Setup]].
 2. Open **Beta Editors > Gameplay Settings**.
 3. Choose Console, Ryujinx or Ryubing, or Eden as the installation target.
-4. Confirm that the package is ready to install, ready with the existing executable, ready to upgrade, or ready to refresh.
+4. For an emulator, choose its data folder. KM checks only the required mod and emulated SD folders. Other emulator folders do not affect validation.
 5. Select the offered review action and inspect the executable source, preserved input, settings journal, and complete target inventory.
 6. Confirm and apply the single-use review.
-7. Fully close the game, copy the generated files to the exact destination shown for the selected target, and relaunch.
-8. Change the supported values from the added in-game controls.
+7. For Console output, copy the generated title and configuration folders to the SD card. Emulator installation already places them in the selected data folder.
+8. Enable the mod if needed, relaunch the game, and use the added in game controls.
 
 An installation starts with Experience Share On, Experience Rate 100 percent, and Supported EXP Level Cap Off unless KM Editor migrates an exactly recognized earlier Gameplay Settings configuration. A refresh regenerates the current package when its content or selected target layout has changed without presenting it as a newer package version.
 
@@ -55,7 +55,7 @@ The cap is deliberately bounded to the verified battle EXP paths. Candy, item, s
 
 ## What KM Editor Creates
 
-The selected installation target changes the actual package layout under Output Root. Use only one target-specific package for a title at a time.
+The selected installation target determines the package layout. Choose an emulator data folder separate from the project Output Root and base sources. The folder must contain `mods` and `sdcard` for Ryujinx or Ryubing, or `load` and `sdmc` for Eden. KM creates the owned package paths beneath those folders.
 
 ### Console
 
@@ -75,14 +75,7 @@ Copy those folders into:
 
 ### Ryujinx Or Ryubing
 
-Generated title layer:
-
-```text
-<Output Root>/mods/contents/<TITLE_ID>/KM-Gameplay-Settings/exefs
-<Output Root>/mods/contents/<TITLE_ID>/KM-Gameplay-Settings/romfs
-```
-
-Fully close the game, use **Open Mods Directory**, and copy the generated `exefs` and `romfs` folders into:
+KM installs directly into:
 
 ```text
 <Emulator data folder>/mods/contents/<TITLE_ID>/KM-Gameplay-Settings/exefs
@@ -93,14 +86,7 @@ Enable the mod before relaunching.
 
 ### Eden
 
-Generated title layer:
-
-```text
-<Output Root>/load/<TITLE_ID>/KM-Gameplay-Settings/exefs
-<Output Root>/load/<TITLE_ID>/KM-Gameplay-Settings/romfs
-```
-
-Fully close the game, use **Open Mod Data Location**, and copy the generated `exefs` and `romfs` folders into:
+KM installs directly into:
 
 ```text
 <Eden data folder>/load/<TITLE_ID>/KM-Gameplay-Settings/exefs
@@ -111,14 +97,14 @@ Enable the mod under **Configure Game > Add-ons** before relaunching.
 
 ### Settings Journal
 
-Every target also creates:
+Console output also creates:
 
 ```text
 <Output Root>/config/km-editor/gameplay-settings/<TITLE_ID>/settings.bin
 <Output Root>/config/km-editor/gameplay-settings/<TITLE_ID>/bundle.manifest
 ```
 
-For a console, copy the generated `config` folder to the SD card root. For an emulator, copy it into the configured emulated SD root. The common defaults are:
+For Console output, copy the generated `config` folder to the SD card root. Emulator installation writes the journal and its adjacent manifest directly into the required emulated SD folder:
 
 ```text
 <Emulator data folder>/sdcard/config/km-editor/gameplay-settings/<TITLE_ID>/settings.bin
@@ -129,7 +115,7 @@ The target layer contains a derived `main`, a capability-adjusted `main.npdm`, t
 
 No SDK DLL, cheat file, cheat manager, or external overlay is required. The guest module resolves the game's existing runtime functions only after the exact executable checks pass.
 
-KM Editor never writes directly into a console SD card or emulator data folder.
+Console packages remain an export workflow. Emulator install, refresh, and removal operate directly on the selected data folder after review.
 
 ## Compatible Existing Executables
 
@@ -161,7 +147,7 @@ flowchart LR
 
 Install, upgrade, refresh, and removal use a complete reviewed target inventory. KM Editor verifies the selected game, exact build, Base ExeFS, Base RomFS, executable source, package manifest, settings journal, target layout, and ownership state before the write and again when applying it.
 
-The operation is rejected if the review expires, is reused, or no longer matches the project. Package writes use the guarded Output Root workflow. A failed write is rolled back. If recovery is required, no further package operation is available until [[Output Safety And Recovery]] resolves it.
+The operation is rejected if the review expires, is reused, or no longer matches the project or selected destination. Package writes use the guarded output transaction workflow, including for emulator destinations. A failed write is rolled back. If recovery is required, no further package operation is available until [[Output Safety And Recovery]] resolves it.
 
 Unknown files are not deleted during removal. Changed, missing, unmanaged, malformed, conflicting, or second-target package files produce a diagnostic instead of being overwritten.
 

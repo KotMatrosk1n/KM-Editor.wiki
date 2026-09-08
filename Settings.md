@@ -101,6 +101,10 @@ Use **Refresh Cache Size** when you only need an up-to-date size reading. Use **
 
 If data still looks stale, confirm the selected game, Base RomFS, and Output Root, then use **Validate Paths** in [[Project Setup]]. A supported loose file in Output Root takes precedence over base archive data. If the source archive itself changed and the correct layer is still not shown, clear that family's cache and reopen the editor.
 
+### 3D Model Resolution
+
+Under **Data Cache**, choose Quarter, Half, or Full Resolution for 3D preview textures. This preference applies to every game. Quarter uses 25 percent of each original dimension, Half uses 50 percent, and Full retains the original dimensions. For example, a 1024 by 1024 texture becomes 256 by 256 in a Quarter preview. Saved models, saved textures, and PNG exports retain their original resolution. Lower settings reduce graphics memory use.
+
 ## Analysis Loading
 
 Analysis loading controls when Workbench prepares Balance Lab, Guided Design, Semantic Merge, Game Tools, Research Lab, and their shared semantic project snapshot.
@@ -160,7 +164,7 @@ Performance diagnostics are opt-in and session-only. They classify each request 
 
 ## Beta Editors
 
-**Show Beta Editors** is saved between launches and defaults to off. Enable it to reveal applicable Beta pages, including the Scarlet and Violet [[3D Model Viewer]]. Each Beta editor still documents its supported games and limitations. This preference controls navigation visibility; it does not change game data.
+**Show Beta Editors** is saved between launches and defaults to off. Enable it to reveal [[Gameplay Settings]] for supported builds. This preference controls navigation visibility; it does not change game data. [[3D Model Editor]] and [[Sound Studio]] are available under Tools for every game without this preference.
 
 ## Interface Language
 

@@ -2,7 +2,7 @@
 
 KM Editor is a Windows editor for Pokemon Sword, Pokemon Shield, Pokemon Scarlet, Pokemon Violet, and Pokemon Legends Z-A mod projects. It turns game records into searchable editors, keeps each game family isolated, and lets you review a complete output plan before anything is written.
 
-The short version: bring clean game files, choose a separate output folder, make your edits, and inspect the Changes page. The base dump stays clean. Your future self sends thanks.
+Provide clean game files, choose a separate output folder, make your edits, and inspect the Changes page. The base dump stays unchanged.
 
 ## Start With Your Game
 
@@ -14,7 +14,7 @@ The short version: bring clean game files, choose a separate output folder, make
 
 Each overview explains the files that game needs, the editor groups it supports, its output choices, and the advanced features that deserve extra attention.
 
-Editor pages are written in layers. The opening and **How To Use It** sections are enough for a first edit. Keep reading for field ownership, source files, stored-value rules, worked examples, and the limits that make an edit safe. Technical detail is there when you want it, not standing in the doorway with a clipboard.
+Editor pages are written in layers. The opening and **How To Use It** sections are enough for a first edit. Keep reading for field ownership, source files, stored-value rules, worked examples, and the limits that make an edit safe.
 
 [[Workbench]] is the shared project hub for recents, pins, bookmarks, saved views, notes, output profiles, read-only exploration, balance studies, guided proposals, supported semantic merging, game-specific analysis, and dump comparison. Shared analysis data can prepare in the background, and opened tools retain their selected internal tabs while you navigate elsewhere. Each tool states whether its current project coverage is complete, partial, or unavailable.
 
@@ -68,7 +68,9 @@ For example, suppose a Pokemon record already has a custom stat in the Output Ro
 | Wild, static, gift, trade, rental, or raid Pokemon | Encounters And Pokemon Sources |
 | Shops, raid rewards, or starting inventory | Economy or Advanced Editors |
 | Supported spawner or object transforms, Pokemon positions, or item pickups | Placement |
-| Preview Scarlet and Violet models and animations | [[3D Model Viewer]] under Beta Editors |
+| Preview models and animations, edit materials, or recolor textures | [3D Model Editor](3D-Model-Editor) under Tools |
+| Browse and listen to game recordings | [Sound Studio](Sound-Studio) under Tools |
+| Edit Team Star boss stats, types, abilities, and ordinary moves | [Starmobiles Editor](Starmobiles-Editor) under Scarlet and Violet Editors |
 | Build-guarded Experience Share, Experience Rate, or Level Cap behavior | [[Gameplay Settings]] under Beta Editors |
 | Other executable behavior such as frame rate, limits, or special mechanics | Advanced Editors and [[ExeFS Patches]] |
 | Plan a Max Lair route or edit Battle Cafe rewards | [[Dynamax Adventures]] and [Sword and Shield Overview](Sword-and-Shield-Overview) |
@@ -80,7 +82,7 @@ For example, suppose a Pokemon record already has a custom stat in the Output Ro
 | Search records, compare layers, study balance, or inspect two dumps | [[Workbench]] and its analysis tools |
 | Check managed output, recover an interrupted write, or restore a checkpoint | [[Output Safety And Recovery]] |
 | Browse completed output operations and recorded edits | [[History]] |
-| A problem that refuses to explain itself politely | Your game's Troubleshooting page, then [[Error Codes And Diagnostics]] |
+| Diagnose a blocked operation | Your game's Troubleshooting page, then [[Error Codes And Diagnostics]] |
 
 **Workflows** is the searchable hub for supported editor workflows in the selected game. It keeps matching workflows visible while you search, shows pending work, and provides direct access to supported viewers and advanced editors. The sidebar remains the full catalogue, including standalone tools and utility destinations.
 

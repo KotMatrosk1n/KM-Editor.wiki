@@ -38,7 +38,8 @@ flowchart LR
 | Encounters | [Wild Encounters](Scarlet-and-Violet-Wild-Encounters-Editor), [Static Encounters](Scarlet-and-Violet-Static-Encounters-Editor), [Tera Raids](Scarlet-and-Violet-Tera-Raids-Editor), [[Gift Pokemon Editor]], [[Trade Pokemon Editor]] |
 | World and economy | [Placement](Scarlet-and-Violet-Placement-Editor), [Shops](Scarlet-and-Violet-Shops-Editor) |
 | Project tools | [[Settings]], [Mod Merger](Scarlet-and-Violet-Mod-Merger), [[Game Dump]], [[Dump Importer]] |
-| Model previews | [[3D Model Viewer]] under Beta Editors, with supported animation and an embedded DX12 viewport |
+| Models and audio | [3D Model Editor](3D-Model-Editor) and [Sound Studio](Sound-Studio) under Tools |
+| Team Star bosses | [Starmobiles Editor](Starmobiles-Editor), below Trainers, for fixed stats, HP multiplier, level, types, abilities, and ordinary moves |
 | Advanced workflows | [Type Chart](Scarlet-and-Violet-Type-Chart), [Fashion Unlock](Scarlet-and-Violet-Fashion-Unlock), [Hyperspace Bypass](Hyperspace-Bypass), TM Machine Controls, Habitat Coordinates, [[Gameplay Settings]] |
 
 ## How Source Layers Work

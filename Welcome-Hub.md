@@ -22,6 +22,8 @@ The **From the developer** card appears below the notes when a featured message 
 
 Hub [[Settings]] follows the selected game for game-specific cache controls. Application-wide preferences, such as layout and language, keep their normal scope.
 
+When the update check finds a newer release, Settings shows the same yellow exclamation mark here as in a game workspace. Open **Settings > Updates** to review and install it.
+
 Documentation, GitHub, Report an issue, and Full changelog open an external browser. The installed version and **Made by Matroskin** credit identify the app independently of the selected game.
 
 Related: [[Installing And Updating]], [[Project Setup]], and [[Settings]].

@@ -23,10 +23,14 @@
 * [[Game Tools]]
 * [[Research Lab]]
 
+### Media Tools
+
+* [[3D Model Editor]]
+* [[Sound Studio]]
+
 ### Beta Editors
 
 * [[Gameplay Settings]]
-* [[3D Model Viewer]]
 
 ## Sword And Shield
 
@@ -106,6 +110,7 @@
 
 * [[Pokemon Editor|Scarlet-and-Violet-Pokemon-Editor]]
 * [[Trainers Editor|Scarlet-and-Violet-Trainers-Editor]]
+* [[Starmobiles Editor]]
 * [[Moves Editor|Scarlet-and-Violet-Moves-Editor]]
 * [[Items Editor|Scarlet-and-Violet-Items-Editor]]
 * [[Placement Editor|Scarlet-and-Violet-Placement-Editor]]
