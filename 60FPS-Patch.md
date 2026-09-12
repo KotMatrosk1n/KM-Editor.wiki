@@ -58,7 +58,7 @@ The managed RomFS set is format-aware rather than a folder-wide speed change:
 | Battle cameras | `romfs/bin/battle/waza/camera/**/*.gfbcama` | Halves the stored clip frame rate while preserving keyframes. |
 | Berry model clips | `romfs/bin/battle/waza/model/anm/ee006_kinomi.gfbanm` and `ew752_kinomi.gfbanm` | Halves the stored clip frame rate. |
 | Battle selectors | Supported `romfs/bin/appli/battle/bin/battle_*.arc` files | Doubles key-select BFLAN frame ranges and frame keys. |
-| Demo sequences | Supported `romfs/bin/demo/sequence/*.bseq` files | Scales scripted demo timelines and applies the opening sequence correction. |
+| Demo sequences | Supported `romfs/bin/demo/sequence/*.bseq` files | Scales scripted demo timelines and absolute frame jump destinations, including evolution, post evolution, title and egg sequences. |
 | Opening crowd | `romfs/bin/archive/demo/share/anime/a_pl0110.gfpak` | Expands `TranslateV0` flipbook data in the two managed animation clips and doubles their stored frame rate and keyframe span for 60 FPS sampling. |
 | Recovery object | `romfs/bin/archive/field/model/unit_obj_pc_recovery01.gfpak` | Sets the three managed recovery clips to frame rate 24. |
 | Ownership manifest | `.km-editor/60fps-patch-manifest.json` | Records the selected groups and recognized generated RomFS output for status, migration, and removal. |
@@ -67,9 +67,9 @@ The managed RomFS set is format-aware rather than a folder-wide speed change:
 
 The general move-effect BSEQ scale is `2.25`. Ball, capture, Dynamax-transition, and supported demo timelines use `2.0`. BSEQ values are rounded away from zero, so the same clean input produces the same output every time.
 
-A BSEQ conversion changes only `FrameCount` plus nonzero command `StartFrame` and `EndFrame` fields. The camera and model passes change frame-rate fields without rebuilding their keyframes. Battle selector archives are narrower still: only members named `anim/*_key_select.bflan` are touched, and only their `pat1` range plus `FLPA`, `FLVC`, and `FLVI` frame keys are scaled.
+A BSEQ conversion changes `FrameCount`, nonzero command `StartFrame` and `EndFrame` fields, and supported absolute frame jump destinations. Jump condition modes and unrelated payload fields remain unchanged. The camera and model passes change frame-rate fields without rebuilding their keyframes. Battle selector archives are narrower still: only members named `anim/*_key_select.bflan` are touched, and only their `pat1` range plus `FLPA`, `FLVC`, and `FLVI` frame keys are scaled.
 
-The camera pass excludes `ballthrow`, `eg_ball`, `eg_hokaku`, `eg_land`, and `hokaku`. The demo pass excludes `sd9010_title.bseq`, `sd9110_evolution.bseq`, and `sd9111_evolution_after.bseq`. Those exclusions prevent a broad timing conversion from claiming sequences with different completion or capture behavior.
+The camera pass excludes `ballthrow`, `eg_ball`, `eg_hokaku`, `eg_land`, and `hokaku`. Opening and demos includes `sd9010_title.bseq`, `sd9110_evolution.bseq`, `sd9111_evolution_after.bseq` and the supported egg sequence. Absolute jump targets use the same scale as their timeline, preventing a jump from landing at an unscaled point after conversion.
 
 The executable side owns verified presentation, fixed-duration, battle-scheduler, and actor-speed instruction sites. It requests the new present interval, points the battle scheduler at 1/60 timing, and pairs actor speed `1.25` with the data-side sequence scaling. It is not safe to copy only the executable or only the RomFS half into a mod pack.
 
@@ -84,6 +84,14 @@ For RomFS files, recognized ownership means the bytes match current deterministi
 A conflict blocks Apply only while its group is selected. Deselecting that group preserves the external file and allows unrelated verified groups to proceed. A selected group with missing or invalid required Base RomFS input is blocked instead of being recorded as an enabled no-op.
 
 [[Mod Merger]] ignores ExeFS but can replace a managed 60FPS RomFS file. If that happens, merge first and reinstall 60FPS Patch afterward when its timing should win.
+
+## Upgrades And Shared Executable Edits
+
+The tool recognizes supported older generated timing files for upgrade and restoration. Recognized obsolete output can be removed even when cleanup is the only required action. Custom files remain protected.
+
+The executable ledger keeps FPS regions separate from [Trainer Whiteout](Trainer-Whiteout) and [Trainer Dynamax](Trainer-Dynamax). Applying or removing any one feature preserves the others.
+
+Opening and demo synchronization does not guarantee perfect audio alignment in every cinematic. The starter presentation can still exhibit audio desynchronization; this release does not claim a correction for that scene.
 
 ## Common Problems Or Limits
 

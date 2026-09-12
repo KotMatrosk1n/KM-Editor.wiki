@@ -26,4 +26,10 @@ When the update check finds a newer release, Settings shows the same yellow excl
 
 Documentation, GitHub, Report an issue, and Full changelog open an external browser. The installed version and **Made by Matroskin** credit identify the app independently of the selected game.
 
+## Current Release Notes
+
+The 2.6.2 notes cover the new Sword and Shield battle tools, shared output recovery, encounter batch staging and Z-A TM updates. Shared changes remain visible under each game filter. Game sections follow Sword and Shield, Scarlet and Violet, then Legends Z-A. The developer card introduces the update and retains the Beta status of the new battle editors.
+
+Install Update can show confirmation and update diagnostics directly in the hub without opening a game first.
+
 Related: [[Installing And Updating]], [[Project Setup]], and [[Settings]].

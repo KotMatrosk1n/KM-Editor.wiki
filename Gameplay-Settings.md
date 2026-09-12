@@ -1,8 +1,14 @@
 # Gameplay Settings
 
-Gameplay Settings installs the Beta Native Gameplay Menu for exact supported builds. It adds Experience Share, Experience Rate, and Supported EXP Level Cap to a game-owned menu, uses the game's normal navigation and apply behavior, and saves the selected values across launches. It does not require a cheat manager or external overlay.
+Gameplay Settings installs the Beta Native Gameplay Menu for exact supported builds. It adds Experience Share, Experience Rate, and Supported EXP Level Cap to a game owned menu, uses the game's normal navigation and apply behavior, and saves the selected values across launches. It does not require a cheat manager or external overlay.
 
 KM Editor installs directly into a selected emulator data folder or generates a Console package under Output Root. Base ExeFS and Base RomFS remain unchanged.
+
+## Sword And Shield Menu Location
+
+In Sword and Shield, open **X > Options** for Experience Share, Experience Rate and EXP Level Cap. These controls use the normal Options navigation and save behavior. The other game families retain their own supported menu integration.
+
+Upgrading a recognized older package removes the old owned PC menu components and preserves saved gameplay values. Modified or foreign files remain protected. A failed gameplay settings save keeps the drafts available rather than reporting success, and Restore Defaults restores vanilla gameplay values before stock options.
 
 ## Supported Builds
 
@@ -119,7 +125,7 @@ Console packages remain an export workflow. Emulator install, refresh, and remov
 
 ## Compatible Existing Executables
 
-KM Editor can build from the verified Base executable, a standalone executable identical to Base, or a compatible existing KM executable that passes the complete ownership and semantic checks for its exact game and build. The standalone executable is a read-only composition source. KM writes a derived executable inside the selected native-menu package and leaves the source untouched.
+KM Editor can build from the verified Base executable, a standalone executable identical to Base, or a compatible existing KM executable that passes the complete ownership and semantic checks for its exact game and build. The standalone executable is a read only composition source. KM writes a derived executable inside the selected native-menu package and leaves the source untouched.
 
 Current KM-managed output must match its ownership ledger and preservation contract. Older known KM output can be accepted without a current ledger only when its complete feature state exactly matches an accepted KM output. A change at the same location as a known edit is not enough by itself.
 

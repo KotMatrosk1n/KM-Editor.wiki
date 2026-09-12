@@ -31,6 +31,8 @@
 ### Beta Editors
 
 * [[Gameplay Settings]]
+* [[Trainer Whiteout]]
+* [[Trainer Dynamax]]
 
 ## Sword And Shield
 
@@ -73,6 +75,7 @@
 
 * [[60FPS Patch]]
 * [[Profanity Filter]]
+* [[Raid Dens]]
 * [[Randomizer]]
 * [[Game Dump]]
 * [[Dump Importer]]

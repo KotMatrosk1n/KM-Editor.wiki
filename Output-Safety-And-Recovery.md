@@ -50,11 +50,19 @@ Scarlet and Violet and Legends Z-A reviewed workflow output commits through one 
 
 For example, a standalone data edit that also needs an archive descriptor is one reviewed output operation. The data file and descriptor are not separate successful applies. If promotion is interrupted, use the recovery state to finish, roll back, or reconcile the operation before writing again. Do not delete recovery metadata to make the blocker disappear.
 
+## Editing After Output Deletion Or Replacement
+
+A missing generated file is a normal editing state. KM Editor uses surviving readable output and vanilla fallback, then creates only the targets required by a newly reviewed edit. This also applies when the configured Output Root or its generated RomFS and ExeFS folders have been deleted. Deleted saved edits are not reconstructed from History.
+
+For example, after deleting a generated trainer file, edit a trainer again and Review. Apply writes the current pending changes over vanilla while preserving unrelated surviving output. A readable replacement from another tool can become the current edit source; an old historical fingerprint alone does not forbid a new reviewed write.
+
+Editing authority and cleanup authority differ. A new valid edit can update current readable data, while cleanup still needs proof that the current file belongs to the requested removal. Malformed sources, conflicting executable regions, active transactions and files changed during Review remain protected.
+
 ## Shared Output Boundary
 
 Normal Changes applies and supported advanced workflow writers coordinate through the same project output lock and recovery state. A writer cannot begin while another output operation owns that boundary, and completed writes invalidate prepared project analysis before it can be reused.
 
-Read-only analysis can proceed from valid source data when an optional Output Root is unavailable before observation starts. This does not authorize output, bypass an active lock, ignore a failed source read, or clear unresolved recovery state. Apply and recovery keep their full output checks.
+Read only analysis can proceed from valid source data when an optional Output Root is unavailable before observation starts. This does not authorize output, bypass an active lock, ignore a failed source read, or clear unresolved recovery state. Apply and recovery keep their full output checks.
 
 ## Project Relocation
 

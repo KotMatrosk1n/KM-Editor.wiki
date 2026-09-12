@@ -49,13 +49,17 @@ The editor identifies exact trainer-owner branches rather than inventing city la
 
 [[Dynamax Adventures]] also includes a bounded Route Planner for previewing Max Lair seeds, searching for required encounter rows, and safely writing a reviewed seed to a configured save.
 
+## Battle Controls
+
+[Trainer Whiteout](Trainer-Whiteout) and [Trainer Dynamax](Trainer-Dynamax) are Beta editors for defeat handling and independent player and opponent Dynamax permissions. [Raid Dens](Raid-Dens) under Tools controls the complete den interaction. Each guide explains its trainer identity, target files and compatibility limits.
+
 ## Editing And Output
 
 Normal editors stage changed records into one edit session. Review them in [[Changes and Apply]] before KM Editor writes Output Root files.
 
 Some tools and advanced editors have their own stage, review, and apply panels because they own coordinated file sets. Standalone tools such as Randomizer and 60FPS Patch clearly show their direct output flow.
 
-[[Gameplay Settings]] appears under Beta Editors for exact Sword and Shield 1.3.2 executables. Its Beta Native Gameplay Menu adds Experience Share, Experience Rate, and bounded Level Cap controls to a game-owned menu for the verified battle and catch award paths. Installation, refresh, and removal use a dedicated package review.
+[[Gameplay Settings]] appears under Beta Editors for exact Sword and Shield 1.3.2 executables. Its Beta Native Gameplay Menu adds Experience Share, Experience Rate, and bounded Level Cap controls to **X > Options** for the verified battle and catch award paths. Installation, refresh, and removal use a dedicated package review.
 
 For a first edit, choose one record with an obvious result, change one field, stage it, and read the plan before applying. For example, change one shop's ordered item list in [[Shops Editor]]. The plan should name that shop change; item prices and behavior should remain outside it. That small test confirms the selected game, source layer, and Output Root before you build a larger mod.
 

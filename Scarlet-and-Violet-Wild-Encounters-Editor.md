@@ -18,6 +18,12 @@ flowchart LR
     G --> H["Relative lot-weight selection"]
 ```
 
+## Drafts And Batch Staging
+
+Edit several records or slots before choosing **Stage Encounter Changes**. The action includes retained encounter drafts outside the current selection and submits shared fields once. Invalid or unavailable drafts prevent partial staging; correct them and try again. Successful staging clears only the submitted values and preserves newer input.
+
+Copy and paste remain drafts until staged. Slot cards, species names, sprites, levels and probabilities reflect valid draft values immediately. Pasting into a focused slot uses that destination and preserves fields outside the clipboard selection. Field ownership remains specific to this game.
+
 ## Finding The Right Slot
 
 The location browser groups related condition rows. A condition row may include:
@@ -41,7 +47,7 @@ For each existing slot, KM Editor can change:
 
 Resolved form labels and sprites help identify supported forms, while raw IDs remain visible for unusual or custom values.
 
-The details panel also preserves read-only technical context such as biome-specific weights, height range, linked group-spawn metadata, band group, voice class, and outbreak weight when present. These values help distinguish similar rows but are not exposed as general editable slot fields.
+The details panel also preserves read only technical context such as biome-specific weights, height range, linked group-spawn metadata, band group, voice class, and outbreak weight when present. These values help distinguish similar rows but are not exposed as general editable slot fields.
 
 ## Lot Weight Is Relative
 

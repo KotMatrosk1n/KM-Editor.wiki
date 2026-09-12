@@ -10,7 +10,7 @@ Project Setup tells KM Editor which game files are trusted as the clean base and
 | **Base ExeFS** | Yes | Clean executable files used for game identification and supported executable patches. |
 | **Output Root** | Required for editor workflows and output | The mod folder KM Editor reads above the base and writes back to. |
 | **Save File** | No | Used only by viewers and tools that inspect save data. |
-| **S/V or Z-A support folder** | Some Scarlet, Violet, and Legends Z-A workflows | Enables archive-backed editors that need the optional support shown in the app. Base path validation can still succeed without it. |
+| **S/V or Z-A support folder** | Yes for Scarlet, Violet and Legends Z-A | Required external support selected by the user. Missing or invalid support blocks editor access and produces Project Setup diagnostics. |
 
 Regular users do not need .NET, Node.js, Rust, Git, or a separate command-line backend. The Windows installer includes the application components KM Editor needs.
 
@@ -50,11 +50,11 @@ For example, an Output Root may already contain a custom move table but no custo
 
 Press **Validate Paths** after selecting a game or changing any project path. Validation checks that:
 
-* Required folders exist.
+* Required base and support folders exist. A configured Output Root may be missing; Apply creates its required directories.
 * The base data matches the selected game.
 * Required game files are present.
 * The Output Root can be used for the selected project.
-* Read-only and editable workflow health can be determined safely.
+* Read only and editable workflow health can be determined safely.
 
 Sword and Shield are identified separately. A Shield ExeFS does not validate as Sword just because the folder structure looks familiar.
 
@@ -69,17 +69,21 @@ If validation fails, read the path status and Diagnostics panel before changing 
 
 ## Health Summary
 
-After validation, Project Setup reports whether read-only workflows and write workflows are enabled.
+After validation, Project Setup reports whether read only workflows and write workflows are enabled.
 
 | State | What it means |
 | --- | --- |
-| Read-only enabled | The clean base project is valid, but no accepted writable Output Root is available, so editor write workflows remain unavailable. |
+| Read only enabled | The clean base project is valid, but no accepted writable Output Root is available, so editor write workflows remain unavailable. |
 | Write workflows enabled | The project is ready to stage and apply supported edits. |
 | Disabled | One or more required paths failed validation. Check the status beside each path. |
 
-An optional support folder can disable only the archive-backed workflows that need it. It does not invalidate the clean base paths or unrelated tools.
+Scarlet, Violet and Legends Z-A editors require the support folder to validate alongside the base paths. Beta Editors also require their setting to be enabled. Remembered paths or a saved Beta preference alone do not make editor groups visible.
 
-Read-only analysis uses the last accepted project health snapshot. When an optional Output Root or its initial metadata layout is unavailable before source observation begins, analysis can continue from sources whose revision it can verify. This does not silently discard a readable output layer: check the source shown by the tool. An active output lock, a failed source read, unresolved recovery, or a later safety failure is still blocking. Write and recovery actions remain unavailable until their complete output checks pass. Automatic recovery checks run only for an editable project with matching valid Base and Output Root paths.
+Read only analysis uses the last accepted project health snapshot. When an optional Output Root or its initial metadata layout is unavailable before source observation begins, analysis can continue from sources whose revision it can verify. This does not silently discard a readable output layer: check the source shown by the tool. An active output lock, a failed source read, unresolved recovery, or a later safety failure is still blocking. Write and recovery actions remain unavailable until their complete output checks pass. Automatic recovery checks run only for an editable project with matching valid Base and Output Root paths.
+
+## Deleted Generated Output
+
+Deleting output files, RomFS or ExeFS subfolders, or the configured Output Root is supported. Editors use surviving readable output and vanilla fallback. Apply creates only the files required by the current pending edits. It does not replay deleted saved edits from History. Invalid base data, malformed surviving output and changes after Review still require correction or a fresh Review.
 
 ## Creating An Output Root
 

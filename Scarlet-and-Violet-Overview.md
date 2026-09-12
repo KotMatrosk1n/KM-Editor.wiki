@@ -8,7 +8,7 @@ For normal data editors, provide:
 
 * A clean Base RomFS with both `arc/data.trpfd` and `arc/data.trpfs`.
 * A separate clean Base ExeFS. Project validation requires both base folders even when the selected data editor reads only RomFS records.
-* The external user-selected dependency folder used for optional Scarlet and Violet data support.
+* The required external support folder selected by the user for Scarlet and Violet editor access.
 * An Output Root where KM Editor can read existing loose output and write the next result.
 * Scarlet or Violet selected as the game.
 * A successful **Validate Paths** result.

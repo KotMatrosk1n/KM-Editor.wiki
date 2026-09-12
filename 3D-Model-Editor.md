@@ -31,6 +31,12 @@ The toolbar sits above the viewport. The inspector has **Parts**, **Materials**,
 
 Animation support includes verified skeletal, visibility, color, and texture coordinate tracks. Some clips contain only material animation. Shorter supported curves retain their final value for the rest of the clip. Shared clips use tracks belonging to the selected model rather than assembling every companion object.
 
+## Category Actions And Closing
+
+Materials contains material properties, tints and texture bindings. Textures contains texture recoloring and inspection. Stage and Discard controls stay in the top area for the active category, and switching categories preserves drafts. Selecting a material outlines its visible meshes.
+
+Close editor remains available while drafts, staged changes or operations exist. The confirmation lets you stay or close and discard unstaged drafts. Staged edits remain in Changes, and already submitted operations can finish after closing.
+
 ## Texture And Material Ownership
 
 Each game family uses its own readers, source resolution, and writers. A model can depend on several geometry, material, texture, and animation resources. A visible model is therefore not necessarily one replaceable file.
@@ -58,6 +64,12 @@ An individual field reset returns to the value loaded for that editing session. 
 Those operations differ when the Output Root already contains a mod. A field reset can return to that loaded mod value, while vanilla restoration uses the clean base assets. Restoration follows the known dependency graph and preserves independent output owners.
 
 Original and Edited comparison keeps the current camera and pauses playback. It does not write either preview to disk. Staging creates a boundary in the model draft history; output transactions are recorded separately in [[History]].
+
+## Recolor Tolerance
+
+At 0 percent, tolerance matches only the source color. At 100 percent, it affects every visible color in the selected texture. Start with a narrow tolerance when changing one color. Materials can also tint a texture, so the visible model color need not equal one pixel in the source image.
+
+An eye can use separate eyelid and iris textures. Select the resource containing the intended region before recoloring; selecting red in an eyelid texture does not select every red iris on the model.
 
 ## Texture Inspection And PNG Export
 

@@ -34,6 +34,8 @@ The player supports seeking, repeat, embedded sample loops, and remembered volum
 
 Stop returns playback to its initial position. Navigation or a project change stops playback and releases the active player resources. Only the selected recording is decoded, with bounded scheduled audio instead of decoding the entire catalog. Individual recordings above 64 MiB are rejected. Multichannel recordings use a stereo auditioning mix.
 
+Supported music track references resolve to complete recordings under Music / BGM. Shared recordings inherit a category when their bank uses agree. Ambiguous uses remain under Other, and original identifiers remain available. Playback still auditions individual recordings rather than reconstructing interactive events.
+
 ## Source Checks And Limits
 
 Catalog identities belong to the selected project and source state. Loading checks that the recording still belongs to that catalog and that its source has not changed. After changing source files or project paths, reload the catalog before selecting the recording again.

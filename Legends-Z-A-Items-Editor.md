@@ -13,7 +13,7 @@ Items Editor changes Z-A item records, prices, bag behavior, use effects, and ma
 ## What You Can Edit
 
 * item type, bag pocket, sort order, stack cap, and prices;
-* machine move assignment and, for ordinary physical machines, TM number;
+* machine move assignment and TM number for base and added physical TMs;
 * mapped use flags and effects;
 * healing, stat boost, experience, friendship, and EV values;
 * whether the item is an evolution item.
@@ -59,9 +59,9 @@ For example, setting Price to `3001` projects Sell price as `1500`. Setting Sell
 
 For ordinary physical machines, the **TM number** control manages the visible number, stored sort number, and machine index as one assignment. The sort number matches the displayed TM number, while the machine index remains one less. Choosing a number already owned by another TM stages a reciprocal swap. It does not change either item's identity, taught move, or name resources.
 
-Physical TM1 through TM160 must remain one exact one-to-one numbering permutation. Materialized KM-owned extensions keep their fixed TM162 through TM201 number and machine-index identity and cannot be renumbered. A project with duplicate, missing, or out-of-range ordinary assignments can be repaired only when the complete staged result restores one unique owner for every base number.
+Base and added physical TMs support numbers 1 through 201. Each physical TM must have a unique number, with sort number N and machine index N minus one. Added rows retain their stable item IDs when renumbered. Choosing an occupied number swaps its owner with the selected TM; an available number needs no reciprocal edit.
 
-Changing the move taught by a physical TM migrates Pokemon compatibility references in place without resizing or reordering the compatibility data. The item's disc icon is synchronized to the taught move's type in the same reviewed output. Ambiguous TM ownership or incompatible source data blocks output instead of guessing. This move migration is separate from the **TM number** control and does not change the item's identity or name resources.
+Changing the taught move migrates Pokemon compatibility from the original assignment while retaining existing compatibility for the selected move without duplicate references. Complete batches use the original assignments, so swaps do not cascade through each other. Moves with no prior compatibility are allowed. The disc icon follows the taught move type. Final duplicate physical TM move assignments and incompatible sources remain invalid. Renumbering alone does not write compatibility data.
 
 ### TM Ownership Model
 
@@ -72,7 +72,7 @@ flowchart TD
     B --> D["Pokemon compatibility references"]
     B --> E["Disc icon from runtime move type"]
     C --> F["Reciprocal number swap when occupied"]
-    D --> G["One reviewed multi-owner output"]
+    D --> G["One reviewed combined output"]
     E --> G
     B --> G
 ```
@@ -80,11 +80,11 @@ flowchart TD
 These are two different edits:
 
 * Choosing another **TM number** exchanges numbering ownership with the item that currently owns that number. It leaves both taught moves and both item identities unchanged.
-* Choosing another **taught move** keeps the selected item identity, replaces compatible move references in their existing positions, and updates the disc icon. It does not renumber the TM.
+* Choosing another **taught move** keeps the selected item identity, migrates compatibility and merges existing selected move references, and updates the disc icon. It does not renumber the TM.
 
 For example, assigning number 25 to the item currently numbered 12 makes the former number-25 owner take 12. Assigning a different taught move to that same item is a separate staged operation with separate compatibility checks.
 
-**Show Unused Items** remains selected while you browse or edit different item records. It no longer resets when another item is selected. Physical TM compatibility shows Pokemon marked present in game by default. **Show all Pokemon** reveals every loaded Personal row without changing compatibility data.
+**Show Unused Items** defaults unchecked and remembers the selected state across browsing, output refresh, project changes and app restart. Physical TM compatibility shows Pokemon marked present in game by default. **Show all Pokemon** reveals every loaded Personal row without changing compatibility data.
 
 ## Editing TM Compatibility
 
@@ -96,17 +96,25 @@ When enabling moves, KM Editor reserves a distinct free position for each new co
 
 Supported sources project 40 KM-owned slots, TM162 through TM201, as **Unassigned**. They map to item IDs 2222 through 2261 and are not physical item rows until assigned. Blank slots do not appear in Pokemon compatibility or Shops and do not create output.
 
-Assign one nonzero move in Items, stage and apply the item change, then reload the project. The first apply materializes only that exact item row and its canonical elemental disc icon. Compatibility and Shops become available only after reload. Bug Buzz and move 405 have no privileged slot.
+Assign a nonzero move in Items. You can stage its TM number and supported ordinary item fields in the same batch, then Review and Apply once. The first Apply materializes only that exact item row and required companion output. Compatibility and Shops become available after Apply and reload. No move has a privileged slot.
+
+For example, assign Vine Whip to unused TM201, choose TM161 and stage both changes before applying. The stable item ID remains 2261. If another physical TM owns 161, numbering swaps with that item. If a selected move is freed by another assignment in the same batch, the final assignment map determines whether the result is valid.
 
 An existing exact owned extension is ordinary source data. Setting its TM move back to **Unassigned** removes only that owned row after all Shop references are removed. It does not rewrite Pokemon compatibility. Ordinary TM1 through TM160 rows cannot be removed through this workflow. Foreign rows are preserved instead of being relabeled or overwritten.
 
-While a slot remains projected, only its TM move can be assigned. Its item type, pocket, TM number, machine index, and internal identity stay fixed. After apply and reload, supported ordinary item fields such as price can follow the normal Items workflow. Legacy TM recovery remains authoritative and must be applied first when the project reports that requirement.
+A projected slot needs a valid pending move assignment before its other supported item changes can apply. Assignment, numbering and ordinary item values can share that operation; the internal item identity remains fixed. Compatibility for the newly assigned move still requires Apply and reload first. Legacy TM recovery must be applied first when the project reports that requirement.
+
+## Combined Output
+
+TM changes can share a session with supported Pokemon, item price and other editor changes. Standalone output includes the archive descriptor entries for every affected table, including Personal when compatibility changes. Trinity Mod Manager and Trinity Bypass use their own layouts. Successive Items and Pokemon operations preserve shared ownership and unrelated fields.
+
+A TM number change alone affects item numbering. A move change can additionally require Personal and its elemental disc icon. The reviewed target list shows the physical write scope rather than assuming every TM edit needs every companion file.
 
 ## Revert A Selected Item To Vanilla
 
 Choose **Start Editing**, then choose **Revert to Vanilla** to stage the complete verified base record for the selected item, including values that are visible but not individually editable.
 
-For a physical TM, restoration also returns Pokemon compatibility to the exact verified base positions and restores the canonical elemental disc icon after checking Pokemon species and form identity. Unrelated compatibility positions and unrelated pending edits remain unchanged.
+For a physical TM, restoration uses Pokemon species and form identity plus vanilla move membership. It remains valid when compatibility positions have moved and can grow the list when necessary. It restores the canonical elemental disc icon while preserving unrelated compatibility and pending edits. If compatibility is unchanged, no Personal file is written.
 
 The action uses the normal Review and Apply workflow and never writes output directly. Finish or discard a local draft for the selected item first. An item that cannot be matched safely to one exact verified base row is blocked with a diagnostic.
 

@@ -50,6 +50,12 @@ The complete Z-A message target includes 427 DAT/TBL pairs in each of 11 languag
 
 This is not a full archive copy. The visible total is derived from supported paths that exist in the selected project, including available language tables. A missing optional language pack is not counted as unfinished work.
 
+## Progress And Existing Cache
+
+Before path validation, Project Setup shows Not checked and Awaiting path validation. Once validated, an existing cache can become Ready after one status request. The initial existing entry check returns its completed count together rather than displaying a step for every entry. Within the session, unchanged source and plan identities can reuse that result.
+
+Performance cache checks include matching source metadata, payload existence and payload size. This is not a full content integrity scan of every cached byte. A configured cache limit can finish preparation with a bounded working set; the status message then explains that uncached files load on demand.
+
 ## Clear, Refresh, And Troubleshooting
 
 **Clear Cache** removes Z-A cache metadata and payloads, refreshes the displayed size, and leaves pending work and the Output Root alone. Validate paths again to rebuild warmup data when Balanced or Performance mode is active.

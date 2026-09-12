@@ -39,6 +39,12 @@ Warmup resumes completed paths, works in small bounded batches, and yields to fo
 
 Cache files are disposable. Missing, stale, unreadable, or incompatible cache state is rebuilt from the current validated base project. Pending changes and generated output are separate data and are not deleted by **Clear Cache**.
 
+## Progress And Existing Cache
+
+Before path validation, Project Setup shows Not checked and Awaiting path validation. Once validated, an existing cache can become Ready after one status request. The initial existing entry check returns its completed count together rather than displaying a step for every entry. Within the session, unchanged source and plan identities can reuse that result.
+
+Performance cache checks include matching source metadata, payload existence and payload size. This is not a full content integrity scan of every cached byte. A configured cache limit can finish preparation with a bounded working set; the status message then explains that uncached files load on demand.
+
 ## Size And Cleanup
 
 [[Settings]] shows mode, maximum size, current size, progress, refresh, and clear controls. Older reusable cache data can be evicted as the configured limit is approached. The active project remains readable even when a payload is not retained, because the source archive is still the authority.

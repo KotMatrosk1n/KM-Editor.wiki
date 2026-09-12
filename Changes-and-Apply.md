@@ -77,6 +77,12 @@ After a successful apply, KM Editor removes the validation and preview diagnosti
 
 Source verification failures show the classified reason, affected relative resource, and corrective guidance before technical details are expanded. Invalid internal review metadata is different from an unreadable source file: follow the named editor or resource guidance rather than assuming every source failure requires changing Project Setup. See [[Error Codes And Diagnostics]] for recovery examples.
 
+## Combined Edits And Failed Output
+
+Review checks the final combined values and resolves required dependencies across editors. An editor creating a shared output file within the transaction does not make another valid pending edit stale merely because its source layer changed. Actual source changes after Review still require another Review.
+
+If Apply fails, pending edits and diagnostics remain, the obsolete Ready plan is cleared, and the progress stays at Review. Correct the named condition and review again. No failed result is presented as completed Written output.
+
 ## Output Buttons
 
 | Game family | Available normal editor output |

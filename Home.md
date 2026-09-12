@@ -16,7 +16,7 @@ Each overview explains the files that game needs, the editor groups it supports,
 
 Editor pages are written in layers. The opening and **How To Use It** sections are enough for a first edit. Keep reading for field ownership, source files, stored-value rules, worked examples, and the limits that make an edit safe.
 
-[[Workbench]] is the shared project hub for recents, pins, bookmarks, saved views, notes, output profiles, read-only exploration, balance studies, guided proposals, supported semantic merging, game-specific analysis, and dump comparison. Shared analysis data can prepare in the background, and opened tools retain their selected internal tabs while you navigate elsewhere. Each tool states whether its current project coverage is complete, partial, or unavailable.
+[[Workbench]] is the shared project hub for recents, pins, bookmarks, saved views, notes, output profiles, read only exploration, balance studies, guided proposals, supported semantic merging, game-specific analysis, and dump comparison. Shared analysis data can prepare in the background, and opened tools retain their selected internal tabs while you navigate elsewhere. Each tool states whether its current project coverage is complete, partial, or unavailable.
 
 ## The Normal Workflow
 
@@ -59,6 +59,10 @@ flowchart LR
 ```
 
 For example, suppose a Pokemon record already has a custom stat in the Output Root. KM Editor loads that custom row, not the clean row underneath it. Changing one ability stages a difference against the custom row, and the output writer preserves the stat while updating the owned ability field. The source label and output plan let you verify that chain before writing.
+
+## Sword And Shield Battle Tools
+
+Use [Trainer Whiteout](Trainer-Whiteout) for defeat handling, [Trainer Dynamax](Trainer-Dynamax) for independent player and opponent permissions, and [Raid Dens](Raid-Dens) for den interaction. Whiteout and Dynamax require Beta Editors to be enabled after path validation.
 
 ## Find The Right Tool
 
@@ -119,6 +123,6 @@ Installed desktop builds check for updates after launch and mark Settings when a
 * [[Project Setup]] for paths, validation, and output modes.
 * [[Editing Workflow]] for drafts, sessions, and advanced editor behavior.
 * [[Changes and Apply]] for validation, plans, and writing output.
-* [[Workbench]] for project tools, read-only analysis, and guided proposals.
+* [[Workbench]] for project tools, read only analysis, and guided proposals.
 * [[Output Safety And Recovery]] for integrity, recovery, cleanup, checkpoints, and relocation.
 * [[Error Codes And Diagnostics]] when a normal diagnostic is not enough.

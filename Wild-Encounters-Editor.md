@@ -11,7 +11,13 @@ Validate the correct game. Sword and Shield have separate vanilla availability m
 1. Open **Encounters & Pokemon Sources > Wild Encounters**.
 2. Select a location, then choose Symbol or Hidden and an available condition.
 3. Select a slot and edit species, form, probability, or level range.
-4. Stage the slot and review it in [[Changes and Apply]].
+4. Continue editing other slots or records as needed, then choose **Stage Encounter Changes** once and review the batch in [[Changes and Apply]].
+
+## Drafts And Batch Staging
+
+Edit several records or slots before choosing **Stage Encounter Changes**. The action includes retained encounter drafts outside the current selection and submits shared fields once. Invalid or unavailable drafts prevent partial staging; correct them and try again. Successful staging clears only the submitted values and preserves newer input.
+
+Copy and paste remain drafts until staged. Slot cards, species names, sprites, levels and probabilities reflect valid draft values immediately. Pasting into a focused slot uses that destination and preserves fields outside the clipboard selection. Field ownership remains specific to this game.
 
 ## Example
 

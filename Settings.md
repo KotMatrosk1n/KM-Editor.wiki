@@ -66,7 +66,7 @@ Reducing the size limit or changing modes can remove entries that no longer fit 
 
 * Use **Minimal** for a one-off project or a machine where disk use matters more than repeated load time.
 * Use **Balanced** when you move among several editors and want verified archive discovery or the Sword/Shield Placement catalog reused without retaining every larger eligible payload.
-* Use **Performance** when you repeatedly reopen data-heavy editors in the same supported project and can spare the configured cache space. The exact extra retained data remains game-family specific.
+* Use **Performance** when you repeatedly reopen data-heavy editors in the same supported project and can spare the configured cache space. The exact extra retained data remains game family specific.
 
 The size limit is still authoritative in Performance mode. If a useful payload does not fit, KM Editor loads it on demand; it does not treat the limit as a suggestion.
 
@@ -142,6 +142,10 @@ Additional choices are **Sovereign**, **Arcane**, **Relic**, **Sword and Shield*
 
 Theme changes apply immediately, persist across sessions, and require no restart. High contrast, color-safe cues, reduced motion, and forced colors continue to compose with or override the selected theme.
 
+## Item Visibility
+
+The Items **Show Unused Items** preference defaults unchecked and remembers explicit changes across output refresh, project changes and restart.
+
 ## Personalization And Workspace Preferences
 
 Below the themes, appearance controls adjust high contrast, color-safe status cues, reduced motion, type scale, and interface density. There is no separate Personalization tab. These preferences do not change game data, output formats, stored record values, or editor validation.
@@ -164,7 +168,7 @@ Performance diagnostics are opt-in and session-only. They classify each request 
 
 ## Beta Editors
 
-**Show Beta Editors** is saved between launches and defaults to off. Enable it to reveal [[Gameplay Settings]] for supported builds. This preference controls navigation visibility; it does not change game data. [[3D Model Editor]] and [[Sound Studio]] are available under Tools for every game without this preference.
+**Show Beta Editors** is saved between launches and defaults to off. After successful path validation, enable it to reveal [[Gameplay Settings]] for supported builds and [Trainer Whiteout](Trainer-Whiteout) and [Trainer Dynamax](Trainer-Dynamax) for Sword and Shield. Scarlet, Violet and Legends Z-A also require a valid support folder before editor groups appear. This preference controls navigation visibility; it does not change game data. [[3D Model Editor]] and [[Sound Studio]] are available under Tools for every game without this preference.
 
 ## Interface Language
 

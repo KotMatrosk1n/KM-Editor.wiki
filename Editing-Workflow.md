@@ -16,7 +16,7 @@ A local draft is what you are changing right now. Staging the record turns its m
 
 Ordinary record editors begin in **Viewing** mode. Their shared session bar sits directly below the search and metrics toolbar and remains visible while the page scrolls. Choose **Start Editing** to enter **Editing** mode for that editor.
 
-Search, filters, record selection, compatibility browsing, timing selectors, and other inspection controls remain available while Viewing because they do not change data. Field inputs, restoration, repair, bulk actions, structural controls, and other mutations require Editing. When a record cannot be edited safely, the bar shows **Read-only** and explains the blocked state where available.
+Search, filters, record selection, compatibility browsing, timing selectors, and other inspection controls remain available while Viewing because they do not change data. Field inputs, restoration, repair, bulk actions, structural controls, and other mutations require Editing. When a record cannot be edited safely, the bar shows **Read only** and explains the blocked state where available.
 
 The bar keeps the current session state and Start Editing action easy to reach. Pokemon also keeps Stage, Cancel, and its draft summary in the active bar, while other editors retain their existing record actions. The layout adapts when the workspace narrows. Dedicated advanced workflows retain their own configure, stage, review, and apply controls when they need separate file ownership.
 
@@ -94,6 +94,12 @@ Changes groups pending rows by editor. Each row identifies the record, field, ne
 Related fields may be staged as one logical record update. This lets KM Editor validate and write them together instead of leaving a record half changed.
 
 Each editor validates and updates the changes it owns while keeping other editors' pending work in the shared session. If a batch fails, it does not publish a partially staged result. For example, a Pokemon compatibility edit and a Trainer team edit can remain together through Stage, Review, and Apply without either editor interpreting the other's field keys.
+
+## Encounter Batches And Shared Dependencies
+
+Wild Encounter drafting can span records and slots. **Stage Encounter Changes** submits the retained drafts together, including records outside the current selection. Shared fields are staged once, and invalid drafts prevent a partial batch.
+
+Combined editor output resolves dependencies before dependent records are written. For example, a Pokemon table change and a trainer party edit can apply together even when the first creates a new output copy of a shared lookup table. A move change is resolved before a dependent Rental Pokemon or Starmobile assignment. This does not bypass final record validity or source checks.
 
 ### Why A Review Can Become Stale
 
