@@ -12,6 +12,8 @@ Validate the matching Sword or Shield Base ExeFS and a writable Output Root. The
 2. Stage Install, review the plan, and apply it.
 3. Stage Uninstall to remove only this feature's patch file.
 
+If the editor reports a legacy patch from version 2.6.3 or earlier, Stage Install again in 2.6.4 or later. Review and apply the replacement to correct its executable address. Existing `exefs/main` edits remain unchanged.
+
 The gym flow still runs. The small handler simply reports that the outfit change succeeded without replacing the current outfit.
 
 ## Example
@@ -38,6 +40,8 @@ The target filename is the full executable build ID:
 | Shield 1.3.2 | `exefs/A16802625E7826BF83B6F9708E475B912A9AB7DF.ips` |
 
 The IPS32 artifact contains the `IPS32` header, one patch record carrying an eight-byte payload at the game-specific handler offset, and the `EEOF` terminator. Its payload is a return-true stub equivalent to `mov w0, #1` followed by `ret`.
+
+Patch addresses include the `0x100` executable header that precedes mapped segment bytes during IPS application. The Sword record targets `0x1472700`, corresponding to text offset `0x1472600`; Shield uses `0x1472730`, corresponding to text offset `0x1472630`. Older recognized records omitted that displacement and must be refreshed. Unknown payloads are never corrected by guessing an address.
 
 Status checks cover both the source handler and the existing artifact. A current or recognized compatible patch can be refreshed. A legacy shape can be migrated. A file with the correct build-ID name but unknown payload is foreign and is never replaced automatically.
 

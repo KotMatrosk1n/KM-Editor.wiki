@@ -152,6 +152,10 @@ Use IV Screen's own uninstall action. A recognized current executable lets KM Ed
 
 ## Editor-Specific Checks
 
+Version 2.6.4 fixes the missing Marnie Wyndon Boosts navigation entry and false executable compatibility errors caused by valid code growth, including supported 60FPS output. Vanilla output and compatible edits without FPS remain supported. If generated output is deleted or recreated after staging, run Review again before Apply. An older review remains invalid once its files change.
+
+For a legacy Gym Uniform Removal patch, use Stage Install, Review and Apply in 2.6.4 or later to refresh the patch address. See [[Gym Uniform Removal]] for the exact output and ownership details.
+
 | Symptom | First check |
 | --- | --- |
 | Wild encounter validation fails | Probability total, empty weighted slots, and min/max level order |
