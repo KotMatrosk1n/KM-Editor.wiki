@@ -63,3 +63,7 @@ The writer changes supported scalar values in place and preserves the table layo
 Staged values include their source revision and previous value. A changed source, duplicate field, invalid range, unsupported move, or stale review stops the write. Reload the current source and restage the intended values before reviewing again. Original restoration matches boss, difficulty, trainer, and event identity against the clean base table instead of assuming that row position alone proves identity.
 
 Related: [Scarlet and Violet Overview](Scarlet-and-Violet-Overview), [Trainers](Scarlet-and-Violet-Trainers-Editor), [[Changes and Apply]], and [[History]].
+
+## Repeated Edits And Long Output Paths
+
+Deeply nested Windows output folders remain usable after the first file is created. Pending Starmobile edits also remain valid after generated output is deleted, with current vanilla fallback and a fresh review. Combined move assignments are checked against the final staged Moves data, so disabling an assigned move cannot produce a partial valid looking output.

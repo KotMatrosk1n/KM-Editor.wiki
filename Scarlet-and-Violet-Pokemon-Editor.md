@@ -88,3 +88,7 @@ Standalone output writes loose files and updates the Scarlet and Violet archive 
 - Keep species, form, evolution method, and argument values internally consistent. Review catches mapped range and reference errors but cannot prove every custom gameplay design.
 - Machine compatibility is the supported editable compatibility group. Empty non-machine compatibility groups are not an invitation to insert arbitrary entries.
 - Use [[Static Encounters|Scarlet-and-Violet-Static-Encounters-Editor]], [[Wild Encounters|Scarlet-and-Violet-Wild-Encounters-Editor]], or [[Tera Raids|Scarlet-and-Violet-Tera-Raids-Editor]] for encounter-specific Pokemon.
+
+## Evolution Moves
+
+Learnset level **0** identifies a move learned on evolution. Enter 0 to set an evolution move; the writer converts it to the game's native marker while preserving unrelated row data. Adding or editing a row uses the same convention.

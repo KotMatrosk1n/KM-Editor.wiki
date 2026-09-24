@@ -4,6 +4,8 @@ KM Editor is a Windows editor for Pokemon Sword, Pokemon Shield, Pokemon Scarlet
 
 Provide clean game files, choose a separate output folder, make your edits, and inspect the Changes page. The base dump stays unchanged.
 
+Basic [Mod Merger](Mod-Merger) is available from Tools before project validation and does not require an original dump. Advanced uses matching original files, with compression support where required. The project setup requirements below apply to ordinary game data editing.
+
 ## Start With Your Game
 
 | Game family | Start here | Troubleshooting |
@@ -126,3 +128,5 @@ Installed desktop builds check for updates after launch and mark Settings when a
 * [[Workbench]] for project tools, read only analysis, and guided proposals.
 * [[Output Safety And Recovery]] for integrity, recovery, cleanup, checkpoints, and relocation.
 * [[Error Codes And Diagnostics]] when a normal diagnostic is not enough.
+
+To combine existing mods, start with [Mod Merger](Mod-Merger). New editor guides include [Legends Z-A Behavior](Legends-Z-A-Behavior-Editor) and [Marnie Wyndon Boosts](Marnie-Wyndon-Boosts).

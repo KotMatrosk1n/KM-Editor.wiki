@@ -109,19 +109,19 @@ The move-data output is loading, while the message entry is either unchanged or 
 
 **Symptom: Mod Merger says Needs Choice**
 
-Both mods changed the same value or byte range differently. Choose the source that should win. Smart Merge can combine non-overlapping changes but will not invent a conflict answer.
+Sources supply different supported field values or complete files. Choose the value or file to keep, then review again. Advanced can combine independent supported edits against matching original data; unknown binary formats do not receive arbitrary byte range merging.
 
-**Symptom: Smart Merge cannot find a base file**
+**Symptom: Advanced cannot find an original file**
 
-Validate a clean Base RomFS. The merger needs base, Mod 1, and Mod 2 to identify which source changed what.
+Select the matching original files in Mod Merger. A missing original data file receives Basic comparison with a warning, so differing values can require more choices. Complete executable image comparison requires matching original ExeFS data.
 
 **Symptom: 60FPS timing changed after a merge**
 
-The merge replaced a managed RomFS timing file. When KM's timing should win, apply the merge first and reinstall [[60FPS Patch]].
+Review which sequence, camera, animation or executable setting was selected. Keep the complete intended timing configuration coherent. Supported cheering outcome edits preserve independent timing, while conflicting complete assets require a deliberate choice. See [60FPS Patch](60FPS-Patch).
 
-**Example: Smart Merge reports one record conflict and several automatic merges**
+**Example: Advanced reports one field conflict and several automatic merges**
 
-The automatic entries are changes the three-way comparison can keep from both mods. The one conflict means both sources changed the same owned data differently. Resolve that entry only; do not switch to whole-file priority unless you intend one source to replace every conflicting change in that file.
+The automatic entries are supported independent changes that can coexist against the original data. The conflict means sources changed the same field differently. Resolve that choice and review again; source order does not silently decide it. See [Mod Merger](Mod-Merger) for package selection and complete file limits.
 
 ## ExeFS Or Hook Feature Is Blocked
 

@@ -1,84 +1,23 @@
 # Scarlet And Violet Mod Merger
 
-The S/V Mod Merger combines enabled RomFS mod sources into one reviewed Standalone output. It understands Scarlet and Violet archive ownership and creates the descriptor needed for loose overrides.
+Use [Mod Merger](Mod-Merger) to combine Scarlet or Violet mods from folders, ZIP, RAR or 7z archives. Basic compares supplied mods without a game dump. Advanced uses matching original files to distinguish independent changes from unchanged data. Select the exact edition when discovery identifies only the family.
 
-Add the sources, order them from lowest to highest fallback priority, preview the result, then apply to a dedicated Output Root. Preview diagnostics tell you whether each conflict was identical, safely combined, or resolved by later-source priority.
+## Workflow And Choices
 
-```mermaid
-flowchart LR
-    A["Folders and archives"] --> B["Normalize nested romfs paths"]
-    B --> C["Apply enabled sources in displayed order"]
-    C --> D{"Same output path?"}
-    D -->|No| E["Keep file"]
-    D -->|Yes| F["Compare bytes and clean base when available"]
-    F --> G["Keep identical bytes"]
-    F --> H["Combine proven non-overlapping edits"]
-    F --> I["Otherwise later source wins"]
-    E --> J["Write loose RomFS, descriptor, and manifest"]
-    G --> J
-    H --> J
-    I --> J
-```
+Add the sources, confirm any optional packages, choose Basic or Advanced and the output layout, then review. Conflicting supported fields require explicit choices; source order does not silently select a winner. Review again after changing a choice or source. Export writes only a current reviewed result.
 
-## Accepted Sources
+Pokemon, moves, items, trainers, encounters, shops and other supported tables can merge structurally. Species and form stay together; encounter minimum and maximum levels must remain ordered. Unsupported layouts, textures, audio and models use complete file choices. See the shared guide for executable patches and all format limits.
 
-Sources may be:
+## Archive And Descriptor Ownership
 
-- Mod folders.
-- Folders that contain a nested `romfs` directory.
-- Zip or rar archives.
-- Archives whose usable files begin inside a nested `romfs` directory.
+Standalone output must pair loose replacements with compatible descriptor data. Basic can use a descriptor supplied by the mods; Advanced can use the original dump. Packed Trinity containers and their descriptors stay paired, and conflicting packed packages can require a complete package choice. Packed Trinity inputs currently require Standalone output. Unnamed packed members cannot become named loose files without a recoverable path.
 
-Paths are normalized to RomFS relative form. Package metadata, unsafe traversal paths, and source copies of `romfs/arc/data.trpfd` are not treated as normal merge files.
+Trinity Mod Manager and Bypass are also available for supported loose inputs. Bypass requires a compatible bypass installed separately. Loose RomFS files alone do not prove a source's intended installation layout; inspect the detection details and use an override when needed.
 
-## Priority And Conflicts
+For example, two supported personal tables that change different fields can combine in Advanced. Two conflicting packed containers may instead need a package choice even if each package contains otherwise supported tables. Inventory coverage is not a promise of structural merging for every member.
 
-Enabled sources are applied in the displayed order. If one file appears in more than one source:
+## Output And Recovery
 
-- Identical bytes are kept once.
-- Compatible changes to different byte ranges can be combined when both files have the same length and a clean base comparison proves the merge.
-- If a smart merge cannot be proven safe, the later enabled source wins and diagnostics explain the fallback.
+Choose a destination separate from every source and the original dump. Changing layouts or removing packages cleans up only reviewed, unchanged files previously written by the merger. Unrelated output is preserved; conflicting unowned files block export. Use **Output safety and recovery** for that destination to inspect history and checkpoints, then review again before another export.
 
-Moving a source later therefore raises its fallback priority. A successful preview is still worth reading, especially for packed files or mods built from different game updates.
-
-### Byte-Level Example
-
-Assume the clean file is four bytes long:
-
-```text
-Clean:    00 00 00 00
-Source A: AA 00 00 00
-Source B: 00 00 00 BB
-```
-
-The files have the same length, and clean-base comparison proves that A changes byte 1 while B changes byte 4. The merged result can therefore be:
-
-```text
-Result:   AA 00 00 BB
-```
-
-If both sources changed byte 1 to different values, their edits would overlap. The later enabled source would win because both byte values cannot occupy the same position. If the clean comparison is unavailable, KM Editor also uses deterministic later-source priority instead of claiming a smart merge it cannot prove.
-
-## Output Ownership
-
-Apply writes:
-
-- Loose files under the selected `romfs` output.
-- A patched Scarlet and Violet `romfs/arc/data.trpfd` descriptor.
-- `.km/sv-mod-merger-manifest.json`, which records files owned by the merger.
-
-The manifest lets later runs remove stale merger-owned files without deleting unrelated output. The source descriptor is skipped because KM Editor creates one that matches the final merged loose files.
-
-The merger does not combine ExeFS content. Advanced executable edits use their own pages and ownership checks.
-
-Preview and apply remain inside the Mod Merger page. Source ordering, conflict resolution, descriptor creation, and manifest ownership are reviewed as one merge operation rather than becoming unrelated rows in [[Changes and Apply]].
-
-## A Safe Merge Pass
-
-1. Add sources and disable anything not intended for this output.
-2. Order them from lowest to highest fallback priority.
-3. Preview the merge and read every conflict diagnostic.
-4. Apply to a dedicated output folder.
-5. Test that output before combining it with unrelated manual files.
-
-If packed base comparisons are unavailable, KM Editor can still use deterministic later-source priority, but it cannot claim a byte-level smart merge for those conflicts.
+Related: [Mod Merger](Mod-Merger), [Package manifests](Mod-Package-Manifests), [Scarlet and Violet overview](Scarlet-and-Violet-Overview).

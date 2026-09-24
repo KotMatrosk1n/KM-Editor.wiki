@@ -2,6 +2,8 @@
 
 Semantic Merge compares supported field-level changes from two user-owned Sword and Shield mods. It shows Base, Mod A, Mod B, current Layered, Pending, and proposed values so you can resolve exact scalar conflicts without falling back to whole-file replacement.
 
+This Workbench workflow compares supported semantic snapshots and recipes. To combine installed mod folders, archives or executable patches, use [Mod Merger](Mod-Merger), which has its own Basic and Advanced review.
+
 ## How To Use It
 
 1. Validate a Sword and Shield project and open **Workbench > Semantic Merge**.

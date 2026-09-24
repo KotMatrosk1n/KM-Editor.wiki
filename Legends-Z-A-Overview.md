@@ -2,6 +2,8 @@
 
 Legends Z-A is an independent KM Editor game family with its own validation, cache, readers, editors, and output planning. Its editor state and output plans stay within Z-A workflow services.
 
+Basic [Mod Merger](Mod-Merger) is available from Tools before project validation and does not require an original dump. Advanced uses matching original files, with compression support where required. The project setup requirements below apply to ordinary game data editing.
+
 ## Start Here
 
 1. Select Legends Z-A in Project Setup.
@@ -101,3 +103,5 @@ This ownership model is why similarly named controls can have different scope:
 When an editor cannot prove the owner, it shows the value as read only or blocks the operation instead of assigning a likely-looking file or row.
 
 See also: [[Project Setup]], [[Editing Workflow]], [[Changes and Apply]], and [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]].
+
+Wild temperament and perception have their own [Behavior editor](Legends-Z-A-Behavior-Editor). Native alpha model scales are edited in [Pokemon](Legends-Z-A-Pokemon-Editor#alpha-size).

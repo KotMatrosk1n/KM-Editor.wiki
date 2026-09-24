@@ -13,6 +13,8 @@
 * [[Workbench]]
 * [[Error Codes And Diagnostics]]
 * [[Settings]]
+* [Mod Merger](Mod-Merger)
+* [Mod Package Manifests](Mod-Package-Manifests)
 
 ### Workbench Tools
 
@@ -98,6 +100,7 @@
 * [[Shiny Rate]]
 * [[Type Chart]]
 * [[Fairy Gym Boosts]]
+* [Marnie Wyndon Boosts](Marnie-Wyndon-Boosts)
 * [[Fashion Unlock]]
 * [[Gym Uniform Removal]]
 * [[Dynamax Adventures]]
@@ -155,6 +158,7 @@
 ### Core Editors
 
 * [[Pokemon Editor|Legends-Z-A-Pokemon-Editor]]
+* [Behavior Editor](Legends-Z-A-Behavior-Editor)
 * [[Trainers Editor|Legends-Z-A-Trainers-Editor]]
 * [[Moves Editor|Legends-Z-A-Moves-Editor]]
 * [[Items Editor|Legends-Z-A-Items-Editor]]

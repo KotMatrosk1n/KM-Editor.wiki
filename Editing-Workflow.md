@@ -121,6 +121,10 @@ stateDiagram-v2
 
 [[Guided Design]] and [[Semantic Merge And Recipes]] can produce bounded proposals or disabled imports. They do not write output directly. Named Change Set management is currently hidden, so a disabled imported set is not a complete apply route.
 
+## Mod Merger
+
+[Mod Merger](Mod-Merger) has its own source list, package selection, comparison review and export destination. Basic can be used before project validation; Advanced adds matching original files. It does not stage imported archives into the normal editor session. Unresolved conflicts or changed inputs require another review before export.
+
 ## Advanced Editor Flow
 
 Some advanced editors keep staging, diagnostics, review, and output inside their own page.

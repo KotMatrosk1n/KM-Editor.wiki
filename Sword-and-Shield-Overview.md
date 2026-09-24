@@ -2,6 +2,8 @@
 
 KM Editor's Sword and Shield workspace is for people building LayeredFS-style data, script, encounter, economy, and executable mods while keeping clean base files untouched.
 
+Basic [Mod Merger](Mod-Merger) is available from Tools before project validation and does not require an original dump. Advanced uses matching original files, with compression support where required. The project setup requirements below apply to ordinary game data editing.
+
 ## What You Need
 
 - A clean Base RomFS folder.
@@ -81,3 +83,5 @@ Feature pages include their actual ownership boundary. A table editor usually ow
 - [[Changes and Apply]] for pending edits and output review.
 - [[Sword and Shield Troubleshooting]] when something is missing, blocked, stale, or ineffective.
 - [[Error Codes And Diagnostics]] when KM Editor produces a reportable error code.
+
+Use [Marnie Wyndon Boosts](Marnie-Wyndon-Boosts) for cheering outcomes in the Wyndon battles. It preserves independent 60FPS timing, like [Fairy Gym Boosts](Fairy-Gym-Boosts).

@@ -2,6 +2,8 @@
 
 Project Setup tells KM Editor which game files are trusted as the clean base and which folder is allowed to receive mod output. Editors stay locked until those paths describe one valid project.
 
+Basic [Mod Merger](Mod-Merger) is available from Tools before project validation and does not require an original dump. Advanced uses matching original files, with compression support where required. The project setup requirements below apply to ordinary game data editing.
+
 ## What You Need
 
 | Path | Required | Purpose |

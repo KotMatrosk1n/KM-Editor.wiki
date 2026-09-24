@@ -2,6 +2,8 @@
 
 Behavior is a Sword and Shield editor for the metadata behind visible overworld Pokemon. It connects a species and form to details such as model anchors, collision size, and grass-shake behavior.
 
+For wild temperament, perception and home range in Legends Z-A, use the separate [Legends Z-A Behavior guide](Legends-Z-A-Behavior-Editor). The two games use different resources and controls.
+
 ## Before You Start
 
 Validate a Sword or Shield project with a writable Output Root. Behavior records are technical and some fields are still intentionally read only.

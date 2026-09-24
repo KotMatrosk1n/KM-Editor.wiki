@@ -10,6 +10,12 @@ Moves Editor edits the Z-A runtime battle and timing records with names from the
 4. Choose **Start Editing**, change the intended fields, and stage the move draft.
 5. Review every battle, timing, and player-damage owner in **Changes** before applying.
 
+## Effect Time
+
+Effect Time is a duration in seconds for effects that consume that field, separate from cooldown. The editor accepts 0 through 45. Normal and Plus variants can differ: Swords Dance uses 20 and 23 seconds, Growl 12 and 15, and Light Screen and Reflect 35 for both in the original data.
+
+It is not a universal status timer. Thunder Wave and Protect can have zero in this field while timed behavior is controlled elsewhere, so zero must not be read as infinite duration.
+
 ## What You Can Edit
 
 Runtime battle controls cover:

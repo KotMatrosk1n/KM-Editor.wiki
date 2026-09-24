@@ -62,6 +62,14 @@ The toolbar bulk actions stage one Pokemon-domain operation across every real lo
 
 Restore verifies row count plus species and form identity. Apply or discard Form changes before staging a vanilla yield restore so the base values cannot be rebound to a different form. These actions overwrite custom values in their owned fields after apply; they are not a toggle that remembers the previous modded values.
 
+## Alpha Size
+
+The Alpha Size group edits native model scale multipliers, shows ordinary midpoint and original alpha values, identifies shared form or gender resources, and offers Restore Vanilla. Manual input accepts two decimal places. A value such as `2.60x` is a native scale, not 260 percent of every Pokemon's ordinary size. `1.00x` is the authored model scale; ordinary midpoint can differ from the original alpha default.
+
+For example, select the exact form, enter `2.60x`, stage, and inspect the size resource in Changes. Reopen after Apply to check the stored result. Restore Vanilla returns the exact original float32 value, even if it has more precision than manual input displays. The same resource can affect other listed forms or genders.
+
+Values must be positive, finite and encodable as float32. There is no established universal gameplay safe maximum. Missing required size fields are inserted automatically for supported forms that did not enlarge by default, including 53 form entries in the current data. This writes RomFS resources and does not require an executable patch. Alpha Size changes do not repair inactive wild AI; see [Behavior](Legends-Z-A-Behavior-Editor).
+
 ## Alpha Moves
 
 Supported species and forms show the **Current** and **Vanilla** Alpha Move values. Choose **Start Editing** to enable the safe move selector or **Restore Vanilla**, then use the normal Stage, Review, and Apply flow.
@@ -123,3 +131,9 @@ Older malformed Pokemon Data output can produce implausible Pokedex numbers or d
 Egg and reminder compatibility are not exposed for arbitrary insertion through the machine controls.
 
 See also: [[Dex Layout|Legends-Z-A-Dex-Layout]], [[Items Editor|Legends-Z-A-Items-Editor]], [[Changes and Apply]], [[Settings]], and [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]].
+
+## Evolution Moves
+
+Learnset level **0** identifies a move learned on evolution. Enter 0 to set an evolution move; the writer converts it to the game's native marker. Ordinary level and mastery data remain independent, and adding or editing a row uses the same convention.
+
+Use the **Relearn** checkbox on existing rows or Add Row to identify and set reminder moves. While checked, the ordinary level input is hidden and the writer stores native marker 254. Unchecking restores the previous entered level; an originally relearn row defaults to 1 when first unchecked. Evolution uses native marker 253 but is displayed and entered as 0. Mastery level is separate and preserved.

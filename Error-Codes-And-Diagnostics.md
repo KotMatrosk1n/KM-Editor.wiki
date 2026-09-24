@@ -73,7 +73,7 @@ flowchart TB
 | --- | --- |
 | `KM-ZA-*` | A known Legends Z-A workflow condition in the Moves, Pokemon, or Items editor. |
 | `KM-SWSH-*` | A known Sword and Shield workflow condition, including Dynamax Adventures and Royal Candy. |
-| `KM-BRIDGE-*` | Communication between the desktop interface and editing backend failed or returned an invalid contract. |
+| `KM-BRIDGE-*` | Backend communication, contract, resource or data conditions. This family also includes classified source and memory failures, so the code alone does not mean the transport failed. |
 | `KM-DESKTOP-*` | A desktop action such as an update, file picker, app restart, window, or shell operation failed. |
 | `KM-UI-*` | The interface encountered a render, background action, or unhandled failure. |
 | `KM-INCIDENT-*` | A deterministic fingerprint for an unexpected failure. It helps match repeated incidents without replacing the semantic code or message. |
@@ -150,3 +150,7 @@ Does it repeat:
 That is enough context to start. No autobiography required, and no one has to guess which Stage button was involved.
 
 Report unresolved problems through [KM Editor Issues](https://github.com/KotMatrosk1n/KM-Editor/issues).
+
+## Mod Merger Review And Recovery
+
+Merger diagnostics distinguish source or package selection problems, unsupported formats, missing comparison data, unresolved conflicts, stale review and unsafe output. Read the reported source and field before retrying. A changed source requires a fresh scan and package confirmation; changed choices or destination contents require another review. Recovery belongs to the selected merge destination through **Output safety and recovery**, not the unrelated game project's Output Root. See [Mod Merger](Mod-Merger).

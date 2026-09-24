@@ -39,7 +39,7 @@ flowchart LR
     E --> F
 ```
 
-For example, a battle-camera file from another mod can coexist with the executable patch only when you deliberately choose which camera file wins. If the 60FPS version should win, complete the merge first and install this patch afterward.
+For example, two conflicting battle camera assets require a complete file choice. Select the asset that belongs with the intended timing configuration; choosing unrelated bytes from each would not establish a coherent camera timeline.
 
 ## What It Writes
 
@@ -55,23 +55,29 @@ The managed RomFS set is format-aware rather than a folder-wide speed change:
 | Data family | Managed location | Stored change |
 | --- | --- | --- |
 | Move-effect sequences | `romfs/bin/battle/waza/sequence/{eg,es,et,ew}*.bseq` plus the required `d230` and `ee*` set | Scales the file frame count and nonzero command start/end frames. |
-| Battle cameras | `romfs/bin/battle/waza/camera/**/*.gfbcama` | Halves the stored clip frame rate while preserving keyframes. |
-| Berry model clips | `romfs/bin/battle/waza/model/anm/ee006_kinomi.gfbanm` and `ew752_kinomi.gfbanm` | Halves the stored clip frame rate. |
-| Battle selectors | Supported `romfs/bin/appli/battle/bin/battle_*.arc` files | Doubles key-select BFLAN frame ranges and frame keys. |
+| Battle cameras | `romfs/bin/battle/waza/camera/**/*.gfbcama` | Preserves original elapsed time data and restores recognized older half speed conversions. |
+| Berry model clips | `romfs/bin/battle/waza/model/anm/ee006_kinomi.gfbanm` and `ew752_kinomi.gfbanm` | Preserves original clip timing and restores recognized older conversions. |
+| Battle selectors | Supported `romfs/bin/appli/battle/bin/battle_*.arc` files | Preserves original animation timing while the runtime handles selection timing; recognized older scaled archives can be restored. |
 | Demo sequences | Supported `romfs/bin/demo/sequence/*.bseq` files | Scales scripted demo timelines and absolute frame jump destinations, including evolution, post evolution, title and egg sequences. |
 | Opening crowd | `romfs/bin/archive/demo/share/anime/a_pl0110.gfpak` | Expands `TranslateV0` flipbook data in the two managed animation clips and doubles their stored frame rate and keyframe span for 60 FPS sampling. |
-| Recovery object | `romfs/bin/archive/field/model/unit_obj_pc_recovery01.gfpak` | Sets the three managed recovery clips to frame rate 24. |
+| Recovery object | `romfs/bin/archive/field/model/unit_obj_pc_recovery01.gfpak` | Preserves original animation data with the current runtime timing and restores recognized older conversions. |
 | Ownership manifest | `.km-editor/60fps-patch-manifest.json` | Records the selected groups and recognized generated RomFS output for status, migration, and removal. |
 
 ## Stored Timing Rules
 
-The general move-effect BSEQ scale is `2.25`. Ball, capture, Dynamax-transition, and supported demo timelines use `2.0`. BSEQ values are rounded away from zero, so the same clean input produces the same output every time.
+Managed move effect, ball, capture, Dynamax transition and supported demo BSEQ timelines use `2.0`. BSEQ values are rounded away from zero, so the same clean input produces the same output every time.
 
-A BSEQ conversion changes `FrameCount`, nonzero command `StartFrame` and `EndFrame` fields, and supported absolute frame jump destinations. Jump condition modes and unrelated payload fields remain unchanged. The camera and model passes change frame-rate fields without rebuilding their keyframes. Battle selector archives are narrower still: only members named `anim/*_key_select.bflan` are touched, and only their `pat1` range plus `FLPA`, `FLVC`, and `FLVI` frame keys are scaled.
+A BSEQ conversion changes `FrameCount`, nonzero command `StartFrame` and `EndFrame` fields, supported multi hit ranges and absolute frame jump destinations. Jump condition modes and unrelated payload fields remain unchanged. Current camera, berry model, battle selector and recovery asset handling retains original elapsed time data. Migration recognizes earlier frame rate or keyframe conversions so their owned timing can be restored without assuming every custom file belongs to KM.
 
-The camera pass excludes `ballthrow`, `eg_ball`, `eg_hokaku`, `eg_land`, and `hokaku`. Opening and demos includes `sd9010_title.bseq`, `sd9110_evolution.bseq`, `sd9111_evolution_after.bseq` and the supported egg sequence. Absolute jump targets use the same scale as their timeline, preventing a jump from landing at an unscaled point after conversion.
+Camera conversion distinguishes verified frame based clips from elapsed time assets. Recognized older conversions can be restored when the current timing model requires original elapsed time data. Opening and demos includes `sd9010_title.bseq`, `sd9110_evolution.bseq`, `sd9111_evolution_after.bseq` and the supported egg sequence. Absolute jump targets use the same scale as their timeline, preventing a jump from landing at an unscaled point after conversion.
 
-The executable side owns verified presentation, fixed-duration, battle-scheduler, and actor-speed instruction sites. It requests the new present interval, points the battle scheduler at 1/60 timing, and pairs actor speed `1.25` with the data-side sequence scaling. It is not safe to copy only the executable or only the RomFS half into a mod pack.
+The executable side owns verified presentation, battle scheduling, attack windup, message waits and input repeat timing. It requests the new present interval and coordinates elapsed time with the data side. Earlier actor speed compensation is not the current timing model. It is not safe to copy only the executable or only the RomFS half into a mod pack.
+
+## Coordinated Timing
+
+The managed configuration also coordinates supported field cameras and shake, fades, script waits, movement and scoped AI timers. Automatic battle message waits, letter reveal, embedded pauses and menu repeat delays retain their intended duration while immediate input can still register each rendered frame. Attack windup follows the supported motion timing.
+
+Sequence conversion also handles supported multi hit ranges and absolute frame destinations. Seconds based fields and unrecognized command payloads are not multiplied merely because they occur in the same file. Selected groups and exact source layouts determine which fields are owned.
 
 ## Output And Compatibility
 
@@ -83,7 +89,7 @@ For RomFS files, recognized ownership means the bytes match current deterministi
 
 A conflict blocks Apply only while its group is selected. Deselecting that group preserves the external file and allows unrelated verified groups to proceed. A selected group with missing or invalid required Base RomFS input is blocked instead of being recorded as an enabled no-op.
 
-[[Mod Merger]] ignores ExeFS but can replace a managed 60FPS RomFS file. If that happens, merge first and reinstall 60FPS Patch afterward when its timing should win.
+[Mod Merger](Mod-Merger) supports executable patches and compatible Advanced executable image comparison as well as RomFS data. Review the selected timing configuration and complete conflicting assets coherently; a field merge is not proof of runtime timing compatibility.
 
 ## Upgrades And Shared Executable Edits
 
@@ -101,3 +107,7 @@ Opening and demo synchronization does not guarantee perfect audio alignment in e
 - **Another mod owns a camera or sequence:** deselect that timing group to preserve the external file, or merge the outputs and apply KM timing last when KM should win.
 
 Related: [[Mod Merger]], [[Hook Architecture]], [[Sword and Shield Troubleshooting]]
+
+## Cheering Outcomes And Shared Scripts
+
+[Fairy Gym Boosts](Fairy-Gym-Boosts) and [Marnie Wyndon Boosts](Marnie-Wyndon-Boosts) own answer outcomes separately from timing. Applying either editor preserves installed timing. Installing, upgrading or removing the supported 60FPS output preserves those custom outcomes. A historical whole file hash does not authorize deleting unrelated outcome edits. Compatible shared script edits, including Raid Dens, are preserved; unsupported custom timing remains protected and can require a conflict choice.

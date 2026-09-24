@@ -79,3 +79,7 @@ The current fingerprint contract proves file existence, primary-stream length, a
 Generic cleanup and checkpoint restore refuse provider-dependent output that cannot be reconstructed safely from ordinary managed files. A refusal is a preservation decision, not evidence that deleting the file manually is safe.
 
 Related: [[Changes and Apply]], [[Project Setup]], [[Workbench]], and [[Error Codes And Diagnostics]].
+
+## Merger Destinations And Long Paths
+
+Mod Merger uses the shared history, ownership and recovery system for its chosen destination. Open **Output safety and recovery** from the merger to inspect that folder, then review again before exporting. Unrelated destination files remain protected when selected packages or layouts change. Valid long Windows paths remain usable for repeated writes and history; private metadata and linked paths still undergo the normal safety checks.

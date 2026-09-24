@@ -2,6 +2,8 @@
 
 Scarlet and Violet use a dedicated editor family in KM Editor. Select the matching game, connect clean base data, choose an Output Root, and validate the project before opening an editor. Normal editors stage changes for one shared review. Advanced executable editors review and apply inside their own pages.
 
+Basic [Mod Merger](Mod-Merger) is available from Tools before project validation and does not require an original dump. Advanced uses matching original files, with compression support where required. The project setup requirements below apply to ordinary game data editing.
+
 ## Start Here
 
 For normal data editors, provide:

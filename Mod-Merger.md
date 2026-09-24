@@ -1,97 +1,91 @@
 # Mod Merger
 
-This page covers the Sword and Shield Mod Merger for RomFS folders. Scarlet and Violet and Legends Z-A use separate archive-aware merger pages.
+Mod Merger is available from the tools navigation before a game project is verified. Add mod folders or ZIP, RAR and 7z archives, choose the game and output folder, then review the merge before exporting.
 
-## Before You Start
+## Quick workflow
 
-Validate a clean Base RomFS and a writable Output Root. Prepare two mod folders with their normal `romfs` structure. ExeFS content is ignored by this tool.
-
-## How To Use It
-
-1. Open **Tools > Mod Merger**.
-2. Choose Mod Directory 1 and Mod Directory 2.
-3. Select the files to include.
-4. Choose Smart Merge, Mod 1 Priority, or Mod 2 Priority.
-5. Stage the merge, resolve any overlaps, then apply.
-
-## Three-Way Merge Model
-
-Smart Merge compares each source with clean base before comparing the sources with each other:
-
-```mermaid
-flowchart TD
-    A["Clean base file"] --> D["Three-way comparison"]
-    B["Mod 1 file"] --> D
-    C["Mod 2 file"] --> D
-    D --> E["Only Mod 1 changed: take Mod 1"]
-    D --> F["Only Mod 2 changed: take Mod 2"]
-    D --> G["Both changed different data: combine"]
-    D --> H["Both changed the same data differently: Needs Choice"]
-```
-
-For example, if Mod 1 changes one trainer record and Mod 2 changes a different trainer record in the same known file, Smart Merge can keep both. If both change the same trainer field to different values, you choose the winner. Priority modes skip that record-level decision for whole-file conflicts.
-
-## Merge Modes
-
-| Mode | Behavior |
-| --- | --- |
-| Smart Merge | Uses clean base as a third reference, combines non-overlapping changes, and asks when both mods changed the same data differently. |
-| Mod 1 Priority | Writes Mod 1 for whole-file conflicts. |
-| Mod 2 Priority | Writes Mod 2 for whole-file conflicts. |
-
-Files selected from only one source are copied. For known trainer, party, Pokemon, item, and shop data, Smart Merge can describe record-level changes. Unknown files can still be safely combined when changed byte ranges do not overlap.
-
-## Smart Merge Outcomes
-
-| Outcome | Meaning | User action |
-| --- | --- | --- |
-| Unchanged | Both selected sources have the same bytes. | None. |
-| Single source | Only one mod changed the base file, or the selected file exists in only one mod. | None; use or copy that source. |
-| Safe merge | Both mods changed disjoint byte ranges in an unknown format. | None; combine both ranges. |
-| Smart Merge | Known records or fields changed without conflict. | None; combine both described changes. |
-| Needs Choice | Both mods changed the same field, byte range, or incompatible whole-file shape differently. | Choose Mod 1 or Mod 2 for that overlap. |
-| Error | A selected file cannot be read or its clean base reference is missing. | Correct the input before staging again. |
-
-Data-aware explanations cover trainer records, trainer party slots, Pokemon personal data, item records, and shop inventories. An unknown format is not treated as undecodable garbage: equal-length files can still use a byte-range merge when the changed ranges do not overlap.
-
-### Byte-Level Example
-
-```text
-Base:  [0, 0, 0, 0]
-Mod 1: [1, 0, 0, 0]
-Mod 2: [0, 0, 2, 0]
-Merged:[1, 0, 2, 0]
-```
-
-Smart Merge keeps both disjoint changes. If both mods changed byte 0 differently, that range would need a choice. Mod 1 Priority would write the complete Mod 1 file for a whole-file conflict; Mod 2 Priority would do the corresponding Mod 2 replacement.
-
-## Output And Safety
-
-Stage builds a preview without retaining full output buffers. Apply verifies expected size and hash, writes a temporary file, verifies it, and then moves it into Output Root. Unrelated output files remain untouched.
+1. Open **Tools > Mod Merger**, add your folders or archives, and confirm any package selections.
+2. Choose the exact game, output layout and a separate output folder.
+3. Choose **Basic**, or select **Advanced** and supply matching original files.
+4. Review the comparison, choose the values or complete files to keep for conflicts, and review again.
+5. Export the reviewed result. Keep its history available for later changes and recovery.
 
 ```mermaid
 flowchart LR
-    A["Reviewed file plan"] --> B["Build output bytes for this file"]
-    B --> C["Verify expected length and SHA-256"]
-    C --> D["Write and verify temporary file"]
-    D --> E["Move into Output Root"]
-    E --> F["Verify final length and hash"]
-    F --> G["Release the file buffer"]
+    A["Add sources"] --> B["Select packages"]
+    B --> C["Basic or Advanced comparison"]
+    C --> D["Review conflicts and output"]
+    D --> E{"Choices complete and sources unchanged?"}
+    E -->|Yes| F["Export merged mod"]
+    E -->|No| D
 ```
 
-Stage retains the classification and expected identity, not every merged output buffer. Apply rebuilds one planned file for the write pass. A failed temporary write does not replace the existing target.
+For example, Mod A changes a Pokemon's type and Mod B changes its learnset. Advanced can combine those supported fields against the original data. If both change the type differently, you choose that field's value. If both replace a texture, choose one complete texture; disjoint bytes do not establish that two image edits can be combined.
 
-An unresolved overlap is not an error; it is a place where KM Editor needs you to choose which source wins.
+The merger checks supported data and ownership rules. It cannot guarantee that every combination of gameplay changes works together at runtime.
 
-## 60FPS Patch Overlap
+## Bundled and optional packages
 
-Mod Merger ignores ExeFS but can replace a RomFS timing file owned by [[60FPS Patch]]. The stage preview warns for known managed overlaps. When KM's timing should win, merge first and reinstall 60FPS Patch afterward.
+Import scans each source before comparing its game files. A single recognized package is added automatically. Sources with multiple packages open a selection dialog. Choose the components to include, inspect their files and documentation, then confirm. The main page retains one compact entry per source with its selected package count. Use **Manage packages** to change the selection later.
 
-## Common Problems Or Limits
+Discovery recognizes installation folders, direct game data paths, executable patches, title folders and nested archives outside game payload folders. RomFS and ExeFS belonging to the same package stay together. Package boundaries are identified before game paths are normalized, so optional components can provide different versions of the same game file without making the entire archive invalid. An archive inside a game payload remains a game file. Unrecognized layouts require an explicit selection.
 
-- **Base file missing:** Smart Merge cannot tell what either mod changed without clean base data.
-- **File needs a whole-file choice:** its length or overlapping structure cannot be merged safely.
-- **One mod disappeared in a conflict:** a priority mode intentionally chose the other whole file.
-- **Executable changes were not merged:** ExeFS is outside this tool.
+Folder names alone do not establish that a package is required, optional or mutually exclusive. Without an author manifest, multiple detected packages start unselected. Shared paths are shown as overlaps and assessed during the normal merge review. They do not automatically make two components mutually exclusive. Basic still requires choices between differing supplied values; Advanced can combine independent changes against the original game files.
 
-Related: [[60FPS Patch]], [[Project Setup]], [[Sword and Shield Troubleshooting]]
+An optional `km-mod.json` author manifest can declare required components, dependencies, recommended selections, game editions and alternative groups. Dependencies are included when selecting a package. Changing an alternative can deselect packages that depend on the old choice, with the adjustment shown in the dialog. Required packages cannot be removed. Alternative groups use radio buttons and can require a selection. Invalid declarations, cyclic dependencies and incompatible required alternatives block import until corrected. See [Package manifests](Mod-Package-Manifests) for the format.
+
+Documentation outside game payloads is displayed as plain text when supported and is excluded from merged game output. Documents never execute commands or alter selections. Explicit direct payload layouts preserve their files, including text files. File and document previews are bounded; the selected package still includes its complete payload.
+
+Confirmed package selections are saved with the merger draft. Changing a selection clears affected conflict choices and requires a fresh merge review. Changed source contents require another scan and confirmation. When optional components are removed after an export, the next review identifies obsolete merger owned output and adjusts the descriptor. Unrelated output remains protected.
+
+## Basic and Advanced
+
+**Basic** does not require an original game dump. It compares the supplied mods. Identical data and files present in only one source combine automatically. When sources contain different values for the same field, choose the value to keep. Without the original data, the merger cannot know whether a value was intentionally edited or was simply included unchanged in a mod.
+
+**Advanced** uses the matching original game files to distinguish edits from unchanged values. Independent changes combine automatically. For example, a type change and a moveset change for the same Pokémon can coexist. Differing edits to the same field require a choice. A file missing from the original dump receives Basic comparison and a warning. Compressed inputs may require the compression support folder.
+
+## Files and conflicts
+
+Every selected payload file is included in the inventory. Supported game tables merge by record and field. Supported tables include Pokémon, items, moves, trainers, gifts, trades, raids, rewards, encounters and shops, with additional behavior, placement, fashion and battle parameter formats depending on the game. Game text entries also merge separately. Trainer party slots and move slots can be compared separately. Ordered lists such as learnsets are compared as a unit.
+
+Related settings stay together during review. Trainer species and form are selected as one identity. Marnie and Fairy Gym answer outcomes keep their effect and direction together. Trainer EV edits and Scarlet/Violet encounter level bounds combine automatically when the result is valid; incompatible combinations require a coherent source choice. Invalid selected totals and bounds block export. Sword/Shield trainer party choices also keep the separate Pokemon count consistent.
+
+Z-A Behavior resources support independent sight, hearing and home range changes. Temperament tags are selected together. Resources with unsupported sense entries retain complete file review. Direct Trinity imports preserve their resource directories, including Behavior paths and unknown directories in an explicitly selected direct layout.
+
+Unknown formats, unsupported table extensions and incompatible record layouts retain their complete bytes. When their contents differ, choose a complete file. The merger does not infer a safe binary edit from arbitrary differing bytes. Textures, audio and models use complete asset choices. Other formats without a preserving structural writer also require a complete file choice. Unknown table extensions are reported explicitly.
+
+Supported GFPAK containers can combine independent member changes. Sword and Shield resident encounter, nest and reward members also support field comparison. Packed Trinity data and its descriptor stay paired. Overlaps with supplied loose paths are inspected before those paths are exposed in the output. Packed Trinity inputs currently require Standalone output. Members without recoverable filenames cannot be converted into named loose files. Conflicting packed containers require a complete package choice. Differences in descriptor metadata can also require a complete descriptor choice.
+
+Use the file list and search to locate conflicts. Select values individually or use one source for the displayed conflicts. Review again after changing a choice. Export remains unavailable while conflicts are unresolved or the review is stale.
+
+## Executable patches
+
+IPS and IPS32 files combine by target address in both modes. Patch records and RLE runs are decoded before comparison. Related writes within an executable word or a recognized Sword/Shield feature are reviewed together, so choices cannot splice incompatible instructions or modes. A complete setting that agrees with identical partial writes combines automatically. Independent writes outside the selected setting are retained.
+
+Build identifiers in patch filenames group patches for the same executable even when they arrive in different folders. Shortened identifiers are expanded only when they match one supplied full identifier. PCHTXT binary sections compile into IPS32 using their build identifier, enabled state, offset shifts and byte order. Disabled sections remain inactive. Unknown directives, mixed build collections and unsupported patch layout changes block export rather than being ignored.
+
+Complete executable images need Advanced mode and the matching original ExeFS files for region comparison. Build identity, segment geometry and unrelated metadata must remain compatible. If a package combines a replacement executable with an IPS patch for that build, the original image is required and the result is written as one merged executable. Basic cannot determine which bytes of a complete executable were intentionally changed.
+
+Recognized Sword/Shield executable features use their reserved regions when comparing settings. Shiny Rate modes remain coherent, and Hyper Training uses one minimum level choice across its executable, script and supported dialogue. Advanced mode can supply missing dependent Hyper Training files from the original dump. Unrelated executable features and dialogue entries remain independently mergeable.
+
+## Game detection and output
+
+Title folders, executable metadata and recognizable game paths provide detection evidence. The merger asks for an exact edition when only a game family is identifiable. Loose RomFS files alone do not prove whether a package expects Standalone or Bypass installation. Review the detection details and set a source override when needed. An explicit Trinity source layout treats direct paths as RomFS payloads.
+
+Sword and Shield use Standalone output. Scarlet, Violet and Z-A also offer Trinity Mod Manager and Bypass layouts. Standalone output requires compatible descriptor data when loose replacements override packed files. Basic can use a descriptor supplied by the mods; Advanced can use the original dump. Bypass output requires the compatible bypass to be installed separately and does not install it automatically.
+
+The output folder must be separate from the sources and original dump. Unrelated output files remain in place. Differing files that the merger cannot prove it owns block export. Changing output formats removes only reviewed, unchanged files previously written by this merger.
+
+## Review and recovery
+
+Source content, choices, original comparison data and output state are checked again before export. A changed source or destination requires another review. Exports use the shared transaction, ownership and recovery system.
+
+Open **Output safety and recovery** for the reviewed destination to inspect history, recovery, checkpoints and cleanup. Opening these tools invalidates the previous review. Review again before the next export. The tools remain associated with that destination while you edit the merge draft.
+
+The draft retains the inputs, settings and choices locally. A fresh review is required after reopening the editor. A storage warning appears if the draft cannot be retained.
+
+## Limits
+
+A merge accepts up to 64 sources and 64 selected packages, 100,000 input files, 1 GiB of expanded input and 256 MiB per file. Each source can contain up to 64 discovered packages and three nested archive levels. Nested expansion shares the input byte budget. An export supports up to 2,048 file changes and 1 GiB of output. Original comparison data and conflict previews also have bounded memory limits. Larger packages must be divided into smaller groups. Structural table comparison has additional format limits; complete file review is used when safe field reconstruction is unavailable. Executable patches support up to 1,000,000 expanded write bytes per source patch and 4,000,000 per combined patch. PCHTXT sources are limited to 8 MiB. Executable images are limited to 128 MiB of decoded segments each and 512 MiB across a comparison.
+
+Related: [Sword and Shield](Sword-and-Shield-Overview), [Scarlet and Violet merging](Scarlet-and-Violet-Mod-Merger), [Legends Z-A merging](Legends-Z-A-Mod-Merger), [Output safety and recovery](Output-Safety-And-Recovery).

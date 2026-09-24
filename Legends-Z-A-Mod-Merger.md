@@ -1,53 +1,25 @@
 # Legends Z-A Mod Merger
 
-Mod Merger combines ordered Z-A data mods from folders or supported archives. It handles RomFS/data content only; executable changes are outside this tool.
+Use [Mod Merger](Mod-Merger) to combine Legends Z-A mods from folders, ZIP, RAR or 7z archives. Basic works before project validation without an original dump. Advanced compares against matching original files. Compressed data may also require the compression support folder.
 
-## Typical Workflow
+## Workflow And Choices
 
-1. Open **Mod Merger** and add each source folder or archive.
-2. Put the sources in the priority order you want and disable anything that should be ignored.
-3. Build the preview and inspect every conflict or skipped entry.
-4. Apply the merged result only when the source order and conflict decisions are correct.
-5. Keep the generated ownership manifest with the output for later refreshes or cleanup.
+Add sources, select components when a package dialog appears, choose the game and a separate output folder, then review. Advanced combines independent supported edits; conflicting values require a choice. Source order does not silently override conflicts. Changing choices or inputs requires a fresh review before export.
 
-## Sources And Priority
+The merger handles supported Pokemon, move, item, trainer, shop, text, Behavior and other registered data. Behavior sight, hearing and home range values can merge independently, while temperament tags stay together. Resources with unsupported sense entries use complete file choices. Textures, models, audio and unknown formats also use complete file choices.
 
-Sources can be folders, folders containing a nested `romfs` directory, ZIP files, or RAR files. Disable a source to omit it without removing it. When two incompatible sources own the same file, the later enabled source has priority.
+For example, one mod can change hearing range and another sight range in the same supported Behavior resource. Advanced can preserve both. Two different temperament tag selections require one coherent choice; combining all tags could introduce competing temperaments.
 
-The preview distinguishes several cases:
+## Layouts And Packed Data
 
-* identical files are deduplicated;
-* same length edits to separate byte ranges can be combined when a clean base comparison proves that safe;
-* overlapping or structurally incompatible changes use source priority and produce conflict context;
-* entries outside RomFS data and source descriptors are skipped.
+Standalone, Trinity Mod Manager and Bypass layouts are available for compatible inputs. Standalone needs compatible descriptor data for loose overrides of packed content. Basic uses a supplied descriptor when available; Advanced can use the original. Bypass requires a separately installed compatible bypass.
 
-Some smart comparisons need the **Pokemon Legends Z-A Support Folder**. Without it, the merger can still use source priority, and the preview explains when a proven merge is unavailable.
+Explicit direct Trinity imports preserve their resource directories, including Behavior paths and unknown directories in the selected payload. Packed Trinity data and descriptors remain paired, conflicting containers require a package choice, and packed inputs currently require Standalone output. The merger does not invent filenames for unnamed members or promise field comparison for every packed resource.
 
-## Merge Decision Model
+## Packages, Executables And Recovery
 
-```mermaid
-flowchart TD
-    A["Two enabled sources target one file"] --> B{"Bytes identical?"}
-    B -->|Yes| C["Deduplicate"]
-    B -->|No| D{"Same length and clean base available?"}
-    D -->|No| E["Later source wins with conflict context"]
-    D -->|Yes| F{"Changed byte ranges are separate?"}
-    F -->|Yes| G["Combine both edits"]
-    F -->|No| E
-```
+The [package dialog](Mod-Merger#bundled-and-optional-packages) handles optional components and author declared alternatives. Executable patches are supported under the shared guide's address and build rules; complete executable images require Advanced and matching original ExeFS data.
 
-For example, if Source A changes bytes 10 through 13 and Source B changes bytes 40 through 43 in the same-length file, a clean base comparison can prove that both edits are disjoint. If both sources change byte 12, the overlap is a priority conflict and the later enabled source wins.
+Output stays separate from sources. Removing packages or changing layouts cleans only reviewed, unchanged merger owned files. Open **Output safety and recovery** for destination history and checkpoints. Changes to the destination invalidate the previous review.
 
-This byte-range merge is used only when the clean comparison proves the file shape and ownership. A structural change, length change, missing base comparison, or overlapping range falls back to explicit source priority.
-
-## Apply Behavior
-
-Mod Merger has its own preview and apply flow. Its result follows the Standalone layout: loose data under `romfs`, a descriptor for the final merged output, and an ownership manifest. It does not use the normal Changes page or the Output for Trinity actions.
-
-On a later apply, the manifest lets KM Editor remove files that are still merger owned and unchanged without deleting unrelated output.
-
-Always review source order and conflicts before applying. Do not copy an older descriptor over the generated result by hand, and do not mix another tool's files into the same managed output without reviewing ownership.
-
-The merger does not use the normal Changes page because its plan owns a complete merged output set rather than individual editor fields. It also does not merge executable changes. If a source includes executable content, handle that content through its documented installation path instead of assuming Mod Merger included it.
-
-See also: [[Z-A Overview|Legends-Z-A-Overview]] and [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]].
+Related: [Mod Merger](Mod-Merger), [Package manifests](Mod-Package-Manifests), [Behavior](Legends-Z-A-Behavior-Editor), [Legends Z-A overview](Legends-Z-A-Overview).

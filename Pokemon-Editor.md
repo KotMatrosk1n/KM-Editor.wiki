@@ -69,3 +69,7 @@ Personal, evolution, and learnset changes for one Pokemon can be staged together
 - **Evolution text shows a numeric fallback:** the custom value is preserved, but its name may not exist in the loaded item data.
 
 Related: [[Moves Editor]], [[Items Editor]], [[Wild Encounters Editor]], [[Sword and Shield Troubleshooting]]
+
+## Evolution Moves
+
+Learnset level **0** identifies a move learned on evolution. Enter 0 to set an evolution move; the writer converts it to the game's native marker while preserving unrelated row data. Adding or editing a row uses the same convention.

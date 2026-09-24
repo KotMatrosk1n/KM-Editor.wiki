@@ -49,3 +49,7 @@ The editor changes only known answer slots in six Fairy Gym BSEQ files. It does 
 - **Staging is blocked:** a required file is missing or the mapped answer slot was changed to an unknown shape.
 
 Related: [[Trainers Editor]], [[Changes and Apply]], [[Sword and Shield Troubleshooting]]
+
+## Timing And Merge Compatibility
+
+Applying or restoring answer outcomes preserves installed 60FPS timing. Installing or removing the supported timing patch preserves custom answer outcomes. Mod Merger treats an answer's effect and direction as one coherent choice. See [Marnie Wyndon Boosts](Marnie-Wyndon-Boosts) for the separate Wyndon cheering editor.

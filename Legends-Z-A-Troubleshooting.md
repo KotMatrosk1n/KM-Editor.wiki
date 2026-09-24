@@ -200,11 +200,11 @@ Dex Layout is a hybrid exception when it changes the Regular boundary. Trinity M
 
 ## Mod Merger Reports Conflicts Or Leaves Stale Files
 
-Review enabled source order; later incompatible sources win. Identical files and provably separate same length edits can merge automatically, but structural or overlapping changes require priority.
+Review selected packages and the reported field or file conflicts. Basic compares supplied data; Advanced uses matching originals to combine independent supported changes. Conflicts require explicit choices and another review. Unsupported structures and assets use complete file choices, and source order does not silently override them. See [Mod Merger](Legends-Z-A-Mod-Merger).
 
-Keep the merger's ownership manifest with its output. On later applies it allows safe cleanup of files that are still merger owned and unchanged. If another tool has modified those files, KM Editor leaves them alone and reports the conflict.
+Use **Output safety and recovery** for the merge destination to inspect ownership and history. Later exports can clean up files that remain merger owned and unchanged. If another tool has modified those files, KM Editor preserves them and reports the conflict.
 
-For a confused archive or descriptor state, select a fresh empty Output Root and keep the current output unchanged as a backup. Validate the new root and apply one small known edit. Add other sources back only after that result works.
+For an unresolved archive or descriptor problem, inspect the source and layout diagnostics, select compatible inputs, and review again. You can use a separate empty merge destination to check the result while preserving the current output. Basic does not require project validation; Advanced still requires the matching original comparison files where needed.
 
 ## Safe Recovery Checklist
 

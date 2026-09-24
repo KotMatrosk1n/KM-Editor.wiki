@@ -61,9 +61,9 @@ For a Base RomFS project:
 
 For S/V Mod Merger sources:
 
-* Folders, zip archives, and rar archives may contain a direct or nested `romfs` directory.
-* Check preview diagnostics for skipped metadata, unsafe paths, unreadable entries, or conflicting files.
-* The merger ignores a source descriptor and creates one for the final loose output.
+* Folders, ZIP, RAR and 7z archives may contain direct data, installation folders or several selectable packages.
+* Check review diagnostics for unsafe paths, unreadable entries, unsupported layouts or conflicting files.
+* Standalone needs compatible descriptor data for loose overrides. Basic can use a supplied descriptor; Advanced can use the original. Packed data and its descriptor remain paired.
 
 If a source opens outside KM Editor but not in the merger, unpack it to a folder and retry. This separates archive packaging trouble from the RomFS files themselves.
 
@@ -120,9 +120,9 @@ An advanced executable editor instead writes `exefs/main` and uses only Standalo
 
 ## Two Mods Change The Same File
 
-In S/V Mod Merger, later enabled sources win when a smart merge cannot be proven. Byte changes can be combined only when the files are the same length, changes do not overlap, and comparison with clean base data is available.
+In [Mod Merger](Scarlet-and-Violet-Mod-Merger), conflicts require explicit choices. Advanced can combine independent supported fields against matching originals. Unknown formats and incompatible structures use complete file choices; separate byte changes alone do not prove a safe merge.
 
-Use a dedicated output folder, order sources deliberately, and read conflict diagnostics. The merger manifest owns only merger generated files. ExeFS content is outside this merger and must be handled separately.
+Use a dedicated output folder and inspect package selections, game detection and output layout before review. Only unchanged merger owned files qualify for cleanup. Executable patches are supported under the shared build and address rules, while complete executable images require Advanced and matching originals.
 
 ## Safe Recovery Sequence
 

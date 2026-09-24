@@ -41,3 +41,7 @@ Missing output falls back to vanilla. Apply creates only the output required by 
 Trainer Whiteout remains Beta. The control covers supported defeat handling for original roster IDs; it does not author new battle scripts or guarantee every modified story branch.
 
 Related: [[Trainers Editor]], [[Trainer Dynamax]], [[Raid Dens]], and [[Changes and Apply]].
+
+## Compatible Executable Growth
+
+Whiteout can coexist with supported tools that grow the executable text region. It still checks build identity, segment addresses, bounds and its owned instructions. Applying or removing Whiteout preserves unrelated executable content and registered 60FPS changes.
