@@ -28,7 +28,7 @@ Documentation, GitHub, Report an issue, and Full changelog open an external brow
 
 ## Current Release Notes
 
-The 2.6.2 notes cover the new Sword and Shield battle tools, shared output recovery, encounter batch staging and Z-A TM updates. Shared changes remain visible under each game filter. Game sections follow Sword and Shield, Scarlet and Violet, then Legends Z-A. The developer card introduces the update and retains the Beta status of the new battle editors.
+The 2.6.5 notes cover editable YAML, Sword and Shield options and held items, trainer tools, the Beta Titan Swapper, custom model previews and cache improvements. Shared changes remain visible under each game filter. Game sections follow Sword and Shield, Scarlet and Violet, then Legends Z-A. The developer card is titled Build the adventure you want to play and invites feedback from people creating with KM Editor.
 
 Install Update can show confirmation and update diagnostics directly in the hub without opening a game first.
 

@@ -15,6 +15,7 @@
 * [[Settings]]
 * [Mod Merger](Mod-Merger)
 * [Mod Package Manifests](Mod-Package-Manifests)
+* [Editable YAML Game Dumps](Editable-YAML-Game-Dumps)
 
 ### Workbench Tools
 
@@ -35,6 +36,7 @@
 * [[Gameplay Settings]]
 * [[Trainer Whiteout]]
 * [[Trainer Dynamax]]
+* [Titan Swapper](Titan-Swapper)
 
 ## Sword And Shield
 
@@ -76,6 +78,7 @@
 ### Tools
 
 * [[60FPS Patch]]
+* [Fix AI Flags](Fix-AI-Flags)
 * [[Profanity Filter]]
 * [[Raid Dens]]
 * [[Randomizer]]
@@ -93,6 +96,8 @@
 
 * [[Royal Candy]]
 * [[Starting Items]]
+* [Game Options](Game-Options)
+* [Held Item Chance](Held-Item-Chance)
 * [[NPC Item Gift]]
 * [[Catch Cap Editor]]
 * [[IV Screen]]

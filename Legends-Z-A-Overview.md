@@ -105,3 +105,9 @@ When an editor cannot prove the owner, it shows the value as read only or blocks
 See also: [[Project Setup]], [[Editing Workflow]], [[Changes and Apply]], and [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]].
 
 Wild temperament and perception have their own [Behavior editor](Legends-Z-A-Behavior-Editor). Native alpha model scales are edited in [Pokemon](Legends-Z-A-Pokemon-Editor#alpha-size).
+
+## Editable Dumps And Cache Reuse
+
+[Game Dump](Legends-Z-A-Game-Dump) defaults to editable YAML across its available categories, including Behavior and supported Scripted Bosses fields. [Dump Importer](Legends-Z-A-Dump-Importer) stages those records through the existing validators with precise source locations for invalid fields. Technical exports and item price tables remain supported.
+
+[Data Cache](Legends-Z-A-Data-Cache) retains matching prepared progress across project reopenings and retries brief metadata publication locks. Current output stays separate from persistent base data.

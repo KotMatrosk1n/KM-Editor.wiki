@@ -86,6 +86,12 @@ Open **Output safety and recovery** for the reviewed destination to inspect hist
 
 The draft retains the inputs, settings and choices locally. A fresh review is required after reopening the editor. A storage warning appears if the draft cannot be retained.
 
+## Sword And Shield Option Policies
+
+[Game Options](Game-Options) and [Held Item Chance](Held-Item-Chance) are coherent executable owners. Their hooks, descriptors or species/form table must be chosen together when they conflict. The merger does not splice six percentages independently into totals above 100 or pair one mod's hooks with another's malformed table. Independent supported executable owners can still compose through the ordinary reviewed merge.
+
+For example, two mods with conflicting held item policies require a policy choice. Choosing a complete policy preserves its table relationships; it does not by itself decide conflicting personal item IDs, which belong to separate Pokemon records. Inspect both targets when combining item distributions.
+
 ## Limits
 
 A merge accepts up to 64 sources and 64 selected packages, 100,000 input files, 1 GiB of expanded input and 256 MiB per file. Each source can contain up to 64 discovered packages and three nested archive levels. Nested expansion shares the input byte budget. An export supports up to 2,048 file changes and 1 GiB of output. Original comparison data and conflict previews also have bounded memory limits. Larger packages must be divided into smaller groups. Structural table comparison has additional format limits; complete file review is used when safe field reconstruction is unavailable. Executable patches support up to 1,000,000 expanded write bytes per source patch and 4,000,000 per combined patch. PCHTXT sources are limited to 8 MiB. Executable images are limited to 128 MiB of decoded segments each and 512 MiB across a comparison.

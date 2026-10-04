@@ -1,6 +1,6 @@
 # Legends Z-A Dump Importer
 
-Dump Importer previews bulk item price changes from CSV, TSV, or JSON, then sends accepted rows to the normal Changes review. It never writes output directly.
+Dump Importer accepts editable YAML from available Z-A Game Dump categories as well as bulk item price tables in CSV, TSV or JSON. Preview stages accepted changes for normal Changes review and never writes output directly. The price table workflow below remains supported.
 
 ## Quick Import
 
@@ -10,9 +10,15 @@ Dump Importer previews bulk item price changes from CSV, TSV, or JSON, then send
 4. Correct rejected rows and preview again until the accepted values are right.
 5. Review the resulting Items changes in **Changes** before applying output.
 
+## Editable YAML
+
+Export the desired categories as YAML in [Game Dump](Legends-Z-A-Game-Dump), edit supported `values` fields and preview each changed file here. Categories include Behavior, supported Pokemon alpha configurations, Text and Scripted Bosses as well as ordinary records. Shared alpha configurations and existing boss selector rules remain enforced; reference fields do not become editable.
+
+YAML validates the entire file before staging. An invalid entry preserves the prior session and reports its file, line, column and field. A valid reimport replaces only that document's imported batch while retaining unrelated work. Keep record IDs, source fingerprints and document identity intact. See [Editable YAML Game Dumps](Editable-YAML-Game-Dumps) for examples, limits and source recovery.
+
 ## Available Profile
 
-The current and only profile is **Z-A Items Price Dump**. It is selected automatically. Every row needs an existing item ID and at least one editable price.
+The CSV, TSV and JSON profile is **Z-A Items Price Dump**, selected automatically. YAML uses the exported category schema instead. Every row needs an existing item ID and at least one editable price.
 
 | Field | Accepted headers | Meaning |
 | --- | --- | --- |

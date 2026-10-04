@@ -140,3 +140,9 @@ When the cause is unclear:
 Once the isolated edit works, reintroduce other output in small groups. This makes the first conflicting file or source order visible without sacrificing the known good base project.
 
 Return to [[Scarlet And Violet Overview|Scarlet-and-Violet-Overview]] for editor links and output mode boundaries.
+
+## Titan Replacement Or Partner Problems
+
+[Titan Swapper](Titan-Swapper) intentionally keeps the original story actor. Its battle replacement uses a separate actor for the chosen phase. Confirm the selected phase and edition, and do not combine it with native Gameplay Options. Unrecognized custom compiled script changes remain blocked.
+
+For Arven's five Titan partner teams, use supported base form lead changes and keep Terastallization disabled. A reviewed recovery of older KM owned output can accompany a different editor's Apply; inspect the additional targets. External modifications are not silently replaced. Full custom encounter behavior remains a Beta limitation.

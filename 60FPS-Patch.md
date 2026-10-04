@@ -79,6 +79,12 @@ The managed configuration also coordinates supported field cameras and shake, fa
 
 Sequence conversion also handles supported multi hit ranges and absolute frame destinations. Seconds based fields and unrecognized command payloads are not multiplied merely because they occur in the same file. Selected groups and exact source layouts determine which fields are owned.
 
+## Input During List Scrolling
+
+The executable timing core consumes each accepted press or repeat once and retains queued direction changes until list scrolling can process them. The queue holds up to sixteen inputs while preserving the original bounds, wrapping and perpendicular input behavior; it clears when the list becomes inactive.
+
+After updating KM Editor, reapply **Apply configuration** to existing 60FPS output to receive this correction. Updating the desktop app alone does not rewrite a previously generated `exefs/main`. The normal upgrade and restoration checks preserve unrelated executable features. Verify rapid controller D-pad taps through both upward and downward scroll transitions in your game setup.
+
 ## Output And Compatibility
 
 Apply validates the complete selected configuration before writing. It installs the executable core, writes selected groups, removes recognized KM timing from deselected groups, updates ownership, and commits the whole reviewed operation together. A failed ordinary commit rolls back. An uncertain recovery state blocks another output operation until [[Output Safety And Recovery]] is resolved.

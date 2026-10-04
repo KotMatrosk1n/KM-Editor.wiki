@@ -7,10 +7,16 @@ Game Dump exports supported Z-A project data as readable files for reference, co
 1. Validate the Z-A project whose effective data you want to inspect.
 2. Open **Game Dump** and choose one or more categories.
 3. For Text, keep the default **All languages** choice or choose one explicit game-text language.
-4. Select the format offered for each category and choose an empty or dedicated destination.
+4. Use the default editable YAML format or choose an available technical format, then select an empty or dedicated destination.
 5. Read the generated manifest before treating the export as complete.
 
 For example, export Items as TSV plus JSON when you want a spreadsheet-friendly table and a structured copy of the same supported records. The Items output can then be used as a reference while preparing a price file for [[Dump Importer|Legends-Z-A-Dump-Importer]].
+
+## Editable Records
+
+[Editable YAML Game Dumps](Editable-YAML-Game-Dumps) separates editable `values` from reference fields. Text parts retain their exported language identity and exact controls. Large categories split into numbered files near 4 MiB boundaries without splitting a record. Import each changed file separately; files above 64 MiB are rejected.
+
+For example, change a supported level in a trainer's exported party `values`, keep the party entry's ID and source fingerprint, then preview the YAML and inspect the trainer pending edit. A stale source or one invalid field prevents that whole file from replacing its prior imported batch.
 
 ## Categories
 
@@ -25,9 +31,10 @@ For example, export Items as TSV plus JSON when you want a spreadsheet-friendly 
 * Items
 * Placement
 * Shops
+* Behavior
 * Type Chart
 
-Table categories can export TSV, CSV, JSON, or TSV plus JSON. Text can export TXT, JSON, or TXT plus JSON. Each selected category receives its own folder, and the dump includes a manifest describing the files and any diagnostics.
+Every available category offers editable YAML. Table categories also support their existing TSV, CSV, JSON or combined formats, and Text retains TXT and JSON exports. Each selected category receives its own folder, and the dump includes a manifest describing the files and any diagnostics.
 
 **Scripted Bosses** exports 30 verified profiles: 27 primary boss controllers and dedicated Kakuna, Beedrill, and Binacle follower controllers. The complete catalog contains 149 actions and 325 action-phase cells. The primary-boss scope remains 140 actions and 316 cells. Each nested profile describes Battle Stages, HP Phases, controller actions, selectors, Normal/Plus/Boss runtime variants, availability, and editability. JSON is the clearest format when you need to retain that nested relationship; tabular formats are useful for sorting projected rows.
 
@@ -35,11 +42,11 @@ Table categories can export TSV, CSV, JSON, or TSV plus JSON. Text can export TX
 
 Z-A Text export is independent from KM Editor's interface language. It defaults to all 11 supported game-text languages, or you can choose exactly one: English, Spanish, French, German, Italian, Japanese Kana, Japanese Kanji, Korean, Latin American Spanish, Simplified Chinese, or Traditional Chinese.
 
-All selected languages are combined into `Text/text.json`, `Text/text.txt`, or both. Every output row carries its language. TXT rows use `Language`, `Label`, and `Value` columns separated by tabs; JSON keeps the structured language, message key, source path, line index, and value fields.
+For the technical JSON and TXT formats, all selected languages are combined into `Text/text.json`, `Text/text.txt`, or both. Every output row carries its language. TXT rows use `Language`, `Label`, and `Value` columns separated by tabs; JSON keeps the structured language, message key, source path, line index, and value fields.
 
 The verified clean inventory contains 427 DAT/TBL message pairs and 76,810 editable DAT lines in each language, or 844,910 editable lines across all 11. Game Dump uses the complete unpaged Text source inventory, not only the 500-row page currently visible in Text Viewer. A project missing a requested language can resolve English fallback data with a warning; the manifest records requested language, resolved language, whether fallback was used, a fallback reason when available, source-file count, and row count so the substitution remains explicit.
 
-Use Game Dump to take a readable snapshot, compare data before and after an edit, or prepare item price data for [[Dump Importer|Legends-Z-A-Dump-Importer]]. An unavailable category remains blocked with a diagnostic instead of producing a result that looks complete.
+Use Game Dump to take a readable snapshot, compare data or edit supported YAML values for [Dump Importer](Legends-Z-A-Dump-Importer). An unavailable category remains blocked with a diagnostic instead of producing a result that looks complete.
 
 ## How A Dump Is Built
 
@@ -61,6 +68,6 @@ Generation is transactional across the complete selected run. A failure discards
 
 ## Read-Only Boundary
 
-Export destinations are separate from the Output Root. A dump is reference data, not a loadable mod and not a reviewed change plan. Editing a generated CSV or JSON file does nothing to the project unless a supported importer explicitly accepts it and sends accepted rows through Changes.
+Export destinations are separate from the Output Root. A dump is reference data, not a loadable mod and not a reviewed change plan. Editing a generated file does nothing to the project until Dump Importer accepts and stages it for Changes. YAML preserves game, category, language, document and record identities and source fingerprints; technical price imports retain their separate supported columns.
 
 See also: [[Z-A Overview|Legends-Z-A-Overview]], [[Dump Importer|Legends-Z-A-Dump-Importer]], and [[Z-A Troubleshooting|Legends-Z-A-Troubleshooting]].

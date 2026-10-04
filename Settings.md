@@ -221,3 +221,7 @@ If a normal KM Editor button or heading remains in the wrong language, report th
 * [[Legends Z-A Data Cache|Legends-Z-A-Data-Cache]]
 * [[Text Viewer]]
 * [[Error Codes And Diagnostics]]
+
+## Prepared Cache Reuse
+
+Sword and Shield, Scarlet and Violet, and Legends Z-A reuse matching prepared data after reopening projects. Sword and Shield retains supported category results; the packed families retain their progress and the payloads allowed by the selected mode. Missing or invalid files are rebuilt, and base cache identity remains separate from live Output Root edits. Clear only the selected family's cache when you deliberately want to rebuild it.

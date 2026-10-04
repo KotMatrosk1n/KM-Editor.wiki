@@ -179,3 +179,11 @@ Include:
 - What you changed, what the plan said it would write, and what happened in game.
 
 Do not post private project paths or copyrighted game files. See [[Error Codes And Diagnostics]] for reportable error messages.
+
+## Starting Options Or Held Item Chances Look Unchanged
+
+Game Options sets starts, not a forced reset of every visible existing save choice. Off remains player selectable unless Hide is checked. A hidden saved value falls back to the configured start. See [Game Options](Game-Options) before diagnosing an existing save as unchanged output.
+
+For [Held Item Chance](Held-Item-Chance), confirm the species and form, whether custom rates are enabled, duplicate or empty slots, and any explicit encounter item override. If Gameplay Settings is installed, refresh and upgrade that separate package after changing either policy.
+
+After a desktop update, existing 60FPS output needs its configuration reapplied to receive the list scrolling input correction. Keep both the required executable and selected timing groups active.

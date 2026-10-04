@@ -94,3 +94,9 @@ Advanced executable editors are different. They offer only **Output as Standalon
 * Use an advanced editor's uninstall action instead of replacing its generated `main` by hand.
 
 For symptom-based recovery steps, see [[Scarlet And Violet Troubleshooting|Scarlet-and-Violet-Troubleshooting]].
+
+## Titan Battles And Partners
+
+[Titan Swapper](Titan-Swapper) is a 4.0.0 Beta Editor with eleven edition appropriate phases. It keeps the original story actor and chooses a separate base form combat replacement. Complete encounter behavior remains pending game verification, and native Gameplay Options is incompatible.
+
+The five Titan partner teams also synchronize supported lead identity edits with their scene actors and cannot enable Terastallization. Older eligible unchanged KM owned output can be repaired in the next reviewed editor operation, preserving current choices and external files. See [Trainers](Scarlet-and-Violet-Trainers-Editor) for partner ownership and [Editable YAML Game Dumps](Editable-YAML-Game-Dumps) for supported data imports.

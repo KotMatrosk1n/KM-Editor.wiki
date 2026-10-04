@@ -42,6 +42,10 @@ flowchart LR
 
 The editor groups these records by Pokemon for workflow purposes, but it does not collapse forms into one row. This is why confirming the form before staging is important.
 
+## Wild Held Items
+
+The three item slots belong to each species and form's personal data and are shared across encounter locations. The same values appear in [Held Item Chance](Held-Item-Chance) and [Wild Encounters](Wild-Encounters-Editor). They are not independent percentages or an extra item per encounter row. Use Held Item Chance for normal and boosted rates, including the stock matching first two slots exception and per Pokemon overrides.
+
 ## Compatibility Groups
 
 Use **Enable All**, **Disable All**, or **Restore Vanilla** for a supported compatibility group. These actions include eligible entries hidden by search. The changes remain in the local draft until staged; Cancel discards them and a failed stage preserves the draft for correction.

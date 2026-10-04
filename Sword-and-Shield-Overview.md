@@ -85,3 +85,11 @@ Feature pages include their actual ownership boundary. A table editor usually ow
 - [[Error Codes And Diagnostics]] when KM Editor produces a reportable error code.
 
 Use [Marnie Wyndon Boosts](Marnie-Wyndon-Boosts) for cheering outcomes in the Wyndon battles. It preserves independent 60FPS timing, like [Fairy Gym Boosts](Fairy-Gym-Boosts).
+
+## Starting Options, Held Items And AI Repair
+
+[Game Options](Game-Options) sets stock starting values and hides individual selections. [Held Item Chance](Held-Item-Chance) edits three items and independent normal and boosted rates per Pokemon and form. Both belong to Advanced Editors and support the verified 1.3.2 builds. Installed Gameplay Settings packages must be refreshed and upgraded after either executable policy changes.
+
+[Fix AI Flags](Fix-AI-Flags) is a Tools workflow for reviewed legacy switching candidates. [NPC Item Gift](NPC-Item-Gift) includes Mum's starting pocket money separately from bag item grants. [Trainers](Trainers-Editor) displays calculated base prize choices while retaining the stored rate.
+
+[Editable YAML Game Dumps](Editable-YAML-Game-Dumps) exports supported editable records and imports them through their normal owners. It does not expose every standalone executable setting.

@@ -84,7 +84,11 @@ Use [Trainer Whiteout](Trainer-Whiteout) for defeat handling, [Trainer Dynamax](
 | Swap Z-A trainer pool members or edit trainer identity and fashion data | [Legends Z-A Overview](Legends-Z-A-Overview) and [Legends Z-A Trainers Editor](Legends-Z-A-Trainers-Editor) |
 | Edit existing Z-A clothing prices or shop lineup references | [Fashion Catalog](Legends-Z-A-Fashion-Catalog) |
 | Inspect Z-A map markers, named flag definitions, or Pokemon resource references | [Game Tools](Game-Tools) |
-| A readable export, an imported dataset, or combined mods | Game Dump, Dump Importer, Randomizer, or Mod Merger |
+| Editable YAML, technical exports, or imported records | [Game Dump](Game-Dump), [Editable YAML Game Dumps](Editable-YAML-Game-Dumps) and [Dump Importer](Dump-Importer) |
+| Starting options or per Pokemon item chances in Sword and Shield | [Game Options](Game-Options) and [Held Item Chance](Held-Item-Chance) |
+| Review possible legacy trainer switching selections | [Fix AI Flags](Fix-AI-Flags) |
+| Separate Titan combat replacements in Scarlet and Violet | [Titan Swapper](Titan-Swapper), under Beta Editors |
+| Combine existing mods | [Mod Merger](Mod-Merger) |
 | Search records, compare layers, study balance, or inspect two dumps | [[Workbench]] and its analysis tools |
 | Check managed output, recover an interrupted write, or restore a checkpoint | [[Output Safety And Recovery]] |
 | Browse completed output operations and recorded edits | [[History]] |

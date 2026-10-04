@@ -157,6 +157,12 @@ The operation is rejected if the review expires, is reused, or no longer matches
 
 Unknown files are not deleted during removal. Changed, missing, unmanaged, malformed, conflicting, or second-target package files produce a diagnostic instead of being overwritten.
 
+## Stock Options, Held Items And Titan Output
+
+Sword and Shield [Game Options](Game-Options) controls stock starting values and hidden selections separately from this native gameplay menu. [Held Item Chance](Held-Item-Chance) controls per Pokemon item rates. Both can be composed into the native package, but the installed package contains a separate combined executable. After applying or restoring either standalone policy, refresh this editor and upgrade its package. Editing the standalone Output Root does not update an already installed copy automatically.
+
+Scarlet and Violet [Titan Swapper](Titan-Swapper) is incompatible with native Gameplay Options. Both require ownership of the supported compiled script, and a complete combined package is not supported. The editor blocks that combination rather than overwriting one feature with the other.
+
 ## Important Limits
 
 - The Native Gameplay Menu remains Beta while emulator and physical-console runtime testing is completed for every supported game and build.

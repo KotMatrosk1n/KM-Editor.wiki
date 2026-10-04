@@ -14,7 +14,7 @@ Validate the project and choose a dedicated destination folder that does not ove
 4. Inspect the selections above and confirm the selected category count in the numbered **Review** section.
 5. Choose **Generate Dump Files**.
 
-Formats can include TSV, CSV, JSON, or TXT depending on the category. Tabular formats are convenient for review; JSON keeps richer structure and provenance.
+YAML is the default editable format for every available category. Export, change supported `values` fields, then preview the file in Dump Importer to stage it through the owning editor. [Editable YAML Game Dumps](Editable-YAML-Game-Dumps) explains record identities, source fingerprints, exact error locations and reimport ownership. TSV, CSV, JSON and TXT remain available where supported for technical review.
 
 ## How Export Resolution Works
 
@@ -36,7 +36,7 @@ Export is a projection, not a byte-for-byte backup. A TSV row can make a mapped 
 
 ## Game Differences
 
-Both shared workflows can export items, Pokemon, moves, text, trainers, gifts, trades, wild and static encounters, shops, placement, and the type chart when their sources are available. Sword and Shield also has rental, raid battle, raid reward, raid bonus reward, and behavior categories. Scarlet and Violet has a Tera Raid category instead.
+Both shared workflows can export items, Pokemon, moves, text, trainers, gifts, trades, wild and static encounters, shops, placement, and the type chart when their sources are available. Sword and Shield also has rental, raid battle, raid reward, raid bonus reward, behavior and Held Item Chance categories. Scarlet and Violet has a Tera Raid category instead.
 
 ## Output
 
@@ -78,6 +78,6 @@ If you later change an item price in the Output Root, validate that project and 
 - **An existing file at a selected category path was replaced:** that exact path is the requested output target even when an older manifest is absent or untrusted. Restore your own copy if needed, then use a dedicated destination for the next generation.
 - **The previous dump remains after a failure:** this is intentional atomic behavior. Fix the reported category or destination problem and generate again.
 - **The dump differs from the editor:** run **Validate Paths** after changing Output Root, then export again.
-- **An exported column cannot be imported:** export support is broader than import-profile support.
+- **An exported column cannot be imported:** YAML edits only registered `values` fields; reference fields and unsupported structural changes remain outside the importer.
 
 Related: [[Dump Importer]], [[Legends Z-A Game Dump]], [[Project Setup]], [[Sword and Shield Troubleshooting]], [[Scarlet and Violet Troubleshooting]]

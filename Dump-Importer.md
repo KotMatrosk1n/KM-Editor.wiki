@@ -1,6 +1,6 @@
 # Dump Importer
 
-Dump Importer previews supported CSV, TSV, or JSON item-price files and stages accepted rows into the normal edit session. This shared page covers Sword and Shield plus Scarlet and Violet; Legends Z-A uses [[Legends Z-A Dump Importer]]. The selected game automatically chooses its single current Items-price profile.
+Dump Importer accepts editable YAML Game Dumps and supported CSV, TSV or JSON item price files. It stages accepted changes into the normal session without writing output. This shared page covers Sword and Shield plus Scarlet and Violet; Legends Z-A uses [Legends Z-A Dump Importer](Legends-Z-A-Dump-Importer). YAML categories follow their exported game identity, while price tables use the selected game's automatic Items price profile.
 
 ## Before You Start
 
@@ -9,14 +9,20 @@ Validate a writable project and keep the source file outside the Output Root. Pr
 ## How To Use It
 
 1. Open **Tools > Dump Importer**.
-2. Browse to a `.csv`, `.tsv`, or `.json` file.
+2. Browse to an exported `.yaml` or `.yml` file, or a supported `.csv`, `.tsv` or `.json` price table.
 3. Choose **Preview Import**.
 4. Review accepted, skipped, and rejected rows plus diagnostics.
 5. Continue to [[Changes and Apply]] for accepted edits.
 
-There is no profile selector or separate Stage action. A successful preview with valid headers stages its accepted rows immediately for review in Changes.
+There is no separate Stage action. A successful preview stages its accepted changes for review in Changes. YAML validates the entire selected file before replacing its prior imported batch. One invalid YAML entry keeps the complete previous session. Price tables instead accept or reject complete rows after the file and headers pass validation.
 
-## Preview Pipeline
+## YAML Records And Reimports
+
+Edit the exported `values` fields while retaining the header, record IDs, source fingerprints and `read_only` context. Errors include the filename, one based line and column, and full field path. Large exports split at record boundaries; import each changed part separately.
+
+Each `document_id` owns its prior imported batch independently of the semantic editor owner. Reimporting that document replaces its previous imported changes, preserving other documents and unrelated manual fields. Returning a field to its original value or omitting it removes that document's prior imported edit; it does not delete a game record. Source changes require a fresh export. See [Editable YAML Game Dumps](Editable-YAML-Game-Dumps) for category specific conflicts and a worked format example.
+
+## Price Table Preview Pipeline
 
 Preview separates table validation, row checks, and staging. A file that parses successfully can still contain rows that do not satisfy the selected game's Items-price rules.
 
@@ -32,7 +38,7 @@ flowchart LR
     F --> I["Current pending edit session"]
 ```
 
-This is deliberately narrower than Game Dump. Exporters can describe many categories, while an importer profile exists only where KM Editor can map external columns back to verified record fields and run the same range and relationship checks as the editor.
+This diagram describes the CSV, TSV and JSON price path. YAML uses the broader category schemas documented in [Editable YAML Game Dumps](Editable-YAML-Game-Dumps), with stable record identities, exact source checks and whole file admission. Neither path can create arbitrary records or bypass the owning editor's validation.
 
 ## Supported Item Price Profiles
 
@@ -80,7 +86,7 @@ Using the CSV above against a project where item 1 already costs 450 produces a 
 
 Accepted means ready to join the pending session, not written. Open Changes, review the item identities and output targets, then apply through the normal workflow.
 
-## Output And Safety
+## Price Table Output And Safety
 
 Accepted rows stage only valid changed values. Blank or unchanged rows are skipped. A rejected row stages none of its fields and explains the problem in Diagnostics.
 
@@ -93,6 +99,6 @@ If path, read, parse, or header validation fails before a valid table exists, KM
 - **You cannot choose a profile:** this is intentional. Confirm the selected game; its current Items-price profile is automatic.
 - **Every row is skipped:** values may match the project or contain no editable columns.
 - **Rows are rejected:** check headers, IDs, ranges, and duplicate fields.
-- **A Game Dump category cannot be imported:** not every export has an import profile.
+- **A Game Dump category cannot be imported:** use its editable YAML export. Technical CSV, TSV and JSON imports remain limited to the supported price profile.
 
 Related: [[Game Dump]], [[Sword and Shield Items Editor|Items-Editor]], [[Scarlet and Violet Items Editor|Scarlet-and-Violet-Items-Editor]], [[Legends Z-A Dump Importer]], [[Changes and Apply]], [[Error Codes And Diagnostics]]

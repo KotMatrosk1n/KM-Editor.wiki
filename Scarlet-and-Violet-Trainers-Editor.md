@@ -4,6 +4,8 @@ The Trainers Editor changes Scarlet and Violet trainer setup and party rows.
 
 Select a trainer, edit the trainer-level battle settings or its party slots, then choose **Stage Trainer Changes**. You can retain edits across several trainers before submitting them together. Names, classes, locations, and source labels help identify the row, while the controls show the fields that can be written safely.
 
+Trainer search uses the displayed name, ignoring case and surrounding spaces. Source identifiers and party data do not create additional name matches.
+
 ## Trainer Setup
 
 The editable trainer-level fields are:
@@ -55,6 +57,12 @@ Random remains a separate explicit choice where the source supports it. The edit
 When a party Pokemon uses default moves, KM Editor resolves its visible moves from the Pokemon's level up learnset at the trainer level. Editing any displayed move materializes all four visible slots and changes that Pokemon to manual moves. This prevents the three untouched slots from being lost when only one move is changed.
 
 For example, if the resolved set displays A, B, C, and D and you replace C, the staged manual set is A, B, the replacement, and D. The other visible moves are carried into the row deliberately.
+
+## Titan Partner Teams
+
+The five Titan partner teams synchronize supported form 0 lead species changes with the corresponding scene actors. Alternate form identity changes are not supported for these teams. Their Can Terastallize control is disabled because enabling it can prevent the encounter from progressing. Existing enabled data offers an explicit disable draft; Stage, Review, Apply and YAML reject changes that leave a touched Titan team enabled. Other Arven fights and ordinary partners retain their controls.
+
+[Titan Swapper](Titan-Swapper) owns the opponent's separate combat replacement. Changing Arven's lead does not select that opponent. Eligible unchanged output from older KM versions can be repaired as part of the next reviewed output, with current choices and unrelated edits preserved.
 
 ## Projected Stats
 

@@ -8,7 +8,7 @@ Validate the correct game and Output Root. Trainer names and classes come from t
 
 ## How To Use It
 
-1. Open **Editors > Trainers** and search for a trainer.
+1. Open **Editors > Trainers** and search the displayed trainer name. Search ignores case and surrounding spaces; IDs, party members and source metadata are not name matches.
 2. Confirm the class, battle type, source, and team size.
 3. Edit trainer setup or one of the six party slots.
 4. Continue with other trainer records or party slots as needed, then choose **Stage Trainer Changes** once.
@@ -27,6 +27,17 @@ Disabling Dynamax for an applicable party member also disables incompatible Dyna
 The raw trainer `Gift` field is not the editor for fixed defeated-trainer or NPC item rewards. Use [[NPC Item Gift]] for confirmed scripted item grants.
 
 **MAX IV** stages all six IVs at 31 for every occupied party slot on the selected trainer. Empty slots are skipped, and IVs already at 31 do not create extra pending fields.
+
+## Base Prize Money
+
+The Base prize money dropdown shows amounts calculated from the last occupied trainer party slot's level and the stored rate:
+
+```text
+base prize = last occupied party slot level x rate x 4
+rate = whole number from 0 through 255
+```
+
+For a last occupied slot at level 25, rate 60 gives a base prize of 6,000. A higher level Pokemon earlier in the team does not replace that last slot's level in Sword and Shield. Player bonuses can increase the actual award. The dropdown stores the rate, not a fixed cash amount, so changing the last slot or its level changes the displayed amounts. Legends Z-A uses a different calculation.
 
 ## Record Boundaries
 
@@ -50,6 +61,12 @@ The interface groups trainer and party data for one review, while scripted rewar
 | Trainer classes | `romfs/bin/trainer/trainer_type/` |
 
 Trainer setup and party records are keyed separately even though the screen presents them together. Staging preserves that split, and the plan can write the trainer file, party file, or both depending on which fields changed. Class data supplies mapped class metadata; names and labels come from message data.
+
+## AI Flags And Reviewed Repair
+
+The thirteen known bits select native move, item and switching routines. Fire Gym Rival is bit 6 (`0x0040`); Switch Pokemon is bit 12 (`0x1000`). Enabling one does not imply the other, and selecting switching does not guarantee the battle allows a switch. Unknown upper bits remain preserved.
+
+[Fix AI Flags](Fix-AI-Flags) reviews possible legacy switching selections and stages an explicit repair. It does not reinterpret flags on load, change custom scripts or assume every candidate was an error.
 
 ## Output And Safety
 

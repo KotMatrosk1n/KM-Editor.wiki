@@ -85,6 +85,16 @@ The native viewport uses DX12 with automatic adapter selection. **Studio** provi
 
 Bounded caches reuse unchanged model dependencies and decoded resources. Source hashes are checked when reusing a model, so a changed file is not accepted merely because its size or timestamp stayed the same. Closing a preview releases its active graphics resources.
 
+## Custom Replacements And Effects
+
+Supported custom replacements must already use the selected game's model formats. Preview and editing resolve the current geometry, materials, textures and animations together, including changed resource names and dependencies. Original comparison and Restore Vanilla resolve the clean base dependency graph separately; the custom graph is not assumed to have the original topology.
+
+For example, a replacement with a different body material and extra texture can be recolored through its current resources. Original comparison shows the base model and base dependencies, while restoring a supported original resource does not overwrite an unrelated texture merely because it shares the archive. Missing original members can be restored from the clean source through the supported output writer. Preview success alone does not establish that an arbitrary replacement works in game.
+
+The preview accepts supported BGRA textures and bounded stored mip tails. Incomplete triangles can be omitted from the preview without rewriting geometry, repeated node labels retain valid bindings, and texture edits preserve dimensions, formats, mip layout and unrelated content. Invalid resource ranges remain errors.
+
+Supported fire materials use their source colors, textures, UV animation and linked coverage masks. An enabled emission map retains its authored intensity, including zero. A mask mesh contributes effect coverage rather than appearing as an opaque white shell. Fire shading and other specialized game effects remain approximate; this does not add geometry, skeleton or animation authoring.
+
 ## Limits And Recovery
 
 Geometry, skeleton, and animation authoring are not included. Effects, morph targets, arbitrary assemblies of character parts, and some specialized materials remain unsupported or approximate. Picking tests visible triangles rather than transparent texels, so a transparent portion of a textured mesh may still be selected.

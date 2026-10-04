@@ -61,6 +61,12 @@ Each slot stores species, form, weight, minimum level, and maximum level inside 
 
 Multi-slot copy operations use atomic staging. KM Editor validates level pairs, probability totals, and empty weighted slots before output.
 
+## Held Items
+
+Three searchable item selectors edit the selected species and form's shared personal record. Choosing the same species elsewhere uses those same items; changing the item here also affects the Pokemon editor. [Held Item Chance](Held-Item-Chance) supplies the effective or staged normal and boosted percentages for that identity.
+
+These choices are not three simultaneous items. One slot is rolled, and its empty value or the unassigned percentage gives no item. Custom rates and inherited stock rates differ when the first two item slots match. Explicit special encounter item assignments can bypass the picker. See the Held Item Chance guide before balancing duplicate or empty slots.
+
 ## Common Problems Or Limits
 
 - **A weather or fishing tab is absent:** that condition is empty or unavailable in the selected game's vanilla table.

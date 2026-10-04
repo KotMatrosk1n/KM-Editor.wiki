@@ -56,6 +56,16 @@ Before path validation, Project Setup shows Not checked and Awaiting path valida
 
 Performance cache checks include matching source metadata, payload existence and payload size. This is not a full content integrity scan of every cached byte. A configured cache limit can finish preparation with a bounded working set; the status message then explains that uncached files load on demand.
 
+## Reopening A Prepared Project
+
+Reopening reuses matching completed progress and retained payloads instead of restarting the entire warmup inventory. The first check still verifies the source and plan identity plus the required cached files. Missing, changed or incompatible entries are rebuilt; a Ready label is not permission to reuse stale data. Performance mode can retain a bounded working set when the complete inventory exceeds the configured limit.
+
+For example, applying a loose move table keeps that file in the live output layer while compatible base cache entries remain reusable. Changing the underlying base archive invalidates the affected reusable state. Clear Cache remains a deliberate rebuild operation, not a prerequisite for every launch.
+
+## Brief File Locks
+
+Cache metadata is published by replacing a complete file. Brief Windows sharing or access failures receive bounded retries, keeping the previous complete file available until replacement succeeds. Persistent permission or storage failures still produce diagnostics. Correct the reported access problem and refresh; repeated cache deletion is not required for an ordinary transient lock.
+
 ## Clear, Refresh, And Troubleshooting
 
 **Clear Cache** removes Z-A cache metadata and payloads, refreshes the displayed size, and leaves pending work and the Output Root alone. Validate paths again to rebuild warmup data when Balanced or Performance mode is active.
