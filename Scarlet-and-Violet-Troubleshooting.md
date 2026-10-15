@@ -143,6 +143,6 @@ Return to [[Scarlet And Violet Overview|Scarlet-and-Violet-Overview]] for editor
 
 ## Titan Replacement Or Partner Problems
 
-[Titan Swapper](Titan-Swapper) intentionally keeps the original story actor. Its battle replacement uses a separate actor for the chosen phase. Confirm the selected phase and edition, and do not combine it with native Gameplay Options. Unrecognized custom compiled script changes remain blocked.
+[Titan Swapper](Titan-Swapper) intentionally keeps the original story actor. Its battle replacement uses a separate actor for the chosen phase. Confirm the selected phase and edition. Supported native Gameplay Options can compose with it, but a separately installed package needs Refresh and Upgrade after standalone changes. Unrecognized custom compiled script changes remain blocked.
 
 For Arven's five Titan partner teams, use supported base form lead changes and keep Terastallization disabled. A reviewed recovery of older KM owned output can accompany a different editor's Apply; inspect the additional targets. External modifications are not silently replaced. Full custom encounter behavior remains a Beta limitation.

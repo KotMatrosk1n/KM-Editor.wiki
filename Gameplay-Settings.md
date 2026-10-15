@@ -2,7 +2,7 @@
 
 Gameplay Settings installs the Beta Native Gameplay Menu for exact supported builds. It adds Experience Share, Experience Rate, and Supported EXP Level Cap to a game owned menu, uses the game's normal navigation and apply behavior, and saves the selected values across launches. It does not require a cheat manager or external overlay.
 
-KM Editor installs directly into a selected emulator data folder or generates a Console package under Output Root. Base ExeFS and Base RomFS remain unchanged.
+Sword and Shield prepares shared game files in Output Root. [Camera Hook](Camera-Hook) separately installs emulator settings support; users copy their game output to the mod installation. Scarlet, Violet, and Legends Z-A retain the direct emulator or Console package flow described below. Base ExeFS and Base RomFS remain unchanged.
 
 ## Sword And Shield Menu Location
 
@@ -20,7 +20,7 @@ Upgrading a recognized older package removes the old owned PC menu components an
 
 The selected edition must match its own exact executable profile. A supported version number is not enough when the executable identity, layout, or protected bytes differ.
 
-## Install Or Refresh
+## Scarlet, Violet, And Legends Z-A Install Or Refresh
 
 1. Close the game and validate the intended project in [[Project Setup]].
 2. Open **Beta Editors > Gameplay Settings**.
@@ -59,9 +59,9 @@ Supported EXP Level Cap accepts Off or any level from 1 through 100. It limits t
 
 The cap is deliberately bounded to the verified battle EXP paths. Candy, item, scripted, Camp, Poke Jobs, Picnic, auto-battle, and other unlisted award sources keep retail behavior. The editor shows the applicable exclusions for the selected game.
 
-## What KM Editor Creates
+## Scarlet, Violet, And Legends Z-A Package Layouts
 
-The selected installation target determines the package layout. Choose an emulator data folder separate from the project Output Root and base sources. The folder must contain `mods` and `sdcard` for Ryujinx or Ryubing, or `load` and `sdmc` for Eden. KM creates the owned package paths beneath those folders.
+The layouts in this section apply to Scarlet, Violet, and Legends Z-A. Sword and Shield uses the shared Output Root flow described below. Choose an emulator data folder separate from the project Output Root and base sources. The folder must contain `mods` and `sdcard` for Ryujinx or Ryubing, or `load` and `sdmc` for Eden.
 
 ### Console
 
@@ -131,7 +131,7 @@ Current KM-managed output must match its ownership ledger and preservation contr
 
 An exactly recognized legacy fixed Gameplay Settings executable is migrated rather than layered. KM restores the retired fixed hooks in the derived executable and initializes the native settings journal with the recognized Experience Share, Experience Rate, and Level Cap values. The original standalone executable remains unchanged.
 
-Unknown bytes, malformed output, a stale ownership record, an occupied native runtime slot, a protected-region overlap, or an ambiguous legacy state blocks installation. KM does not guess which bytes are safe.
+Unknown bytes, malformed output, an occupied native runtime slot, a protected region overlap, or an ambiguous legacy state blocks installation. Sword and Shield can recheck current compatible output even when an older ownership hash is stale, but it still requires complete recognized feature proof. KM does not guess which bytes are safe.
 
 Compatible edits outside the native-menu regions are preserved byte for byte. The source fingerprint, protected preimages, exact regions, package inventory, selected installation target, and output state are bound to the single-use review. If an input changes before apply, KM Editor rejects the stale review without changing package files.
 
@@ -159,9 +159,9 @@ Unknown files are not deleted during removal. Changed, missing, unmanaged, malfo
 
 ## Stock Options, Held Items And Titan Output
 
-Sword and Shield [Game Options](Game-Options) controls stock starting values and hidden selections separately from this native gameplay menu. [Held Item Chance](Held-Item-Chance) controls per Pokemon item rates. Both can be composed into the native package, but the installed package contains a separate combined executable. After applying or restoring either standalone policy, refresh this editor and upgrade its package. Editing the standalone Output Root does not update an already installed copy automatically.
+Sword and Shield [Game Options](Game-Options) controls starting values and hidden selections, including supported installed camera and battle choices. [Held Item Chance](Held-Item-Chance) controls per Pokemon item rates. Both compose with shared native output. After applying or restoring a standalone policy, refresh and upgrade any separately installed package. Editing Output Root does not update a copied installation automatically.
 
-Scarlet and Violet [Titan Swapper](Titan-Swapper) is incompatible with native Gameplay Options. Both require ownership of the supported compiled script, and a complete combined package is not supported. The editor blocks that combination rather than overwriting one feature with the other.
+Scarlet and Violet [Titan Swapper](Titan-Swapper) and TM material visibility edits compose with native Gameplay Options through verified independent script regions and helpers. Refresh and upgrade a separately installed package after standalone edits. Unknown transformations or changed protected instructions remain blocked.
 
 ## Important Limits
 
@@ -172,3 +172,11 @@ Scarlet and Violet [Titan Swapper](Titan-Swapper) is incompatible with native Ga
 - Unknown changes inside protected hooks or owned code regions remain blocked. KM Editor does not guess how to merge foreign executable code.
 
 See also [[ExeFS Patches]], [[Editing Workflow]], and [[Output Safety And Recovery]].
+
+## Sword And Shield Shared Features
+
+Gameplay Settings, [Camera Control](Camera-Control), and [Battle Items](Battle-Items) compose shared native output while keeping their feature selections independent. Preparing or removing one preserves the other installed features and compatible editor output. Camera Control adds only its camera choice; Gameplay Settings adds the three experience choices. Battle Items can operate independently without settings support.
+
+Review game output in the project, prepare it under Output Root, and copy it to the game installation. Emulator delivery does not duplicate the settings journal in game output. Console preparation includes its journal for manual placement. [Camera Hook](Camera-Hook) reviews emulator settings installation and removal separately. Recognized older combined installations have a removal path before moving to this output flow.
+
+After standalone edits, refresh and upgrade a separately installed package so it contains the current output. Existing saved values survive recognized upgrades. Unknown native changes, damaged receipts, or foreign settings block destructive replacement.

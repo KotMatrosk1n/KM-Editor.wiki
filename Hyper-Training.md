@@ -1,67 +1,50 @@
 # Hyper Training
 
-Hyper Training changes the minimum level required to use Hyper Training in Sword and Shield.
-
-## Before You Start
-
-Validate matching Sword or Shield Base ExeFS and Base RomFS data plus a writable Output Root. The workflow updates executable logic, event script behavior, and supported dialogue together.
+Hyper Training changes Sword and Shield's minimum training level, its two payment items, and optionally adds the service to Pokemon Centers. The gameplay checks, party picker, scripts, and supported dialogue are prepared together.
 
 ## How To Use It
 
-1. Open **Advanced Editors > Hyper Training**.
-2. Choose a minimum level from 1 through 100.
-3. Stage the change, review the plan, and apply it.
+1. Validate matching Base ExeFS and Base RomFS data and a separate Output Root.
+2. Open **Advanced Editors > Hyper Training** and select **Start Editing**.
+3. Choose a minimum level from 1 through 100 and the payment items for selected stats and all stats.
+4. Optionally enable the Pokemon Center service, then stage, review, and apply.
 
-Use **Restore Vanilla** to put the supported cutoff and related output back to their base behavior.
+The Center option defaults off. When enabled, the shared service NPC offers training before Champion status, using the selected level and items. Later Hyper Training changes synchronize that service. Restore Vanilla restores the owned settings and removes the optional service while preserving unrelated edits.
 
-## Example
+## Payment And Eligibility
 
-If you set the minimum to level 50, the NPC preflight, the eligible-Pokemon checks, and the picker presentation must all agree that a level 50 Pokemon is eligible. The matching supported dialogue is staged with the same value so the English prompt does not continue to describe the vanilla cutoff.
+Bottle Cap and Gold Bottle Cap replacements are independent. The original quantity rules and selected stat versus all stat behavior remain in force. The picker uses an inclusive minimum while retaining native egg restrictions and unrelated exact level filters.
 
-## Coordinated Data Flow
+For example, a minimum of 50 admits an eligible level 50 Pokemon in both the service and its picker. Changing the selected stat payment item does not change the all stat payment item. With neither configured item available, the service reports the missing payment and exits.
+
+## Coordinated Sources
+
+| Output | Responsibility |
+| --- | --- |
+| `romfs/bin/script/amx/hyper_training.amx` | Original service checks and payment behavior. |
+| `romfs/bin/script/amx/battle_man.amx` | Optional shared Pokemon Center service. |
+| `romfs/bin/message/<language>/script/sub_event_007.dat` | Supported original service requirement and payment wording. |
+| `romfs/bin/message/<language>/script/sub_event_129.dat` and its `.tbl` partner | Added Center dialogue and keyed messages when enabled. |
+| `exefs/main` | Supported payment lookups and the actual Hyper Training picker filter. |
 
 ```mermaid
 flowchart LR
-    A["One selected minimum level"] --> B["Executable eligibility checks"]
-    A --> C["Event-script behavior"]
-    A --> D["Supported English dialogue"]
-    B --> E["One reviewed plan"]
+    A["Level and two payment items"] --> B["Original service"]
+    A --> C["Eligible party picker"]
+    A --> D["Optional Center service"]
+    B --> E["Review coordinated output"]
     C --> E
     D --> E
 ```
 
-This is a coordinated edit rather than three independent settings. Applying only part of the plan can create a screen that looks eligible while the event script still refuses the Pokemon, or the reverse.
+The actual mode 4 picker configures its level filter at `main.text+0x00E06C24` in Sword or `main.text+0x00E06C54` in Shield. Its shared predicate distinguishes the custom inclusive minimum from other exact level filters. Earlier KM output that changed EXP presentation sites is recognized only for selective migration and removal; those sites are not the current picker implementation.
 
-## Target Fields
+Payment dialogue is supported across the ten game text languages when their original resources are available. The added Center service supplies its matching localized dialogue. Independent custom Text changes retain their own ownership.
 
-| Output | Stored responsibility |
-| --- | --- |
-| `romfs/bin/script/amx/hyper_training.amx` | The NPC's minimum-level comparison at the mapped AMX cell. |
-| `romfs/bin/message/English/script/sub_event_007.dat` | Supported English lines that display the requirement. |
-| `exefs/main` | Preflight, eligible-slot, gray-out, and selected-detail comparisons. |
+## Output And Recovery
 
-The executable comparisons are build-specific:
+Reapply the selected settings to migrate recognized older output and correct picker icons. Apply the complete reviewed plan so script, item, and executable choices agree. Unknown changes to protected instructions or unsupported sources block the operation. Current compatible edits from other executable and script owners are preserved.
 
-| Check family | Sword 1.3.2 | Shield 1.3.2 |
-| --- | ---: | ---: |
-| Preflight compare | `main.text+0x00F98F18` | `main.text+0x00F98F48` |
-| Eligible-slot compare and branch | `main.text+0x00F9A314` | `main.text+0x00F9A344` |
-| Gray-out compare and branch | `main.text+0x00F9A334` | `main.text+0x00F9A364` |
-| Selected-detail compare and branch | `main.text+0x00F9E4C0` | `main.text+0x00F9E4F0` |
+[IV Screen](IV-Screen) separately controls the effective IV presentation. It shows 31 for trained stats while retaining raw IVs for untrained stats; changing the training minimum does not itself install that display patch.
 
-Custom output changes the comparison immediate to the selected level and uses the supported lower-than branch behavior. Level 100 restores the base script and executable semantics instead of creating a second custom state.
-
-## Output And Safety
-
-KM Editor writes the confirmed cutoff in `exefs/main`, including the preflight, eligible-slot, and gray-out picker checks, plus the matching event-script and English dialogue changes.
-
-Executable output is limited to Hyper Training-owned ranges and preserves Catch Cap, IV Screen, Royal Candy, and other supported owners.
-
-## Common Problems Or Limits
-
-- **The NPC still refuses:** confirm every planned file was written and the event-script output is loading.
-- **The picker still rejects or grays out an eligible Pokemon:** the executable checks and script output are out of sync. Reapply the current cutoff and confirm the active mod uses the same Output Root.
-- **Dialogue in another language still shows the vanilla level:** only the English dialogue entry is updated. The gameplay checks still use the selected cutoff.
-- **Staging is blocked:** the selected executable is unsupported or an owned range was changed by another mod.
-
-Related: [[Hook Architecture]], [[IV Screen]], [[Sword and Shield Troubleshooting]]
+Related: [Hook Architecture](Hook-Architecture), [IV Screen](IV-Screen), and [Sword and Shield Troubleshooting](Sword-and-Shield-Troubleshooting).

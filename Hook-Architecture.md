@@ -40,7 +40,7 @@ A marker without the rest of the owned shape is partial output, not permission t
 | 60FPS Patch | `exefs/main` plus managed timing RomFS files | Fixed `main.text` sites and deterministic generated files recorded by its manifest. |
 | Bag Hook | `romfs/bin/script/amx/main_event_0020.amx` | Shared caller, V2 marker, and 20 regular slots. |
 | Catch Cap | `exefs/main` | Display hook, nine-byte table, runtime gate, marker, returns, and caves. |
-| Hyper Training | AMX, English message data, and `exefs/main` | One script comparison, mapped text entries, and four executable check families. |
+| Hyper Training | AMX, supported localized messages, and `exefs/main` | Training level, two payment items, the mode 4 party picker, and optional Pokemon Center service. See [Hyper Training](Hyper-Training). |
 | IV Screen | `exefs/main` | Summary call sites, wrapper caves, X-toggle refresh, EV-layer suppression, and marker fragments. |
 | Shiny Rate | `exefs/main` | One eight-byte reroll-loop control range. |
 | Type Chart | `exefs/main` | One 324-byte `main.ro` table. |

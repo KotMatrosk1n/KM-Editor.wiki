@@ -97,6 +97,10 @@ For symptom-based recovery steps, see [[Scarlet And Violet Troubleshooting|Scarl
 
 ## Titan Battles And Partners
 
-[Titan Swapper](Titan-Swapper) is a 4.0.0 Beta Editor with eleven edition appropriate phases. It keeps the original story actor and chooses a separate base form combat replacement. Complete encounter behavior remains pending game verification, and native Gameplay Options is incompatible.
+[Titan Swapper](Titan-Swapper) is a 4.0.0 Beta Editor with eleven edition appropriate phases. It keeps the original story actor and chooses a separate base form combat replacement. Complete encounter behavior remains pending game verification. Supported native Gameplay Options and TM material visibility changes compose through their verified script ownership.
 
 The five Titan partner teams also synchronize supported lead identity edits with their scene actors and cannot enable Terastallization. Older eligible unchanged KM owned output can be repaired in the next reviewed editor operation, preserving current choices and external files. See [Trainers](Scarlet-and-Violet-Trainers-Editor) for partner ownership and [Editable YAML Game Dumps](Editable-YAML-Game-Dumps) for supported data imports.
+
+## Blueberry Quests And Treats
+
+[BBQ Rewards](BBQ-Rewards) sets individual or filtered BP rewards, and [Support Board](Support-Board) sets request prices. [Snacksworth](Snacksworth) controls each treat's solo and group eligibility separately for Scarlet and Violet, with supported dialogue updates. These editors use normal staged RomFS output and preserve player progression.

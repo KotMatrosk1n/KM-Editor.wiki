@@ -2,7 +2,7 @@
 
 Titan Swapper chooses the Pokemon fought in each supported Scarlet or Violet Titan phase while keeping the original Titan in story scenes. It is a **Beta Editor** for game version 4.0.0. Enable Beta Editors after validating your project, then open Titan Swapper.
 
-Complete encounters still need game verification, including cameras, actor size, water movement, defeat and retry, progression and cleanup. Titan Swapper cannot be combined with native Gameplay Options. Its reviewed output remains blocked when that incompatible package is present.
+Complete encounters still need game verification, including cameras, actor size, water movement, defeat and retry, progression, and cleanup. Supported native Gameplay Options and TM material visibility transformations can share the compiled script. Separately installed packages must be refreshed and upgraded after standalone changes.
 
 ## How To Use It
 
@@ -47,7 +47,7 @@ The species list is restricted to present base forms with a supported model reso
 
 The event table is `world/data/battle/eventBattlePokemon/eventBattlePokemon_array.bin`. Original story rows remain intact. Enabled replacements add owned `km_titan_` rows, and the supported compiled `main.blua` routes the selected battle phases to those rows. The output includes the required standalone descriptor for the selected layout. This feature writes RomFS data and has no ExeFS patch.
 
-The writer accepts exact supported script layouts and known compatible transformations. Unrecognized script edits are blocked instead of being overwritten. TM material visibility changes compose with Titan Swapper and can be restored separately; native Gameplay Options does not have that supported composition.
+The writer accepts exact supported script layouts and known compatible transformations. Unrecognized script edits are blocked instead of being overwritten. TM material visibility and native Gameplay Options use verified independent script regions and helpers, allowing supported contributions to compose without replacing the other feature.
 
 ## Arven's Partner Teams
 

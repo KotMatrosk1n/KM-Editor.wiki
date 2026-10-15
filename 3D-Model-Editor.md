@@ -101,4 +101,10 @@ Geometry, skeleton, and animation authoring are not included. Effects, morph tar
 
 Missing optional animations may leave supported geometry viewable with a warning. An unsupported model format or unavailable DX12 adapter can prevent the preview from loading. Check the selected game and source folders, then use **Reload catalog** after correcting them. See [[Error Codes And Diagnostics]] for reporting an unsupported asset.
 
+## Restored Sword And Shield Pokemon
+
+Enabled [restored Pokemon](Restore-Missing-Pokemon) appear in the effective model catalog. Preview and supported texture and material edits use the restored assets. Reset uses the prepared restoration default rather than a nonexistent complete native model for that slot.
+
+Successive model revisions remain associated with the restored species. Disabling retains compatible customizations; Remove Assets stages retirement of the species' owned model edits and resources. References must be cleared, unrelated assets remain preserved, and packages required by checkpoints or recovery are retained.
+
 Related: [[Sound Studio]], [[Settings]], [[Project Setup]], and [[Changes and Apply]].

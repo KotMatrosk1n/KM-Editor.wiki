@@ -44,4 +44,8 @@ The bundled decoder supports the observed Vorbis, PTADPCM, Opus, PCM, and ADPCM 
 
 Sound Studio is read only. It does not replace, export, or edit audio, write output, or reconstruct complete interactive events. Decoder licenses are available from the player details and in the application assets.
 
+## Restored Pokemon Cries
+
+[Restore Missing Pokemon](Restore-Missing-Pokemon) adds supported cry resources to the effective Sword and Shield sound banks. Sound Studio browses the resulting recordings through its normal bank inventory. Audio ownership stays with the restoration; removing assets must preserve recordings belonging to other Pokemon.
+
 Related: [[3D Model Editor]], [[Project Setup]], and [[Error Codes And Diagnostics]].

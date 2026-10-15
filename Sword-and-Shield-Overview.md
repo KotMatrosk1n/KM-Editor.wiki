@@ -93,3 +93,9 @@ Use [Marnie Wyndon Boosts](Marnie-Wyndon-Boosts) for cheering outcomes in the Wy
 [Fix AI Flags](Fix-AI-Flags) is a Tools workflow for reviewed legacy switching candidates. [NPC Item Gift](NPC-Item-Gift) includes Mum's starting pocket money separately from bag item grants. [Trainers](Trainers-Editor) displays calculated base prize choices while retaining the stored rate.
 
 [Editable YAML Game Dumps](Editable-YAML-Game-Dumps) exports supported editable records and imports them through their normal owners. It does not expose every standalone executable setting.
+
+## Restoration And World Tools
+
+[Restore Missing Pokemon](Restore-Missing-Pokemon) converts twelve supported missing species from user supplied S/V or Z-A donors, with independent selection and tracked removal. Entries remain Testing. [Shaking Trees](Shaking-Trees) edits item pools, shared encounters, and bounded risk and quantity rules.
+
+[Hyper Training](Hyper-Training) supports payment items and an optional Pokemon Center service. [Obedience Level](Obedience-Level) edits traded Pokemon limits separately from Catch Cap. [Camera Control](Camera-Control), [Camera Hook](Camera-Hook), and [Battle Items](Battle-Items) explain the added outdoor camera, settings delivery, and player Bag restriction.

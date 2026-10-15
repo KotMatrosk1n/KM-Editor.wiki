@@ -46,4 +46,8 @@ All option choices stage as one policy so starting values and hiding cannot be c
 
 An installed [Gameplay Settings](Gameplay-Settings) package contains a separately built combined executable. After applying or restoring Game Options, refresh Gameplay Settings and upgrade its package to include the current policy. [Mod Merger](Mod-Merger) resolves this policy coherently rather than mixing independent fragments of its hooks and descriptors.
 
+## Installed Camera And Battle Choices
+
+When their supported features are installed, [Camera Control](Camera-Control) and [Battle Items](Battle-Items) expose starting and hidden choice policies here. The feature must exist before its choice can be configured. Visible saved choices retain normal persistence; hiding a choice applies its configured fallback. The stock audio unlock rule and unrelated options remain intact.
+
 Related: [Held Item Chance](Held-Item-Chance), [60FPS Patch](60FPS-Patch), [Sword and Shield Troubleshooting](Sword-and-Shield-Troubleshooting).

@@ -67,4 +67,8 @@ Uninstall restores only Catch Cap-owned bytes. Other supported features in the s
 - **Staging is blocked or foreign:** another mod owns the hook site, or the executable is unsupported.
 - **High-level Pokemon still disobey:** obedience is outside Catch Cap.
 
+## Independent Obedience Limits
+
+[Obedience Level](Obedience-Level) separately edits the traded Pokemon limits for zero through eight badges. Its battle and display tables do not share Catch Cap's values or ownership.
+
 Related: [[Hook Architecture]], [[IV Screen]], [[Royal Candy]], [[Sword and Shield Troubleshooting]]

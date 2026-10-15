@@ -17,7 +17,7 @@ Validate the selected game and confirm both the requested Pokemon and the Pokemo
 
 ## Example
 
-For a Sword and Shield trade, changing the requested Pokemon and the received Pokemon updates the mapped trade record. If the NPC still asks for the original species in dialogue, update that message separately. Any event or progression gate also remains in its script.
+For a Sword and Shield trade, changing the requested or received species and form updates the table and supported NPC dialogue together. Original event and progression gates remain intact. Later custom dialogue is preserved with a diagnostic.
 
 ## Game Differences
 
@@ -41,8 +41,14 @@ Only represented fields are staged; unexposed and unchanged record data is prese
 
 ## Common Problems Or Limits
 
-- **The NPC asks for the old Pokemon in dialogue:** update the corresponding [[Text Viewer]] entry.
+- **A previously edited Sword or Shield trade still uses old dialogue:** use Sync trade dialogue. Custom wording remains preserved for review in [[Text Viewer]].
 - **The trade does not trigger:** scripts and progression can still gate the record.
 - **A game-specific control is absent:** it is not part of the selected game's schema.
+
+## Sword And Shield Dialogue And Nicknames
+
+**Sync trade dialogue** stages the current species and form through the normal Review and Apply workflow. Supported offers, confirmation, decline, completion, and repeat dialogue use localized names. Regina's distinct trade identities receive separate keyed offers where needed, so changing one does not rename another that shared its original text.
+
+**Received nickname** accepts an empty value for the species name or up to 12 supported BMP characters. Message control syntax and unsupported characters are rejected. The chosen literal nickname is written into available game languages and referenced by the selected trade's `Hash1` field. It affects newly received Pokemon, not Pokemon already in a save, and does not alter Name Rater restrictions or trainer ownership.
 
 Related: [[Gift Pokemon Editor]], [[Text Viewer]], [[Sword and Shield Pokemon Editor|Pokemon-Editor]], [[Scarlet and Violet Pokemon Editor|Scarlet-and-Violet-Pokemon-Editor]], [[Sword and Shield Troubleshooting]], [[Scarlet and Violet Troubleshooting]]

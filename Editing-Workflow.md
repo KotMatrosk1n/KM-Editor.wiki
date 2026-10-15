@@ -157,3 +157,9 @@ The extra review step is not ceremony. It is the difference between seeing a que
 Game-specific workflow details: [[Sword and Shield Overview|Sword-and-Shield-Overview]] · [[Scarlet and Violet Overview|Scarlet-and-Violet-Overview]] · [[Legends Z-A Overview|Legends-Z-A-Overview]]
 
 Game-specific recovery: [[Sword and Shield Troubleshooting|Sword-and-Shield-Troubleshooting]] · [[Scarlet and Violet Troubleshooting|Scarlet-and-Violet-Troubleshooting]] · [[Legends Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]
+
+## Progress Feedback
+
+Long operations show the current activity, elapsed time, and workflow stages. Counts appear when the operation can measure them; unknown work stays indeterminate instead of showing a fabricated percentage. Completed, failed, canceled, paused, and waiting states remain distinct. A cancellation action appears only when that operation supports it.
+
+Preparing restored Pokemon assets requires **Start Editing**. Once preparation succeeds, stage the selection and use the normal Review and Apply workflow. Preparation is not itself an output commit. See [Restore Missing Pokemon](Restore-Missing-Pokemon).

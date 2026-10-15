@@ -163,7 +163,7 @@ For a legacy Gym Uniform Removal patch, use Stage Install, Review and Apply in 2
 | Gift, trade, or static event does not trigger | Event script and progression conditions |
 | Move behavior changed but description did not | Matching [[Text Viewer]] entry |
 | Shiny Rate does not affect one encounter | That encounter's separate shiny-lock rule |
-| IV Screen ignores Hyper Training | Expected; it shows raw IVs |
+| IV Screen ignores Hyper Training | Reinstall with the current editor to migrate recognized older raw IV output. Trained stats should show 31. |
 | Catch Cap changes the card but not capture | Reapply current output to upgrade an old display-only patch |
 | NPC reward is not listed | It is not a confirmed fixed item-grant script cell |
 | Dynamax Adventures option is missing | Row storage or conservative normal-route safety filter |

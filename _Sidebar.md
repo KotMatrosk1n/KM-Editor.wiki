@@ -34,9 +34,11 @@
 ### Beta Editors
 
 * [[Gameplay Settings]]
+* [Camera Control](Camera-Control)
 * [[Trainer Whiteout]]
 * [[Trainer Dynamax]]
 * [Titan Swapper](Titan-Swapper)
+* [Battle Items](Battle-Items)
 
 ## Sword And Shield
 
@@ -91,6 +93,7 @@
 * [[Hook Architecture]]
 * [[ExeFS Patches]]
 * [[Bag Hook]]
+* [Camera Hook](Camera-Hook)
 
 ### Advanced Editors
 
@@ -100,8 +103,10 @@
 * [Held Item Chance](Held-Item-Chance)
 * [[NPC Item Gift]]
 * [[Catch Cap Editor]]
+* [Obedience Level](Obedience-Level)
 * [[IV Screen]]
 * [[Hyper Training]]
+* [Restore Missing Pokemon](Restore-Missing-Pokemon)
 * [[Shiny Rate]]
 * [[Type Chart]]
 * [[Fairy Gym Boosts]]
@@ -109,6 +114,7 @@
 * [[Fashion Unlock]]
 * [[Gym Uniform Removal]]
 * [[Dynamax Adventures]]
+* [Shaking Trees](Shaking-Trees)
 
 ## Scarlet And Violet
 
@@ -134,10 +140,13 @@
 * [[Static Encounters Editor|Scarlet-and-Violet-Static-Encounters-Editor]]
 * [[Wild Encounters Editor|Scarlet-and-Violet-Wild-Encounters-Editor]]
 * [[Tera Raids Editor|Scarlet-and-Violet-Tera-Raids-Editor]]
+* [Snacksworth](Snacksworth)
 
 ### Economy
 
 * [[Shops Editor|Scarlet-and-Violet-Shops-Editor]]
+* [BBQ Rewards](BBQ-Rewards)
+* [Support Board](Support-Board)
 
 ### Tools
 

@@ -49,4 +49,10 @@ Only mapped fields are editable. KM Editor preserves the rest of the record.
 - **The wrong encounter changed:** confirm the zero-based index and source.
 - **A field is absent:** not every static encounter stores every Pokemon-instance value.
 
+## Wedgehurst Station Presentation
+
+Changing the Wedgehurst station encounter's species or form also synchronizes its station actor, seven explicit cries in two scripts, and supported species dialogue. **Sync Wedgehurst scene** stages the presentation for an existing table replacement. The identity is `0xF619D64A8E0641CB`; other encounters of the same species remain separate.
+
+The model is checked against the effective resource catalog. Restoring species 79, form 1 restores recognized generated dialogue to its base wording. Independent custom Text edits survive. This is a bounded station scene mapping, not automatic presentation rewriting for every static encounter.
+
 Related: [[Placement Editor]], [[Pokemon Editor]], [[Text Viewer]], [[Sword and Shield Troubleshooting]]

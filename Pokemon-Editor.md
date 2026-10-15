@@ -72,6 +72,10 @@ Personal, evolution, and learnset changes for one Pokemon can be staged together
 - **An item or move is absent:** options are filtered to records the selected game can use.
 - **Evolution text shows a numeric fallback:** the custom value is preserved, but its name may not exist in the loaded item data.
 
+## Restored Species
+
+[Restore Missing Pokemon](Restore-Missing-Pokemon) supplies compatible defaults for supported missing species under their original IDs. After staging or applying a restoration, ordinary supported stats, moves, abilities, and other fields remain editable. Presence alone cannot create the required resources. The restoration workflow owns availability changes and checks dependent references before removal.
+
 Related: [[Moves Editor]], [[Items Editor]], [[Wild Encounters Editor]], [[Sword and Shield Troubleshooting]]
 
 ## Evolution Moves

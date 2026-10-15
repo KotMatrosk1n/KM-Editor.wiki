@@ -225,3 +225,9 @@ If a normal KM Editor button or heading remains in the wrong language, report th
 ## Prepared Cache Reuse
 
 Sword and Shield, Scarlet and Violet, and Legends Z-A reuse matching prepared data after reopening projects. Sword and Shield retains supported category results; the packed families retain their progress and the payloads allowed by the selected mode. Missing or invalid files are rebuilt, and base cache identity remains separate from live Output Root edits. Clear only the selected family's cache when you deliberately want to rebuild it.
+
+## Editor Categories
+
+Customize category names, category order, editor order, and editor placement, or create your own categories. Preferences use stable editor identities, so moving or renaming a category does not change game availability, drafts, or output ownership. Beta remains fixed, and original categories cannot be deleted.
+
+**Restore Original Categories** asks for confirmation before resetting the saved arrangement. For example, moving a frequently used editor into a custom category changes navigation without enabling it for an unsupported game. Each editor has a distinct icon shared by sidebar entries and workflow cards.

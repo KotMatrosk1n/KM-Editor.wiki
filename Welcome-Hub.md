@@ -24,11 +24,11 @@ Hub [[Settings]] follows the selected game for game-specific cache controls. App
 
 When the update check finds a newer release, Settings shows the same yellow exclamation mark here as in a game workspace. Open **Settings > Updates** to review and install it.
 
-Documentation, GitHub, Report an issue, and Full changelog open an external browser. The installed version and **Made by Matroskin** credit identify the app independently of the selected game.
+Documentation, GitHub, Discord, Report an issue, and Full changelog open an external browser. The installed version and **Made by Matroskin** credit identify the app independently of the selected game.
 
 ## Current Release Notes
 
-The 2.6.5 notes cover editable YAML, Sword and Shield options and held items, trainer tools, the Beta Titan Swapper, custom model previews and cache improvements. Shared changes remain visible under each game filter. Game sections follow Sword and Shield, Scarlet and Violet, then Legends Z-A. The developer card is titled Build the adventure you want to play and invites feedback from people creating with KM Editor.
+The 2.6.6 notes prioritize Pokemon restoration, outdoor camera controls, expanded training and world tools, Blueberry rewards and treats, and clearer progress feedback. Shared changes remain visible under each game filter, with family sections ordered Sword and Shield, Scarlet and Violet, then Legends Z-A. The developer card introduces the KM Hub Discord community and provides its invite link.
 
 Install Update can show confirmation and update diagnostics directly in the hub without opening a game first.
 

@@ -94,6 +94,8 @@ Use [Trainer Whiteout](Trainer-Whiteout) for defeat handling, [Trainer Dynamax](
 | Browse completed output operations and recorded edits | [[History]] |
 | Diagnose a blocked operation | Your game's Troubleshooting page, then [[Error Codes And Diagnostics]] |
 
+Categories can be renamed and arranged in [Settings](Settings#editor-categories), with custom groups for frequently used editors.
+
 **Workflows** is the searchable hub for supported editor workflows in the selected game. It keeps matching workflows visible while you search, shows pending work, and provides direct access to supported viewers and advanced editors. The sidebar remains the full catalogue, including standalone tools and utility destinations.
 
 ## Three Rules That Prevent Most Problems
@@ -133,4 +135,4 @@ Installed desktop builds check for updates after launch and mark Settings when a
 * [[Output Safety And Recovery]] for integrity, recovery, cleanup, checkpoints, and relocation.
 * [[Error Codes And Diagnostics]] when a normal diagnostic is not enough.
 
-To combine existing mods, start with [Mod Merger](Mod-Merger). New editor guides include [Legends Z-A Behavior](Legends-Z-A-Behavior-Editor) and [Marnie Wyndon Boosts](Marnie-Wyndon-Boosts).
+To combine existing mods, start with [Mod Merger](Mod-Merger). New projects can also explore [Pokemon restoration](Restore-Missing-Pokemon), [outdoor camera controls](Camera-Control), or [Blueberry rewards](BBQ-Rewards). Join [KM Hub on Discord](https://discord.gg/ess4reb5eB) for community updates and discussion.
