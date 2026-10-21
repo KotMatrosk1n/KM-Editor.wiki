@@ -25,8 +25,9 @@ The cache controls follow the selected game family:
 * Sword and Shield use a dedicated Sword/Shield cache family.
 * Scarlet and Violet share the S/V cache family.
 * Pokemon Legends Z-A uses a separate Z-A cache family.
+* Pokemon Legends Arceus uses a separate PLA cache family. See [PLA Data Cache](Legends-Arceus-Data-Cache) for its core and archive catalog policies.
 
-Only the selected family's settings and current size are shown. Changing one family does not change either of the others. These caches keep disposable, verified base artifacts so supported editors can avoid repeating expensive indexing, catalog, or decompression work across loads.
+Only the selected family's settings and current size are shown. Changing one family does not change the others. These caches keep disposable, verified base artifacts so supported editors can avoid repeating expensive indexing, catalog, or decompression work across loads.
 
 ### Cache Data Flow
 
@@ -224,7 +225,7 @@ If a normal KM Editor button or heading remains in the wrong language, report th
 
 ## Prepared Cache Reuse
 
-Sword and Shield, Scarlet and Violet, and Legends Z-A reuse matching prepared data after reopening projects. Sword and Shield retains supported category results; the packed families retain their progress and the payloads allowed by the selected mode. Missing or invalid files are rebuilt, and base cache identity remains separate from live Output Root edits. Clear only the selected family's cache when you deliberately want to rebuild it.
+Sword and Shield, Scarlet and Violet, Legends Z-A, and Legends Arceus reuse matching prepared data after reopening projects. Retained categories, archive catalogs, and larger payloads depend on the family and selected mode. Missing or invalid files are rebuilt, and base cache identity remains separate from live Output Root edits. Clear only the selected family's cache when you deliberately want to rebuild it.
 
 ## Editor Categories
 

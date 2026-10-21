@@ -88,7 +88,7 @@ Use [Marnie Wyndon Boosts](Marnie-Wyndon-Boosts) for cheering outcomes in the Wy
 
 ## Starting Options, Held Items And AI Repair
 
-[Game Options](Game-Options) sets stock starting values and hides individual selections. [Held Item Chance](Held-Item-Chance) edits three items and independent normal and boosted rates per Pokemon and form. Both belong to Advanced Editors and support the verified 1.3.2 builds. Installed Gameplay Settings packages must be refreshed and upgraded after either executable policy changes.
+[Game Options](Game-Options) sets stock starting values and hides individual selections. [Held Item Chance](Held-Item-Chance) edits three items and independent normal and boosted rates per Pokemon and form. Global Chances replaces all individual chance overrides without changing items; users can then add individual exceptions. Both editors belong to Advanced Editors and support the verified 1.3.2 builds. Installed Gameplay Settings packages must be refreshed and upgraded after either executable policy changes.
 
 [Fix AI Flags](Fix-AI-Flags) is a Tools workflow for reviewed legacy switching candidates. [NPC Item Gift](NPC-Item-Gift) includes Mum's starting pocket money separately from bag item grants. [Trainers](Trainers-Editor) displays calculated base prize choices while retaining the stored rate.
 
@@ -96,6 +96,6 @@ Use [Marnie Wyndon Boosts](Marnie-Wyndon-Boosts) for cheering outcomes in the Wy
 
 ## Restoration And World Tools
 
-[Restore Missing Pokemon](Restore-Missing-Pokemon) converts twelve supported missing species from user supplied S/V or Z-A donors, with independent selection and tracked removal. Entries remain Testing. [Shaking Trees](Shaking-Trees) edits item pools, shared encounters, and bounded risk and quantity rules.
+[Restore Missing Pokemon](Restore-Missing-Pokemon) converts 45 supported missing species from user supplied S/V or Z-A donors, including the complete Johto, Sinnoh, Unova, and Kalos starter families. Update Asset refreshes owned assets and current defaults while preserving supported customizations and references in other editors. Entries remain Testing, and Froakie has a brief battle entry eye limitation described in the restoration guide. The PLA donor path is saved for future use; it does not enable a PLA converter. [Shaking Trees](Shaking-Trees) edits item pools, shared encounters, and bounded risk and quantity rules, and can search by eligible drop item.
 
 [Hyper Training](Hyper-Training) supports payment items and an optional Pokemon Center service. [Obedience Level](Obedience-Level) edits traded Pokemon limits separately from Catch Cap. [Camera Control](Camera-Control), [Camera Hook](Camera-Hook), and [Battle Items](Battle-Items) explain the added outdoor camera, settings delivery, and player Bag restriction.

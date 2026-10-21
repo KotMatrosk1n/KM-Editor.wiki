@@ -1,6 +1,6 @@
 # Welcome Hub
 
-The welcome hub opens before a game project. Choose Sword, Shield, Scarlet, Violet, or Legends Z-A in the left sidebar, then use that game's **Open** action to enter Project Setup.
+The welcome hub opens before a game project. Choose Sword, Shield, Scarlet, Violet, Legends Z-A, or Legends Arceus in the left sidebar, then use that game's **Open** action to enter Project Setup.
 
 ## Saved Projects And Loading
 
@@ -28,7 +28,7 @@ Documentation, GitHub, Discord, Report an issue, and Full changelog open an exte
 
 ## Current Release Notes
 
-The 2.6.6 notes prioritize Pokemon restoration, outdoor camera controls, expanded training and world tools, Blueberry rewards and treats, and clearer progress feedback. Shared changes remain visible under each game filter, with family sections ordered Sword and Shield, Scarlet and Violet, then Legends Z-A. The developer card introduces the KM Hub Discord community and provides its invite link.
+The 2.6.7 notes cover Legends Arceus editors, 33 additional Sword and Shield restorations, Update Asset, global held item chances, Scarlet and Violet Summary views and Tera Blast, and clearer operation and setup progress. Shared changes remain visible under all four family filters. Legends Z-A shows the shared application changes. The developer card, Your next adventure starts in Hisui, invites users to share their projects in KM Hub.
 
 Install Update can show confirmation and update diagnostics directly in the hub without opening a game first.
 

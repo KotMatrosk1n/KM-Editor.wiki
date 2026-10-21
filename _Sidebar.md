@@ -156,6 +156,8 @@
 
 ### Advanced Editors
 
+* [IV and EV Screen](Scarlet-and-Violet-IV-And-EV-Screen)
+* [Tera Blast](Scarlet-and-Violet-Tera-Blast)
 * [[Type Chart|Scarlet-and-Violet-Type-Chart]]
 * [[Fashion Unlock|Scarlet-and-Violet-Fashion-Unlock]]
 * [[Hyperspace Bypass]]
@@ -202,3 +204,19 @@
 * [[Ange Fight|Legends-Z-A-Ange-Fight]]
 * [[Dex Layout|Legends-Z-A-Dex-Layout]]
 * [[Type Chart|Legends-Z-A-Type-Chart]]
+
+## Legends Arceus
+
+* [Overview](Legends-Arceus-Overview)
+* [Troubleshooting](Legends-Arceus-Troubleshooting)
+* [Data Cache](Legends-Arceus-Data-Cache)
+* [Pokemon Editor](Legends-Arceus-Pokemon-Editor)
+* [Moves Editor](Legends-Arceus-Moves-Editor)
+* [Text Editor](Legends-Arceus-Text-Editor)
+* [Trainers, Gifts, and Static Encounters](Legends-Arceus-Trainers-Editor)
+* [Economy and Research](Legends-Arceus-Economy-And-Research)
+* [Wild Encounters](Legends-Arceus-Wild-Encounters)
+* [Outbreaks](Legends-Arceus-Outbreaks)
+* [Space Time Distortions](Legends-Arceus-Space-Time-Distortions)
+* [Weather and Gameplay Rules](Legends-Arceus-Weather-And-Gameplay-Rules)
+* [Type Chart](Legends-Arceus-Type-Chart)

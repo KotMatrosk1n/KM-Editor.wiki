@@ -17,6 +17,8 @@ The added control is limited to twenty verified outdoor town, route, forest, and
 
 While the added camera is active, scenery and NPC visibility distances are extended to keep the rotated view useful. Native hiding rules, fades, level of detail, frustum culling, and area cleanup still apply. Event cameras and foreground tasks take priority, and the normal return transition completes before added control resumes. Full gameplay acceptance remains limited, particularly across every scene and controller setup.
 
+Supported copied installations can offer **Review registration** before editing or removal. Registration preserves their existing feature selection; it does not enable Camera Control just because this editor initiated the review. See [Copied Native Installations](Gameplay-Settings#copied-native-installations).
+
 ## Shared Output And Removal
 
 Camera Control, [Gameplay Settings](Gameplay-Settings), and [Battle Items](Battle-Items) compose one shared native runtime while keeping their feature selections independent. Their output includes registered executable changes, the runtime module, and matching Options text. A shared feature record and verified inverse data distinguish each feature's changes from other edits.

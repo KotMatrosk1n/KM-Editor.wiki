@@ -65,6 +65,10 @@ The managed RomFS set is format-aware rather than a folder-wide speed change:
 
 ## Stored Timing Rules
 
+Supported field crowd animations also receive their required timing correction, covering 24 clips in 14 archives per edition while retaining the separate opening conversion. The writer preserves other archive members and does not treat a shared demo archive as permission to rewrite its unrelated content.
+
+Complete FPS configurations can exceed 2,048 output files. The reviewed FPS transaction and History support the complete set under a bounded 4,096 file ceiling. This does not raise Mod Merger's separate 2,048 file limit or remove source, ownership, and stale review checks.
+
 Managed move effect, ball, capture, Dynamax transition and supported demo BSEQ timelines use `2.0`. BSEQ values are rounded away from zero, so the same clean input produces the same output every time.
 
 A BSEQ conversion changes `FrameCount`, nonzero command `StartFrame` and `EndFrame` fields, supported multi hit ranges and absolute frame jump destinations. Jump condition modes and unrelated payload fields remain unchanged. Current camera, berry model, battle selector and recovery asset handling retains original elapsed time data. Migration recognizes earlier frame rate or keyframe conversions so their owned timing can be restored without assuming every custom file belongs to KM.

@@ -57,6 +57,12 @@ For example, if the Output Root already contains a modified `avalon/data/waza_ar
 
 The Scarlet and Violet cache accelerates clean archive access. It does not make Output Root files persistent cache inputs, so a newly applied loose file can become the active layer without an old cached output copy taking its place. See [[Settings]] for cache modes, limits, status, and cleanup.
 
+## Summary Views And Tera Blast
+
+[IV and EV Screen](Scarlet-and-Violet-IV-And-EV-Screen) adds a Beta Summary mode that cycles between calculated stats, raw IVs, numeric EVs, and the normal EV graph. Raw IVs do not include Hyper Training adjustments.
+
+[Tera Blast](Scarlet-and-Violet-Tera-Blast) adds seven controls for its type and category rules, Stellar power and effectiveness, and two self stat drops. Ordinary move data and these executable settings can be staged together. Both features preserve supported native Gameplay Settings output; refresh and upgrade a separately installed package after changing the standalone project.
+
 ## TM Machine Controls And Habitat Coordinates
 
 Both workflows require a verified Scarlet or Violet 4.0.0 source layout.

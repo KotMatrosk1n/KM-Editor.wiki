@@ -1,6 +1,6 @@
 # 3D Model Editor
 
-The 3D Model Editor lets you inspect models and animations, recolor supported textures, edit supported materials, and restore original assets. It is the first entry under **Tools** for Sword, Shield, Scarlet, Violet, and Legends Z-A.
+The 3D Model Editor lets you inspect models and animations, recolor supported textures, edit supported materials, and restore original assets. It is the first entry under **Tools** for Sword, Shield, Scarlet, Violet, Legends Z-A, and Legends Arceus.
 
 ## How To Use It
 
@@ -13,6 +13,16 @@ The 3D Model Editor lets you inspect models and animations, recolor supported te
 Browsing, camera movement, playback, selection, and preview display modes do not write game files. Editing does not change the clean Base RomFS.
 
 The catalog includes Pokemon, Trainers, NPCs, Objects and props, Environment, and Other or unclassified entries when supported assets exist. A catalog entry identifies a loadable asset, not a complete assembly of every related character part or effect.
+
+## Legends Arceus
+
+PLA discovery uses its Pokemon resource catalog, not trainer, NPC, object, or field models. Forms sharing one complete resource graph appear once, while declared shiny variants remain available. Browsing the catalog does not require compression support; preparing a selected model does.
+
+Resources resolve by full member path in the owning archive under `bin/archive/pokemon/`. Supported materials, texture bindings, and color texture edits stage through the PLA transaction. Channel textures remain read only. Restore Vanilla follows the complete known graph, including declared animation and effect resources, while preserving unrelated output.
+
+For example, recoloring one supported body texture updates that archive member, not every Pokemon archive. The writer appends changed member payloads and retains unchanged compressed members and opaque data. Ambiguous catalog identities, loose model overrides, and changed archive directories prevent editing.
+
+The preview uses stored model scale. Encounter size, Alpha presentation, particles, and unsupported material animation channels are not simulated. Ordinary and special battle clips with the same name remain distinct choices. Mesh, rig, animation, and effect event authoring are unavailable.
 
 ## Workspace And Playback
 

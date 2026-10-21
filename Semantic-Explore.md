@@ -1,6 +1,6 @@
 # Semantic Explore
 
-Semantic Explore provides read-only search, record details, project-layer comparison, verified references, impact summaries, and ownership views for supported Items, Pokemon personal records, and Moves across all three game families.
+Semantic Explore provides read-only search, record details, project-layer comparison, verified references, impact summaries, and ownership views for supported Items, Pokemon personal records, and Moves in Sword and Shield, Scarlet and Violet, and Legends Z-A.
 
 ## How To Use It
 

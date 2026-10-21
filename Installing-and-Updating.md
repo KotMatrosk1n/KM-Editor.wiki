@@ -95,7 +95,13 @@ Before deleting any project folder manually, confirm whether it contains:
 * An Output Root used by an active mod.
 * An exported Game Dump or spreadsheet you still need.
 
-The application caches for Sword/Shield, Scarlet/Violet, and Legends Z-A are disposable. The selected family's cache can also be cleared from KM Editor Settings before uninstalling.
+The application caches for Sword/Shield, Scarlet/Violet, Legends Z-A, and Legends Arceus are disposable. The selected family's cache can also be cleared from KM Editor Settings before uninstalling.
+
+## Progress During Setup
+
+The Windows setup shows its current operation, package progress, elapsed time, and how recently progress changed during preparation and installation. Where a total is known, progress follows reported work rather than an animated estimate. A quiet interval does not by itself prove that setup has failed; use the current status and available cancellation action.
+
+Inside KM Editor, supported loads, asset preparation, Apply, exports, and update downloads show completed work or bytes when the operation supplies a reliable total. A phase without a known total remains indeterminate. Download progress and installation progress describe different operations, not one invented overall percentage.
 
 ## Common Installation Problems
 

@@ -5,7 +5,7 @@ Restore selected Pokemon that have native species slots but no complete playable
 ## How To Use It
 
 1. Validate a Sword or Shield project and open **Restore Missing Pokemon** under Advanced Editors.
-2. Select the matching S/V or Z-A donor RomFS folder and an **Oodle support folder**. Browse buttons select folders, and automatic discovery can locate compatible compression support.
+2. Select the matching S/V or Z-A donor RomFS folder and an **Oodle support folder**. Browse buttons select folders, and automatic discovery can locate compatible compression support. A separate PLA folder can be saved for future sources; it does not enable PLA conversions.
 3. Select **Start Editing**, then **Prepare assets** for the Pokemon you want. Preparation is separate from installing it into output.
 4. Enable each prepared Pokemon individually and stage the selection. Review and Apply in **Changes**.
 5. Assign encounters, gifts, or teams in their editors. Restoration alone does not place Pokemon in the world.
@@ -18,8 +18,12 @@ Every entry below currently has **Testing** status. This is not a guarantee that
 
 | Donor | Independently selectable species |
 | --- | --- |
-| Scarlet and Violet | Ekans (23), Arbok (24), Piplup (393), Prinplup (394), Empoleon (395) |
-| Legends Z-A | Weedle (13), Kakuna (14), Beedrill (15), Pidgey (16), Pidgeotto (17), Pidgeot (18), Kecleon (352) |
+| Scarlet and Violet | Ekans (23), Arbok (24), Cyndaquil (155), Quilava (156), Typhlosion (157), Turtwig (387), Grotle (388), Torterra (389), Chimchar (390), Monferno (391), Infernape (392), Piplup (393), Prinplup (394), Empoleon (395), Snivy (495), Servine (496), Serperior (497), Oshawott (501), Dewott (502), Samurott (503) |
+| Legends Z-A | Weedle (13), Kakuna (14), Beedrill (15), Pidgey (16), Pidgeotto (17), Pidgeot (18), Chikorita (152), Bayleef (153), Meganium (154), Totodile (158), Croconaw (159), Feraligatr (160), Kecleon (352), Tepig (498), Pignite (499), Emboar (500), Chespin (650), Quilladin (651), Chesnaught (652), Fennekin (653), Braixen (654), Delphox (655), Froakie (656), Frogadier (657), Greninja (658) |
+
+There are 45 supported species, including all Johto, Sinnoh, Unova, and Kalos starter families. The catalog also lists 122 unsupported Mega, regional, Origin, and Primal form candidates with planned rows. Those reservations do not install assets or enable new forms. These starter restorations use their base forms, not Hisuian evolutions or Mega forms.
+
+Froakie can briefly show blank eyes during battle entry before returning to its normal appearance. Testing status remains important even when a model looks correct in the preview or Summary screen.
 
 Conversions include normal and shiny models, textures, supported source animations and facial channels, cries, party icons, gameplay defaults, camp resources, and ordinary Dynamax resources. They do not add Mega Evolution, Gigantamax forms, or mechanics absent from Sword and Shield. S/V and Z-A use separate conversion pipelines. No donor game assets are bundled with KM Editor.
 
@@ -31,6 +35,16 @@ The supported Pokemon, trainer, encounter, gift, trade, rental, raid, and other 
 
 For example, prepare and stage Piplup, then assign it to a trainer and review the combined changes. To remove it later, first clear that trainer reference and any other reported references. A removal cannot leave a team pointing at missing resources.
 
+## Update Assets Without Removing References
+
+Choose **Update Asset** beside Remove Assets for an owned restoration. It prepares current assets and creates an explicit update draft for Stage, Review, and Apply. Existing encounter, trainer, and other editor assignments remain in place, and the Pokemon keeps its enabled or disabled state.
+
+The update compares previous prepared defaults, current owned content, and newly prepared defaults. Unchanged personal fields and learnsets receive the newer defaults. Customized stats, individual compatibility flags, edited learnsets, and compatible independent gameplay or icon edits remain authored changes. Compatible model archives preserve independent member edits; conflicting members, changed customized graph structures, and incompatible loose model overrides stop the update instead of silently dropping them.
+
+For example, updating an Oshawott model does not require removing Oshawott from a wild encounter first. A custom Attack stat remains custom, while an unchanged default learnset can receive a newer supported default. If the update conflicts with a custom model member, resolve that conflict before applying.
+
+Preparation alone does not write output. Canceling an update prevents a late preparation result from staging an unwanted operation. Ordinary enable/disable actions keep using the installed package unless an update is explicitly staged.
+
 ## Disable Or Remove Assets
 
 | Action | Result after Review and Apply |
@@ -39,7 +53,7 @@ For example, prepare and stage Piplup, then assign it to a trainer and review th
 | **Remove Assets** | Removes the Pokemon's owned restoration resources and retires its owned model customizations, including pending model edits for that species. |
 | Prepare again | Builds a new preparation after removal; an obsolete completed job cannot reactivate removed assets. |
 
-The red **Remove Assets** button replaces Prepare assets once preparation exists. It stages a removal rather than immediately deleting project files. Reference checks apply to both deactivation and removal. Independent Pokemon, other editor changes, and unrelated output remain preserved. Cleanup retains packages needed by checkpoints or recovery; an asset can therefore remain in private recovery storage after its active output is removed.
+Owned restorations offer **Update Asset** and **Remove Assets**. Remove Assets stages a removal rather than immediately deleting project files. Reference checks apply to deactivation and removal, not to a supported in place asset update. Independent Pokemon, other editor changes, and unrelated output remain preserved. Cleanup retains packages needed by checkpoints or recovery; an asset can therefore remain in private recovery storage after its active output is removed.
 
 ```mermaid
 flowchart LR
@@ -60,7 +74,15 @@ Definitions, prepared defaults, current output, and customizations are distinct 
 
 Unsupported donor moves are omitted from learnsets, egg moves, and machine compatibility, using Sword and Shield's native move usability rules. Their IDs are reported during preparation. Compatible ability slots are retained. An unsupported slot uses another compatible ability belonging to that same donor species and form, preferring normal slots before the hidden slot. If none qualifies, preparation stops. The converter does not invent a different species' ability or implement a new ability mechanic.
 
-Current conversions use source models shared by both sexes. Both donor pipelines audit gender resources and reject an unimplemented distinct female model instead of silently substituting the male model. Future Pokemon with distinct female resources need their own supported conversion.
+Both donor pipelines audit gender resources. The supported Meganium conversion includes its distinct female model. Other distinct gender resources require their own supported conversion rather than silently substituting a different model.
+
+Current preparations include detailed bounded textures, neutral ordinary material response, dedicated static party miniatures, and separate field and battle idle behavior. Specialized eyes and flames use species specific adapters. Saved prepared packages retain their original bytes until an explicit update regenerates them.
+
+## Sound Memory And Existing Installations
+
+Reviewed restoration Apply installs the required sound memory changes for the supported Sword and Shield 1.3.2 executable. The complete changes raise the resident sound pool and its parent/global budgets; increasing only the pool is not equivalent. Disable older standalone sound memory patches rather than stacking them over the integrated output.
+
+Use Update Asset and the normal Stage, Review, and Apply workflow to refresh an older owned restoration without removing its assignments. Copied supported output keeps the model dependencies needed by reviewed Apply; unknown ownership and conflicting external changes still require resolution.
 
 ## Recovery And Limits
 

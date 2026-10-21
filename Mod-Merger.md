@@ -2,6 +2,8 @@
 
 Mod Merger is available from the tools navigation before a game project is verified. Add mod folders or ZIP, RAR and 7z archives, choose the game and output folder, then review the merge before exporting.
 
+Supported games are Sword, Shield, Scarlet, Violet, and Legends Z-A. Legends Arceus is not currently supported by Mod Merger.
+
 ## Quick workflow
 
 1. Open **Tools > Mod Merger**, add your folders or archives, and confirm any package selections.

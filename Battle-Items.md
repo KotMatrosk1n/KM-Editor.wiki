@@ -16,6 +16,8 @@ The runtime checks the player's Bag use path before consuming an item or queuing
 
 For example, with battle items disabled, choosing an ordinary healing item shows the native refusal and returns to the Bag without consuming it. A ball still follows the game's original eligibility checks.
 
+A copied, supported standalone Battle Items installation can be reviewed and registered without adding Camera Control, a Camera Hook, or console settings. See [Copied Native Installations](Gameplay-Settings#copied-native-installations) for recognition and safety limits.
+
 ## Shared Ownership
 
 Battle Items shares the native runtime and Options resources with [Camera Control](Camera-Control) and [Gameplay Settings](Gameplay-Settings). Installing or removing it preserves their independent feature selections and compatible edits. Fresh standalone output omits settings files. Adding it to an existing shared installation preserves that installation's settings delivery and saved preferences.

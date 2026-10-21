@@ -2,7 +2,7 @@
 
 Project Setup tells KM Editor which game files are trusted as the clean base and which folder is allowed to receive mod output. Editors stay locked until those paths describe one valid project.
 
-Basic [Mod Merger](Mod-Merger) is available from Tools before project validation and does not require an original dump. Advanced uses matching original files, with compression support where required. The project setup requirements below apply to ordinary game data editing.
+Basic [Mod Merger](Mod-Merger) is available from Tools before project validation for Sword, Shield, Scarlet, Violet, and Legends Z-A, and does not require an original dump. It is not available for Legends Arceus. Advanced uses matching original files, with compression support where required. The project setup requirements below apply to ordinary game data editing.
 
 ## What You Need
 
@@ -127,11 +127,11 @@ Cache checking, cache warmup, shared semantic data, and individual analysis syst
 
 A validated project or source change, cache setting change, explicit cache clear, or completed output revision can start a new preparation scope. Ordinary navigation and pending editor drafts do not invalidate the completed shared source data.
 
-Cache settings are separate for Sword/Shield, S/V, and Z-A. See [[Settings]] for cache limits and the Minimal, Balanced, and Performance modes.
+Cache settings are separate for Sword/Shield, S/V, Z-A, and PLA. See [[Settings]] for cache limits and the Minimal, Balanced, and Performance modes. A ready data cache does not imply that every Analysis Tool has a provider for the selected game.
 
 ## Output Choices
 
-Sword and Shield normal editors write standalone LayeredFS output.
+Sword and Shield and Legends Arceus normal editors write standalone LayeredFS output.
 
 Scarlet, Violet, and Legends Z-A normal editors offer these choices on [[Changes and Apply]]:
 
@@ -143,11 +143,18 @@ Scarlet, Violet, and Legends Z-A normal editors offer these choices on [[Changes
 
 Self-contained advanced editors use the stage, review, and apply flow shown on their own page. Their output rules should not be treated as interchangeable with normal shared-session output.
 
+## Legends Arceus Setup
+
+PLA requires matching version 1.1.1 Base RomFS and Base ExeFS, including the supported `main`, plus a separate Output Root. Loose table editors and audio browsing do not require Oodle. Wild Encounters, Outbreaks, Space Time Distortions, Weather, and selected Pokemon model preparation require a PLA support folder containing `oo2core_8_win64.dll`. Changing that support path does not discard existing output or History.
+
+PLA writes standalone `romfs/` resources and, for Type Chart, `exefs/main`. It does not use the S/V and Z-A archive pair or Trinity output modes. See [Legends Arceus Overview](Legends-Arceus-Overview) and [PLA Data Cache](Legends-Arceus-Data-Cache).
+
 ## Game Guides
 
 * [[Sword and Shield Overview|Sword-and-Shield-Overview]]
 * [[Scarlet and Violet Overview|Scarlet-and-Violet-Overview]]
 * [[Legends Z-A Overview|Legends-Z-A-Overview]]
+* [Legends Arceus Overview](Legends-Arceus-Overview)
 
 ## If Setup Will Not Validate
 
@@ -156,3 +163,4 @@ Open the troubleshooting page for the selected game:
 * [[Sword and Shield Troubleshooting|Sword-and-Shield-Troubleshooting]]
 * [[Scarlet and Violet Troubleshooting|Scarlet-and-Violet-Troubleshooting]]
 * [[Legends Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]
+* [Legends Arceus Troubleshooting](Legends-Arceus-Troubleshooting)

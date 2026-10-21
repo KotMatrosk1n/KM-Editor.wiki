@@ -1,6 +1,6 @@
 # Sound Studio
 
-Sound Studio browses and plays discovered game recordings without changing game data. It appears under **Tools**, below 3D Model Editor, for Sword, Shield, Scarlet, Violet, and Legends Z-A.
+Sound Studio browses and plays discovered game recordings without changing game data. It appears under **Tools**, below 3D Model Editor, for Sword, Shield, Scarlet, Violet, Legends Z-A, and Legends Arceus.
 
 ## How To Use It
 
@@ -43,6 +43,14 @@ Catalog identities belong to the selected project and source state. Loading chec
 The bundled decoder supports the observed Vorbis, PTADPCM, Opus, PCM, and ADPCM formats. This does not guarantee playback for every future bank version or codec layout. No game audio is bundled with KM Editor.
 
 Sound Studio is read only. It does not replace, export, or edit audio, write output, or reconstruct complete interactive events. Decoder licenses are available from the player details and in the application assets.
+
+## Legends Arceus
+
+PLA reads banks and packages from `bin/sound/NX64/wwise/bank/`, with supported output taking precedence over Base. It supports the observed bank version 135 and can resolve a missing or prefetched recording to complete media in the same audio directory when the match is unique. Ambiguous matches stay unresolved rather than selecting an arbitrary recording.
+
+Browsing does not require compression support and writes no game data. Playback auditions an individual recording, not its event graph, interactive music sequencing, or spatial effects. Both the recording container and referring bank participate in source checks, including same size replacements. Reload after a source change.
+
+PLA audio replacement and event editing are unavailable. A discovered event ID is not a playable event simulation.
 
 ## Restored Pokemon Cries
 

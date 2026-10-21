@@ -38,6 +38,12 @@ Export is a projection, not a byte-for-byte backup. A TSV row can make a mapped 
 
 Both shared workflows can export items, Pokemon, moves, text, trainers, gifts, trades, wild and static encounters, shops, placement, and the type chart when their sources are available. Sword and Shield also has rental, raid battle, raid reward, raid bonus reward, behavior and Held Item Chance categories. Scarlet and Violet has a Tera Raid category instead.
 
+## Technical Text And Rental Exports
+
+CSV, TSV, and TXT exports include a UTF-8 byte order mark so compatible spreadsheet and text programs recognize non ASCII names correctly. For example, accented names and translated item labels should remain readable when opening a CSV directly. This changes encoding identification, not record IDs or YAML ownership.
+
+Sword and Shield rental exports include all move slots and resolved move names. Empty slots remain empty rather than borrowing another slot's label. These readable columns do not create new editable YAML fields.
+
 ## Output
 
 Each category writes to its own folder. `manifest.json` uses manifest schema `2`; every category entry currently uses category schema `1`. The manifest records the producer, optional producer version, generation time, game family, selected game, success state, categories, generated relative paths, file sizes, metadata, and diagnostics. The desktop supplies its installed app version as the producer version; older integrations can leave that field empty. A category entry records its ID, format, schema version, row count, and category metadata. Categories that cannot load remain unavailable with a reason instead of producing empty output.

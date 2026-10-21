@@ -42,6 +42,12 @@ flowchart LR
 
 As a concrete example, changing **Power** while all stat-change selectors are unused keeps their `-1` sentinels and preserves `affinity`. It does not synthesize a stat effect merely because the row was rewritten.
 
+## Tera Blast
+
+Select Tera Blast to open its separate behavior controls. The seven settings cover type selection, category selection, Stellar power, Stellar effectiveness, and two self stat drops. A live preview explains the resulting behavior. The ordinary move record and the behavior policy have different ownership: normal fields remain in `waza_array.bin`, while the verified behavior changes use `exefs/main`.
+
+For example, choosing the stored move type does not disable the independent Stellar settings. Automatic category compares Attack and Sp. Atk and otherwise uses the move's stored category. See [Tera Blast](Scarlet-and-Violet-Tera-Blast) for exact limits, examples, and mixed RomFS and ExeFS output.
+
 ## Stage Behavior
 
 Staging adds only changed fields in [[Changes and Apply]]. Source checks and the output plan run before files are written. Existing loose output takes precedence over the Base RomFS source, so check the layer label if a move does not match the clean game value.

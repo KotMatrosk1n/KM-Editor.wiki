@@ -48,6 +48,8 @@ The verified clean inventory contains 427 DAT/TBL message pairs and 76,810 edita
 
 Use Game Dump to take a readable snapshot, compare data or edit supported YAML values for [Dump Importer](Legends-Z-A-Dump-Importer). An unavailable category remains blocked with a diagnostic instead of producing a result that looks complete.
 
+CSV, TSV, and TXT exports include a UTF-8 byte order mark for compatible spreadsheet and text programs. This preserves readable translated names without changing record identity or the editable YAML contract.
+
 ## How A Dump Is Built
 
 ```mermaid

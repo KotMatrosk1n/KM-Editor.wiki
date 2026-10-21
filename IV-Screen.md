@@ -2,6 +2,8 @@
 
 IV Screen changes the Sword and Shield Pokemon Summary stats page so pressing X shows IV values with Hyper Training applied for all six stats.
 
+Scarlet and Violet have a separate [IV and EV Screen](Scarlet-and-Violet-IV-And-EV-Screen). That editor displays raw stored IVs, unlike Sword and Shield's effective IV display described here.
+
 ## Before You Start
 
 Validate the correct game's Base ExeFS and a writable Output Root. Sword and Shield use different verified hook layouts.

@@ -2,6 +2,8 @@
 
 This page covers Sword and Shield's 18 by 18 type-effectiveness table. Scarlet and Violet and Legends Z-A use their game-specific Type Chart pages.
 
+[Legends Arceus Type Chart](Legends-Arceus-Type-Chart) is also separate. Its combined damage rules differ: two weaknesses produce 2.5 times damage and two resistances produce 0.4 times damage. Do not infer that game's combined result from Sword and Shield multiplication.
+
 ## Before You Start
 
 Validate matching Base ExeFS for the selected game and a writable Output Root.

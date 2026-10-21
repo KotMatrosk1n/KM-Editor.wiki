@@ -157,11 +157,19 @@ The operation is rejected if the review expires, is reused, or no longer matches
 
 Unknown files are not deleted during removal. Changed, missing, unmanaged, malformed, conflicting, or second-target package files produce a diagnostic instead of being overwritten.
 
+## Copied Native Installations
+
+Supported Sword and Shield native installations can be recognized after their mod files or emulator settings are copied to another folder or computer. Inspection does not modify them. A complete verified match offers **Review registration**; apply that reviewed registration before using the normal editing, repair, or removal flow.
+
+Registration checks the selected Base files, native module, executable edits, Options text, and applicable settings. It preserves the installed feature selection and saved choices, even when opened through another native editor. For example, registering copied standalone Battle Items does not add Camera Control or settings support. A settings file by itself does not establish that a native feature is installed.
+
+Missing files, unknown native versions, damaged settings, conflicting records, and changes after Review remain blockers. Registration is not permission to adopt arbitrary mods or replace existing ownership.
+
 ## Stock Options, Held Items And Titan Output
 
-Sword and Shield [Game Options](Game-Options) controls starting values and hidden selections, including supported installed camera and battle choices. [Held Item Chance](Held-Item-Chance) controls per Pokemon item rates. Both compose with shared native output. After applying or restoring a standalone policy, refresh and upgrade any separately installed package. Editing Output Root does not update a copied installation automatically.
+Sword and Shield [Game Options](Game-Options) controls starting values and hidden selections, including supported installed camera and battle choices. [Held Item Chance](Held-Item-Chance) controls global and per Pokemon item rates. Both compose with shared native output. After applying or restoring a standalone policy, refresh and upgrade any separately installed package. Editing Output Root does not update a copied installation automatically.
 
-Scarlet and Violet [Titan Swapper](Titan-Swapper) and TM material visibility edits compose with native Gameplay Options through verified independent script regions and helpers. Refresh and upgrade a separately installed package after standalone edits. Unknown transformations or changed protected instructions remain blocked.
+Scarlet and Violet [Titan Swapper](Titan-Swapper), [IV and EV Screen](Scarlet-and-Violet-IV-And-EV-Screen), [Tera Blast](Scarlet-and-Violet-Tera-Blast), and TM material visibility edits compose with native Gameplay Options through their verified script regions and executable owners. Refresh and upgrade a separately installed package after standalone edits. Unknown transformations or changed protected instructions remain blocked.
 
 ## Important Limits
 

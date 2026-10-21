@@ -90,8 +90,13 @@ If Apply fails, pending edits and diagnostics remain, the obsolete Ready plan is
 | Sword and Shield | **Apply** writes standalone LayeredFS output. |
 | Scarlet and Violet | Standalone, Trinity Mod Manager, or Trinity Bypass output. |
 | Legends Z-A | Standalone, Trinity Mod Manager, or Trinity Bypass output. |
+| Legends Arceus | **Apply** writes standalone RomFS and supported ExeFS output. |
 
 **Output as Standalone** writes the normal LayeredFS result. **Output for Trinity Mod Manager** writes RomFS-relative files for that packaging workflow. **Output for Trinity Bypass** creates data output for a compatible bypass setup.
+
+For supported Scarlet and Violet edits that combine data with executable changes, such as [Tera Blast](Scarlet-and-Violet-Tera-Blast), the executable remains at `exefs/main`. A mixed Trinity Mod Manager plan places its RomFS-relative payload under `trinity-mod-manager-romfs/`; package that inner content for the manager and install the separate executable output as directed. Changing output mode changes packaging, not the reviewed behavior.
+
+Legends Arceus can combine loose tables, supported archive member changes, and Type Chart in one standalone transaction. It does not offer either Trinity output mode. After deleting generated output, review again and Apply the current pending edits; History is not replayed to recreate deleted customizations.
 
 Self-contained advanced workflows, including Ange Fight and executable patches, stage, review, and apply inside their own page instead of using these buttons.
 

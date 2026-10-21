@@ -58,6 +58,12 @@ For example, after deleting a generated trainer file, edit a trainer again and R
 
 Editing authority and cleanup authority differ. A new valid edit can update current readable data, while cleanup still needs proof that the current file belongs to the requested removal. Malformed sources, conflicting executable regions, active transactions and files changed during Review remain protected.
 
+## Restored Pokemon In Copied Output
+
+For Sword and Shield, [Update Asset](Restore-Missing-Pokemon#update-assets-without-removing-references) refreshes a restored Pokemon without removing its references in other editors. Matching restoration data can be read from copied output even when prepared files from the original computer are absent. Updating or rebuilding assets still needs the required local donor source.
+
+Restoration includes its shared sound memory change and required model dependencies. It preserves unrelated owned output, and conflicting model edits require explicit resolution. Copying output does not authorize deletion of foreign files or bypass a source check.
+
 ## Shared Output Boundary
 
 Normal Changes applies and supported advanced workflow writers coordinate through the same project output lock and recovery state. A writer cannot begin while another output operation owns that boundary, and completed writes invalidate prepared project analysis before it can be reused.

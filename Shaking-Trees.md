@@ -11,6 +11,12 @@ Shaking Trees edits Sword and Shield's ordinary berry tree item pools, shared Po
 
 Several trees can share an encounter area. Editing that area's Pokemon affects every tree using it. Search does not change the current selection, so confirm the selected tree and area before staging.
 
+## Search By Drop Item
+
+Search matches item names as well as tree and encounter information. Only an item in a slot with a positive drop chance makes a tree match that item. The search follows the current draft, so changing a slot can change the results before Apply.
+
+For example, searching for Leftovers finds trees that can actually draw it, not trees with an inactive zero chance slot. Clear the search to inspect all trees again. Filtering does not move the selected tree or change the shared encounter area.
+
 ## Rules And Probabilities
 
 Quantity is an inclusive range within 1 through 3. A fixed count such as 2 to 2 is supported. Three is the native temporary item buffer limit, and total possible accumulation is bounded to 255. The editor rejects settings beyond those storage limits.

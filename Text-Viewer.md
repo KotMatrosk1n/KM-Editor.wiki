@@ -2,6 +2,8 @@
 
 Text Viewer searches and edits supported message entries for Sword and Shield, Scarlet and Violet, and Legends Z-A. The screen is shared, but each game family uses its own message format.
 
+Legends Arceus also uses the shared Text screen with a dedicated message adapter. See [Legends Arceus Text Editor](Legends-Arceus-Text-Editor) for its languages, source pairs, and limits.
+
 ## Before You Start
 
 Validate the intended project first. Sword and Shield and Scarlet and Violet use the current interface language as their requested game-text language and can fall back to English when that folder is unavailable. Z-A Text has its own game-text language selector, so you can browse or edit one of its 11 languages without changing KM Editor's interface.

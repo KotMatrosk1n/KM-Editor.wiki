@@ -11,6 +11,8 @@ Camera Hook installs the settings support used by Sword and Shield's shared nati
 
 Discovery checks normal application locations and asks you to choose if several valid folders exist. Browse also supports portable and custom installations. Existing prepared Camera output is not required to install this settings support.
 
+Copied supported settings can be reviewed and registered while retaining saved choices. A settings file alone does not prove that Camera Control or another native feature is installed. Unknown settings and conflicting records still block registration. See [Copied Native Installations](Gameplay-Settings#copied-native-installations).
+
 ## File Ownership
 
 | Emulator layout | Required directories | Settings destination |

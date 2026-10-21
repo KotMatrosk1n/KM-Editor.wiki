@@ -1,6 +1,6 @@
 # KM Editor
 
-KM Editor is a Windows editor for Pokemon Sword, Pokemon Shield, Pokemon Scarlet, Pokemon Violet, and Pokemon Legends Z-A mod projects. It turns game records into searchable editors, keeps each game family isolated, and lets you review a complete output plan before anything is written.
+KM Editor is a Windows editor for Pokemon Sword, Pokemon Shield, Pokemon Scarlet, Pokemon Violet, Pokemon Legends Z-A, and Pokemon Legends Arceus mod projects. It turns game records into searchable editors, keeps each game family isolated, and lets you review a complete output plan before anything is written.
 
 Provide clean game files, choose a separate output folder, make your edits, and inspect the Changes page. The base dump stays unchanged.
 
@@ -13,8 +13,11 @@ Basic [Mod Merger](Mod-Merger) is available from Tools before project validation
 | Sword and Shield | [Sword and Shield Overview](Sword-and-Shield-Overview) | [Sword and Shield Troubleshooting](Sword-and-Shield-Troubleshooting) |
 | Scarlet and Violet | [Scarlet and Violet Overview](Scarlet-and-Violet-Overview) | [Scarlet and Violet Troubleshooting](Scarlet-and-Violet-Troubleshooting) |
 | Legends Z-A | [Legends Z-A Overview](Legends-Z-A-Overview) | [Legends Z-A Troubleshooting](Legends-Z-A-Troubleshooting) |
+| Legends Arceus | [Legends Arceus Overview](Legends-Arceus-Overview) | [Legends Arceus Troubleshooting](Legends-Arceus-Troubleshooting) |
 
 Each overview explains the files that game needs, the editor groups it supports, its output choices, and the advanced features that deserve extra attention.
+
+Legends Arceus supports its dedicated 1.1.1 editors and standalone output. Mod Merger, Game Dump, and YAML import remain available only for their existing game families, not PLA.
 
 Editor pages are written in layers. The opening and **How To Use It** sections are enough for a first edit. Keep reading for field ownership, source files, stored-value rules, worked examples, and the limits that make an edit safe.
 
@@ -85,7 +88,9 @@ Use [Trainer Whiteout](Trainer-Whiteout) for defeat handling, [Trainer Dynamax](
 | Edit existing Z-A clothing prices or shop lineup references | [Fashion Catalog](Legends-Z-A-Fashion-Catalog) |
 | Inspect Z-A map markers, named flag definitions, or Pokemon resource references | [Game Tools](Game-Tools) |
 | Editable YAML, technical exports, or imported records | [Game Dump](Game-Dump), [Editable YAML Game Dumps](Editable-YAML-Game-Dumps) and [Dump Importer](Dump-Importer) |
-| Starting options or per Pokemon item chances in Sword and Shield | [Game Options](Game-Options) and [Held Item Chance](Held-Item-Chance) |
+| Starting options or global and individual item chances in Sword and Shield | [Game Options](Game-Options) and [Held Item Chance](Held-Item-Chance) |
+| Numeric Summary IVs and EVs, or Tera Blast behavior in Scarlet and Violet | [IV and EV Screen](Scarlet-and-Violet-IV-And-EV-Screen) and [Tera Blast](Scarlet-and-Violet-Tera-Blast) |
+| PLA world events, economy, research, or gameplay rules | [Legends Arceus Overview](Legends-Arceus-Overview) |
 | Review possible legacy trainer switching selections | [Fix AI Flags](Fix-AI-Flags) |
 | Separate Titan combat replacements in Scarlet and Violet | [Titan Swapper](Titan-Swapper), under Beta Editors |
 | Combine existing mods | [Mod Merger](Mod-Merger) |

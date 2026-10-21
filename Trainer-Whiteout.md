@@ -36,6 +36,10 @@ Whiteout and [[Raid Dens]] can share `romfs/bin/script/amx/wide_road.amx`. Each 
 
 ## Recovery And Limits
 
+Forced defeats enter recovery as the battle call returns, before the surrounding battle scene resumes. This avoids the opening Peony scene transition crash when Whiteout is Yes. Wins and Whiteout No retain their normal continuation and cleanup.
+
+Recognized older Whiteout scripts receive updated recovery helpers during the next reviewed Whiteout Apply, including installed scripts beyond the currently selected trainer. Existing trainer choices remain intact. Staging the already selected value can still prepare that upgrade; opening the project alone does not rewrite output.
+
 Missing output falls back to vanilla. Apply creates only the output required by the pending settings, without replaying deleted settings from History. Invalid scripts, unsupported executable modifications and files changed after Review require correction or a fresh Review.
 
 Trainer Whiteout remains Beta. The control covers supported defeat handling for original roster IDs; it does not author new battle scripts or guarantee every modified story branch.

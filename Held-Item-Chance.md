@@ -1,6 +1,6 @@
 # Held Item Chance
 
-Held Item Chance chooses three possible held items and separate normal and boosted chances for each Pokemon and form in Sword and Shield 1.3.2. Open **Advanced Editors > Held Item Chance** after validating your project.
+Held Item Chance chooses three possible held items and separate normal and boosted chances for each Pokemon and form in Sword and Shield 1.3.2. You can also set global percentages and then add individual exceptions. Open **Advanced Editors > Held Item Chance** after validating your project.
 
 ## How To Use It
 
@@ -12,6 +12,18 @@ Held Item Chance chooses three possible held items and separate normal and boost
 The remainder gives no item. Selecting an empty slot also gives no item. Boosted chances apply when the lead Pokemon has Compound Eyes or Super Luck. The editor does not add other triggering abilities or more than three item slots.
 
 **Restore default chances** removes only the selected Pokemon's rate override. It preserves the three item choices and every other Pokemon's rates.
+
+## Global Chances
+
+Expand **Global chances** above the Pokemon search. Set normal and boosted percentages for slots 1, 2, and 3, then choose **Stage global chances**. Each set uses whole values from 0 through 100 and must total at most 100.
+
+Global staging replaces installed individual overrides, pending chance edits, and existing local chance drafts. It does not change held item choices, item drafts, encounters, or unrelated editor edits. Changes and History identify this replacement explicitly.
+
+You can customize an individual Pokemon immediately afterward, even before Apply. Staging global chances again replaces those current exceptions again. Newer drafts entered while an earlier stage is running remain intact, and failed staging keeps its input.
+
+For example, stage global normal chances of 40, 10, and 0, then give one Pokemon custom chances of 80, 10, and 0. Review applies the global fallback and that individual exception together. Reapplying the same global percentages can still clear existing custom chances even when the six global numbers do not change.
+
+Global fallback keeps the matching item shortcut described below. An individual custom override uses literal percentages instead.
 
 ## Example
 
@@ -34,7 +46,7 @@ flowchart LR
     E --> F
 ```
 
-Pokemon without an override inherit the current global rates. Stock rates are 50, 5 and 0 for normal rolls, and 60, 20 and 0 for boosted rolls. Existing global edits from earlier KM versions remain supported.
+Pokemon without an override inherit the current global rates. Stock rates are 50, 5, and 0 for normal rolls, and 60, 20, and 0 for boosted rolls. Restore default chances returns the selected Pokemon to the current global setting, not necessarily the stock numbers. Existing global API and YAML edits remain supported without clearing individual overrides unless replacement is explicitly requested.
 
 The stock picker has a shortcut: matching items in slots 1 and 2 guarantee that item, ignoring the percentages. If both are empty, it gives no item even when slot 3 is filled. Pokemon with custom chances bypass that shortcut and use their percentages literally. If two custom slots contain the same item, their roll chances contribute to that item's total chance. Explicit held items assigned by special encounters can still take priority over this picker.
 
