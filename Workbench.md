@@ -1,17 +1,15 @@
 # Workbench
 
-Workbench is the project hub for navigation, personal organization, read-only analysis, guided proposals, and supported comparison tools. Open it after validating a project. The available cards follow the selected game and the sources that KM Editor can verify.
+Workbench is the project hub for navigation and personal organization. Open it after validating a project to use recents, pins, bookmarks, saved views, notes, and output profiles. [Record Search And Inspector](Record-Search-And-Inspector) provides supported record lookup and context.
 
 ## Start Here
 
 1. Validate the intended project in [[Project Setup]].
 2. Open **Workbench** from the sidebar.
 3. Use recents, pins, bookmarks, saved views, or the command palette to reach a known target.
-4. Read each tool's coverage and source confidence before treating a result as complete.
+4. Inspect the selected record and use its owning editor to make changes.
 
-Workbench reuses one verified shared project snapshot across Balance Lab, Guided Design, Semantic Merge, Game Tools, and Research Lab. Cache and analysis preparation continue in the background after project validation, but their status appears only in Project Setup so Workbench remains focused on navigation and tools.
-
-Opening Workbench or returning to a prepared tool does not start a duplicate load. Opened tool workspaces retain their selected internal tab and results until the validated project source or completed output changes.
+Analysis Tools and their background preparation were removed in 2.6.8. Existing projects do not require migration. Game data caches, supported record search, and Inspector remain separate features.
 
 ## Navigation And Personal Tools
 
@@ -33,27 +31,11 @@ Record tabs are available only when KM Editor can verify a stable identity and p
 
 Recent records form an ordered list with the active destination identified. Enabled interactive editor rows can be activated with Enter or Space, and searchable finite selectors expose their choices inside KM Editor. Disabled choices remain unavailable; keyboard navigation does not bypass a draft or field restriction.
 
-## Analysis And Design Tools
+## Record Lookup And Editing
 
-| Tool | Main use | Writes game output? |
-| --- | --- | --- |
-| [[Semantic Explore]] | Search and compare supported Items, Pokemon, and Moves records. | No |
-| [[Balance Lab]] | Study trainer, encounter, move, economy, and Pokedex facts. | No |
-| [[Guided Design]] | Build provider-reviewed deterministic proposals. | No direct write |
-| [[Semantic Merge And Recipes]] | Compare supported Sword and Shield scalar fields and create recipes. | No direct write |
-| [[Game Tools]] | Run supported game-specific read-only studies. | No |
-| [[Research Lab]] | Compare two user-selected dumps and inspect bounded byte ranges. | No |
+Open record search through the command palette or inspect an eligible record in its editor. Provider coverage determines which fields and relationships are available. Selecting a result uses the same guarded navigation as other editor locations and does not stage an edit.
 
-```mermaid
-flowchart LR
-    A["Validated project"] --> B["Workbench capability check"]
-    B --> C{"Tool coverage"}
-    C -->|Complete| D["Use verified result"]
-    C -->|Partial| E["Use covered facts only"]
-    C -->|Unavailable| F["Read the stated requirement"]
-    D --> G["Navigate to owning editor when supported"]
-    E --> G
-```
+For example, finding a Pokemon record can open that record in Pokemon. Its Inspector can describe supported references and provenance, while changes still begin in the Pokemon editor and follow Stage, Review, and Apply. Use [Mod Merger](Mod-Merger) for supported mod combination and [Randomizer](Randomizer) for its supported generated edits.
 
 ## Identity, Freshness, And Privacy
 
@@ -61,11 +43,9 @@ Every supported target is bound to the selected game, project, build, source lay
 
 Personal tools are stored in bounded private application or project documents. Notes, saved views, shortcuts, output profiles, and research annotations are not written into the mod. Project relocation copies only the allowlisted private documents after checking both the old and new project state.
 
-External comparison folders are registered behind temporary opaque handles. Workbench does not return their absolute paths in result records, diagnostics, saved views, or recipes.
+## Data Preparation
 
-## Analysis Tools
-
-Project Setup shows the separate **Project data cache** and **Analysis Tools** progress panels. Preparation continues while you work elsewhere, and completed data is shared by every supported analysis tool. See [[Project Setup]] for progress behavior and [[Settings]] for the three loading modes.
+Project Setup reports the selected family's game data cache preparation. Completed vanilla preparation remains reusable after ordinary output changes; relevant base source changes and explicit cache clearing still invalidate it. See [Settings](Settings) for the Minimal, Balanced, and Performance cache modes and size limits.
 
 ## Limits
 

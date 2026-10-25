@@ -46,6 +46,8 @@ The editor groups these records by Pokemon for workflow purposes, but it does no
 
 The three item slots belong to each species and form's personal data and are shared across encounter locations. The same values appear in [Held Item Chance](Held-Item-Chance) and [Wild Encounters](Wild-Encounters-Editor). They are not independent percentages or an extra item per encounter row. Use Held Item Chance for normal and boosted rates, including the stock matching first two slots exception and per Pokemon overrides.
 
+An invalid slot encoded as `65535`, read as `-1`, displays as **None** with a warning. Opening the editor does not repair files. A successful stage in the Pokemon editor adds ordinary pending corrections to `0`, visible in Changes before Apply. Empty or failed stages add no corrections, and an explicit valid held item choice takes priority. For example, staging a stat edit can include these reported item repairs while preserving a different item you deliberately selected.
+
 ## Compatibility Groups
 
 Use **Enable All**, **Disable All**, or **Restore Vanilla** for a supported compatibility group. These actions include eligible entries hidden by search. The changes remain in the local draft until staged; Cancel discards them and a failed stage preserves the draft for correction.

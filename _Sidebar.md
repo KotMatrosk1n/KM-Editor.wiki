@@ -19,12 +19,7 @@
 
 ### Workbench Tools
 
-* [[Semantic Explore]]
-* [[Balance Lab]]
-* [[Guided Design]]
-* [[Semantic Merge And Recipes]]
-* [[Game Tools]]
-* [[Research Lab]]
+* [Record Search And Inspector](Record-Search-And-Inspector)
 
 ### Media Tools
 

@@ -21,7 +21,7 @@ Legends Arceus supports its dedicated 1.1.1 editors and standalone output. Mod M
 
 Editor pages are written in layers. The opening and **How To Use It** sections are enough for a first edit. Keep reading for field ownership, source files, stored-value rules, worked examples, and the limits that make an edit safe.
 
-[[Workbench]] is the shared project hub for recents, pins, bookmarks, saved views, notes, output profiles, read only exploration, balance studies, guided proposals, supported semantic merging, game-specific analysis, and dump comparison. Shared analysis data can prepare in the background, and opened tools retain their selected internal tabs while you navigate elsewhere. Each tool states whether its current project coverage is complete, partial, or unavailable.
+[[Workbench]] is the shared project hub for recents, pins, bookmarks, saved views, notes, and output profiles. [Record Search And Inspector](Record-Search-And-Inspector) provides supported lookup, references, and record context. Analysis Tools were removed in 2.6.8; normal editors, game data caches, and output safety remain available.
 
 ## The Normal Workflow
 
@@ -86,7 +86,6 @@ Use [Trainer Whiteout](Trainer-Whiteout) for defeat handling, [Trainer Dynamax](
 | Control S/V TM availability or edit verified Pokedex habitat map cells | [Scarlet and Violet Overview](Scarlet-and-Violet-Overview) |
 | Swap Z-A trainer pool members or edit trainer identity and fashion data | [Legends Z-A Overview](Legends-Z-A-Overview) and [Legends Z-A Trainers Editor](Legends-Z-A-Trainers-Editor) |
 | Edit existing Z-A clothing prices or shop lineup references | [Fashion Catalog](Legends-Z-A-Fashion-Catalog) |
-| Inspect Z-A map markers, named flag definitions, or Pokemon resource references | [Game Tools](Game-Tools) |
 | Editable YAML, technical exports, or imported records | [Game Dump](Game-Dump), [Editable YAML Game Dumps](Editable-YAML-Game-Dumps) and [Dump Importer](Dump-Importer) |
 | Starting options or global and individual item chances in Sword and Shield | [Game Options](Game-Options) and [Held Item Chance](Held-Item-Chance) |
 | Numeric Summary IVs and EVs, or Tera Blast behavior in Scarlet and Violet | [IV and EV Screen](Scarlet-and-Violet-IV-And-EV-Screen) and [Tera Blast](Scarlet-and-Violet-Tera-Blast) |
@@ -94,7 +93,7 @@ Use [Trainer Whiteout](Trainer-Whiteout) for defeat handling, [Trainer Dynamax](
 | Review possible legacy trainer switching selections | [Fix AI Flags](Fix-AI-Flags) |
 | Separate Titan combat replacements in Scarlet and Violet | [Titan Swapper](Titan-Swapper), under Beta Editors |
 | Combine existing mods | [Mod Merger](Mod-Merger) |
-| Search records, compare layers, study balance, or inspect two dumps | [[Workbench]] and its analysis tools |
+| Find supported records, inspect their context, or organize project navigation | [[Workbench]] and [Record Search And Inspector](Record-Search-And-Inspector) |
 | Check managed output, recover an interrupted write, or restore a checkpoint | [[Output Safety And Recovery]] |
 | Browse completed output operations and recorded edits | [[History]] |
 | Diagnose a blocked operation | Your game's Troubleshooting page, then [[Error Codes And Diagnostics]] |

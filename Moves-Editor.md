@@ -25,7 +25,15 @@ Not every numeric combination is sensible in battle. KM Editor validates storage
 
 Each move is a keyed record with scalar values, effect references, and behavior flags. The editor stages only fields whose mapping and storage range are known. A target, effect, or flag can influence how another number is interpreted, which is why technical edits should be reviewed as a group rather than as isolated labels.
 
-## Data Ownership
+## Omniboosts
+
+For an ordinary damaging move, choose **Damage + User Stat Raise**, set the first stat slot to **All Stats**, and choose the stage amount and chance. For example, Tackle with All Stats, stage +1, and a 30 percent chance can raise the user's Attack, Defense, Sp. Atk, Sp. Def, and Speed after its damage effect. Accuracy and Evasion are excluded.
+
+All Stats stores value `10` in the selected stat slot. **All Stats (move specific)** retains value `8` and its original scripted meaning; the two values are not interchangeable. Value `9` remains unavailable. Selecting a stat does not automatically change effect quality, targeting, chance, or effect sequence, and normal move conditions still apply.
+
+This is an ordinary move data edit with no executable patch. Other move effects remain intact. For example, configuring False Swipe's secondary boost does not require replacing its nonlethal effect sequence.
+
+## Move Sources
 
 Move records are loose files under `romfs/bin/pml/waza/`. The canonical record for move ID `123` is named `waza0123.wazabin`; supported nested `.wazabin` sources are also indexed when present. Staging retains the selected source path so two records with similar labels are not collapsed into one output target.
 

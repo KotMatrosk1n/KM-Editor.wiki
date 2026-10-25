@@ -28,6 +28,8 @@ For example, setting an eligible slot's rain multiplier to 0 prevents selection 
 
 ## Shared Tables And Archive Output
 
+Encounter groups show named regions and Pokemon summaries for their linked tables. Region searches accept the translated interface names without changing table identities or membership. Outbreak descriptions follow the relevant linked species, including staged encounter changes; a search match does not detach a shared table from its other consumers.
+
 Encounter data is stored in members of `bin/archive/field/resident_release.gfpak`. A table may serve several spawners or events. Inspect its related records before changing a shared slot.
 
 The editor clones supported shared default structures before changing a record, preventing a field edit from accidentally changing a sibling's shared storage. Compatible encounter, event, and weather edits combine into one archive write. Unchanged compressed members and opaque archive data are retained.

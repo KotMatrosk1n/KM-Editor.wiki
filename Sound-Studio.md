@@ -56,4 +56,8 @@ PLA audio replacement and event editing are unavailable. A discovered event ID i
 
 [Restore Missing Pokemon](Restore-Missing-Pokemon) adds supported cry resources to the effective Sword and Shield sound banks. Sound Studio browses the resulting recordings through its normal bank inventory. Audio ownership stays with the restoration; removing assets must preserve recordings belonging to other Pokemon.
 
+Copied output can also receive restored Pokemon names and cry filtering without restoration ownership metadata. Recognition requires all 13 playable samples for a supported species and form plus its matching playback event in `romfs/bin/sound/NX64/wwise/bank/Common.bnk`. Existing restoration metadata takes precedence.
+
+For example, a complete copied Piplup cry set can appear under Piplup in the Cries category. Missing samples, a missing event, or matching IDs in an unrelated bank do not establish that identity. This is discovery only: Sound Studio does not change audio bytes, adopt the restoration, or gain permission to remove its files.
+
 Related: [[3D Model Editor]], [[Project Setup]], and [[Error Codes And Diagnostics]].

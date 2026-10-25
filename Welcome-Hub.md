@@ -6,7 +6,7 @@ The welcome hub opens before a game project. Choose Sword, Shield, Scarlet, Viol
 
 The hub remembers the selected game and shows whether saved project paths are configured. **Configured** describes saved settings; it does not mean the game files have just been validated.
 
-Opening a game restores its paths. Game-data loading, analysis preparation, and cache warmup wait until you press **Validate Paths** in [[Project Setup]]. Selecting games, reading notes, and opening hub Settings do not start that work.
+Opening a game restores its paths. Game data loading and cache warmup wait until you press **Validate Paths** in [[Project Setup]]. Selecting games, reading notes, and opening hub Settings do not start that work.
 
 For example, you can select Scarlet to read its changes, switch to Shield to adjust cache settings, then open Violet without loading the other games' data.
 
@@ -28,7 +28,7 @@ Documentation, GitHub, Discord, Report an issue, and Full changelog open an exte
 
 ## Current Release Notes
 
-The 2.6.7 notes cover Legends Arceus editors, 33 additional Sword and Shield restorations, Update Asset, global held item chances, Scarlet and Violet Summary views and Tera Blast, and clearer operation and setup progress. Shared changes remain visible under all four family filters. Legends Z-A shows the shared application changes. The developer card, Your next adventure starts in Hisui, invites users to share their projects in KM Hub.
+The 2.6.8 notes cover the Geodude and Alolan Geodude families, move omniboosts, restoration and reviewed save fixes, clearer PLA records, and shared loading and memory improvements. They also explain the removal of Analysis Tools. Shared changes remain visible under all four family filters. The developer card, Your next adventure starts in Hisui, retains its existing invitation to share projects in KM Hub.
 
 Install Update can show confirmation and update diagnostics directly in the hub without opening a game first.
 

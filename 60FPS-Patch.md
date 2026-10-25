@@ -65,6 +65,10 @@ The managed RomFS set is format-aware rather than a folder-wide speed change:
 
 ## Stored Timing Rules
 
+The **Battle models** group also corrects six stadium screen animations in each of thirteen existing stadium archives per edition. Atlas tile changes repeat their original display samples, while continuous scrolling interpolates between samples. Unrelated archive members and the existing crowd conversion are preserved.
+
+The executable core extends the Gigantamax appearance cleanup watchdog to 960 callbacks at 60 FPS so the supported animation and effect cleanup can finish. Removing an individual animation component keeps this core correction; removing the complete patch restores the original instruction. Reapply **Apply configuration** after updating KM Editor to receive the new timing in existing output.
+
 Supported field crowd animations also receive their required timing correction, covering 24 clips in 14 archives per edition while retaining the separate opening conversion. The writer preserves other archive members and does not treat a shared demo archive as permission to rewrite its unrelated content.
 
 Complete FPS configurations can exceed 2,048 output files. The reviewed FPS transaction and History support the complete set under a bounded 4,096 file ceiling. This does not raise Mod Merger's separate 2,048 file limit or remove source, ownership, and stale review checks.
@@ -104,6 +108,8 @@ A conflict blocks Apply only while its group is selected. Deselecting that group
 ## Upgrades And Shared Executable Edits
 
 The tool recognizes supported older generated timing files for upgrade and restoration. Recognized obsolete output can be removed even when cleanup is the only required action. Custom files remain protected.
+
+A complete verified FPS update pasted over existing output can be removed and reapplied even if its bytes differ from an older ownership fingerprint. The tool verifies the actual current files before adopting the supported update. A path match alone is insufficient, and unrelated ownership, runtime mutable files, or files changed after Review remain protected.
 
 The executable ledger keeps FPS regions separate from [Trainer Whiteout](Trainer-Whiteout) and [Trainer Dynamax](Trainer-Dynamax). Applying or removing any one feature preserves the others.
 

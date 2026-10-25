@@ -11,7 +11,7 @@ Start with the first relevant message in Diagnostics. A protected field, missing
 | Models are listed but a selected preview cannot prepare | Check compression support and the selected Pokemon archive |
 | A Text name differs from another editor | Check message language, output precedence, and staged Text changes |
 | Cache preparation fails | Read its diagnostic, repair the source or support path, then retry or clear disposable cache |
-| Analysis Tools are unavailable | PLA does not currently have the required analysis provider; its editor data cache and ordinary editors remain separate |
+| Older instructions mention Analysis Tools | Those screens were removed in 2.6.8; ordinary editors, supported record inspection, and game data caches remain available |
 
 Do not replace a whole source directory to work around one diagnostic. Keep the Base files clean and correct the specific missing or incompatible input.
 

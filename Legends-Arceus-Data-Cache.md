@@ -28,6 +28,6 @@ Use Clear Cache to remove reusable artifacts. This preserves unsaved editor draf
 
 Completed preparation survives ordinary memory eviction and restart. Explicit clearing or a relevant source change invalidates it. Cache size reflects measured storage, and pruning respects the selected limit.
 
-Project data cache and Analysis Tools are separate. Analysis Tools are unavailable for PLA, and Project Setup and analysis settings explain that limitation without starting unsupported preparation. This does not disable editor caching, its three modes, or its size controls.
+Analysis Tools were removed from all games in 2.6.8. PLA editor caching retains its three modes and size controls. Completed vanilla preparation remains reusable after ordinary output changes, while relevant base source changes still invalidate it.
 
 Related: [Settings](Settings), [Project Setup](Project-Setup), and [PLA Troubleshooting](Legends-Arceus-Troubleshooting).

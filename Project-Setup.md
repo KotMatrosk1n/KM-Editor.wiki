@@ -119,15 +119,13 @@ The dedicated relocation flow for moving private workspace documents requires a 
 
 Resolve any [[Output Safety And Recovery]] blocker before relocation. A failed move keeps the original project authoritative and removes only destination private documents that the failed operation can prove it created.
 
-## Analysis Tools
+## Project Data Cache
 
-After a project is validated, Project Setup is the single place that shows **Project data cache** and **Analysis Tools** status. The two pipelines are independent and report backend-completed units rather than animated estimates.
+After validation, Project Setup reports the selected family's **Project data cache** status using completed backend work. Preparation can continue when you leave this page. Ordinary navigation does not start a duplicate preparation.
 
-Cache checking, cache warmup, shared semantic data, and individual analysis systems can advance in parallel when their dependencies allow it. Preparation continues in the background when you leave Project Setup. Opening Workbench or switching tools does not restart completed work.
+Completed vanilla preparation remains ready after output changes. Relevant base source changes, cache settings, and explicit cache clearing still control reuse, and unfinished preparation retains its pause and resume behavior. Stage, Review, and Apply continue to verify the actual current sources.
 
-A validated project or source change, cache setting change, explicit cache clear, or completed output revision can start a new preparation scope. Ordinary navigation and pending editor drafts do not invalidate the completed shared source data.
-
-Cache settings are separate for Sword/Shield, S/V, Z-A, and PLA. See [[Settings]] for cache limits and the Minimal, Balanced, and Performance modes. A ready data cache does not imply that every Analysis Tool has a provider for the selected game.
+Cache settings remain separate for Sword/Shield, S/V, Z-A, and PLA. See [Settings](Settings) for the Minimal, Balanced, and Performance modes and size limits. Analysis Tools and their separate preparation panel were removed in 2.6.8.
 
 ## Output Choices
 

@@ -18,7 +18,7 @@ If the native updater is unavailable, KM Editor can fall back to the official Gi
 
 ## Game Data Cache
 
-Open **Data Cache** for the selected family's cache controls and the separate **Analysis Loading** section. Grouping them in one tab does not merge their preferences: cache settings remain per family, while analysis loading remains application-wide.
+Open **Data Cache** for the selected family's cache controls. Analysis Loading and the removed Analysis Tools no longer appear. Existing analysis preferences are ignored without deleting saved workspace data; cache preferences retain their separate game family scope.
 
 The cache controls follow the selected game family:
 
@@ -105,22 +105,6 @@ If data still looks stale, confirm the selected game, Base RomFS, and Output Roo
 ### 3D Model Resolution
 
 Under **Data Cache**, choose Quarter, Half, or Full Resolution for 3D preview textures. This preference applies to every game. Quarter uses 25 percent of each original dimension, Half uses 50 percent, and Full retains the original dimensions. For example, a 1024 by 1024 texture becomes 256 by 256 in a Quarter preview. Saved models, saved textures, and PNG exports retain their original resolution. Lower settings reduce graphics memory use.
-
-## Analysis Loading
-
-Analysis loading controls when Workbench prepares Balance Lab, Guided Design, Semantic Merge, Game Tools, Research Lab, and their shared semantic project snapshot.
-
-| Mode | What users should expect |
-| --- | --- |
-| Minimal | After Validate Paths, shared project analysis loads. Each individual tool prepares the first time it is opened. |
-| Balanced | Tools prepare one at a time during available idle time. This is the recommended default. |
-| Performance | After shared project analysis is ready, all independent tools can prepare without the one-at-a-time idle limit. This can use more processor and memory capacity until preparation finishes. |
-
-The analysis loading choice is one persistent application-wide preference. It is not stored separately for each game. Game data cache mode and size remain separate for each game family.
-
-Foreground work takes priority. Opening a tool never launches a second copy of an identical project load, and switching among prepared tools retains their selected tabs and results.
-
-Project Setup shows the **Analysis Tools** panel beside the selected project's cache status. It reports each system as waiting, loading, ready, or failed while preparation continues in the background. Prepared data remains valid until launch state, the validated project source, or completed output changes. Pending editor changes can update lightweight overlays without forcing the shared source data to be decoded again.
 
 ## Editor Layout
 

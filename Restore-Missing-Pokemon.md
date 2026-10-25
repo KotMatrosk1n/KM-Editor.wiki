@@ -18,10 +18,10 @@ Every entry below currently has **Testing** status. This is not a guarantee that
 
 | Donor | Independently selectable species |
 | --- | --- |
-| Scarlet and Violet | Ekans (23), Arbok (24), Cyndaquil (155), Quilava (156), Typhlosion (157), Turtwig (387), Grotle (388), Torterra (389), Chimchar (390), Monferno (391), Infernape (392), Piplup (393), Prinplup (394), Empoleon (395), Snivy (495), Servine (496), Serperior (497), Oshawott (501), Dewott (502), Samurott (503) |
+| Scarlet and Violet | Ekans (23), Arbok (24), Geodude (74), Graveler (75), Golem (76), Alolan Geodude (74, form 1), Alolan Graveler (75, form 1), Alolan Golem (76, form 1), Cyndaquil (155), Quilava (156), Typhlosion (157), Turtwig (387), Grotle (388), Torterra (389), Chimchar (390), Monferno (391), Infernape (392), Piplup (393), Prinplup (394), Empoleon (395), Snivy (495), Servine (496), Serperior (497), Oshawott (501), Dewott (502), Samurott (503) |
 | Legends Z-A | Weedle (13), Kakuna (14), Beedrill (15), Pidgey (16), Pidgeotto (17), Pidgeot (18), Chikorita (152), Bayleef (153), Meganium (154), Totodile (158), Croconaw (159), Feraligatr (160), Kecleon (352), Tepig (498), Pignite (499), Emboar (500), Chespin (650), Quilladin (651), Chesnaught (652), Fennekin (653), Braixen (654), Delphox (655), Froakie (656), Frogadier (657), Greninja (658) |
 
-There are 45 supported species, including all Johto, Sinnoh, Unova, and Kalos starter families. The catalog also lists 122 unsupported Mega, regional, Origin, and Primal form candidates with planned rows. Those reservations do not install assets or enable new forms. These starter restorations use their base forms, not Hisuian evolutions or Mega forms.
+There are 51 selectable species and form entries across 48 species, including all Johto, Sinnoh, Unova, and Kalos starter families. Geodude, Graveler, and Golem each have independent base and Alolan entries. Other Mega, regional, Origin, and Primal candidates remain unsupported unless explicitly offered for preparation. Reserved rows alone do not install assets or enable forms. The starter restorations use their base forms, not Hisuian evolutions or Mega forms.
 
 Froakie can briefly show blank eyes during battle entry before returning to its normal appearance. Testing status remains important even when a model looks correct in the preview or Summary screen.
 
@@ -37,7 +37,7 @@ For example, prepare and stage Piplup, then assign it to a trainer and review th
 
 ## Update Assets Without Removing References
 
-Choose **Update Asset** beside Remove Assets for an owned restoration. It prepares current assets and creates an explicit update draft for Stage, Review, and Apply. Existing encounter, trainer, and other editor assignments remain in place, and the Pokemon keeps its enabled or disabled state.
+Choose **Update Asset** beside Remove Assets when a newer revision is available for that owned restoration. Reopening the editor does not advertise an update for an unchanged revision. The action prepares current assets and creates an explicit update draft for Stage, Review, and Apply. Existing encounter, trainer, and other editor assignments remain in place, and the Pokemon keeps its enabled or disabled state.
 
 The update compares previous prepared defaults, current owned content, and newly prepared defaults. Unchanged personal fields and learnsets receive the newer defaults. Customized stats, individual compatibility flags, edited learnsets, and compatible independent gameplay or icon edits remain authored changes. Compatible model archives preserve independent member edits; conflicting members, changed customized graph structures, and incompatible loose model overrides stop the update instead of silently dropping them.
 
@@ -53,7 +53,7 @@ Preparation alone does not write output. Canceling an update prevents a late pre
 | **Remove Assets** | Removes the Pokemon's owned restoration resources and retires its owned model customizations, including pending model edits for that species. |
 | Prepare again | Builds a new preparation after removal; an obsolete completed job cannot reactivate removed assets. |
 
-Owned restorations offer **Update Asset** and **Remove Assets**. Remove Assets stages a removal rather than immediately deleting project files. Reference checks apply to deactivation and removal, not to a supported in place asset update. Independent Pokemon, other editor changes, and unrelated output remain preserved. Cleanup retains packages needed by checkpoints or recovery; an asset can therefore remain in private recovery storage after its active output is removed.
+Owned restorations offer **Remove Assets** and offer **Update Asset** when a newer revision exists. Remove Assets stages a removal rather than immediately deleting project files. Reference checks apply to deactivation and removal, not to a supported in place asset update. Independent Pokemon, other editor changes, and unrelated output remain preserved. Apply releases unused prepared assets after removal, while retaining packages needed by checkpoints or recovery.
 
 ```mermaid
 flowchart LR
@@ -67,6 +67,10 @@ flowchart LR
 ```
 
 ## Data, Assets, And Ownership
+
+The Alolan Geodude family uses form 1 and reserved personal rows. Each form owns its models, icons, learnsets, evolution data, and cry identities. Shared form headers and Camp resources are composed from the enabled selections, so removing one family member does not remove another member's resources. For example, Alolan Graveler can remain enabled while base Graveler is disabled; its regional evolution target still requires Alolan Golem to be available.
+
+Large valid restoration collections remain eligible even when their combined resources exceed the catalog's retained buffer budget. The budget limits cached data, not how many valid Pokemon can be selected. Missing or malformed individual resources still make that identity unavailable until repaired.
 
 The restoration contributes selected records to `personal_total.bin`, `wazaoboe_total.bin`, evolution and egg move data, and complete resource identities in `poke_resource_table.gfbpmcatalog`. Model and audio resources are tracked alongside those semantic contributions. Shared files are composed at their supported record boundaries, so another Pokemon's changes are not replaced with the donor's data.
 

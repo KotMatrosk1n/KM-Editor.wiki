@@ -62,6 +62,8 @@ The interface groups trainer and party data for one review, while scripted rewar
 
 Trainer setup and party records are keyed separately even though the screen presents them together. Staging preserves that split, and the plan can write the trainer file, party file, or both depending on which fields changed. Class data supplies mapped class metadata; names and labels come from message data.
 
+Species edits depend on both the party file and its matching trainer header, even when the party count stays the same. For example, replacing a species in a valid custom two member party checks that party against its current header rather than the original one member header. An unchanged header is a read dependency, not an extra write target. A header changed after Review requires another Review, and a declared count that disagrees with the actual party remains invalid.
+
 ## AI Flags And Reviewed Repair
 
 The thirteen known bits select native move, item and switching routines. Fire Gym Rival is bit 6 (`0x0040`); Switch Pokemon is bit 12 (`0x1000`). Enabling one does not imply the other, and selecting switching does not guarantee the battle allows a switch. Unknown upper bits remain preserved.

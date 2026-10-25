@@ -12,6 +12,8 @@ Supported fields include level, effort levels, move choices, and move mastery. T
 
 Existing parties come from supported `bin/trainer/trdata_*.bin` resources. The editor retains party membership and slot order rather than adding arbitrary battle participants.
 
+Trainer names, classes, and Pokemon form names resolve from their game text references and follow the selected game text language plus staged or applied Text edits. A search match keeps the complete trainer party together. An unresolved name retains its original ID with an explicit fallback, and protected Pokemon selectors show their names without enabling replacement.
+
 Ordinary trainer roles can permit species and form changes. Supported fixed battle roles retain their identity. Special bosses, protected species, and unqualified scripts stay protected even when their records can be inspected.
 
 For example, changing a supported opponent's level and mastered move flags updates that existing slot. It does not change its battle introduction, trainer script, participant count, or event progression.

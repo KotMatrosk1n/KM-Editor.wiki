@@ -115,11 +115,9 @@ stateDiagram-v2
     Applied --> [*]
 ```
 
-## Workbench And Read-Only Analysis
+## Workbench And Record Inspection
 
-[[Workbench]] navigation, [[Semantic Explore]], [[Balance Lab]], [[Game Tools]], and [[Research Lab]] do not create pending edits. They can open an exact supported record in its owning editor, but drafting and staging still begin only inside that editor.
-
-[[Guided Design]] and [[Semantic Merge And Recipes]] can produce bounded proposals or disabled imports. They do not write output directly. Named Change Set management is currently hidden, so a disabled imported set is not a complete apply route.
+[Workbench](Workbench) navigation and [Record Search And Inspector](Record-Search-And-Inspector) do not create pending edits. They can open an exact supported record in its owning editor, but drafting and staging begin inside that editor. Analysis Tools and their proposal screens were removed in 2.6.8.
 
 ## Mod Merger
 
@@ -140,7 +138,7 @@ This is used when an executable patch or tightly owned workflow should not mix w
 
 ## Imports And Exports
 
-[[Dump Importer]] currently supports item-price files. A valid preview replaces only the pending price batch owned by the previous Dump Importer preview, then stages accepted rows into the shared session. Rejected rows are atomic and stage none of their fields. Unrelated editor-owned pending changes remain. A file or header failure before a valid table leaves the previous session unchanged. Imported edits still go through validation and output review.
+[Dump Importer](Dump-Importer) supports editable YAML from the available [Game Dump](Game-Dump) categories as well as supported item price files. A valid reimport replaces only that document's importer batch while preserving unrelated pending edits. Invalid imports preserve the existing session. Imported edits still use the owning editor's validation and the normal Review and Apply workflow; PLA Game Dump and YAML import remain unavailable.
 
 [[Game Dump]] is an export tool. It builds every selected category in staging, promotes the manifest last, and attempts to restore every touched target if the run fails. It writes readable files to its separate destination and does not create pending changes.
 

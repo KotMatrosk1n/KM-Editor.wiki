@@ -26,6 +26,8 @@ The Ginkgo tab edits supported existing inventory item, quantity, and price valu
 
 A Ginkgo inventory record may have several selection consumers. Changing the record changes those consumers, not a newly created independent stock entry.
 
+Offer names resolve from their script text references. Ordinary offers show their contents, while scripted rewards retain their event meaning instead of appearing as empty item slots. A readable reward name does not make a protected script reward editable. Draft and Pending indicators describe changes in the selected inventory.
+
 ## Pokemon Drops
 
 `bin/pokemon/data/poke_drop_item.bin` stores regular and rare item choices and their chances. Each chance accepts 0 through 100; these are separate fields, not a single normalized selection table. The editor does not force their sum to 100.
@@ -35,6 +37,8 @@ Drop records can be shared by multiple Pokemon. Check the related species before
 ## Research And Ranks
 
 Supported research tasks in `bin/appli/pokedex/res_table/pokedex_research_task_table.bin` expose existing milestone thresholds, points, and bonus points. Task identities, target Pokemon, move/type conditions, and protected task layouts remain fixed. Inactive milestones remain protected rather than becoming new task steps.
+
+Task descriptions identify the required move or type when that condition is mapped. For example, changing a milestone for a task requiring a particular move does not replace the required move itself. The description helps distinguish those stored roles before staging a threshold change.
 
 Rank requirements are in `bin/appli/pokedex/res_table/pokedex_rank_table.bin`. Supported required points accept 0 through 999,999; the initial rank is protected. Changing a requirement does not directly award a rank or rewrite saved task completion.
 
