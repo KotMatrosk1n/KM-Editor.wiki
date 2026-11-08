@@ -14,7 +14,7 @@ Donor and support folders remain saved until you change them. Preparation reuses
 
 ## Restoration Catalog
 
-KM Editor 2.6.10 offers **389** independently selectable entries in Sword and Shield. There are **298 regular species and forms**, including Primal forms, and **91 Mega forms**. All are marked **In testing**. Coverage can vary by animation, scene, and gameplay context.
+KM Editor 2.6.11 offers **389** independently selectable entries in Sword and Shield. There are **298 regular species and forms**, including Primal forms, and **91 Mega forms**. All are marked **In testing**. Coverage can vary by animation, scene, and gameplay context.
 
 The tables use National Pokédex order and group regional variants under the species’ original region. Each listed form is a separate selection. **Base** means the ordinary form. An empty column means this catalog has no restoration in that category for the species.
 
@@ -386,7 +386,7 @@ Large valid restoration collections remain eligible even when their combined res
 
 The restoration contributes selected records to `personal_total.bin`, `wazaoboe_total.bin`, evolution and egg move data, and complete resource identities in `poke_resource_table.gfbpmcatalog`. Model and audio resources are tracked alongside those semantic contributions. Shared files are composed at their supported record boundaries, so another Pokemon's changes are not replaced with the donor's data.
 
-If enabling Mega Beedrill failed with a form egg mapping diagnostic, refresh and stage it again in 2.6.10. When an older `tamagowaza_0015.bin` points to the base species, Apply writes the assigned Mega form pointer and preserves the existing egg moves. The same repair covers other Megas with the legacy pointer. A project whose mapping was already corrected can use the same workflow without another file swap.
+If enabling Mega Beedrill failed with a form egg mapping diagnostic, refresh and stage it again in 2.6.11. When an older `tamagowaza_0015.bin` points to the base species, Apply writes the assigned Mega form pointer and preserves the existing egg moves. The same repair covers other Megas with the legacy pointer. A project whose mapping was already corrected can use the same workflow without another file swap.
 
 Definitions, prepared defaults, current output, and customizations are distinct layers. [3D Model Editor](3D-Model-Editor) can preview enabled restored models and edit their supported textures and materials. Its original/reset source is the converted restoration default, since no complete native model exists for that slot. Model revisions remain associated with the species so removal can retire them safely. Use the reviewed Update Asset workflow for supported external installations.
 

@@ -28,7 +28,7 @@ Documentation, GitHub, Discord, Report an issue, and Full changelog open an exte
 
 ## Current Release Notes
 
-KM Editor 2.6.10 keeps the 2.6.9 highlights and developer message in the hub. The highlights cover the expanded Sword and Shield restoration catalog and Randomizer, Scarlet and Violet DLC encounters and material drops, and a correction to Legends Z-A gender edits. The shared notes cover editor sections, detailed Apply progress, and learnset copy and paste. All game selections show the shared notes.
+KM Editor 2.6.11 keeps the 2.6.9 highlights and developer message in the hub. The highlights cover the expanded Sword and Shield restoration catalog and Randomizer, Scarlet and Violet DLC encounters and material drops, and a correction to Legends Z-A gender edits. The shared notes cover editor sections, detailed Apply progress, and learnset copy and paste. All game selections show the shared notes.
 
 The developer card, **What will you build next?**, invites you to share your work in KM Hub. The Sword and Shield restoration fixes are listed in the [2.6.10 changelog](https://github.com/KotMatrosk1n/KM-Editor/releases/tag/v2.6.10).
 
