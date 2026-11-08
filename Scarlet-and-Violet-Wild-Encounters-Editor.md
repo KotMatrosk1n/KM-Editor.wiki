@@ -1,8 +1,14 @@
 # Scarlet And Violet Wild Encounters Editor
 
-The Wild Encounters Editor changes existing encounter slots from:
+The Wild Encounters Editor changes existing encounter slots in Paldea, Kitakami, and Blueberry Academy. Pick the region in the location browser before choosing a condition group and a slot.
 
-`world/data/encount/pokedata/pokedata/pokedata_array.bin`
+| Region | Encounter table in RomFS |
+| --- | --- |
+| Paldea | `world/data/encount/pokedata/pokedata/pokedata_array.bin` |
+| Kitakami | `world/data/encount/pokedata/pokedata_su1/pokedata_su1_array.bin` |
+| Blueberry Academy | `world/data/encount/pokedata/pokedata_su2/pokedata_su2_array.bin` |
+
+The DLC tables are optional when absent. If an available table is malformed, resolve the reported error before editing. The editor identifies rows by region as well as by their location and conditions.
 
 Scarlet and Violet organize these tables by conditions rather than by the encounter layout used in other game families.
 
@@ -64,5 +70,7 @@ Some exact condition groups contain a single slot. That can be valid data, so us
 The editor changes mapped values on existing rows. It does not add or remove encounter slots. Staging adds changes in [[Changes and Apply]] and preserves conditions and unknown data that were not edited.
 
 Existing loose output can be the current source. If a row differs from the clean archive, read its source layer before assuming the cache or editor is stale.
+
+Review lists only the regional tables touched by your changes. For example, an edit to a Kitakami slot writes the Kitakami table and preserves the Paldea and Blueberry Academy tables. The selected output mode controls how those writes are packaged. Game Dump labels each region in YAML, JSON, CSV, and TSV.
 
 Use [[Static Encounters|Scarlet-and-Violet-Static-Encounters-Editor]] for scripted fixed Pokemon and [[Placement|Scarlet-and-Violet-Placement-Editor]] for item placement tables.

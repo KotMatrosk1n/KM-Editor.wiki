@@ -67,7 +67,7 @@ The Scarlet and Violet cache accelerates clean archive access. It does not make 
 
 Both workflows require a verified Scarlet or Violet 4.0.0 source layout.
 
-**TM Machine Controls** manages two independent policies. Recipe availability can follow normal progression or make all 229 TM recipes available, while material names can remain discovery-gated or always appear in the tracking window. Each control reports its exact source and current policy. Unsupported or customized source shapes remain blocked instead of being normalized by guesswork.
+**TM Machine Controls** manages recipe availability and material visibility separately. Recipe availability can follow normal progression or make all 229 recipes available. **Always visible** shows material names in the recipe panel and tracking window while preserving quantity checks. If the editor reports an older tracking-only patch, reapply **Always visible** and review the output to cover both screens.
 
 **Habitat Coordinates** searches Paldea, Kitakami, and Blueberry habitat rows by Pokemon, form, Pokedex number, or Pokedex map cell. The editor labels the selected Pokemon and source row and can stage a different map cell only when that cell already exists in the exact loaded region source. It does not create arbitrary coordinates, move an overworld encounter, or infer a new habitat cell from a visual map position.
 

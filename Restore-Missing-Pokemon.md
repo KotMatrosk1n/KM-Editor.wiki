@@ -1,31 +1,339 @@
 # Restore Missing Pokemon
 
-Restore selected Pokemon that have native species slots but no complete playable resources in Sword and Shield. KM Editor converts the required assets from your own donor RomFS, prepares compatible gameplay defaults, and makes enabled Pokemon available to the other supported editors.
+Restore supported species and forms that lack complete playable resources in Sword and Shield. KM Editor converts the required assets from your own donor RomFS, prepares compatible gameplay defaults, and makes enabled Pokemon available to the other supported editors.
 
 ## How To Use It
 
 1. Validate a Sword or Shield project and open **Restore Missing Pokemon** under Advanced Editors.
-2. Select the matching S/V or Z-A donor RomFS folder and an **Oodle support folder**. Browse buttons select folders, and automatic discovery can locate compatible compression support. A separate PLA folder can be saved for future sources; it does not enable PLA conversions.
-3. Select **Start Editing**, then **Prepare assets** for the Pokemon you want. Preparation is separate from installing it into output.
+2. Set the donor RomFS listed for the Pokemon below. The editor has separate paths for Scarlet and Violet, Legends Z-A, and Legends Arceus. Set an **Oodle support folder** if compatible compression support is needed and cannot be found automatically.
+3. Select **Start Editing**, then **Prepare assets** for the Pokemon you want. Watch the preparation panel for the current asset or data file, such as a texture, model, or sound. Preparation is separate from installing it into output.
 4. Enable each prepared Pokemon individually and stage the selection. Review and Apply in **Changes**.
 5. Assign encounters, gifts, or teams in their editors. Restoration alone does not place Pokemon in the world.
 
 Donor and support folders remain saved until you change them. Preparation reuses a compatible existing donor cache. If one is unavailable, it prepares the required source data in a temporary session cache that is removed when the editor closes. Prepared restoration packages and project ownership are separate from that temporary cache.
 
-## Available Conversions
+## Restoration Catalog
 
-Every entry below currently has **Testing** status. This is not a guarantee that every animation, scene, or gameplay context has been verified. Other missing Pokemon remain listed as unsupported until a conversion is implemented.
+KM Editor 2.6.9 offers **389** independently selectable entries in Sword and Shield. There are **298 regular species and forms**, including Primal forms, and **91 Mega forms**. All are marked **In testing**. Coverage can vary by animation, scene, and gameplay context.
 
-| Donor | Independently selectable species |
-| --- | --- |
-| Scarlet and Violet | Ekans (23), Arbok (24), Geodude (74), Graveler (75), Golem (76), Alolan Geodude (74, form 1), Alolan Graveler (75, form 1), Alolan Golem (76, form 1), Cyndaquil (155), Quilava (156), Typhlosion (157), Turtwig (387), Grotle (388), Torterra (389), Chimchar (390), Monferno (391), Infernape (392), Piplup (393), Prinplup (394), Empoleon (395), Snivy (495), Servine (496), Serperior (497), Oshawott (501), Dewott (502), Samurott (503) |
-| Legends Z-A | Weedle (13), Kakuna (14), Beedrill (15), Pidgey (16), Pidgeotto (17), Pidgeot (18), Chikorita (152), Bayleef (153), Meganium (154), Totodile (158), Croconaw (159), Feraligatr (160), Kecleon (352), Tepig (498), Pignite (499), Emboar (500), Chespin (650), Quilladin (651), Chesnaught (652), Fennekin (653), Braixen (654), Delphox (655), Froakie (656), Frogadier (657), Greninja (658) |
+The tables use National Pokédex order and group regional variants under the species’ original region. Each listed form is a separate selection. **Base** means the ordinary form. An empty column means this catalog has no restoration in that category for the species.
 
-There are 51 selectable species and form entries across 48 species, including all Johto, Sinnoh, Unova, and Kalos starter families. Geodude, Graveler, and Golem each have independent base and Alolan entries. Other Mega, regional, Origin, and Primal candidates remain unsupported unless explicitly offered for preparation. Reserved rows alone do not install assets or enable forms. The starter restorations use their base forms, not Hisuian evolutions or Mega forms.
+Donor abbreviations are **S/V** for Scarlet and Violet, **Z-A** for Legends Z-A, and **PLA** for Legends Arceus. The abbreviation after each regular form or group identifies its donor. All Mega forms use Z-A.
 
-Froakie can briefly show blank eyes during battle entry before returning to its normal appearance. Testing status remains important even when a model looks correct in the preview or Summary screen.
+[Kanto](#kanto) · [Johto](#johto) · [Hoenn](#hoenn) · [Sinnoh](#sinnoh) · [Unova](#unova) · [Kalos](#kalos) · [Alola](#alola) · [Galar](#galar) · [Hisui](#hisui) · [Paldea](#paldea)
 
-Conversions include normal and shiny models, textures, supported source animations and facial channels, cries, party icons, gameplay defaults, camp resources, and ordinary Dynamax resources. They do not add Mega Evolution, Gigantamax forms, or mechanics absent from Sword and Shield. S/V and Z-A use separate conversion pipelines. No donor game assets are bundled with KM Editor.
+### Kanto
+
+| No. | Pokemon | Regular forms and donors | Mega forms |
+| --- | --- | --- | --- |
+| 0003 | Venusaur |  | Mega |
+| 0006 | Charizard |  | Mega X, Mega Y |
+| 0009 | Blastoise |  | Mega |
+| 0013 | Weedle | Base (Z-A) |  |
+| 0014 | Kakuna | Base (Z-A) |  |
+| 0015 | Beedrill | Base (Z-A) | Mega |
+| 0016 | Pidgey | Base (Z-A) |  |
+| 0017 | Pidgeotto | Base (Z-A) |  |
+| 0018 | Pidgeot | Base (Z-A) | Mega |
+| 0023 | Ekans | Base (S/V) |  |
+| 0024 | Arbok | Base (S/V) |  |
+| 0026 | Raichu |  | Mega X, Mega Y |
+| 0036 | Clefable |  | Mega |
+| 0046 | Paras | Base (PLA) |  |
+| 0047 | Parasect | Base (PLA) |  |
+| 0048 | Venonat | Base (S/V) |  |
+| 0049 | Venomoth | Base (S/V) |  |
+| 0056 | Mankey | Base (Z-A) |  |
+| 0057 | Primeape | Base (Z-A) |  |
+| 0058 | Growlithe | Hisuian (S/V) |  |
+| 0059 | Arcanine | Hisuian (S/V) |  |
+| 0065 | Alakazam |  | Mega |
+| 0069 | Bellsprout | Base (Z-A) |  |
+| 0070 | Weepinbell | Base (Z-A) |  |
+| 0071 | Victreebel | Base (Z-A) | Mega |
+| 0074 | Geodude | Base, Alolan (S/V) |  |
+| 0075 | Graveler | Base, Alolan (S/V) |  |
+| 0076 | Golem | Base, Alolan (S/V) |  |
+| 0080 | Slowbro |  | Mega |
+| 0084 | Doduo | Base (S/V) |  |
+| 0085 | Dodrio | Base (S/V) |  |
+| 0086 | Seel | Base (S/V) |  |
+| 0087 | Dewgong | Base (S/V) |  |
+| 0088 | Grimer | Base, Alolan (S/V) |  |
+| 0089 | Muk | Base, Alolan (S/V) |  |
+| 0094 | Gengar |  | Mega |
+| 0096 | Drowzee | Base (S/V) |  |
+| 0097 | Hypno | Base (S/V) |  |
+| 0100 | Voltorb | Base, Hisuian (S/V) |  |
+| 0101 | Electrode | Base, Hisuian (S/V) |  |
+| 0115 | Kangaskhan |  | Mega |
+| 0121 | Starmie |  | Mega |
+| 0127 | Pinsir |  | Mega |
+| 0130 | Gyarados |  | Mega |
+| 0142 | Aerodactyl |  | Mega |
+| 0149 | Dragonite |  | Mega |
+| 0150 | Mewtwo |  | Mega X, Mega Y |
+
+### Johto
+
+| No. | Pokemon | Regular forms and donors | Mega forms |
+| --- | --- | --- | --- |
+| 0152 | Chikorita | Base (Z-A) |  |
+| 0153 | Bayleef | Base (Z-A) |  |
+| 0154 | Meganium | Base (S/V) | Mega |
+| 0155 | Cyndaquil | Base (S/V) |  |
+| 0156 | Quilava | Base (S/V) |  |
+| 0157 | Typhlosion | Base, Hisuian (S/V) |  |
+| 0158 | Totodile | Base (Z-A) |  |
+| 0159 | Croconaw | Base (Z-A) |  |
+| 0160 | Feraligatr | Base (Z-A) | Mega |
+| 0161 | Sentret | Base (S/V) |  |
+| 0162 | Furret | Base (S/V) |  |
+| 0167 | Spinarak | Base (Z-A) |  |
+| 0168 | Ariados | Base (Z-A) |  |
+| 0179 | Mareep | Base (Z-A) |  |
+| 0180 | Flaaffy | Base (Z-A) |  |
+| 0181 | Ampharos | Base (Z-A) | Mega |
+| 0187 | Hoppip | Base (S/V) |  |
+| 0188 | Skiploom | Base (S/V) |  |
+| 0189 | Jumpluff | Base (S/V) |  |
+| 0191 | Sunkern | Base (S/V) |  |
+| 0192 | Sunflora | Base (S/V) |  |
+| 0193 | Yanma | Base (S/V) |  |
+| 0198 | Murkrow | Base (S/V) |  |
+| 0200 | Misdreavus | Base (S/V) |  |
+| 0203 | Girafarig | Base (S/V) |  |
+| 0204 | Pineco | Base (S/V) |  |
+| 0205 | Forretress | Base (S/V) |  |
+| 0207 | Gligar | Base (S/V) |  |
+| 0208 | Steelix |  | Mega |
+| 0209 | Snubbull | Base (S/V) |  |
+| 0210 | Granbull | Base (S/V) |  |
+| 0211 | Qwilfish | Hisuian (S/V) |  |
+| 0212 | Scizor |  | Mega |
+| 0214 | Heracross |  | Mega |
+| 0216 | Teddiursa | Base (S/V) |  |
+| 0217 | Ursaring | Base (S/V) |  |
+| 0218 | Slugma | Base (S/V) |  |
+| 0219 | Magcargo | Base (S/V) |  |
+| 0227 | Skarmory |  | Mega |
+| 0228 | Houndour | Base (Z-A) |  |
+| 0229 | Houndoom | Base (Z-A) | Mega |
+| 0231 | Phanpy | Base (S/V) |  |
+| 0232 | Donphan | Base (S/V) |  |
+| 0235 | Smeargle | Base (S/V) |  |
+| 0248 | Tyranitar |  | Mega |
+
+### Hoenn
+
+| No. | Pokemon | Regular forms and donors | Mega forms |
+| --- | --- | --- | --- |
+| 0254 | Sceptile |  | Mega |
+| 0257 | Blaziken |  | Mega |
+| 0260 | Swampert |  | Mega |
+| 0261 | Poochyena | Base (S/V) |  |
+| 0262 | Mightyena | Base (S/V) |  |
+| 0265 | Wurmple | Base (PLA) |  |
+| 0266 | Silcoon | Base (PLA) |  |
+| 0267 | Beautifly | Base (PLA) |  |
+| 0268 | Cascoon | Base (PLA) |  |
+| 0269 | Dustox | Base (PLA) |  |
+| 0282 | Gardevoir |  | Mega |
+| 0283 | Surskit | Base (S/V) |  |
+| 0284 | Masquerain | Base (S/V) |  |
+| 0285 | Shroomish | Base (S/V) |  |
+| 0286 | Breloom | Base (S/V) |  |
+| 0287 | Slakoth | Base (S/V) |  |
+| 0288 | Vigoroth | Base (S/V) |  |
+| 0289 | Slaking | Base (S/V) |  |
+| 0296 | Makuhita | Base (S/V) |  |
+| 0297 | Hariyama | Base (S/V) |  |
+| 0302 | Sableye |  | Mega |
+| 0303 | Mawile |  | Mega |
+| 0306 | Aggron |  | Mega |
+| 0307 | Meditite | Base (Z-A) |  |
+| 0308 | Medicham | Base (Z-A) | Mega |
+| 0310 | Manectric |  | Mega |
+| 0311 | Plusle | Base (S/V) |  |
+| 0312 | Minun | Base (S/V) |  |
+| 0313 | Volbeat | Base (S/V) |  |
+| 0314 | Illumise | Base (S/V) |  |
+| 0316 | Gulpin | Base (Z-A) |  |
+| 0317 | Swalot | Base (Z-A) |  |
+| 0319 | Sharpedo |  | Mega |
+| 0322 | Numel | Base (Z-A) |  |
+| 0323 | Camerupt | Base (Z-A) | Mega |
+| 0325 | Spoink | Base (Z-A) |  |
+| 0326 | Grumpig | Base (Z-A) |  |
+| 0331 | Cacnea | Base (S/V) |  |
+| 0332 | Cacturne | Base (S/V) |  |
+| 0334 | Altaria |  | Mega |
+| 0335 | Zangoose | Base (Z-A) |  |
+| 0336 | Seviper | Base (Z-A) |  |
+| 0352 | Kecleon | Base (Z-A) |  |
+| 0353 | Shuppet | Base (Z-A) |  |
+| 0354 | Banette | Base (Z-A) | Mega |
+| 0357 | Tropius | Base (S/V) |  |
+| 0358 | Chimecho | Base (Z-A) | Mega |
+| 0359 | Absol |  | Mega, Mega Z |
+| 0362 | Glalie |  | Mega |
+| 0370 | Luvdisc | Base (S/V) |  |
+| 0373 | Salamence |  | Mega |
+| 0376 | Metagross |  | Mega |
+| 0380 | Latias |  | Mega |
+| 0381 | Latios |  | Mega |
+| 0382 | Kyogre | Primal (Z-A) |  |
+| 0383 | Groudon | Primal (Z-A) |  |
+| 0384 | Rayquaza |  | Mega |
+| 0386 | Deoxys | Base, Attack, Defense, Speed (S/V) |  |
+
+### Sinnoh
+
+| No. | Pokemon | Regular forms and donors | Mega forms |
+| --- | --- | --- | --- |
+| 0387 | Turtwig | Base (S/V) |  |
+| 0388 | Grotle | Base (S/V) |  |
+| 0389 | Torterra | Base (S/V) |  |
+| 0390 | Chimchar | Base (S/V) |  |
+| 0391 | Monferno | Base (S/V) |  |
+| 0392 | Infernape | Base (S/V) |  |
+| 0393 | Piplup | Base (S/V) |  |
+| 0394 | Prinplup | Base (S/V) |  |
+| 0395 | Empoleon | Base (S/V) |  |
+| 0396 | Starly | Base (Z-A) |  |
+| 0397 | Staravia | Base (Z-A) |  |
+| 0398 | Staraptor | Base (Z-A) | Mega |
+| 0399 | Bidoof | Base (PLA) |  |
+| 0400 | Bibarel | Base (PLA) |  |
+| 0408 | Cranidos | Base (S/V) |  |
+| 0409 | Rampardos | Base (S/V) |  |
+| 0410 | Shieldon | Base (S/V) |  |
+| 0411 | Bastiodon | Base (S/V) |  |
+| 0428 | Lopunny |  | Mega |
+| 0429 | Mismagius | Base (S/V) |  |
+| 0430 | Honchkrow | Base (S/V) |  |
+| 0433 | Chingling | Base (Z-A) |  |
+| 0445 | Garchomp |  | Mega, Mega Z |
+| 0448 | Lucario |  | Mega, Mega Z |
+| 0460 | Abomasnow |  | Mega |
+| 0469 | Yanmega | Base (S/V) |  |
+| 0472 | Gliscor | Base (S/V) |  |
+| 0475 | Gallade |  | Mega |
+| 0478 | Froslass |  | Mega |
+| 0483 | Dialga | Origin (S/V) |  |
+| 0484 | Palkia | Origin (S/V) |  |
+| 0485 | Heatran |  | Mega |
+| 0491 | Darkrai | Base (Z-A) | Mega |
+
+### Unova
+
+| No. | Pokemon | Regular forms and donors | Mega forms |
+| --- | --- | --- | --- |
+| 0495 | Snivy | Base (S/V) |  |
+| 0496 | Servine | Base (S/V) |  |
+| 0497 | Serperior | Base (S/V) |  |
+| 0498 | Tepig | Base (Z-A) |  |
+| 0499 | Pignite | Base (Z-A) |  |
+| 0500 | Emboar | Base (Z-A) | Mega |
+| 0501 | Oshawott | Base (S/V) |  |
+| 0502 | Dewott | Base (S/V) |  |
+| 0503 | Samurott | Base, Hisuian (S/V) |  |
+| 0522 | Blitzle | Base (S/V) |  |
+| 0523 | Zebstrika | Base (S/V) |  |
+| 0530 | Excadrill |  | Mega |
+| 0531 | Audino |  | Mega |
+| 0540 | Sewaddle | Base (S/V) |  |
+| 0541 | Swadloon | Base (S/V) |  |
+| 0542 | Leavanny | Base (S/V) |  |
+| 0545 | Scolipede |  | Mega |
+| 0550 | Basculin | White-Striped (S/V) |  |
+| 0560 | Scrafty |  | Mega |
+| 0571 | Zoroark | Hisuian (S/V) |  |
+| 0602 | Tynamo | Base (Z-A) |  |
+| 0603 | Eelektrik | Base (Z-A) |  |
+| 0604 | Eelektross | Base (Z-A) | Mega |
+| 0609 | Chandelure |  | Mega |
+| 0623 | Golurk |  | Mega |
+
+### Kalos
+
+| No. | Pokemon | Regular forms and donors | Mega forms |
+| --- | --- | --- | --- |
+| 0650 | Chespin | Base (Z-A) |  |
+| 0651 | Quilladin | Base (Z-A) |  |
+| 0652 | Chesnaught | Base (Z-A) | Mega |
+| 0653 | Fennekin | Base (Z-A) |  |
+| 0654 | Braixen | Base (Z-A) |  |
+| 0655 | Delphox | Base (Z-A) | Mega |
+| 0656 | Froakie | Base (Z-A) |  |
+| 0657 | Frogadier | Base (Z-A) |  |
+| 0658 | Greninja | Base (Z-A) | Mega |
+| 0664 | Scatterbug | Icy Snow Pattern, Polar Pattern, Tundra Pattern, Continental Pattern, Garden Pattern, Elegant Pattern, Meadow Pattern, Modern Pattern, Marine Pattern, Archipelago Pattern, High Plains Pattern, Sandstorm Pattern, River Pattern, Monsoon Pattern, Savanna Pattern, Sun Pattern, Ocean Pattern, Jungle Pattern, Fancy Pattern, Poké Ball Pattern (Z-A) |  |
+| 0665 | Spewpa | Icy Snow Pattern, Polar Pattern, Tundra Pattern, Continental Pattern, Garden Pattern, Elegant Pattern, Meadow Pattern, Modern Pattern, Marine Pattern, Archipelago Pattern, High Plains Pattern, Sandstorm Pattern, River Pattern, Monsoon Pattern, Savanna Pattern, Sun Pattern, Ocean Pattern, Jungle Pattern, Fancy Pattern, Poké Ball Pattern (Z-A) |  |
+| 0666 | Vivillon | Icy Snow Pattern, Polar Pattern, Tundra Pattern, Continental Pattern, Garden Pattern, Elegant Pattern, Meadow Pattern, Modern Pattern, Marine Pattern, Archipelago Pattern, High Plains Pattern, Sandstorm Pattern, River Pattern, Monsoon Pattern, Savanna Pattern, Sun Pattern, Ocean Pattern, Jungle Pattern, Fancy Pattern, Poké Ball Pattern (Z-A) |  |
+| 0667 | Litleo | Base (Z-A) |  |
+| 0668 | Pyroar | Base (Z-A) | Mega |
+| 0669 | Flabébé | Red Flower, Yellow Flower, Orange Flower, Blue Flower, White Flower (Z-A) |  |
+| 0670 | Floette | Red Flower, Yellow Flower, Orange Flower, Blue Flower, White Flower, Eternal Flower (Z-A) | Mega (Eternal Flower) |
+| 0671 | Florges | Red Flower, Yellow Flower, Orange Flower, Blue Flower, White Flower (Z-A) |  |
+| 0672 | Skiddo | Base (Z-A) |  |
+| 0673 | Gogoat | Base (Z-A) |  |
+| 0678 | Meowstic |  | Mega (Male), Mega (Female) |
+| 0687 | Malamar |  | Mega |
+| 0689 | Barbaracle |  | Mega |
+| 0691 | Dragalge |  | Mega |
+| 0701 | Hawlucha |  | Mega |
+| 0705 | Sliggoo | Hisuian (S/V) |  |
+| 0706 | Goodra | Hisuian (S/V) |  |
+| 0718 | Zygarde |  | Mega |
+| 0719 | Diancie |  | Mega |
+| 0720 | Hoopa | Confined (Z-A)<br>Unbound (S/V) |  |
+
+### Alola
+
+| No. | Pokemon | Regular forms and donors | Mega forms |
+| --- | --- | --- | --- |
+| 0724 | Decidueye | Hisuian (S/V) |  |
+| 0731 | Pikipek | Base (S/V) |  |
+| 0732 | Trumbeak | Base (S/V) |  |
+| 0733 | Toucannon | Base (S/V) |  |
+| 0734 | Yungoos | Base (S/V) |  |
+| 0735 | Gumshoos | Base (S/V) |  |
+| 0739 | Crabrawler | Base (Z-A) |  |
+| 0740 | Crabominable | Base (Z-A) | Mega |
+| 0741 | Oricorio | Baile Style, Pom-Pom Style, Pa’u Style, Sensu Style (S/V) |  |
+| 0768 | Golisopod |  | Mega |
+| 0774 | Minior | Red Meteor, Orange Meteor, Yellow Meteor, Green Meteor, Blue Meteor, Indigo Meteor, Violet Meteor, Red Core, Orange Core, Yellow Core, Green Core, Blue Core, Indigo Core, Violet Core (S/V) |  |
+| 0775 | Komala | Base (S/V) |  |
+| 0779 | Bruxish | Base (S/V) |  |
+| 0780 | Drampa |  | Mega |
+| 0801 | Magearna |  | Mega (Standard Color), Mega (Original Color) |
+| 0807 | Zeraora |  | Mega |
+
+### Galar
+
+| No. | Pokemon | Regular forms and donors | Mega forms |
+| --- | --- | --- | --- |
+| 0870 | Falinks |  | Mega |
+
+### Hisui
+
+| No. | Pokemon | Regular forms and donors | Mega forms |
+| --- | --- | --- | --- |
+| 0901 | Ursaluna | Base (S/V) |  |
+| 0902 | Basculegion | Male, Female (S/V) |  |
+| 0904 | Overqwil | Base (S/V) |  |
+| 0905 | Enamorus | Incarnate Forme, Therian Forme (S/V) |  |
+
+### Paldea
+
+| No. | Pokemon | Regular forms and donors | Mega forms |
+| --- | --- | --- | --- |
+| 0979 | Annihilape | Base (S/V) |  |
+
+The conversions include models, textures, supported animations and facial channels, cries, party icons, gameplay defaults, Camp resources, and ordinary Dynamax resources. Enable a Mega or Primal form to assign that form directly where the destination editor supports it. Applicable Mega restorations also provide Mega Stone item records.
+
+KM Editor uses your donor files. Froakie can briefly show blank eyes during battle entry before returning to its normal appearance.
 
 ## Individual Selection And References
 
@@ -37,11 +345,13 @@ For example, prepare and stage Piplup, then assign it to a trainer and review th
 
 ## Update Assets Without Removing References
 
-Choose **Update Asset** beside Remove Assets when a newer revision is available for that owned restoration. Reopening the editor does not advertise an update for an unchanged revision. The action prepares current assets and creates an explicit update draft for Stage, Review, and Apply. Existing encounter, trainer, and other editor assignments remain in place, and the Pokemon keeps its enabled or disabled state.
+Choose **Update Asset** when a newer revision is available for an owned restoration, or when a supported Pokemon is marked **Installed outside KM Editor**. The action prepares current assets and creates an update draft for Stage, Review, and Apply. Existing encounter, trainer, and other editor assignments stay in place. An owned Pokemon keeps its enabled or disabled state.
 
 The update compares previous prepared defaults, current owned content, and newly prepared defaults. Unchanged personal fields and learnsets receive the newer defaults. Customized stats, individual compatibility flags, edited learnsets, and compatible independent gameplay or icon edits remain authored changes. Compatible model archives preserve independent member edits; conflicting members, changed customized graph structures, and incompatible loose model overrides stop the update instead of silently dropping them.
 
 For example, updating an Oshawott model does not require removing Oshawott from a wild encounter first. A custom Attack stat remains custom, while an unchanged default learnset can receive a newer supported default. If the update conflicts with a custom model member, resolve that conflict before applying.
+
+For an installation detected outside KM Editor, the reviewed plan shows the external files it can replace or remove to install the selected Pokemon as a managed restoration. Inspect the plan before applying. Shared resources are checked for other owners, and ambiguous or conflicting resources can block the update.
 
 Preparation alone does not write output. Canceling an update prevents a late preparation result from staging an unwanted operation. Ordinary enable/disable actions keep using the installed package unless an update is explicitly staged.
 
@@ -74,11 +384,11 @@ Large valid restoration collections remain eligible even when their combined res
 
 The restoration contributes selected records to `personal_total.bin`, `wazaoboe_total.bin`, evolution and egg move data, and complete resource identities in `poke_resource_table.gfbpmcatalog`. Model and audio resources are tracked alongside those semantic contributions. Shared files are composed at their supported record boundaries, so another Pokemon's changes are not replaced with the donor's data.
 
-Definitions, prepared defaults, current output, and customizations are distinct layers. [3D Model Editor](3D-Model-Editor) can preview enabled restored models and edit their supported textures and materials. Its original/reset source is the converted restoration default, since no complete native model exists for that slot. Model revisions remain associated with the species so removal can retire them safely. Unrecognized external restorations are not automatically adopted or deleted.
+Definitions, prepared defaults, current output, and customizations are distinct layers. [3D Model Editor](3D-Model-Editor) can preview enabled restored models and edit their supported textures and materials. Its original/reset source is the converted restoration default, since no complete native model exists for that slot. Model revisions remain associated with the species so removal can retire them safely. Use the reviewed Update Asset workflow for supported external installations.
 
 Unsupported donor moves are omitted from learnsets, egg moves, and machine compatibility, using Sword and Shield's native move usability rules. Their IDs are reported during preparation. Compatible ability slots are retained. An unsupported slot uses another compatible ability belonging to that same donor species and form, preferring normal slots before the hidden slot. If none qualifies, preparation stops. The converter does not invent a different species' ability or implement a new ability mechanic.
 
-Both donor pipelines audit gender resources. The supported Meganium conversion includes its distinct female model. Other distinct gender resources require their own supported conversion rather than silently substituting a different model.
+Donor conversions audit gender resources. The supported Meganium conversion includes its distinct female model. Other distinct gender resources require their own supported conversion rather than silently substituting a different model.
 
 Current preparations include detailed bounded textures, neutral ordinary material response, dedicated static party miniatures, and separate field and battle idle behavior. Specialized eyes and flames use species specific adapters. Saved prepared packages retain their original bytes until an explicit update regenerates them.
 

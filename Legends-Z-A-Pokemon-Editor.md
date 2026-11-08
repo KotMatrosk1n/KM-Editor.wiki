@@ -45,6 +45,10 @@ Blank TM162 through TM201 projections do not appear in machine compatibility. As
 
 **Enable All**, **Disable All**, and **Restore Vanilla** apply to the eligible compatibility group, including entries hidden by search. These remain draft changes until staged; Cancel discards them and failed staging preserves the input. Enabling multiple new moves reserves separate positions and grows the compatibility list when needed, preserving existing entries and other Pokemon fields.
 
+## Gender
+
+The Gender field distinguishes Always male, Always female, Genderless, and mixed ratios. A mixed option shows the percentage the game stores. For example, an 88% male / 12% female choice uses the game's native 12% female ratio. Select the exact species and form before editing.
+
 ## EXP And EV Yields
 
 Z-A stores Base EXP as a calculated value plus a signed addend:

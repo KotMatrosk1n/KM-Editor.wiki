@@ -55,11 +55,19 @@ For a custom Use Item evolution, first make the chosen item eligible in the Item
 
 Level-up move rows can also be added, updated, or removed. Machine compatibility choices use the real Scarlet and Violet machine item mapping rather than assuming every item or move has a machine slot.
 
+Use the learnset copy and paste actions to replace a compatible destination's entire level-up learnset. Paste stays in the destination draft until Stage and displays the moves in level order.
+
 Removing or changing a compatibility entry updates the underlying vector safely. Unrelated entries and unknown row data are preserved.
 
 **Enable All**, **Disable All**, and **Restore Vanilla** apply to the eligible compatibility group, including entries hidden by search. Changes stay in the local draft until staged. Cancel discards the draft, while a failed stage preserves it for correction.
 
 Machine numbers come from the resolved machine item catalog and localized `TM###` item names, not from an item's Group ID. If a move has no real machine item mapping, numeric proximity does not make it a supported machine choice.
+
+## Material Drops
+
+Use the Pokemon editor to change the material item or its count for a species with an existing drop row. All forms of the species share that row in `romfs/world/data/item/dropitemdata/dropitemdata_array.bin`.
+
+Choose **Material Drop Count** next to **Remove EXP Yield** to enter a count from 0 through 127. This stages the count for each species whose current item, rate, and count are all positive. The item and rate stay as configured. For example, choosing 3 makes each affected species award three of its existing material when the drop occurs. Choosing 0 disables the affected drops. Species with empty or disabled drops are skipped.
 
 ## Global Yield Actions
 

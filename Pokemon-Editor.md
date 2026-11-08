@@ -26,6 +26,10 @@ To change when a Pokemon evolves, select the correct form-specific personal reco
 
 The evolution item selector uses the actual Sword and Shield item ID. Existing custom values are preserved and displayed by ID and name when a matching item can be resolved.
 
+## Copy A Learnset
+
+Use the learnset copy and paste actions to replace the entire level-up learnset of a compatible Pokemon record. Review the resulting rows in level order, then stage the destination when ready. The pasted rows stay in the draft until Stage.
+
 ## Linked Record Model
 
 ```mermaid

@@ -102,6 +102,12 @@ Self-contained advanced workflows, including Ange Fight and executable patches, 
 
 [[Dex Layout|Legends-Z-A-Dex-Layout]] is the advanced exception that finishes here. An exact move within one Pokédex writes only its data changes. A resize or cross-Dex move also updates standard `exefs/main`; the selected output mode changes RomFS packaging only.
 
+## While Apply Runs
+
+The Apply window shows the active step, elapsed time, and the current file as output is staged or written. The steps distinguish checking the reviewed plan, staging files, checking output and backups, writing, finalizing the transaction, and refreshing open editors.
+
+Expand **Reviewed files** to see the plan while Apply runs. That list describes the files approved in Review. The Apply Result lists the completed writes and any final diagnostics.
+
 ## Output Safety
 
 Successful output removes pending-validation and preview information from the completed result, including repeated messages from combined editor batches. Current apply instructions and warnings remain visible. Review failures retain their diagnostics so the failed operation can be understood.

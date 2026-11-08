@@ -16,7 +16,7 @@ Restore Vanilla removes the feature's generated behavior while retaining other s
 
 The IV view reads stored values without Hyper Training adjustments. This differs from Sword and Shield's [IV Screen](IV-Screen), which shows effective IVs after Hyper Training.
 
-For example, a Pokemon with stored Attack IV 7 and Hyper Training still displays 7 in this raw IV view. Its calculated battle stat is not changed. The numeric EV view shows the six current EV values; the original graph remains available as a separate view.
+For example, a Pokemon with stored Attack IV 7 and Hyper Training still displays 7 in the raw IV view. Its calculated battle stat stays the same. The IV and numeric EV views show their six values alongside the corresponding radar graph, with HP centered above it. The original EV graph remains available as a separate view.
 
 Each Summary panel retains its own display state, while the existing graph action, other footer controls, and ordinary refresh behavior remain intact.
 

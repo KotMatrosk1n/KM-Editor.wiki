@@ -28,7 +28,9 @@ Documentation, GitHub, Discord, Report an issue, and Full changelog open an exte
 
 ## Current Release Notes
 
-The 2.6.8 notes cover the Geodude and Alolan Geodude families, move omniboosts, restoration and reviewed save fixes, clearer PLA records, and shared loading and memory improvements. They also explain the removal of Analysis Tools. Shared changes remain visible under all four family filters. The developer card, Your next adventure starts in Hisui, retains its existing invitation to share projects in KM Hub.
+The 2.6.9 notes cover the expanded Sword and Shield restoration catalog and Randomizer, Scarlet and Violet DLC encounters and material drops, and a correction to Legends Z-A gender edits. The restoration catalog has 298 regular entries and 91 Mega forms. The shared notes cover editor sections, detailed Apply progress, and learnset copy and paste. All game selections show the shared notes.
+
+The developer card, **What will you build next?**, invites you to share your work in KM Hub. See the [restoration catalog](Restore-Missing-Pokemon) and [2.6.9 release notes](https://github.com/KotMatrosk1n/KM-Editor/releases/tag/v2.6.9).
 
 Install Update can show confirmation and update diagnostics directly in the hub without opening a game first.
 

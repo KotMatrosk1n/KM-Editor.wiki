@@ -42,6 +42,10 @@ flowchart LR
 
 As a concrete example, changing **Power** while all stat-change selectors are unused keeps their `-1` sentinels and preserves `affinity`. It does not synthesize a stat effect merely because the row was rewritten.
 
+## Move Descriptions
+
+The selected move and Game Dump use the same description from the selected game text language. The text table has a separate Stellar Tera Blast entry. The editor matches descriptions by text key so that Silk Trap, Axe Kick, and later moves keep their own descriptions and move IDs.
+
 ## Tera Blast
 
 Select Tera Blast to open its separate behavior controls. The seven settings cover type selection, category selection, Stellar power, Stellar effectiveness, and two self stat drops. A live preview explains the resulting behavior. The ordinary move record and the behavior policy have different ownership: normal fields remain in `waza_array.bin`, while the verified behavior changes use `exefs/main`.

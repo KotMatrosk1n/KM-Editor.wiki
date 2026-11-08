@@ -96,6 +96,10 @@ Use [Marnie Wyndon Boosts](Marnie-Wyndon-Boosts) for cheering outcomes in the Wy
 
 ## Restoration And World Tools
 
-[Restore Missing Pokemon](Restore-Missing-Pokemon) offers 51 supported species and form entries from user supplied S/V or Z-A donors, including the Geodude and Alolan Geodude families and the complete Johto, Sinnoh, Unova, and Kalos starter families. Update Asset appears when a newer revision exists and preserves supported customizations and references while refreshing owned assets. Entries remain Testing, and Froakie has a brief battle entry eye limitation described in the restoration guide. The PLA donor path is saved for future use; it does not enable a PLA converter. [Shaking Trees](Shaking-Trees) edits item pools, shared encounters, and bounded risk and quantity rules, and can search by eligible drop item.
+Use [Royal Gift and Mystery Gift](Royal-Gift-and-Mystery-Gift) to create badge rewards or gifts with your own codes. [Disable Poke Jobs and Y Comm](Disable-Poke-Jobs-and-Y-Comm) covers the separate toggles for the terminal and field menus.
+
+[Restore Missing Pokemon](Restore-Missing-Pokemon) offers 298 regular species and forms and 91 Mega forms, all marked In testing. The catalog identifies which entries use your Scarlet and Violet, Legends Z-A, or Legends Arceus donor files. Use **Update Asset** to refresh an owned restoration or bring a supported external installation under KM Editor management.
+
+[Shaking Trees](Shaking-Trees) edits item pools, shared encounters, and risk and quantity rules. You can search for trees by eligible drop item.
 
 [Hyper Training](Hyper-Training) supports payment items and an optional Pokemon Center service. [Obedience Level](Obedience-Level) edits traded Pokemon limits separately from Catch Cap. [Camera Control](Camera-Control), [Camera Hook](Camera-Hook), and [Battle Items](Battle-Items) explain the added outdoor camera, settings delivery, and player Bag restriction.

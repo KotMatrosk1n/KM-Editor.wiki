@@ -97,6 +97,8 @@
 * [Game Options](Game-Options)
 * [Held Item Chance](Held-Item-Chance)
 * [[NPC Item Gift]]
+* [Royal Gift and Mystery Gift](Royal-Gift-and-Mystery-Gift)
+* [Disable Poke Jobs and Y Comm](Disable-Poke-Jobs-and-Y-Comm)
 * [[Catch Cap Editor]]
 * [Obedience Level](Obedience-Level)
 * [[IV Screen]]

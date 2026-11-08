@@ -13,6 +13,8 @@ Validate the correct game. Sword and Shield have separate vanilla availability m
 3. Select a slot and edit species, form, probability, or level range.
 4. Continue editing other slots or records as needed, then choose **Stage Encounter Changes** once and review the batch in [[Changes and Apply]].
 
+Choose a named form in the Form picker. For example, an enabled restored Charizard can show **Mega X** and **Mega Y** as distinct choices. The selected slot updates its form label and sprite as soon as the draft selection is valid.
+
 ## Drafts And Batch Staging
 
 Edit several records or slots before choosing **Stage Encounter Changes**. The action includes retained encounter drafts outside the current selection and submits shared fields once. Invalid or unavailable drafts prevent partial staging; correct them and try again. Successful staging clears only the submitted values and preserves newer input.
@@ -63,7 +65,9 @@ Multi-slot copy operations use atomic staging. KM Editor validates level pairs, 
 
 ## Held Items
 
-Three searchable item selectors edit the selected species and form's shared personal record. Choosing the same species elsewhere uses those same items; changing the item here also affects the Pokemon editor. [Held Item Chance](Held-Item-Chance) supplies the effective or staged normal and boosted percentages for that identity.
+Open **Wild Held Items** alongside the other groups for the selected slot. Stage any change to the slot's species or form first so the selectors target the new identity.
+
+Three searchable item selectors edit the selected species and form's shared personal record. Choosing the same identity elsewhere uses those same items, and changing an item here also affects the Pokemon editor. [Held Item Chance](Held-Item-Chance) supplies the effective or staged normal and boosted percentages for that identity.
 
 These choices are not three simultaneous items. One slot is rolled, and its empty value or the unassigned percentage gives no item. Custom rates and inherited stock rates differ when the first two item slots match. Explicit special encounter item assignments can bypass the picker. See the Held Item Chance guide before balancing duplicate or empty slots.
 
