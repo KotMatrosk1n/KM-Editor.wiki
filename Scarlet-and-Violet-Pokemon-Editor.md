@@ -61,7 +61,7 @@ Removing or changing a compatibility entry updates the underlying vector safely.
 
 **Enable All**, **Disable All**, and **Restore Vanilla** apply to the eligible compatibility group, including entries hidden by search. Changes stay in the local draft until staged. Cancel discards the draft, while a failed stage preserves it for correction.
 
-Machine numbers come from the resolved machine item catalog and localized `TM###` item names, not from an item's Group ID. If a move has no real machine item mapping, numeric proximity does not make it a supported machine choice.
+Machine numbers come from the resolved machine item catalog and localized TM item names. In **TR/TM/HM/Egg Moves**, select the **TM Moves** group to see both enabled and disabled choices. For example, select Bulbasaur, find **TM125 Flamethrower** (**TM125 Lanzallamas** with Spanish game text), and enable it before staging.
 
 ## Material Drops
 

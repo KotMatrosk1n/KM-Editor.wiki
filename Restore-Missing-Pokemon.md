@@ -14,7 +14,7 @@ Donor and support folders remain saved until you change them. Preparation reuses
 
 ## Restoration Catalog
 
-KM Editor 2.6.11 offers **389** independently selectable entries in Sword and Shield. There are **298 regular species and forms**, including Primal forms, and **91 Mega forms**. All are marked **In testing**. Coverage can vary by animation, scene, and gameplay context.
+KM Editor 2.6.12 offers **389** independently selectable entries in Sword and Shield. There are **298 regular species and forms**, including Primal forms, and **91 Mega forms**. All are marked **In testing**. Coverage can vary by animation, scene, and gameplay context.
 
 The tables use National Pokédex order and group regional variants under the species’ original region. Each listed form is a separate selection. **Base** means the ordinary form. An empty column means this catalog has no restoration in that category for the species.
 
@@ -386,7 +386,7 @@ Large valid restoration collections remain eligible even when their combined res
 
 The restoration contributes selected records to `personal_total.bin`, `wazaoboe_total.bin`, evolution and egg move data, and complete resource identities in `poke_resource_table.gfbpmcatalog`. Model and audio resources are tracked alongside those semantic contributions. Shared files are composed at their supported record boundaries, so another Pokemon's changes are not replaced with the donor's data.
 
-If enabling Mega Beedrill failed with a form egg mapping diagnostic, refresh and stage it again in 2.6.11. When an older `tamagowaza_0015.bin` points to the base species, Apply writes the assigned Mega form pointer and preserves the existing egg moves. The same repair covers other Megas with the legacy pointer. A project whose mapping was already corrected can use the same workflow without another file swap.
+If enabling Mega Beedrill failed with a form egg mapping diagnostic, refresh and stage it again in the current version. When an older `tamagowaza_0015.bin` points to the base species, Apply writes the assigned Mega form pointer and preserves the existing egg moves. The same workflow repairs older mappings when you enable or reenable affected forms and accepts mappings that were already corrected. You can leave the existing egg move file in place.
 
 Definitions, prepared defaults, current output, and customizations are distinct layers. [3D Model Editor](3D-Model-Editor) can preview enabled restored models and edit their supported textures and materials. Its original/reset source is the converted restoration default, since no complete native model exists for that slot. Model revisions remain associated with the species so removal can retire them safely. Use the reviewed Update Asset workflow for supported external installations.
 
@@ -396,13 +396,19 @@ Donor conversions audit gender resources. The supported Meganium conversion incl
 
 Current preparations include detailed bounded textures, neutral ordinary material response, dedicated static party miniatures, and separate field and battle idle behavior. Specialized eyes and flames use species specific adapters. Saved prepared packages retain their original bytes until an explicit update regenerates them.
 
+Some regular forms with separate female models used the same archive name as their Mega form in older projects. When you enable the other form, KM Editor assigns separate archives and keeps compatible customizations on their original form. This covers Camerupt, Houndoom, Medicham, Meganium, Pyroar, and Staraptor.
+
 ## Sound Memory And Existing Installations
 
 Reviewed restoration Apply installs the required sound memory changes for the supported Sword and Shield 1.3.2 executable. The complete changes raise the resident sound pool and its parent/global budgets; increasing only the pool is not equivalent. Disable older standalone sound memory patches rather than stacking them over the integrated output.
 
 Use Update Asset and the normal Stage, Review, and Apply workflow to refresh an older owned restoration without removing its assignments. Copied supported output keeps the model dependencies needed by reviewed Apply; unknown ownership and conflicting external changes still require resolution.
 
+Large batches automatically use a larger sound memory allocation when their combined sound bank requires it.
+
 ## Recovery And Limits
+
+You can stage all 389 prepared entries in one batch and review and apply them together. Larger batches can take longer to stage, review, and write.
 
 Review checks the current source and output again. Changed sources, unresolved references, ambiguous external edits, or conflicting resource ownership can block Apply. Resolve the reported conflict and review again. Donor relocation does not erase readable installed output, but rebuilding assets needs the required donor files. [Output Safety And Recovery](Output-Safety-And-Recovery) explains checkpoints and interrupted writes.
 
