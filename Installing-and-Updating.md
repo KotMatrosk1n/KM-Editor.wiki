@@ -117,3 +117,7 @@ Inside KM Editor, supported loads, asset preparation, Apply, exports, and update
 For editor and output problems, use the troubleshooting page for your game rather than reinstalling the application as the first response. Reinstallation fixes application files. It does not repair a mismatched game dump or conflicting mod output.
 
 Game help: [[Sword and Shield Troubleshooting|Sword-and-Shield-Troubleshooting]] · [[Scarlet and Violet Troubleshooting|Scarlet-and-Violet-Troubleshooting]] · [[Legends Z-A Troubleshooting|Legends-Z-A-Troubleshooting]]
+
+## Building From Source
+
+For the current SDK requirements and development commands, see the [contributor guide](https://github.com/KotMatrosk1n/KM-Editor/blob/master/CONTRIBUTING.md#development-setup). The current source uses .NET 11 and C# 15. Source requirements can differ from those of the latest packaged release. Official setup packages include the .NET runtime they require.
