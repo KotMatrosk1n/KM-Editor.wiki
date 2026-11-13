@@ -14,6 +14,12 @@ KM Editor 2.4.0 introduced the current setup. Releases through 2.3.6 used the ol
 
 Users on 2.5.8 should update to 2.5.9 or later before continuing large or combined editing sessions. The newer release fixes draft and Trainer staging failures, long-request hangs, output transaction issues, and Legends Z-A Gift Review failures. Updating the application does not repair previously generated mod files automatically; inspect existing output and use [[Output Safety And Recovery]] when a write was interrupted or remains blocked.
 
+## Runtime Requirements
+
+KM Editor 2.7.0 uses **.NET 11 and C# 15**. The Windows package includes its managed runtime; users do not need to install the SDK. The x64 setup checks the required SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, and CX16 processor support before opening its managed interface. AVX2 is not required.
+
+For source builds, follow the current [contributor requirements](https://github.com/KotMatrosk1n/KM-Editor/blob/master/CONTRIBUTING.md), including SDK 11.0.100 and Node 26.13.1. Source build requirements are separate from installing the published package.
+
 ## First Installation
 
 1. Close any running KM Editor window.
@@ -67,7 +73,7 @@ flowchart LR
 4. For a native update, KM Editor downloads the updater-signed setup and reports its progress.
 5. Allow the installer to complete. KM Editor normally relaunches automatically. If automatic relaunch fails, choose **Restart KM Editor**.
 
-Choose **Not Now** to defer the update. The Settings notice and detected action remain available, so returning later does not require another check. When no update is already detected, **Check for Updates** remains available for a manual refresh.
+Choose **Not Now** to defer the update. The Settings notice and detected action remain available, so returning later does not require another check. When no update is already detected, **Check for Updates** remains available for a manual refresh. It revalidates the updater manifest and, if that reports no update, checks the latest stable GitHub Release without reusing a cached response. A newer release offers **Install Update** when native installation is available, or **Open Release** when manual installation is needed. The detected action becomes available without restarting the app.
 
 Your clean base folders and Output Roots are not application installation files. Updating KM Editor does not intentionally remove or rewrite those projects.
 

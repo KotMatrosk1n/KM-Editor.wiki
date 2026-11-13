@@ -122,6 +122,14 @@ Cleanup and checkpoint restore distinguish proven KM-managed files from unchange
 
 See [[Output Safety And Recovery]] for the full ownership, fingerprint, recovery, checkpoint, and relocation model.
 
+## Loading And Refresh Scope
+
+Supported record edits load the selected records, other pending records, and their required dependencies during Stage and Review. A small edit in a project with many restored Pokemon does not make every installed restoration a source dependency. Shared settings and structural changes still include the complete scope needed to validate and preserve their containing files.
+
+For example, changing three Sword and Shield trainer parties loads those trainers and the Pokemon assigned by the draft. Changing a class ball also includes the trainers sharing that class. The plan can still write a complete containing file while reading only the necessary editor projections. Changed reviewed sources and output preimages continue to block Apply.
+
+After Apply, the active editor and workflows protected by pending edits or unsaved drafts refresh as needed. Partial responses merge changed rows while retaining unaffected records, options, and list completeness. Inactive workflows release their loaded data and load again when opened. Initial browsing of a complete catalog remains a complete load.
+
 ## After Applying
 
 The Apply Result lists written files and any final diagnostics. Open the Output Root if you want to inspect the generated tree.

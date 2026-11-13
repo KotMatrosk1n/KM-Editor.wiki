@@ -76,6 +76,12 @@ The thirteen known bits select native move, item and switching routines. Fire Gy
 
 A copied party member stays reusable for compatible slots. Fill empty slots consecutively: a valid local draft in the preceding slot permits the next paste without staging in between, but a genuine gap remains invalid. For example, copy an occupied first slot, paste into slots 2 and 3, adjust their levels, then stage the team once. Empty species-zero slots are not Egg records.
 
+## Loading And Refresh
+
+Party edits load the selected and pending trainers and check restoration assets for the Pokemon assigned by those drafts. Unrelated installed Pokemon do not become dependencies of every party edit. A class ball change includes other trainers sharing that class because they use the same class data.
+
+After Apply, known party edits refresh the affected trainer rows and retain the other loaded rows. The first complete trainer browse still reads the full catalog. Stage, Review, writing, and refresh are separate steps; their duration also depends on the files and shared dependencies required by the plan. See [Changes and Apply](Changes-and-Apply#loading-and-refresh-scope) for the wider workflow.
+
 ## Common Problems Or Limits
 
 - **An item reward did not change:** it may be a scripted grant, not trainer-table data.

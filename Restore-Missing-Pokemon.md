@@ -12,9 +12,17 @@ Restore supported species and forms that lack complete playable resources in Swo
 
 Donor and support folders remain saved until you change them. Preparation reuses a compatible existing donor cache. If one is unavailable, it prepares the required source data in a temporary session cache that is removed when the editor closes. Prepared restoration packages and project ownership are separate from that temporary cache.
 
+## Donor Selection And Regional Evolutions
+
+Registered restorations use the donor defined for that exact species and form. Hisuian Qwilfish, Sliggoo, and Goodra use the Scarlet and Violet donor folder. Set that folder even if another planned form of the species lists a different donor. Basculegion Female and Enamorus Therian Forme retain their own names and independently selectable entries. Preparation and update progress include the full form name.
+
+Hisuian Sliggoo and Hisuian Decidueye add a regional evolution route to an existing native parent table. Enabling, disabling, or removing either restoration changes only its matching regional route and preserves other Goomy or Dartrix routes, including unrelated external edits. Their added routes retain the Dusk Stone condition. Existing prepared bundles remain usable. A conflicting external regional route still requires explicit adoption; malformed, ambiguous, or full tables can block the operation.
+
+Staging reports progress through the selected restorations, shared validation, and the refreshed catalog. Preparation, staging, and Apply remain separate operations.
+
 ## Restoration Catalog
 
-KM Editor 2.6.12 offers **389** independently selectable entries in Sword and Shield. There are **298 regular species and forms**, including Primal forms, and **91 Mega forms**. All are marked **In testing**. Coverage can vary by animation, scene, and gameplay context.
+KM Editor 2.7.0 offers **389** independently selectable entries in Sword and Shield. There are **298 regular species and forms**, including Primal forms, and **91 Mega forms**. All are marked **In testing**. Coverage can vary by animation, scene, and gameplay context.
 
 The tables use National Pokédex order and group regional variants under the species’ original region. Each listed form is a separate selection. **Base** means the ordinary form. An empty column means this catalog has no restoration in that category for the species.
 

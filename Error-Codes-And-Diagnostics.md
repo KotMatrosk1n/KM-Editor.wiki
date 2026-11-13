@@ -28,6 +28,14 @@ Diagnostics appear beside the workflow that owns the action:
 
 Record IDs, field keys, archive paths, and output paths stay visible because they are often the useful part of a report. A local path can reveal your account or folder names, so redact that prefix before posting publicly.
 
+## Save A Sanitized Bug Report
+
+An actual error offers **Generate Bug Report**, including startup and global errors. Select it to save a JSON report in KM Editor's local application data **Bug Reports** folder. After saving, **Go to Report** reveals the selected file in Explorer. Generating a report does not upload it.
+
+The report includes bounded diagnostic and performance summaries, recorded change groups, output ownership history, and installed restoration identities and revisions. Private paths, names, edited values, and source or output file contents are excluded. Recorded history describes what KM Editor observed; it does not prove the current values or integrity of files later changed by another tool.
+
+Missing or unavailable evidence remains explicit. Report generation has a bounded fallback when optional restoration inventory cannot be read. Attach the saved report when reporting a failure, together with the steps that led to it.
+
 ## When Final Review Fails
 
 An editor's valid pending-change message proves its field checks passed. Final Review still has to verify the complete session, current sources, output preimages, and target ownership. A failure at that stage keeps output blocked and shows **Needs fixes** even if earlier messages said the individual edits were valid.

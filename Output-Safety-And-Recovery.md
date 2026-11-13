@@ -38,6 +38,12 @@ flowchart TB
 | Support report | Produces a bounded report that avoids full local paths and source contents. |
 | Project relocation | Previews a project path change, checks identity and output state, and moves only allowlisted private workspace data. |
 
+## Understanding A Recovery Blocker
+
+Recovery errors identify the condition that prevented the operation, such as invalid metadata, an incompatible game, conflicting transactions, a missing preserved copy, migration limits, a locked or inaccessible file, unavailable storage, or insufficient space. Follow the guidance for that condition. Older blocked markers may have no recorded reason and are reported as unknown.
+
+For example, a missing preserved copy prevents safe reconstruction, while a locked file requires resolving access before retrying. Neither condition is repaired by deleting recovery metadata. Ownership and access checks still apply to every attempted recovery.
+
 ## Ownership And Preservation
 
 KM Editor stores durable output metadata in a private application workspace separated by exact game and physical output location. History, ownership, checkpoints, and legacy Mod Merger records are not part of the installed mod payload. Existing metadata is migrated with its records preserved.
