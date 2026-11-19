@@ -22,7 +22,7 @@ Staging reports progress through the selected restorations, shared validation, a
 
 ## Restoration Catalog
 
-KM Editor 2.7.0 offers **389** independently selectable entries in Sword and Shield. There are **298 regular species and forms**, including Primal forms, and **91 Mega forms**. All are marked **In testing**. Coverage can vary by animation, scene, and gameplay context.
+KM Editor 2.7.1 offers **423** independently selectable entries in Sword and Shield. There are **331 regular species and forms**, including Primal forms, and **92 Mega forms**. All are marked **In testing**. Coverage can vary by animation, scene, and gameplay context.
 
 The tables use National Pokédex order and group regional variants under the species’ original region. Each listed form is a separate selection. **Base** means the ordinary form. An empty column means this catalog has no restoration in that category for the species.
 
@@ -338,10 +338,47 @@ Donor abbreviations are **S/V** for Scarlet and Violet, **Z-A** for Legends Z-A,
 | No. | Pokemon | Regular forms and donors | Mega forms |
 | --- | --- | --- | --- |
 | 0979 | Annihilape | Base (S/V) |  |
+| 0981 | Farigiraf | Base (S/V) |  |
+| 0983 | Kingambit | Base (S/V) |  |
+| 0984 | Great Tusk | Base (S/V) |  |
+| 0985 | Scream Tail | Base (S/V) |  |
+| 0986 | Brute Bonnet | Base (S/V) |  |
+| 0987 | Flutter Mane | Base (S/V) |  |
+| 0988 | Slither Wing | Base (S/V) |  |
+| 0989 | Sandy Shocks | Base (S/V) |  |
+| 0990 | Iron Treads | Base (S/V) |  |
+| 0991 | Iron Bundle | Base (S/V) |  |
+| 0992 | Iron Hands | Base (S/V) |  |
+| 0993 | Iron Jugulis | Base (S/V) |  |
+| 0994 | Iron Moth | Base (S/V) |  |
+| 0995 | Iron Thorns | Base (S/V) |  |
+| 0996 | Frigibax | Base (Z-A) |  |
+| 0997 | Arctibax | Base (Z-A) |  |
+| 0998 | Baxcalibur | Base (Z-A) | Mega |
+| 1000 | Gholdengo | Base (Z-A) |  |
+| 1001 | Wo-Chien | Base (S/V) |  |
+| 1002 | Chien-Pao | Base (S/V) |  |
+| 1003 | Ting-Lu | Base (S/V) |  |
+| 1004 | Chi-Yu | Base (S/V) |  |
+| 1005 | Roaring Moon | Base (S/V) |  |
+| 1006 | Iron Valiant | Base (S/V) |  |
+| 1007 | Koraidon | Base (S/V) |  |
+| 1008 | Miraidon | Base (S/V) |  |
+| 1009 | Walking Wake | Base (S/V) |  |
+| 1010 | Iron Leaves | Base (S/V) |  |
+| 1018 | Archaludon | Base (S/V) |  |
+| 1020 | Gouging Fire | Base (S/V) |  |
+| 1021 | Raging Bolt | Base (S/V) |  |
+| 1022 | Iron Boulder | Base (S/V) |  |
+| 1023 | Iron Crown | Base (S/V) |  |
 
-The conversions include models, textures, supported animations and facial channels, cries, party icons, gameplay defaults, Camp resources, and ordinary Dynamax resources. Enable a Mega or Primal form to assign that form directly where the destination editor supports it. Applicable Mega restorations also provide Mega Stone item records.
+The conversions include models, textures, supported animations and facial channels, cries, party icons, gameplay defaults, Camp resources, and ordinary Dynamax resources. Gholdengo is independent; Gimmighoul is not included. Mega Baxcalibur uses the Z-A donor, like the other Mega forms. Enable a Mega or Primal form to assign that form directly where the destination editor supports it. Applicable Mega restorations also provide Mega Stone item records.
 
 KM Editor uses your donor files. Froakie can briefly show blank eyes during battle entry before returning to its normal appearance.
+
+## Native Evolution Alternatives
+
+When a donor evolution condition cannot run in Sword and Shield, these restorations use native level conditions: Girafarig evolves into Farigiraf at level 32, Bisharp into Kingambit at level 60, and Duraludon into Archaludon at level 40. Frigibax and Arctibax retain their level 35 and 54 evolutions. The target must be enabled. Other native parent routes and compatible custom changes remain intact.
 
 ## Individual Selection And References
 
@@ -360,6 +397,8 @@ The update compares previous prepared defaults, current owned content, and newly
 For example, updating an Oshawott model does not require removing Oshawott from a wild encounter first. A custom Attack stat remains custom, while an unchanged default learnset can receive a newer supported default. If the update conflicts with a custom model member, resolve that conflict before applying.
 
 If you installed Mareep, Flaaffy, Ampharos, Spoink, or Grumpig before 2.6.10, use **Update Asset** on each affected Pokemon to take the corrected models. Review and Apply the updates with your existing gameplay edits and assignments in place.
+
+In 2.7.1, **Girafarig**, **Mega Hawlucha**, and **Mega Malamar** have newer asset revisions. Use Update Asset, Stage, Review, and Apply to take those changes without removing their assignments. Girafarig gains compatible Farigiraf evolution defaults; the Mega updates include model and motion corrections. Model and camera fixes preserve authored world size rather than shrinking models to avoid every possible clip.
 
 For an installation detected outside KM Editor, the reviewed plan shows the external files it can replace or remove to install the selected Pokemon as a managed restoration. Inspect the plan before applying. Shared resources are checked for other owners, and ambiguous or conflicting resources can block the update.
 
@@ -398,13 +437,21 @@ If enabling Mega Beedrill failed with a form egg mapping diagnostic, refresh and
 
 Definitions, prepared defaults, current output, and customizations are distinct layers. [3D Model Editor](3D-Model-Editor) can preview enabled restored models and edit their supported textures and materials. Its original/reset source is the converted restoration default, since no complete native model exists for that slot. Model revisions remain associated with the species so removal can retire them safely. Use the reviewed Update Asset workflow for supported external installations.
 
-Unsupported donor moves are omitted from learnsets, egg moves, and machine compatibility, using Sword and Shield's native move usability rules. Their IDs are reported during preparation. Compatible ability slots are retained. An unsupported slot uses another compatible ability belonging to that same donor species and form, preferring normal slots before the hidden slot. If none qualifies, preparation stops. The converter does not invent a different species' ability or implement a new ability mechanic.
+Unsupported donor moves are omitted from learnsets, egg moves, and machine compatibility, using Sword and Shield's native move usability rules. Their IDs are reported during preparation. Compatible ability slots are retained. An unsupported slot uses another compatible ability belonging to that same donor species and form, preferring normal slots before the hidden slot. If none qualifies, preparation stops. The converter does not invent a different species' ability. Registered custom ability profiles use the existing guarded ability runtime and import their supported donor slots and localized text. This does not restore missing move handlers or Booster Energy.
 
 Donor conversions audit gender resources. The supported Meganium conversion includes its distinct female model. Other distinct gender resources require their own supported conversion rather than silently substituting a different model.
 
 Current preparations include detailed bounded textures, neutral ordinary material response, dedicated static party miniatures, and separate field and battle idle behavior. Specialized eyes and flames use species specific adapters. Saved prepared packages retain their original bytes until an explicit update regenerates them.
 
 Some regular forms with separate female models used the same archive name as their Mega form in older projects. When you enable the other form, KM Editor assigns separate archives and keeps compatible customizations on their original form. This covers Camerupt, Houndoom, Medicham, Meganium, Pyroar, and Staraptor.
+
+## Model Memory And Executable Compatibility
+
+Applying an enabled restoration, including a fresh installation, automatically installs the guarded model memory support required by large model collections on Sword and Shield 1.3.2. An enabled Update Asset operation also installs it. Project Setup already supplies the Base ExeFS path; there is no separate patch selector. Updating a disabled restoration leaves it disabled and does not activate this support on its own.
+
+The model patch owns a complete validated budget tuple, not arbitrary executable bytes. Supported KM Editor ExeFS features preserve it through installation and removal, and it preserves those features in either order. This includes the supported sound budgets and native gameplay scaffold. For example, installing Fashion Unlock before a restoration and later uninstalling Fashion Unlock keeps the model budgets intact. Partial tuples, unsupported builds, or conflicting edits to owned ranges block the operation. Replacing the entire `exefs/main` outside KM Editor can discard existing patches; this is not a guarantee for arbitrary third-party editors.
+
+Ordinary data browsing reads restoration gameplay projections and metadata without opening every model package. Asset preparation and resource operations validate the selected resources when needed.
 
 ## Sound Memory And Existing Installations
 
@@ -416,7 +463,7 @@ Large batches automatically use a larger sound memory allocation when their comb
 
 ## Recovery And Limits
 
-You can stage all 389 prepared entries in one batch and review and apply them together. Larger batches can take longer to stage, review, and write.
+You can stage all 423 prepared entries in one batch and review and apply them together. Larger batches can take longer to stage, review, and write.
 
 Review checks the current source and output again. Changed sources, unresolved references, ambiguous external edits, or conflicting resource ownership can block Apply. Resolve the reported conflict and review again. Donor relocation does not erase readable installed output, but rebuilding assets needs the required donor files. [Output Safety And Recovery](Output-Safety-And-Recovery) explains checkpoints and interrupted writes.
 

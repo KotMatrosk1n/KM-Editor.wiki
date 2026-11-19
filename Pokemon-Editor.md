@@ -24,7 +24,7 @@ To change when a Pokemon evolves, select the correct form-specific personal reco
 - Level-up move and level rows.
 - Compatibility toggles grouped by their source table.
 
-The evolution item selector uses the actual Sword and Shield item ID. Existing custom values are preserved and displayed by ID and name when a matching item can be resolved.
+The evolution item selector uses the actual Sword and Shield item ID. It includes items referenced by evolution routes even when item metadata lacks an evolution flag. Names come from game text, independently of the interface language. For example, Auspicious Armor and Malicious Armor show their item names instead of a generic Item label. Existing custom values are preserved and displayed by ID and name when a matching item can be resolved.
 
 ## Copy A Learnset
 

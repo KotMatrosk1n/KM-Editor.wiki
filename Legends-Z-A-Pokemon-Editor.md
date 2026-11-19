@@ -98,6 +98,8 @@ Use [[Dex Layout|Legends-Z-A-Dex-Layout]] when you want to move one species to a
 
 ## Evolution Items
 
+Items already used by evolution routes remain available even when their metadata lacks an evolution flag. The selector uses the selected game text names in every interface language, and the row summary and selector resolve the same item ID.
+
 Held item evolution methods use ordinary held item choices. Direct use methods use active item IDs and names from the Items Editor. The row and pending change display the assigned item, not the internal mapping value.
 
 A new direct use item must first be enabled as an evolution item in [[Items Editor|Legends-Z-A-Items-Editor]]. Existing mappings are reused; new ones are allocated only after validation proves a safe slot. If the active project's capacity is unavailable or malformed, KM Editor blocks the write rather than guessing.

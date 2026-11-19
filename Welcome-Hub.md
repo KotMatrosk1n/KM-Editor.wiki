@@ -28,9 +28,9 @@ Documentation, GitHub, Discord, Report an issue, and Full changelog open an exte
 
 ## Current Release Notes
 
-KM Editor 2.7.0 has its own bundled notes, led by the move to **.NET 11 and C# 15**. They explain scoped staging and refresh, restoration fixes, expanding editor tabs, sanitized bug reports, and manual update checks. All six game selections retain the shared application notes; Sword and Shield also shows its restoration changes.
+KM Editor 2.7.1 has its own bundled notes covering 34 new Sword and Shield restorations, model updates, automatic model memory support, evolution item names, and the new Z-A city behavior and Fashion Unlock controls. All six game selections retain shared editing improvements, with family notes filtered to the selected game.
 
-The developer card, **A stronger foundation for your projects**, introduces the runtime update and reduced repeated work with large restoration collections. See the [2.7.0 changelog](https://github.com/KotMatrosk1n/KM-Editor/releases/tag/v2.7.0) for the complete release notes.
+The developer card, **More ways to build your project**, introduces these additions. See the [2.7.1 changelog](https://github.com/KotMatrosk1n/KM-Editor/releases/tag/v2.7.1) for the complete release notes.
 
 Install Update can show confirmation and update diagnostics directly in the hub without opening a game first.
 

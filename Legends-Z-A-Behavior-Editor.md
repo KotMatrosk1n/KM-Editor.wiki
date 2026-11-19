@@ -1,6 +1,6 @@
 # Legends Z-A Behavior Editor
 
-Behavior edits wild Pokemon temperament, perception and home range in Legends Z-A. It appears directly below Pokemon in Editors. It changes species resources; encounter placement, roaming templates and battle actions remain separate systems.
+Behavior edits wild Pokemon temperament, perception and home range in Legends Z-A. It appears directly below Pokemon in Editors. It changes species resources, with separate city roaming and city temperament controls for compatible resources. Encounter placement and battle actions remain separate systems.
 
 ## Use The Editor
 
@@ -26,9 +26,19 @@ The numeric storage maximum is approximately `3.4028235e38`. The original ranges
 
 For example, change sight range from 15 to 10 and leave hearing unchanged. Review should show only the intended numeric field. Returning to vanilla restores the original value without resetting unrelated Pokemon personal data.
 
+## City Roaming And Temperament
+
+The city roaming switch is available for compatible species with native walking and return routines. It applies at species level across its forms and resource variants. Unsupported resources show why the switch is unavailable. It does not copy a different species' movement or invent an attack routine.
+
+**Temperament outside Wild Zones** is independent of roaming. Choose **Game Default**, **Aggressive**, **Gentle**, **Timid**, or **Sluggish** for ordinary city spawns using the selected behavior resource. Game Default leaves the native city rules in charge. Alpha rules remain separate. Base temperament, perception values, and combat data retain their current values.
+
+For example, enable city roaming for a compatible resource and select Aggressive outside Wild Zones. Review shows the independent changes. Restoring the selected behavior resource to vanilla clears its city temperament override while retaining the separate roaming setting.
+
+Both controls use Stage, Review, and Apply, with source checks and atomic writes in Standalone, Trinity Mod Manager, and Bypass layouts.
+
 ## Initialization And Runtime Limits
 
-Some resources omit initial wild tags. The explicit initialization action adds the usual wild state and team tags and supplies a temperament if none exists. It does not create location specific roaming templates, movement modes or attack definitions. A substituted Pokemon can still stand still when another system lacks the necessary behavior for that location.
+Some resources omit initial wild tags. The explicit initialization action adds the usual wild state and team tags and supplies a temperament if none exists. Initialization alone does not create location specific roaming templates, movement modes or attack definitions. Use the separate city roaming switch where supported. A substituted Pokemon can still stand still when another system lacks the necessary behavior for that location.
 
 Do not infer that copying another species' tags or making a Pokemon aggressive guarantees roaming or attacks. The editor's resource identity and the encounter's runtime selection are different layers.
 

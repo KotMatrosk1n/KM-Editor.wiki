@@ -29,6 +29,8 @@ When you enter a Base EXP value, KM Editor solves for the signed addend and chec
 
 ## Evolutions
 
+Item choices also retain items already used by an evolution route when their metadata lacks an evolution flag. Names come from the selected game text, independently of the interface language. For example, Auspicious Armor and Malicious Armor keep their actual names when the interface is Spanish.
+
 Evolution rows can be added, updated, or removed. Each row carries its method, target species, target form, level, and method argument. Use Item methods resolve their argument through:
 
 `world/data/battle/plib_item_conversion/plib_item_conversion_array.bin`

@@ -198,6 +198,7 @@
 
 ### Advanced Editors
 
+* [Fashion Unlock](Legends-Z-A-Fashion-Unlock)
 * [[Ange Fight|Legends-Z-A-Ange-Fight]]
 * [[Dex Layout|Legends-Z-A-Dex-Layout]]
 * [[Type Chart|Legends-Z-A-Type-Chart]]

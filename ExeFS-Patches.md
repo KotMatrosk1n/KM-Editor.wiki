@@ -13,7 +13,7 @@ Use the page for the feature you actually want:
 - [[Shiny Rate]]
 - [[Type Chart]]
 - [[Royal Candy]]
-- [[Fashion Unlock]]
+- [[Fashion Unlock]] for Sword and Shield, or [Z-A Fashion Unlock](Legends-Z-A-Fashion-Unlock)
 - [[Gym Uniform Removal]]
 
 The remaining feature pages in this list are Sword and Shield specific.
