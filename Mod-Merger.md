@@ -86,7 +86,7 @@ Source content, choices, original comparison data and output state are checked a
 
 Open **Output safety and recovery** for the reviewed destination to inspect history, recovery, checkpoints and cleanup. Opening these tools invalidates the previous review. Review again before the next export. The tools remain associated with that destination while you edit the merge draft.
 
-The draft retains the inputs, settings and choices locally. A fresh review is required after reopening the editor. A storage warning appears if the draft cannot be retained.
+The draft retains the inputs, settings and choices locally under the current Windows account, with Windows protecting the saved data. An existing browser-stored draft is migrated after the first successful save. A fresh review is required after reopening the editor. If the save fails, the active draft remains available and a storage warning appears.
 
 ## Sword And Shield Option Policies
 

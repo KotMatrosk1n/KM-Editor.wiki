@@ -73,17 +73,16 @@ The Trainers editor can open the exact localized text entry used by a trainer na
 
 ## Output Choices
 
-Normal Z-A editors stage work in Changes and support three layouts:
+Stage on the editor page, then open **Changes** from the sidebar to review and choose an output layout.
 
 * **Standalone** writes changed files under `romfs` and generates the matching descriptor.
 * **Trinity Mod Manager** writes changed files as RomFS relative paths without a descriptor.
 * **Trinity Bypass** writes changed files under `romfs` without a descriptor. Use it only when Trinity Bypass is already installed for the selected game.
+* **Output for ZA Recomp** creates one `za-recomp` mod folder with the RomFS files and any supported executable patch. Enable **Code** in ZA Recomp for mods with executable edits.
 
 Choose the layout expected by the tool that will load the output. Do not combine a descriptor from one layout with files from another.
 
-Dex Layout stages work on its own page, then uses Changes for review and output. When a move or resize changes the Regular Dex boundary, the selected output mode changes RomFS packaging only and the required executable output still uses standard `exefs/main`.
-
-Ange Fight, Type Chart, and Mod Merger use their own stage, review, and apply flows because they own different output rules. Ange Fight prepares Standalone data and descriptor output together.
+Dex Layout includes the executable change in the reviewed plan when it changes the Regular Dex boundary. Ange Fight, Type Chart, and Fashion Unlock support Standalone and ZA Recomp through Changes. See [Changes and Apply](Changes-and-Apply) for packaging and installation.
 
 ## Safety Model
 

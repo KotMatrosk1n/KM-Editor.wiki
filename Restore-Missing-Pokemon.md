@@ -22,7 +22,7 @@ Staging reports progress through the selected restorations, shared validation, a
 
 ## Restoration Catalog
 
-KM Editor 2.7.1 offers **423** independently selectable entries in Sword and Shield. There are **331 regular species and forms**, including Primal forms, and **92 Mega forms**. All are marked **In testing**. Coverage can vary by animation, scene, and gameplay context.
+KM Editor 2.7.2 offers **423** independently selectable entries in Sword and Shield. There are **331 regular species and forms**, including Primal forms, and **92 Mega forms**. All are marked **In testing**. Coverage can vary by animation, scene, and gameplay context.
 
 The tables use National Pokédex order and group regional variants under the species’ original region. Each listed form is a separate selection. **Base** means the ordinary form. An empty column means this catalog has no restoration in that category for the species.
 
@@ -400,6 +400,8 @@ If you installed Mareep, Flaaffy, Ampharos, Spoink, or Grumpig before 2.6.10, us
 
 In 2.7.1, **Girafarig**, **Mega Hawlucha**, and **Mega Malamar** have newer asset revisions. Use Update Asset, Stage, Review, and Apply to take those changes without removing their assignments. Girafarig gains compatible Farigiraf evolution defaults; the Mega updates include model and motion corrections. Model and camera fixes preserve authored world size rather than shrinking models to avoid every possible clip.
 
+In 2.7.2, choose **Update Asset** for an existing Mega Baxcalibur restoration to take the corrected display and Baxcaliburite support while preserving compatible customizations, assignments, and enabled state.
+
 For an installation detected outside KM Editor, the reviewed plan shows the external files it can replace or remove to install the selected Pokemon as a managed restoration. Inspect the plan before applying. Shared resources are checked for other owners, and ambiguous or conflicting resources can block the update.
 
 Preparation alone does not write output. Canceling an update prevents a late preparation result from staging an unwanted operation. Ordinary enable/disable actions keep using the installed package unless an update is explicitly staged.
@@ -459,7 +461,9 @@ Reviewed restoration Apply installs the required sound memory changes for the su
 
 Use Update Asset and the normal Stage, Review, and Apply workflow to refresh an older owned restoration without removing its assignments. Copied supported output keeps the model dependencies needed by reviewed Apply; unknown ownership and conflicting external changes still require resolution.
 
-Large batches automatically use a larger sound memory allocation when their combined sound bank requires it.
+Large batches automatically use a larger sound memory allocation when their combined sound bank requires it. For missing footsteps or pokemon cries in a large existing Sword 1.3.2 restoration, choose **Check Audio**, then review and apply the repair in **Changes**. It retains the current sound bank and compatible executable patches.
+
+If opening the Pokédex crashes on Sword or Shield 1.3.2 with existing restorations, choose **Stage** with your current restoration selections. Review the repair in **Changes**, then choose **Apply**. Fresh restorations and **Update Asset** apply the required fixes as part of their normal workflow.
 
 ## Recovery And Limits
 

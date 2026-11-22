@@ -68,19 +68,20 @@ A Regular Dex with 363 visible entries can therefore report 361 Seen and 361 Cau
 
 The Pokemon Editor keeps its occupied-slot **Swap** control. Use Swap when you want to exchange two existing entries directly without shifting the entries between them. That action can remain in an ordinary Pokemon edit session.
 
-Use Dex Layout for an exact-number move, a cross-Dex shift, or a size change. Dex Layout changes cannot share an edit session with unrelated pending editor domains.
+Use Dex Layout for an exact-number move, a cross-Dex shift, or a size change.
 
 ## Stage, Review, And Output
 
-A local move or resize draft must be staged or reset before leaving the page. After staging, choose **Open Changes**, then review the exact targets before selecting an output mode.
+Stage a local move or resize, then open **Changes** from the sidebar. Review the exact targets before choosing an output mode.
 
 | Output mode | RomFS result | ExeFS result |
 | --- | --- | --- |
 | Standalone | Writes below `romfs/` and updates the descriptor when required. | Writes standard `exefs/main` when the Regular boundary changes. |
 | Trinity Mod Manager | Places the RomFS source inside `trinity-mod-manager-romfs/`. Add only that inner folder to Trinity Mod Manager. | Writes standard `exefs/main` at the Output Root when the boundary changes. Install the generated RomFS beside that ExeFS output. |
 | Trinity Bypass | Writes below `romfs/` without a descriptor. | A boundary change requires an existing compatible layered `exefs/main` and composes onto it. |
+| ZA Recomp | Writes loose data under `za-recomp/romfs/`. | Writes a patch to `za-recomp/exefs/km-editor-main.pchtxt` when the boundary changes. |
 
-The output choice changes RomFS packaging only. A required executable change always uses standard `exefs/main`. KM Editor reviews the RomFS and ExeFS targets together, preserves unrelated executable bytes, and rolls back the coordinated write if promotion fails.
+Enable **Code** in ZA Recomp if the mod contains a patch. KM Editor reviews the RomFS and ExeFS targets together, preserves unrelated executable bytes, and rolls back the coordinated write if promotion fails.
 
 ## Return To Vanilla
 

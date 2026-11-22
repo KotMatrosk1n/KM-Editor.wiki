@@ -95,15 +95,15 @@ Pokédex placement is available only for a Pokemon marked **Present In Game** th
 
 If the placement control is unavailable, the loaded Pokédex contents may be incomplete, duplicated, or unsupported. Ordinary Pokemon edits remain available, but placement stays blocked until the complete mapping can be verified.
 
-Dex Layout uses its own isolated session for exact moves and resizing. A cross-Dex move or resize also requires a recognized current executable and matching clean base. Finish or discard unrelated pending work, validate Base ExeFS and the Output Root again, then read the Dex Layout source diagnostic.
+Use Dex Layout for exact moves and resizing, then review staged changes through the sidebar. A cross-Dex move or resize also requires a recognized current executable and matching clean base. Finish or discard unrelated pending work, validate Base ExeFS and the Output Root again, then read the Dex Layout source diagnostic.
 
 TM numbers also require one complete assignment with exactly one owner for every supported number. Selecting an occupied number creates the reciprocal swap automatically. A damaged numbering table can be staged only when the complete result fixes every duplicate, missing, and out-of-range assignment.
 
 ## Ange Fight Is Unavailable Or Will Not Stage
 
-Ange Fight needs verified Support Folder data, a writable Output Root, and its own edit session. Finish or discard unrelated pending changes, validate the project again, and read the source diagnostic. Ember is edited through the normal Moves Editor.
+Ange Fight needs verified Support Folder data and a writable Output Root. Validate the project again and read the source diagnostic. Ember is edited through the normal Moves Editor.
 
-The workflow uses Standalone output so its data members and descriptor can be reviewed together. A foreign, missing, or ambiguous source remains blocked rather than being overwritten.
+Review the staged edits in **Changes**, then choose Standalone or ZA Recomp to write the data members. A foreign, missing, or ambiguous source remains blocked rather than being overwritten.
 
 ## Boss Actions Are Missing, Locked, Or Shared
 
@@ -184,7 +184,7 @@ Current releases distinguish invalid internal review metadata from missing, inac
 
 An existing Output Root that does not overlap either base path is required. Normal editor changes must validate before apply.
 
-For Standalone output, the plan should contain the changed data files and a descriptor. Trinity Mod Manager and Trinity Bypass output intentionally omit the descriptor and use different directory layouts. Dex Layout stages as an ordinary pending group and may add standard `exefs/main` to the plan. Ange Fight, Type Chart, and Mod Merger use their own apply pages and should not appear as ordinary pending rows.
+For Standalone output, the plan should contain the changed data files and the descriptor when applicable. Trinity Mod Manager and Trinity Bypass omit the descriptor. In ZA Recomp output, a supported executable edit adds a patch under the mod folder’s `exefs` directory. Stage edits in the Z-A editor, then open **Changes** from the sidebar to review and choose the output.
 
 ## Output Applies But The Game Does Not Use It
 
@@ -193,6 +193,7 @@ The most common cause is a layout mismatch:
 * **Standalone** expects changed files under `romfs` plus its generated descriptor.
 * **Trinity Mod Manager** expects RomFS relative files and no descriptor.
 * **Trinity Bypass** expects files under `romfs` and no descriptor. Use this only when Trinity Bypass is already installed for the selected game.
+* **ZA Recomp** expects the complete `za-recomp` folder as one mod. If it contains `exefs/km-editor-main.pchtxt`, enable **Code** for the mod.
 
 Choose the layout required by the tool receiving the output. If layouts may be mixed, test with a fresh Output Root and keep the old root unchanged as a backup. Do not copy a descriptor between layouts.
 

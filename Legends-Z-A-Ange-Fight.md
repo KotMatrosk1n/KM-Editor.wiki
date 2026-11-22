@@ -9,14 +9,13 @@ Ember uses the normal move system and is intentionally not part of this editor.
 1. Open **Advanced Editors > Ange Fight**.
 2. Review the detected source state and choose **Start Editing**.
 3. Change flower HP or one or more direct-damage values.
-4. Choose **Stage Ange Fight**, then **Review**.
-5. Confirm every owned target in the plan and choose **Apply**.
+4. Choose **Stage Ange Fight** and open **Changes** from the sidebar.
+5. Choose **Review**, check the planned targets, then choose **Output as Standalone** or **Output for ZA Recomp**.
 
 ## Before You Start
 
 * Select Pokemon Legends Z-A and validate the project.
 * Configure the Support Folder and a writable Output Root.
-* Finish or discard other pending changes. Ange Fight uses its own edit session.
 
 ## What You Can Edit
 
@@ -33,7 +32,7 @@ Flower HP must be at least 1. Damage can be 0 or higher. The two damage targets 
 
 ## Output And Safety
 
-Ange Fight prepares its data members and the Standalone descriptor as one reviewed batch. It verifies the source set again before applying, preserves unrelated member data, and rolls back the batch if promotion fails.
+Ange Fight prepares its data members as one reviewed batch. Standalone also writes the descriptor. ZA Recomp places the data in the `za-recomp` mod folder. It verifies the source set again before applying, preserves unrelated member data, and rolls back the batch if promotion fails.
 
 Uninstall removes a generated member only when its complete result matches the base member. A member that still contains unrelated changes is retained with only the Ange Fight-owned values restored.
 
@@ -42,7 +41,7 @@ flowchart LR
     A["Blue and Red Flower HP"] --> C["Ange Fight reviewed plan"]
     B["Ten Pokemon and player damage pairs"] --> C
     C --> D["Owned data members"]
-    C --> E["Standalone descriptor"]
+    C --> E["Descriptor for Standalone"]
     D --> F{"Batch promotion succeeds?"}
     E --> F
     F -->|Yes| G["Keep the complete result"]

@@ -89,7 +89,7 @@ If Apply fails, pending edits and diagnostics remain, the obsolete Ready plan is
 | --- | --- |
 | Sword and Shield | **Apply** writes standalone LayeredFS output. |
 | Scarlet and Violet | Standalone, Trinity Mod Manager, or Trinity Bypass output. |
-| Legends Z-A | Standalone, Trinity Mod Manager, or Trinity Bypass output. |
+| Legends Z-A | Standalone, Trinity Mod Manager, Trinity Bypass, or ZA Recomp output. |
 | Legends Arceus | **Apply** writes standalone RomFS and supported ExeFS output. |
 
 **Output as Standalone** writes the normal LayeredFS result. **Output for Trinity Mod Manager** writes RomFS-relative files for that packaging workflow. **Output for Trinity Bypass** creates data output for a compatible bypass setup.
@@ -98,9 +98,9 @@ For supported Scarlet and Violet edits that combine data with executable changes
 
 Legends Arceus can combine loose tables, supported archive member changes, and Type Chart in one standalone transaction. It does not offer either Trinity output mode. After deleting generated output, review again and Apply the current pending edits; History is not replayed to recreate deleted customizations.
 
-Self-contained advanced workflows, including Ange Fight and executable patches, stage, review, and apply inside their own page instead of using these buttons.
+Stage edits on their Z-A editor page, then open **Changes** in the sidebar. Review the pending groups and choose the output your mod loader expects. The available layouts depend on the staged edits. Type Chart, Fashion Unlock, and Ange Fight support Standalone and ZA Recomp. A same-Dex move in [Dex Layout](Legends-Z-A-Dex-Layout) edits data. A cross-Dex move or resize also changes the executable.
 
-[[Dex Layout|Legends-Z-A-Dex-Layout]] is the advanced exception that finishes here. An exact move within one Pokédex writes only its data changes. A resize or cross-Dex move also updates standard `exefs/main`; the selected output mode changes RomFS packaging only.
+**Output for ZA Recomp** creates one `za-recomp` folder in the Output Root. Its `romfs` folder holds data edits and `exefs/km-editor-main.pchtxt` holds supported executable edits when present. Add the whole folder to ZA Recomp as one mod and enable **Code** when it contains a patch. You can stage supported edits from existing Standalone or Trinity project files and choose ZA Recomp for the new output. Successive exports into the same destination retain compatible previously exported content.
 
 ## While Apply Runs
 
