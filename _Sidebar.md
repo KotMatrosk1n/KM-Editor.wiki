@@ -185,6 +185,10 @@
 * [[Gift Pokemon Editor|Legends-Z-A-Gift-Pokemon-Editor]]
 * [[Trade Pokemon Editor|Legends-Z-A-Trade-Pokemon-Editor]]
 
+### Main Missions
+
+* [Main Mission 20](Legends-Z-A-Main-Mission-20)
+
 ### Economy
 
 * [[Shops Editor|Legends-Z-A-Shops-Editor]]

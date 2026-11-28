@@ -28,9 +28,9 @@ Documentation, GitHub, Discord, Report an issue, and Full changelog open an exte
 
 ## Current Release Notes
 
-KM Editor 2.7.2 covers shared Changes output and ZA Recomp support for Legends Z-A, expanded city roaming and Fashion Unlock, Sword and Shield restoration repairs, and Windows protection for Mod Merger drafts. All six game selections show shared notes and filter game-specific notes to the selected game.
+KM Editor 2.7.3 updates editor layouts across the supported games, expands Sword and Shield Behavior editing, adds held item settings to Scarlet and Violet wild encounters, and adds the Old Building entrance cutscene editor for Legends Z-A.
 
-The developer card, **Export your Z-A edits together**, introduces the shared output workflow. See the [2.7.2 changelog](https://github.com/KotMatrosk1n/KM-Editor/releases/tag/v2.7.2) for the complete release notes.
+The developer card highlights the new editor layouts and their improvements in narrower windows. See the [2.7.3 release notes](https://github.com/KotMatrosk1n/KM-Editor/releases/tag/v2.7.3) for the complete list.
 
 Install Update can show confirmation and update diagnostics directly in the hub without opening a game first.
 

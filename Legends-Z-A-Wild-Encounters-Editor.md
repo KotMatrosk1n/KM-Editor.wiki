@@ -18,7 +18,7 @@ Copy and paste remain drafts until staged. Slot cards, species names, sprites, l
 
 Every selected Pokemon entry shows its placement table, including entries with only one linked placement. Each row identifies the exact spawner and slot and shows Weight, time, weather, phase conditions, Alpha chance, and map role when available.
 
-The editor groups fields into Pokemon, Traits, Levels, Alpha, IVs, Moves, Spawner Slot, and Spawner Population. Staging shared Pokemon fields updates every linked placement that points to the entry. Weight and Slot Max Count remain specific to the selected placement, while Overall Min Count and Overall Max Count belong to its spawner.
+The slot table keeps its headings visible while scrolling and moves above the selected slot fields in narrower windows. The details keep the shared pokemon record, spawner slot, and spawner population in separate groups. Staging shared pokemon fields updates every linked placement that points to the entry. Weight and Slot Max Count remain specific to the selected placement, while Overall Min Count and Overall Max Count belong to its spawner.
 
 ```mermaid
 flowchart TD

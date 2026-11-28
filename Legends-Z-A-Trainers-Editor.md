@@ -4,11 +4,13 @@ Trainers Editor changes mapped trainer settings and parties of up to six Pokemon
 
 ## Typical Workflow
 
-1. Open **Trainers**, search by name, class, or stable record context, and select a trainer.
+1. Open **Trainers**, search by trainer name, and select a trainer.
 2. Choose **Start Editing**.
 3. Edit trainer-wide fields or select a party slot and edit its Pokemon.
 4. Continue drafting other trainers or slots as needed, choose **Stage Trainer Changes** once, then review and apply the pending fields in **Changes**.
 5. Reopen the trainer to confirm the effective party and projected stats.
+
+Drag the divider below the trainer table to change its height. You can also focus the divider and use the Up and Down arrow keys.
 
 ## What You Can Edit
 
@@ -55,7 +57,7 @@ This is a batch convenience, not a separate stat system. It creates ordinary slo
 
 ## Names, Classes, And Stat Previews
 
-Trainers and Trainer Pools resolve display names and class labels through the same active project text and trainer identity rules. Search can use those readable labels, while stable record context remains authoritative when a label is shared or unavailable.
+Trainers and Trainer Pools resolve display names and class labels through the active project text and trainer identity rules. Use the ID, Class, and Battle columns to distinguish records that share a name. For example, Corbeau has distinct ally parties for the story (2912), endgame (2946), and DLC (2836). Select the entry for the battle you want to edit.
 
 **Edit name text** and **Edit class text** open the exact localized Text entry when one exists. Hyperspace trainers open their archetype text instead. A warning shows how many trainers share the same entry because editing shared text changes every user of that entry. Generated names without a dedicated message row remain unavailable.
 
@@ -63,7 +65,7 @@ The **Battle class pair** selector can stage another verified existing pair for 
 
 Projected HP, Attack, Defense, Special Attack, Special Defense, and Speed update as party fields change. EV, IV, and Base prize money summaries use the same projected party. These values are a team building preview, not extra fields written to the trainer record.
 
-**Stage Trainer Changes** submits mapped trainer and party drafts retained across trainers in one ordered batch. A failed Stage preserves those drafts, while success clears only the exact submitted values. **MAX IV** and the dedicated trainer identity actions keep their separate scope. Search includes stable record context, so localized or broadly named rows remain findable.
+**Stage Trainer Changes** submits mapped trainer and party drafts retained across trainers in one ordered batch. A failed Stage preserves those drafts, while success clears only the exact submitted values. **MAX IV** and the dedicated trainer identity actions keep their separate scope.
 
 ## Shared Urbain And Taunie Rosters
 

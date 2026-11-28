@@ -1,6 +1,6 @@
 # Behavior Editor
 
-Behavior is a Sword and Shield editor for the metadata behind visible overworld Pokemon. It connects a species and form to details such as model anchors, collision size, and grass-shake behavior.
+Behavior is a Sword and Shield editor for the metadata behind visible overworld pokemon. It connects a species and form to settings such as field AI, effect attachment, collision, position offsets, and follower behavior.
 
 For wild temperament, perception and home range in Legends Z-A, use the separate [Legends Z-A Behavior guide](Legends-Z-A-Behavior-Editor). The two games use different resources and controls.
 
@@ -18,25 +18,27 @@ Validate a Sword or Shield project with a writable Output Root. Behavior records
 
 ## Example
 
-If a visible overworld Pokemon has a collision area that feels too large, select its exact species and form record, reduce the enabled hitbox-radius field, and stage that one change. Leave model-anchor and grass-shake fields alone unless you also intend to change those systems.
+To reduce the encounter collider for a visible overworld pokemon, select the active row for its exact species and form, reduce **Base Encounter Radius**, and stage the change. A zero radius uses the actor default, and field AI can still adjust the resulting radius.
 
 ## Important Fields
 
-The supported editable fields are species, form, behavior profile, model anchor, hitbox radius, and grass-shake radius. A field can still be disabled for a record whose stored value is an unused default.
+Editable groups include species and form, default AI profile and timing, effect attachment and scale, encounter and touch collider dimensions and offsets, ground, sky, and water offsets, and follower settings.
 
-Read-only values remain visible because they are useful context. A visible field is not automatically safe to patch.
+**Follower Model Scale (%)** is the scale used by the follower profile. For example, 145 means 145 percent of the base model scale. Zero uses the base scale. This is the field older versions labeled **Grass Shake Radius**.
 
-Behavior is record-based. The selected species and form identify a stored row, and each enabled control maps to a confirmed field in that row. Staging produces a field-level delta rather than a replacement record, so unchanged metadata keeps its current source value.
+The game uses the first row that matches the exact species and form. The editor identifies the active record when multiple rows share that key. Each enabled control updates its mapped field on the selected row, preserving the other stored values.
 
 ## Data Ownership
 
-Behavior rows live in `romfs/bin/field/param/symbol_encount_mons_param/symbol_encount_mons_param.bin`. Species and form are stored as integer identity values, the behavior profile and model anchor are enumerated fields, and the two radius controls are single-precision values.
+Behavior rows live in `romfs/bin/field/param/symbol_encount_mons_param/symbol_encount_mons_param.bin`. Species and form are integer lookup keys. The AI profile and effect attachment node are stored as names, and the collider radii and offsets use single precision values.
 
-The file contains many additional numeric, flag, string, and hash fields. Some are labeled as likely model, offset, reaction, or tuning values for inspection, but likely is not the same as writable. Unresolved hashes and unused-default fields remain visible and read only so a row can be identified without expanding the ownership boundary.
+Unresolved hashes, raw values, and fields that the shipped AI leaves unused remain visible and read only.
 
 ## Output And Safety
 
 KM Editor stages only changed fields. Range checks run before an edit can be staged, and the source file shown in the inspector is the file that will be represented in the Output Root.
+
+When an older project has a compatible Behavior archive with missing strings, the editor can recover the strings using the exact clean base archive and show a recovery diagnostic. Review the records and apply a Behavior edit through **Changes** to write the recovered archive to the Output Root.
 
 ## Common Problems Or Limits
 

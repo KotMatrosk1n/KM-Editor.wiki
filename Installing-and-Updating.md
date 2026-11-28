@@ -70,7 +70,7 @@ flowchart LR
 1. Launch KM Editor. The installed desktop app checks for a newer stable release without opening a prompt.
 2. When Settings shows a gold `!`, open it and choose **Install Update** or **Open Release**.
 3. Review the version and release information, then confirm the action.
-4. For a native update, KM Editor downloads the updater-signed setup and reports its progress.
+4. For a native update, KM Editor downloads the files it needs, verifies the signed setup, and reports progress.
 5. Allow the installer to complete. KM Editor normally relaunches automatically. If automatic relaunch fails, choose **Restart KM Editor**.
 
 Choose **Not Now** to defer the update. The Settings notice and detected action remain available, so returning later does not require another check. When no update is already detected, **Check for Updates** remains available for a manual refresh. It revalidates the updater manifest and, if that reports no update, checks the latest stable GitHub Release without reusing a cached response. A newer release offers **Install Update** when native installation is available, or **Open Release** when manual installation is needed. The detected action becomes available without restarting the app.
@@ -82,6 +82,14 @@ Before a native update downloads, KM Editor clears its disposable Sword/Shield, 
 If the native updater cannot be used, KM Editor can open the release page so you can install the update manually.
 
 The automatic and manual routes converge on the same setup ownership. A manual run shows the full interface; an in-app update can run the compatible update path and return control to KM Editor for relaunch.
+
+### Smaller Application Updates
+
+Installing 2.7.3 is the starting point for smaller application updates. When a later release offers a patch for a matching cached installer, KM Editor downloads the differences, rebuilds the new installer, and verifies its signature before running it. It downloads the full installer when a matching cached file or patch is unavailable, or when the rebuilt file fails verification.
+
+### Artwork Downloads
+
+KM Editor checks for artwork when it starts. To run the check yourself, open **Settings > Updates > Check for Artwork Updates**. On the first run and after changes, the app can download the artwork it needs separately. The signed artwork manifest lets KM Editor reuse verified files and download the files that changed, are missing, or need repair.
 
 ## Repairing The Application
 

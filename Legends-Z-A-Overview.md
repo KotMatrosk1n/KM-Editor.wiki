@@ -40,6 +40,7 @@ A practical example is a TM move reassignment. The Items editor owns the item ro
 | --- | --- |
 | Pokemon data | [Pokemon](Legends-Z-A-Pokemon-Editor), [Trainers](Legends-Z-A-Trainers-Editor), [Moves](Legends-Z-A-Moves-Editor), [Items](Legends-Z-A-Items-Editor) |
 | Encounters | [Wild](Legends-Z-A-Wild-Encounters-Editor), [Gift](Legends-Z-A-Gift-Pokemon-Editor), [Trade](Legends-Z-A-Trade-Pokemon-Editor), [Static encounter boundary](Legends-Z-A-Static-Encounters-Editor) |
+| Main Missions | [Main Mission 20](Legends-Z-A-Main-Mission-20) |
 | World and economy | [Placement](Legends-Z-A-Placement-Editor), [Shops](Legends-Z-A-Shops-Editor), [[Text Viewer]] |
 | Trainer systems | [Trainer identity and parties](Legends-Z-A-Trainers-Editor), Trainer Pools |
 | Tools | [Game Dump](Legends-Z-A-Game-Dump), [Dump Importer](Legends-Z-A-Dump-Importer), [Mod Merger](Legends-Z-A-Mod-Merger), [Fashion Catalog](Legends-Z-A-Fashion-Catalog), [Game Tools](Game-Tools), [3D Model Editor](3D-Model-Editor), [Sound Studio](Sound-Studio), [[Settings]] |

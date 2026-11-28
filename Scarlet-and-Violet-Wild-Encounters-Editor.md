@@ -41,6 +41,8 @@ The location browser groups related condition rows. A condition row may include:
 
 The selected game's filter hides rows that belong only to the other version while keeping shared rows available. Always read the complete condition summary before editing a similar looking slot.
 
+The slot table keeps its headings visible as you scroll. In a narrower window, the slot table appears above the selected slot's editing fields.
+
 ## Editable Slot Values
 
 For each existing slot, KM Editor can change:
@@ -50,8 +52,11 @@ For each existing slot, KM Editor can change:
 - Lot weight.
 - Minimum level.
 - Maximum level.
+- Held item and held item chance.
 
 Resolved form labels and sprites help identify supported forms, while raw IDs remain visible for unusual or custom values.
+
+Choose a held item and enter a chance from 0 to 100 percent for that slot in Paldea, Kitakami, or Blueberry Academy. The chance applies when that slot is selected for a spawn. Use **None** to clear the item.
 
 The details panel also preserves read only technical context such as biome-specific weights, height range, linked group-spawn metadata, band group, voice class, and outbreak weight when present. These values help distinguish similar rows but are not exposed as general editable slot fields.
 

@@ -37,6 +37,8 @@ Select a TM or TR to review compatible Pokemon and change individual entries. **
 
 Compatibility changes stay in the item draft until it is saved. Canceling the draft or failing validation does not leave partial compatibility edits behind. Each TM or TR uses its own compatibility bit, so two machines that teach the same move can still have different compatible Pokemon.
 
+Changing the move a machine teaches updates its disc sprite to match the move type. Editing a move's type in [[Moves Editor]] also refreshes the sprites of the TM and TR discs that teach it. The staged change writes the sprite ID to the item table.
+
 ## Technical Model
 
 An item row contains several domains that the interface groups for readability, but staging still targets one item ID:

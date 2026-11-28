@@ -22,7 +22,7 @@ Staging reports progress through the selected restorations, shared validation, a
 
 ## Restoration Catalog
 
-KM Editor 2.7.2 offers **423** independently selectable entries in Sword and Shield. There are **331 regular species and forms**, including Primal forms, and **92 Mega forms**. All are marked **In testing**. Coverage can vary by animation, scene, and gameplay context.
+KM Editor 2.7.3 offers **423** independently selectable entries in Sword and Shield. There are **331 regular species and forms**, including Primal forms, and **92 Mega forms**. All are marked **In testing**. Coverage can vary by animation, scene, and gameplay context.
 
 The tables use National Pokédex order and group regional variants under the species’ original region. Each listed form is a separate selection. **Base** means the ordinary form. An empty column means this catalog has no restoration in that category for the species.
 
@@ -463,7 +463,7 @@ Use Update Asset and the normal Stage, Review, and Apply workflow to refresh an 
 
 Large batches automatically use a larger sound memory allocation when their combined sound bank requires it. For missing footsteps or pokemon cries in a large existing Sword 1.3.2 restoration, choose **Check Audio**, then review and apply the repair in **Changes**. It retains the current sound bank and compatible executable patches.
 
-If opening the Pokédex crashes on Sword or Shield 1.3.2 with existing restorations, choose **Stage** with your current restoration selections. Review the repair in **Changes**, then choose **Apply**. Fresh restorations and **Update Asset** apply the required fixes as part of their normal workflow.
+If battles, the Pokédex, or Town Map crash on Sword or Shield 1.3.2 with existing restorations, choose **Check Integrity**. Review the available memory repairs in **Changes**, then choose **Apply**. This uses the existing restoration data and original Base ExeFS. Fresh restorations and **Update Asset** include the required repairs when applicable.
 
 ## Recovery And Limits
 
