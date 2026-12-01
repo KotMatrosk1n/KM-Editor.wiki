@@ -80,11 +80,12 @@ Use [Trainer Whiteout](Trainer-Whiteout) for defeat handling, [Trainer Dynamax](
 | Preview models and animations, edit materials, or recolor textures | [3D Model Editor](3D-Model-Editor) under Tools |
 | Browse and listen to game recordings | [Sound Studio](Sound-Studio) under Tools |
 | Edit Team Star boss stats, types, abilities, and ordinary moves | [Starmobiles Editor](Starmobiles-Editor) under Scarlet and Violet Editors |
-| Build-guarded Experience Share, Experience Rate, or Level Cap behavior | [[Gameplay Settings]] under Beta Editors |
+| Set in-game experience, level caps, or Scarlet and Violet wild spawn limits | [[Gameplay Settings]] |
 | Other executable behavior such as frame rate, limits, or special mechanics | Advanced Editors and [[ExeFS Patches]] |
 | Plan a Max Lair route or edit Battle Cafe rewards | [[Dynamax Adventures]] and [Sword and Shield Overview](Sword-and-Shield-Overview) |
 | Control S/V TM availability or edit verified Pokedex habitat map cells | [Scarlet and Violet Overview](Scarlet-and-Violet-Overview) |
 | Swap Z-A trainer pool members or edit trainer identity and fashion data | [Legends Z-A Overview](Legends-Z-A-Overview) and [Legends Z-A Trainers Editor](Legends-Z-A-Trainers-Editor) |
+| Change the cutscene species and forms at the Old Building in Legends Z-A | [Main Mission 20](Legends-Z-A-Main-Mission-20) |
 | Edit existing Z-A clothing prices or shop lineup references | [Fashion Catalog](Legends-Z-A-Fashion-Catalog) |
 | Editable YAML, technical exports, or imported records | [Game Dump](Game-Dump), [Editable YAML Game Dumps](Editable-YAML-Game-Dumps) and [Dump Importer](Dump-Importer) |
 | Starting options or global and individual item chances in Sword and Shield | [Game Options](Game-Options) and [Held Item Chance](Held-Item-Chance) |

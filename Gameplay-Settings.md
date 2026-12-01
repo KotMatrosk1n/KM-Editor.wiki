@@ -1,8 +1,28 @@
 # Gameplay Settings
 
-Gameplay Settings installs the Beta Native Gameplay Menu for exact supported builds. It adds Experience Share, Experience Rate, and Supported EXP Level Cap to a game owned menu, uses the game's normal navigation and apply behavior, and saves the selected values across launches. It does not require a cheat manager or external overlay.
+Gameplay Settings adds controls to the game's own menu on supported builds. Use it to set how your party gains experience, set a level cap, or adjust wild spawn limits in Scarlet and Violet. Confirm your changes in the game menu to keep them for the next launch.
 
-Sword and Shield prepares shared game files in Output Root. [Camera Hook](Camera-Hook) separately installs emulator settings support; users copy their game output to the mod installation. Scarlet, Violet, and Legends Z-A retain the direct emulator or Console package flow described below. Base ExeFS and Base RomFS remain unchanged.
+Sword and Shield prepares shared game files in Output Root. [Camera Hook](Camera-Hook) separately installs emulator settings support; users copy their game output to the mod installation. Scarlet and Violet can stage the feature directly in Changes. Legends Z-A and existing Scarlet and Violet installations use the direct emulator or Console package flow below. Base ExeFS and Base RomFS remain unchanged.
+
+## Scarlet And Violet Project Output
+
+Use this workflow for a Scarlet or Violet 4.0.0 project.
+
+1. Validate your project in [Project Setup](Project-Setup) and select your output mode.
+2. Open **Advanced Editors > Gameplay Settings** and choose **Enable**.
+3. Review and apply the staged edit in [Changes](Changes-and-Apply).
+4. Install the resulting mod for the selected edition and open **Options** in game. Confirm your choices in Options to keep them for the next launch.
+
+| Control | What it changes |
+| --- | --- |
+| Level Cap | Limits level gains from normal battle experience, Rare Candy, and Exp. Candy. Candy cannot raise a pokemon above the selected cap. |
+| Experience Rate | Scales normal battle experience. |
+| Experience Share | Controls whether eligible party members that did not participate gain experience from normal battles. |
+| Wild Spawn Limit | Sets the base number of active wild spawns. The game still applies area and encounter rules. |
+
+Standalone writes the native mod to the project's `exefs/` and `romfs/` layers. Trinity Mod Manager writes its packing input under `trinity-mod-manager-romfs/` and keeps the executable files in `exefs/`. Trinity Bypass requires the matching 4.0.0 Bypass files in Output Root, keeps its loader and metadata, and uses `exefs/subsdk8` and the existing `romfs/arc/data.trpfd` for Gameplay Settings. See [Scarlet and Violet Troubleshooting](Scarlet-and-Violet-Troubleshooting#output-was-written-but-has-no-effect) for output guidance.
+
+To remove the feature, choose **Disable**, then review and apply it in Changes. Use **Existing installations** for recognized older direct emulator and Console packages.
 
 ## Sword And Shield Menu Location
 
@@ -15,12 +35,14 @@ Upgrading a recognized older package removes the old owned PC menu components an
 | Game | Supported build | Experience Share | Experience Rate | Supported EXP Level Cap |
 | --- | --- | --- | --- | --- |
 | Sword and Shield | 1.3.2 | Battle and catch recipients that use the verified retail Share decision | Final battle and catch awards after the retail calculator and modifiers | Final battle and catch awards on the same verified path |
-| Scarlet and Violet | 4.0.0 | Eligible nonparticipants on the verified additional-party normal battle path | Awards returned by the verified normal battle calculator | Standard local-player party recipients on the verified normal battle award path |
+| Scarlet and Violet | 4.0.0 | Eligible nonparticipants in normal battles | Experience from normal battles | Normal battle experience, Rare Candy, and Exp. Candy for project output. Older direct packages cover normal battle experience. |
 | Pokemon Legends Z-A | 2.0.2 | The two verified battle award builders and their retail participant checks | Final award accumulation on both verified battle paths | Final recipient totals on both verified battle paths |
 
 The selected edition must match its own exact executable profile. A supported version number is not enough when the executable identity, layout, or protected bytes differ.
 
 ## Scarlet, Violet, And Legends Z-A Install Or Refresh
+
+Use this flow for Legends Z-A or under **Existing installations** for a recognized older Scarlet or Violet package.
 
 1. Close the game and validate the intended project in [[Project Setup]].
 2. Open **Beta Editors > Gameplay Settings**.
@@ -36,6 +58,8 @@ An installation starts with Experience Share On, Experience Rate 100 percent, an
 Use **Review removal** to remove a complete KM-managed package. Removal deletes only the exact owned package inventory and preserves unrelated output files.
 
 ## Available Controls
+
+These controls describe Sword and Shield, Legends Z-A, and the older direct Scarlet and Violet packages. See [Scarlet And Violet Project Output](#scarlet-and-violet-project-output) for the current Scarlet and Violet Options controls.
 
 ### Experience Share
 
@@ -61,7 +85,7 @@ The cap is deliberately bounded to the verified battle EXP paths. Candy, item, s
 
 ## Scarlet, Violet, And Legends Z-A Package Layouts
 
-The layouts in this section apply to Scarlet, Violet, and Legends Z-A. Sword and Shield uses the shared Output Root flow described below. Choose an emulator data folder separate from the project Output Root and base sources. The folder must contain `mods` and `sdcard` for Ryujinx or Ryubing, or `load` and `sdmc` for Eden.
+The layouts in this section apply to direct packages for Legends Z-A and older direct packages for Scarlet and Violet. Sword and Shield uses the shared Output Root flow described below. Choose an emulator data folder separate from the project Output Root and base sources. The folder must contain `mods` and `sdcard` for Ryujinx or Ryubing, or `load` and `sdmc` for Eden.
 
 ### Console
 
@@ -176,7 +200,7 @@ Scarlet and Violet [Titan Swapper](Titan-Swapper), [IV and EV Screen](Scarlet-an
 - The Native Gameplay Menu remains Beta while emulator and physical-console runtime testing is completed for every supported game and build.
 - Generated executable output is locked to the exact supported game build. Remove the package before updating the game, then regenerate it only after KM Editor supports the new build.
 - Only one installation-target layout may exist for a title at a time.
-- The controls cover only the verified award paths listed above. A visible setting is not a global rule for every possible Experience source.
+- Experience controls apply to the supported sources listed for each game and package type.
 - Unknown changes inside protected hooks or owned code regions remain blocked. KM Editor does not guess how to merge foreign executable code.
 
 See also [[ExeFS Patches]], [[Editing Workflow]], and [[Output Safety And Recovery]].

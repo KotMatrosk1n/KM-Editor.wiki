@@ -60,6 +60,8 @@ Text Viewer independently selects any of 11 Z-A game-text languages and exposes 
 
 Game Dump can export one explicit Z-A Text language or all 11 in one language-bearing output and uses the complete unpaged inventory. Its separate Scripted Bosses category exports 30 verified profiles: 27 primary boss controllers plus dedicated Kakuna, Beedrill, and Binacle follower profiles. The complete catalog contains 149 actions and 325 action-phase cells.
 
+[Main Mission 20](Legends-Z-A-Main-Mission-20) edits the species and form for all four supported cutscene slots at the Old Building. The dialogue uses the name of the pokemon that returns after the battles. The **Main Missions** section appears in the Legends Z-A workspace.
+
 [[Gameplay Settings]] installs Beta native in-game controls for the exact Legends Z-A 2.0.2 executable. Experience Share, Experience Rate, and bounded Level Cap affect the two verified battle award paths. Candy, scripted, and other unlisted awards retain retail behavior.
 
 ## Trainer Identity, Pools, And Fashion

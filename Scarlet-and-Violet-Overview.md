@@ -73,7 +73,7 @@ Both workflows require a verified Scarlet or Violet 4.0.0 source layout.
 
 Both workflows bind edits to the loaded source revision and require review before output. A missing DLC region remains unavailable without blocking supported regions.
 
-[[Gameplay Settings]] installs Beta native in-game controls for exact Scarlet and Violet 4.0.0 executables. Experience Share, Experience Rate, and bounded Level Cap affect only the verified normal battle paths stated in that editor. Picnic, auto-battle, candy, item, scripted, and other unlisted sources remain unchanged.
+In **Advanced Editors > Gameplay Settings**, enable the feature and apply it in Changes for Scarlet or Violet 4.0.0. The game’s Options menu then includes Level Cap, Experience Rate, Experience Share, and Wild Spawn Limit. The level cap covers normal battle experience, Rare Candy, and Exp. Candy. See the [Gameplay Settings guide](Gameplay-Settings#scarlet-and-violet-project-output) for output modes and saving your choices.
 
 ## Output Modes
 

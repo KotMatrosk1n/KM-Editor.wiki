@@ -85,11 +85,11 @@ The automatic and manual routes converge on the same setup ownership. A manual r
 
 ### Smaller Application Updates
 
-Installing 2.7.3 is the starting point for smaller application updates. When a later release offers a patch for a matching cached installer, KM Editor downloads the differences, rebuilds the new installer, and verifies its signature before running it. It downloads the full installer when a matching cached file or patch is unavailable, or when the rebuilt file fails verification.
+KM Editor 2.7.3 and later can cache their verified setup for smaller application updates. When a later release offers a patch for a matching cached installer, KM Editor downloads the differences, rebuilds the new installer, and verifies its signature before running it. It downloads the full installer when a matching cached file or patch is unavailable, or when the rebuilt file fails verification.
 
 ### Artwork Downloads
 
-KM Editor checks for artwork when it starts. To run the check yourself, open **Settings > Updates > Check for Artwork Updates**. On the first run and after changes, the app can download the artwork it needs separately. The signed artwork manifest lets KM Editor reuse verified files and download the files that changed, are missing, or need repair.
+KM Editor checks for artwork when it starts. To run the check yourself, open **Settings > Updates > Check for Artwork Updates**. On the first run and after changes, the app can download the artwork it needs separately. The signed artwork manifest lets KM Editor reuse verified files and download the files that changed, are missing, or need repair. **Settings > Updates** shows the installed artwork version separately from the app version and displays the download size and progress when needed. The Windows installer also shows progress when it downloads artwork.
 
 ## Repairing The Application
 

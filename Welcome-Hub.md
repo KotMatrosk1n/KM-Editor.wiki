@@ -28,9 +28,9 @@ Documentation, GitHub, Discord, Report an issue, and Full changelog open an exte
 
 ## Current Release Notes
 
-KM Editor 2.7.3 updates editor layouts across the supported games, expands Sword and Shield Behavior editing, adds held item settings to Scarlet and Violet wild encounters, and adds the Old Building entrance cutscene editor for Legends Z-A.
+KM Editor 2.7.4 adds in-game Gameplay Settings for Scarlet and Violet, expands Main Mission 20 editing in Legends Z-A, and shows artwork versions and download progress.
 
-The developer card highlights the new editor layouts and their improvements in narrower windows. See the [2.7.3 release notes](https://github.com/KotMatrosk1n/KM-Editor/releases/tag/v2.7.3) for the complete list.
+The developer card highlights the in-game Gameplay Settings and links to the [Gameplay Settings guide](Gameplay-Settings). See the [2.7.4 release notes](https://github.com/KotMatrosk1n/KM-Editor/releases/tag/v2.7.4) for the complete list.
 
 Install Update can show confirmation and update diagnostics directly in the hub without opening a game first.
 
