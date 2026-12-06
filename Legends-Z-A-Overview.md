@@ -41,6 +41,7 @@ A practical example is a TM move reassignment. The Items editor owns the item ro
 | Pokemon data | [Pokemon](Legends-Z-A-Pokemon-Editor), [Trainers](Legends-Z-A-Trainers-Editor), [Moves](Legends-Z-A-Moves-Editor), [Items](Legends-Z-A-Items-Editor) |
 | Encounters | [Wild](Legends-Z-A-Wild-Encounters-Editor), [Gift](Legends-Z-A-Gift-Pokemon-Editor), [Trade](Legends-Z-A-Trade-Pokemon-Editor), [Static encounter boundary](Legends-Z-A-Static-Encounters-Editor) |
 | Main Missions | [Main Mission 20](Legends-Z-A-Main-Mission-20) |
+| Side Missions | [Side Mission 70](Legends-Z-A-Side-Mission-70) |
 | World and economy | [Placement](Legends-Z-A-Placement-Editor), [Shops](Legends-Z-A-Shops-Editor), [[Text Viewer]] |
 | Trainer systems | [Trainer identity and parties](Legends-Z-A-Trainers-Editor), Trainer Pools |
 | Tools | [Game Dump](Legends-Z-A-Game-Dump), [Dump Importer](Legends-Z-A-Dump-Importer), [Mod Merger](Legends-Z-A-Mod-Merger), [Fashion Catalog](Legends-Z-A-Fashion-Catalog), [Game Tools](Game-Tools), [3D Model Editor](3D-Model-Editor), [Sound Studio](Sound-Studio), [[Settings]] |
@@ -49,6 +50,8 @@ A practical example is a TM move reassignment. The Items editor owns the item ro
 Pokemon Data shows all real personal rows, including Pokemon not marked present. It edits personal rows, Pokédex placement, evolutions, learnsets, compatibility, and verified Alpha Moves for existing species and form mappings. Species pickers in trainers and encounter editors show only Pokemon marked present, so availability is managed in one place.
 
 Wild Encounters separates shared Pokemon record editing from placement and spawner settings. It supports held items, traits, levels, Alpha settings, IVs, and moves while keeping unknown structural conditions and drop data visible and read only.
+
+Use **Map silhouette** on a numbered Wild Zone spawner slot to control whether that slot contributes a pokemon silhouette to the map.
 
 Moves edits runtime battle and timing data with separate Normal Move, Plus Move, and Boss Move variants. Timing profiles remain isolated inside their owning variant. Verified Boss Player Damage rows are separate again from Boss Move power, and the Boss owner panel links move data back to scripted controller selectors without pretending the move table owns controller choreography.
 
@@ -61,6 +64,8 @@ Text Viewer independently selects any of 11 Z-A game-text languages and exposes 
 Game Dump can export one explicit Z-A Text language or all 11 in one language-bearing output and uses the complete unpaged inventory. Its separate Scripted Bosses category exports 30 verified profiles: 27 primary boss controllers plus dedicated Kakuna, Beedrill, and Binacle follower profiles. The complete catalog contains 149 actions and 325 action-phase cells.
 
 [Main Mission 20](Legends-Z-A-Main-Mission-20) edits the species and form for all four supported cutscene slots at the Old Building. The dialogue uses the name of the pokemon that returns after the battles. The **Main Missions** section appears in the Legends Z-A workspace.
+
+[Side Mission 70](Legends-Z-A-Side-Mission-70) edits the species and forms of Arbok and Glalie as they appear in the field. Use **Trainers** for the Grunts’ battle parties.
 
 [[Gameplay Settings]] installs Beta native in-game controls for the exact Legends Z-A 2.0.2 executable. Experience Share, Experience Rate, and bounded Level Cap affect the two verified battle award paths. Candy, scripted, and other unlisted awards retain retail behavior.
 

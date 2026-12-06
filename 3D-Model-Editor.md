@@ -26,7 +26,7 @@ The preview uses stored model scale. Encounter size, Alpha presentation, particl
 
 ## Workspace And Playback
 
-The toolbar sits above the viewport. The inspector has **Parts**, **Materials**, **Textures**, and **Scene** tabs, with animation controls below the model. Narrow windows stack the controls and allow scrolling.
+The toolbar sits above the viewport. The inspector has **Parts**, **Materials**, **Textures**, and **Scene** tabs, with animation controls below the model. Scroll inside the active inspector tab to reach controls below the visible area. Narrow windows stack the controls.
 
 | Action | Purpose |
 | --- | --- |

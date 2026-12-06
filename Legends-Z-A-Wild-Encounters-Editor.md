@@ -180,7 +180,7 @@ Boss action selectors are a separate owner. Reverting the encounter row does not
 
 The action uses the normal Review and Apply workflow and never writes output directly. A local draft on the selected encounter must be staged or discarded first. Unrelated pending edits and drafts remain in place, and selecting an encounter that is already vanilla clears only its matching pending values.
 
-Numbered Wild Zone spawners use the same **Spawner N** order here and in Placement. **Map silhouette** reports whether the slot contributes to the Wild Zone completion silhouette. Slots with individual map markers are excluded, and duplicate spawners or alternate forms share one species silhouette. A mixed result remains visible when linked placements have different roles.
+Numbered Wild Zone spawners use the same **Spawner N** order here and in Placement. In edit mode, select a numbered Wild Zone slot and set **Map silhouette** to **Included** or **Not included**, then stage the encounter changes and review them in **Changes**. This setting belongs to the selected slot. Duplicate spawners and alternate forms can share one species silhouette, so the entry can remain on the map while another slot for that species still contributes. Individual map markers follow their own rules.
 
 Alpha backed rows referenced by wild spawners stay in Wild Encounters. If a spawner reference cannot be resolved to a loaded encounter row, KM Editor reports it and does not pretend the row is safe to edit.
 

@@ -4,7 +4,7 @@ The Trainers Editor changes Scarlet and Violet trainer setup and party rows.
 
 Select a trainer, edit the trainer-level battle settings or its party slots, then choose **Stage Trainer Changes**. You can retain edits across several trainers before submitting them together. Names, classes, locations, and source labels help identify the row, while the controls show the fields that can be written safely.
 
-Trainer search uses the displayed name, ignoring case and surrounding spaces. Source identifiers and party data do not create additional name matches.
+Search by trainer name, a pokemon in the trainer’s party, or exact numeric trainer ID. Name searches ignore case and surrounding spaces.
 
 ## Trainer Setup
 

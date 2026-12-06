@@ -86,6 +86,7 @@ Use [Trainer Whiteout](Trainer-Whiteout) for defeat handling, [Trainer Dynamax](
 | Control S/V TM availability or edit verified Pokedex habitat map cells | [Scarlet and Violet Overview](Scarlet-and-Violet-Overview) |
 | Swap Z-A trainer pool members or edit trainer identity and fashion data | [Legends Z-A Overview](Legends-Z-A-Overview) and [Legends Z-A Trainers Editor](Legends-Z-A-Trainers-Editor) |
 | Change the cutscene species and forms at the Old Building in Legends Z-A | [Main Mission 20](Legends-Z-A-Main-Mission-20) |
+| Change which pokemon appear in the field in Legends Z-A Side Mission 70 | [Side Mission 70](Legends-Z-A-Side-Mission-70) |
 | Edit existing Z-A clothing prices or shop lineup references | [Fashion Catalog](Legends-Z-A-Fashion-Catalog) |
 | Editable YAML, technical exports, or imported records | [Game Dump](Game-Dump), [Editable YAML Game Dumps](Editable-YAML-Game-Dumps) and [Dump Importer](Dump-Importer) |
 | Starting options or global and individual item chances in Sword and Shield | [Game Options](Game-Options) and [Held Item Chance](Held-Item-Chance) |

@@ -189,6 +189,10 @@
 
 * [Main Mission 20](Legends-Z-A-Main-Mission-20)
 
+### Side Missions
+
+* [Side Mission 70](Legends-Z-A-Side-Mission-70)
+
 ### Economy
 
 * [[Shops Editor|Legends-Z-A-Shops-Editor]]

@@ -8,7 +8,7 @@ Validate the correct game and Output Root. Trainer names and classes come from t
 
 ## How To Use It
 
-1. Open **Editors > Trainers** and search the displayed trainer name. Search ignores case and surrounding spaces; IDs, party members and source metadata are not name matches.
+1. Open **Editors > Trainers** and search by trainer name, a pokemon in the trainer’s party, or exact numeric trainer ID. Name searches ignore case and surrounding spaces.
 2. Confirm the class, battle type, source, and team size.
 3. Edit trainer setup or one of the six party slots.
 4. Continue with other trainer records or party slots as needed, then choose **Stage Trainer Changes** once.

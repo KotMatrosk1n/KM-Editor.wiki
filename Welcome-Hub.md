@@ -28,9 +28,9 @@ Documentation, GitHub, Discord, Report an issue, and Full changelog open an exte
 
 ## Current Release Notes
 
-KM Editor 2.7.4 adds in-game Gameplay Settings for Scarlet and Violet, expands Main Mission 20 editing in Legends Z-A, and shows artwork versions and download progress.
+KM Editor 2.7.5 adds Side Mission 70 and Wild Zone map silhouette editing in Legends Z-A, expands trainer search, and fixes scrolling in the 3D Model Editor.
 
-The developer card highlights the in-game Gameplay Settings and links to the [Gameplay Settings guide](Gameplay-Settings). See the [2.7.4 release notes](https://github.com/KotMatrosk1n/KM-Editor/releases/tag/v2.7.4) for the complete list.
+The developer card explains how to change the two field pokemon and links to the [Side Mission 70 guide](Legends-Z-A-Side-Mission-70). See the [2.7.5 release notes](https://github.com/KotMatrosk1n/KM-Editor/releases/tag/v2.7.5) for the complete list.
 
 Install Update can show confirmation and update diagnostics directly in the hub without opening a game first.
 

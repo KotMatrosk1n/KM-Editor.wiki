@@ -4,7 +4,7 @@ Trainers Editor changes mapped trainer settings and parties of up to six Pokemon
 
 ## Typical Workflow
 
-1. Open **Trainers**, search by trainer name, and select a trainer.
+1. Open **Trainers**. In the selected category, search by trainer name, a pokemon in the trainer’s party, or exact numeric trainer ID, then select a trainer.
 2. Choose **Start Editing**.
 3. Edit trainer-wide fields or select a party slot and edit its Pokemon.
 4. Continue drafting other trainers or slots as needed, choose **Stage Trainer Changes** once, then review and apply the pending fields in **Changes**.
