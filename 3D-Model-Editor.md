@@ -14,6 +14,8 @@ Browsing, camera movement, playback, selection, and preview display modes do not
 
 The catalog includes Pokemon, Trainers, NPCs, Objects and props, Environment, and Other or unclassified entries when supported assets exist. A catalog entry identifies a loadable asset, not a complete assembly of every related character part or effect.
 
+In Sword and Shield, enabled forms from [Restore Missing Pokemon](Restore-Missing-Pokemon) appear in the Pokemon model picker when their compatible assets are present. Expand the species and select the form by name. Labels use the active project text and fall back to base text.
+
 ## Legends Arceus
 
 PLA discovery uses its Pokemon resource catalog, not trainer, NPC, object, or field models. Forms sharing one complete resource graph appear once, while declared shiny variants remain available. Browsing the catalog does not require compression support; preparing a selected model does.

@@ -1,6 +1,6 @@
 # Gym Uniform Removal
 
-Gym Uniform Removal keeps the player in their current outfit during Sword and Shield gym challenges and leader battles.
+Gym Uniform Removal keeps the player in their current outfit during the Motostoke opening ceremony, Gym Challenges, and Gym Leader battles in Sword and Shield.
 
 ## Before You Start
 
@@ -12,7 +12,7 @@ Validate the matching Sword or Shield Base ExeFS and a writable Output Root. The
 2. Stage Install, review the plan, and apply it.
 3. Stage Uninstall to remove only this feature's patch file.
 
-If the editor reports a legacy patch from version 2.6.3 or earlier, Stage Install again in 2.6.4 or later. Review and apply the replacement to correct its executable address. Existing `exefs/main` edits remain unchanged.
+For an existing loose patch, choose **Stage Reinstall**, then review and apply. If the previous stub is baked into `exefs/main`, choose **Stage Install** with the original Base ExeFS available. The plan restores the original bytes at the previous location and adds the corrected patch, preserving unrelated executable edits. [Advanced Mod Merger](Mod-Merger) can also repair recognized inputs during a merge.
 
 The gym flow still runs. The small handler simply reports that the outfit change succeeded without replacing the current outfit.
 
@@ -22,7 +22,7 @@ Install the patch while wearing the outfit you want to keep. Entering a supporte
 
 ## Technical Details
 
-This feature is deliberately isolated from the ownership-aware generated executable:
+The regular install writes a standalone patch alongside other executable edits.
 
 ```mermaid
 flowchart LR
@@ -41,13 +41,13 @@ The target filename is the full executable build ID:
 
 The IPS32 artifact contains the `IPS32` header, one patch record carrying an eight-byte payload at the game-specific handler offset, and the `EEOF` terminator. Its payload is a return-true stub equivalent to `mov w0, #1` followed by `ret`.
 
-Patch addresses include the `0x100` executable header that precedes mapped segment bytes during IPS application. The Sword record targets `0x1472700`, corresponding to text offset `0x1472600`; Shield uses `0x1472730`, corresponding to text offset `0x1472630`. Older recognized records omitted that displacement and must be refreshed. Unknown payloads are never corrected by guessing an address.
+Patch addresses include the `0x100` executable header that precedes mapped segment bytes during IPS application. The Sword record targets `0x1472600` at text offset `0x1472500`. Shield uses `0x1472630` at text offset `0x1472530`. Reinstall to update a recognized earlier record. Foreign payloads are preserved.
 
 Status checks cover both the source handler and the existing artifact. A current or recognized compatible patch can be refreshed. A legacy shape can be migrated. A file with the correct build-ID name but unknown payload is foreign and is never replaced automatically.
 
 ## Output And Safety
 
-This feature writes a tiny build-specific IPS32 file under Output Root `exefs/`; it does not rewrite generated `exefs/main`. That keeps it separate from Catch Cap, IV Screen, Royal Candy, and other executable owners.
+The normal install writes a build-specific IPS32 file under Output Root `exefs/`. Repairing a recognized baked patch also restores the affected bytes in `exefs/main` from Base ExeFS.
 
 KM Editor will not overwrite an unknown patch already using the same build-specific filename.
 

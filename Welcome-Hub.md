@@ -28,9 +28,9 @@ Documentation, GitHub, Discord, Report an issue, and Full changelog open an exte
 
 ## Current Release Notes
 
-KM Editor 2.7.5 adds Side Mission 70 and Wild Zone map silhouette editing in Legends Z-A, expands trainer search, and fixes scrolling in the 3D Model Editor.
+KM Editor 2.7.6 improves Royal Gift and restoration repairs in Sword and Shield, adds Star Barrage rosters to Scarlet and Violet, and lets you edit the opening Title Card in Legends Z-A.
 
-The developer card explains how to change the two field pokemon and links to the [Side Mission 70 guide](Legends-Z-A-Side-Mission-70). See the [2.7.5 release notes](https://github.com/KotMatrosk1n/KM-Editor/releases/tag/v2.7.5) for the complete list.
+The developer card explains Royal Gift odds and links to the [Royal Gift and Mystery Gift guide](Royal-Gift-and-Mystery-Gift). See the [2.7.6 release notes](https://github.com/KotMatrosk1n/KM-Editor/releases/tag/v2.7.6) for the complete list.
 
 Install Update can show confirmation and update diagnostics directly in the hub without opening a game first.
 

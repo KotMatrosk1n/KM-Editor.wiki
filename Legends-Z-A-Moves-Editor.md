@@ -37,6 +37,8 @@ Numeric inputs are bounded to verified game storage and behavior ranges, while e
 
 The selected row also shows source and layer information. Unsupported values remain preserved, and unsafe shapes fail closed instead of being rebuilt.
 
+Under **Runtime Stat Changes**, **Target** shows who receives the stat changes for the selected runtime variant. **Hit target(s)** and **User** set a common recipient and change that variant's effect behavior. An existing effect can instead show its move target or appear as **Effect-defined or scripted**.
+
 ## Runtime Variants And Timing
 
 Normal Move, Plus Move, and Boss Move keep separate battle and timing data. Boss Move is used by Rogue Mega moves and equivalent scripted boss attacks. Selecting a runtime variant shows only the timing profiles that belong to that variant.
@@ -97,6 +99,10 @@ Some verified Attack rows have an active BulletParam consumer but no reachable e
 When Boss Move is selected, the owner panel shows verified scripted-boss controller profiles that currently reference the move through writable selector data. This is a reverse link for context; selecting Boss Move does not by itself prove that a particular controller uses it.
 
 Controller slots can be shared. Editing a selector from [[Wild Encounters Editor|Legends-Z-A-Wild-Encounters-Editor]] changes the target for every verified profile that owns that selector cell. The Moves editor then reports the effective owners after the workflow reloads. Controller membership, action order, phase or form scheduling, and choreography remain outside the move record.
+
+### Boss Hit Behavior
+
+In **Boss Move**, expand **Boss hit behavior** for Blizzard, Solar Beam, Water Pulse, Dark Pulse, or Power Whip. The notes describe the original scripted attacks in game version 2.0.2. They explain how hitbox duration, repeat intervals, and contact affect hit counts. For example, Rogue Mega Froslass's Blizzard lasts seven seconds after the icicles appear and can hit again each second. **Boss Player Damage** still controls damage to the player per connected hitbox.
 
 ## Revert A Selected Move To Vanilla
 

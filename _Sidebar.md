@@ -178,6 +178,7 @@
 * [[Placement Editor|Legends-Z-A-Placement-Editor]]
 * [[Text Viewer]]
 * [Trainer Pools](Legends-Z-A-Overview#trainer-identity-pools-and-fashion)
+* [Title Card](Legends-Z-A-Title-Card)
 
 ### Encounters And Pokemon Sources
 

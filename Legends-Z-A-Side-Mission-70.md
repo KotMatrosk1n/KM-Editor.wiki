@@ -10,4 +10,6 @@ Use Side Mission 70 to change the species and form of the two pokemon that appea
 4. Choose **Stage**, then review and apply the edits in [[Changes and Apply]].
 5. Reopen the editor to confirm the species and forms from your output.
 
+The replacements also appear in the post-battle scenes. If an older edit shows an original pokemon after the fight, open that slot in edit mode and choose **Sync post-battle scene**, then stage, review, and apply.
+
 Use the [Trainers Editor](Legends-Z-A-Trainers-Editor) for the Grunts’ battle parties. The mission dialogue still uses the original pokemon names.

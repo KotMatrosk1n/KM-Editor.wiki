@@ -28,6 +28,15 @@ The fixed stats are not ordinary species base stats. For example, HP 80 with mul
 
 Choose the same type in both slots for a single type or different types for a dual type. Empty move slots must be at the end of the moveset. Signature moves cannot be replaced or assigned to the ordinary slots. Held items, EVs, IVs, and nature are not exposed because this editor does not have supported fields for them.
 
+## Star Barrage Rosters
+
+1. Open **Star Barrage** under **Starmobiles** and choose a **Squad**.
+2. Under **Roster**, select **Original** or **Rematch**.
+3. Choose **Start Editing**, select a roster entry, and set its species and form. The **Slots** column shows how many appearances use that entry in this roster.
+4. Choose **Stage**, review and apply in **Changes**, then reopen the roster to verify it.
+
+The roster writer uses `world/data/ajito/AjitoPokemon/AjitoPokemon_array.bin` and `world/data/ajito/AjitoUnit/AjitoUnit_array.bin`. Star Barrage changes the selected roster entry wherever it is used in that squad and round. Shared records used by other rosters and the boss's Starmobile stats keep their other uses.
+
 ## Why Speed Is Different
 
 Battle setup overwrites the stored Speed value while assigning the locked signature move. The effective Speed is the low byte of that move's identifier, rather than the stored stat field.

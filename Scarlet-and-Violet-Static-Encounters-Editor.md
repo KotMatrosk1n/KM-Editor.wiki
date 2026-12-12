@@ -27,6 +27,8 @@ Scene coordinates, point names, story flags, and scene links are shown for conte
 
 Coin Symbol rows can expose species, form, level, gender, shiny setting, IV settings, held item, drops, nature, ability mode, moves, Tera type, scale, and ribbon values. Linked scene information such as the first coin number is shown for identification and remains read-only.
 
+The **Nature** fields for both chest and roaming Coin Symbols show localized nature names.
+
 ## Default Moves
 
 When a static Pokemon uses default moves, KM Editor resolves its visible moves from the level up learnset. Editing one move materializes a complete manual move set so the untouched visible slots are preserved.

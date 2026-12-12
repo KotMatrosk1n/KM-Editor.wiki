@@ -10,6 +10,8 @@ Restore supported species and forms that lack complete playable resources in Swo
 4. Enable each prepared Pokemon individually and stage the selection. Review and Apply in **Changes**.
 5. Assign encounters, gifts, or teams in their editors. Restoration alone does not place Pokemon in the world.
 
+The list starts at a larger height. Drag the divider beneath it to resize the list, or use **Search species or number** to find an entry. **Restoration repairs** shows the status of supported fixes.
+
 Donor and support folders remain saved until you change them. Preparation reuses a compatible existing donor cache. If one is unavailable, it prepares the required source data in a temporary session cache that is removed when the editor closes. Prepared restoration packages and project ownership are separate from that temporary cache.
 
 ## Donor Selection And Regional Evolutions
@@ -463,7 +465,11 @@ Use Update Asset and the normal Stage, Review, and Apply workflow to refresh an 
 
 Large batches automatically use a larger sound memory allocation when their combined sound bank requires it. For missing footsteps or pokemon cries in a large existing Sword 1.3.2 restoration, choose **Check Audio**, then review and apply the repair in **Changes**. It retains the current sound bank and compatible executable patches.
 
-If battles, the Pokédex, or Town Map crash on Sword or Shield 1.3.2 with existing restorations, choose **Check Integrity**. Review the available memory repairs in **Changes**, then choose **Apply**. This uses the existing restoration data and original Base ExeFS. Fresh restorations and **Update Asset** include the required repairs when applicable.
+### Repair An Existing Restoration
+
+Choose **Check Integrity**. Review the offered repairs in **Changes**, then choose **Apply**. On Sword and Shield 1.3.2, **Pokédex and Town Map memory** can raise the shared scene pool to 54 MiB to fix crashes opening the Town Map. **Pokémon Center recovery** adds missing healing data and centers sprites that still use the older generated placement. The centering repair preserves custom positions and the original healing animation.
+
+Check Integrity uses the existing restoration data and original Base ExeFS. Fresh restorations and **Update Asset** include the repairs when applicable. You can apply staged [Royal Gift or Mystery Gift repairs](Royal-Gift-and-Mystery-Gift#repair-an-existing-receiver) in the same review.
 
 ## Recovery And Limits
 

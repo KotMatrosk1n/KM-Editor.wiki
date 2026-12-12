@@ -41,7 +41,7 @@ flowchart LR
 | World and economy | [Placement](Scarlet-and-Violet-Placement-Editor), [Shops](Scarlet-and-Violet-Shops-Editor) |
 | Project tools | [[Settings]], [Mod Merger](Scarlet-and-Violet-Mod-Merger), [[Game Dump]], [[Dump Importer]] |
 | Models and audio | [3D Model Editor](3D-Model-Editor) and [Sound Studio](Sound-Studio) under Tools |
-| Team Star bosses | [Starmobiles Editor](Starmobiles-Editor), below Trainers, for fixed stats, HP multiplier, level, types, abilities, and ordinary moves |
+| Team Star bosses and rosters | [Starmobiles Editor](Starmobiles-Editor) for boss stats and moves, and [Star Barrage](Starmobiles-Editor#star-barrage-rosters) for original and rematch pokemon |
 | Advanced workflows | [Type Chart](Scarlet-and-Violet-Type-Chart), [Fashion Unlock](Scarlet-and-Violet-Fashion-Unlock), [Hyperspace Bypass](Hyperspace-Bypass), TM Machine Controls, Habitat Coordinates, [[Gameplay Settings]] |
 
 ## How Source Layers Work

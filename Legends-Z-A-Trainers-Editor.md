@@ -10,6 +10,8 @@ Trainers Editor changes mapped trainer settings and parties of up to six Pokemon
 4. Continue drafting other trainers or slots as needed, choose **Stage Trainer Changes** once, then review and apply the pending fields in **Changes**.
 5. Reopen the trainer to confirm the effective party and projected stats.
 
+**Details** shows the selected record's **Trainer ID**. Use that same number in the trainer search.
+
 Drag the divider below the trainer table to change its height. You can also focus the divider and use the Up and Down arrow keys.
 
 ## What You Can Edit

@@ -40,6 +40,7 @@ A practical example is a TM move reassignment. The Items editor owns the item ro
 | --- | --- |
 | Pokemon data | [Pokemon](Legends-Z-A-Pokemon-Editor), [Trainers](Legends-Z-A-Trainers-Editor), [Moves](Legends-Z-A-Moves-Editor), [Items](Legends-Z-A-Items-Editor) |
 | Encounters | [Wild](Legends-Z-A-Wild-Encounters-Editor), [Gift](Legends-Z-A-Gift-Pokemon-Editor), [Trade](Legends-Z-A-Trade-Pokemon-Editor), [Static encounter boundary](Legends-Z-A-Static-Encounters-Editor) |
+| Opening cinematic | [Title Card](Legends-Z-A-Title-Card) |
 | Main Missions | [Main Mission 20](Legends-Z-A-Main-Mission-20) |
 | Side Missions | [Side Mission 70](Legends-Z-A-Side-Mission-70) |
 | World and economy | [Placement](Legends-Z-A-Placement-Editor), [Shops](Legends-Z-A-Shops-Editor), [[Text Viewer]] |
@@ -65,7 +66,7 @@ Game Dump can export one explicit Z-A Text language or all 11 in one language-be
 
 [Main Mission 20](Legends-Z-A-Main-Mission-20) edits the species and form for all four supported cutscene slots at the Old Building. The dialogue uses the name of the pokemon that returns after the battles. The **Main Missions** section appears in the Legends Z-A workspace.
 
-[Side Mission 70](Legends-Z-A-Side-Mission-70) edits the species and forms of Arbok and Glalie as they appear in the field. Use **Trainers** for the Grunts’ battle parties.
+[Side Mission 70](Legends-Z-A-Side-Mission-70) edits the species and forms of Arbok and Glalie as they appear before and after the fights. Use **Trainers** for the Grunts’ battle parties.
 
 [[Gameplay Settings]] installs Beta native in-game controls for the exact Legends Z-A 2.0.2 executable. Experience Share, Experience Rate, and bounded Level Cap affect the two verified battle award paths. Candy, scripted, and other unlisted awards retain retail behavior.
 

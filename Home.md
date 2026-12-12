@@ -80,11 +80,13 @@ Use [Trainer Whiteout](Trainer-Whiteout) for defeat handling, [Trainer Dynamax](
 | Preview models and animations, edit materials, or recolor textures | [3D Model Editor](3D-Model-Editor) under Tools |
 | Browse and listen to game recordings | [Sound Studio](Sound-Studio) under Tools |
 | Edit Team Star boss stats, types, abilities, and ordinary moves | [Starmobiles Editor](Starmobiles-Editor) under Scarlet and Violet Editors |
+| Edit the pokemon in Team Star's original Star Barrages and rematches | [Star Barrage](Starmobiles-Editor#star-barrage-rosters) under Starmobiles |
 | Set in-game experience, level caps, or Scarlet and Violet wild spawn limits | [[Gameplay Settings]] |
 | Other executable behavior such as frame rate, limits, or special mechanics | Advanced Editors and [[ExeFS Patches]] |
 | Plan a Max Lair route or edit Battle Cafe rewards | [[Dynamax Adventures]] and [Sword and Shield Overview](Sword-and-Shield-Overview) |
 | Control S/V TM availability or edit verified Pokedex habitat map cells | [Scarlet and Violet Overview](Scarlet-and-Violet-Overview) |
 | Swap Z-A trainer pool members or edit trainer identity and fashion data | [Legends Z-A Overview](Legends-Z-A-Overview) and [Legends Z-A Trainers Editor](Legends-Z-A-Trainers-Editor) |
+| Edit the opening cinematic lettering in Legends Z-A | [Title Card](Legends-Z-A-Title-Card) |
 | Change the cutscene species and forms at the Old Building in Legends Z-A | [Main Mission 20](Legends-Z-A-Main-Mission-20) |
 | Change which pokemon appear in the field in Legends Z-A Side Mission 70 | [Side Mission 70](Legends-Z-A-Side-Mission-70) |
 | Edit existing Z-A clothing prices or shop lineup references | [Fashion Catalog](Legends-Z-A-Fashion-Catalog) |

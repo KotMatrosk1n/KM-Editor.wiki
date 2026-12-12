@@ -23,6 +23,10 @@ The list shows source layer and raw ID beside resolved labels so custom records 
 
 A mechanical edit does not update every consumer automatically. For example, raising a move's power changes the shared move record, but it does not teach the move to a species, add it to a trainer, or rewrite its description.
 
+## Stat Change Target
+
+**Target** in **Stat Changes** shows who receives all the stat changes in that group. **Hit target(s)** and **User** select common recipients and also change the move's effect behavior. **Effect-defined or scripted** identifies an existing effect-specific value.
+
 ## Values That Need Special Care
 
 Scarlet and Violet store `-1` in unused signed stat selector slots. KM Editor preserves that sentinel instead of converting it to an unrelated stat. If a stat change slot is unused, leave its companion amount and chance values consistent with that choice.
