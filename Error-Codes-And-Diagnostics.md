@@ -36,6 +36,24 @@ The report includes bounded diagnostic and performance summaries, recorded chang
 
 Missing or unavailable evidence remains explicit. Report generation has a bounded fallback when optional restoration inventory cannot be read. Attach the saved report when reporting a failure, together with the steps that led to it.
 
+## Find the failed operation
+
+Generate the report from the relevant error. The selected codes appear first, with the matching command when available. The report distinguishes a connection failure from an operation that returned an error. Check the error and warning counts, whether the plan was ready, and whether Apply committed, rolled back, or left recovery pending. A warning alone does not mean an operation failed.
+
+The report can identify the game, output mode, mission, gift category, and hitbox type. It marks shortened lists and omits local paths, gift codes, and raw error messages.
+
+| Identifier | What to check |
+| --- | --- |
+| `KM-ZA-MYSTERY-GIFT-REQUIREMENT-INVALID` | Select a valid mission type and number in Story progress. |
+| `KM-ZA-MYSTERY-GIFT-RECEIVER-CONFLICT` | Check existing edits to `subsdk8` and `main.npdm` before replacing any files. |
+| `KM-ZA-MISSION-POKEMON-PLACEMENT-MISMATCH` | Reload the mission and check the placement in the selected source and output. |
+| `KM-ZA-MOVES-HITBOX-CONFLICT` | Review edits to the same bullet across moves and choose one value. |
+| `KM-SWSH-ITEM-EVOLUTION-PATCH-CONFLICT` | Review other executable edits affecting the item evolution check. |
+| `KM-SWSH-RESTORATION-BEHAVIOR-UNAVAILABLE` | Check the encounter behavior source for the affected form. |
+| `KM-SWSH-RESTORATION-SOUND-BANK-TOO-LARGE` | Review the restored sound set and the bank limit before applying again. |
+| `KM-MODEL-MESH-VALIDATION-FAILED` | Open Validation and inspect the affected mesh before staging it. |
+| `KM-CHANGE-PLAN-STALE` | Review the current output again before applying. |
+
 ## When Final Review Fails
 
 An editor's valid pending-change message proves its field checks passed. Final Review still has to verify the complete session, current sources, output preimages, and target ownership. A failure at that stage keeps output blocked and shows **Needs fixes** even if earlier messages said the individual edits were valid.

@@ -10,6 +10,10 @@ Moves Editor edits the Z-A runtime battle and timing records with names from the
 4. Choose **Start Editing**, change the intended fields, and stage the move draft.
 5. Review every battle, timing, and player-damage owner in **Changes** before applying.
 
+## Filter moves
+
+Choose **Filter** beside the session controls and select **Apply** in the dialog. Type, category, power, accuracy, cooldown in seconds, and flags follow the variant shown in the list. You can find moves with a boss variant while viewing regular moves. **Show only available moves** requires `canUseMove` and a move ID above zero. Filtering preserves unsaved changes.
+
 ## Effect Time
 
 Effect Time is a duration in seconds for effects that consume that field, separate from cooldown. The editor accepts 0 through 45. Normal and Plus variants can differ: Swords Dance uses 20 and 23 seconds, Growl 12 and 15, and Light Screen and Reflect 35 for both in the original data.
@@ -93,6 +97,16 @@ The controller schedule says where one boss can choose that action slot. The eff
 Outrage shows why these scopes must stay separate. Dragonite can schedule its Outrage slot in both HP Phases, Tyranitar only in HP Phase 2, and Rayquaza in both full-health Battle Stages. Attack ID 2110 contributes 60 player damage through two distinct Runs-when-reached launches; Attack ID 2784 contributes 80 through one. The alternate timeline contains both components, so they are not phase-based power alternatives, and the exact owner that selects that alternate timeline is not claimed.
 
 Some verified Attack rows have an active BulletParam consumer but no reachable exact Shoot action. Those rows keep their controller schedule where known and state the no-timeline boundary instead of inventing a local phase condition.
+
+## Adjust where a boss move hits
+
+Open **Effects** and check the launch frames and conditions for each bullet. Adjust the supported radius, height, lifetime, launch position, or scale. A larger radius increases coverage. Moving the launch forward can leave a gap close to the boss. The visible effect and the controller's decision to attack can stay the same.
+
+For example, assign the boss version of Brutal Swing to Tyranitar in **Boss Actions**. In Moves, select Brutal Swing and choose Tyranitar under **Additional boss species**. The extra launch covers all forms of one species and preserves Darkrai's original launches. **Original only** removes the extra launch. A mismatched species condition can produce an animation with no hit.
+
+**Boss Actions** can also include normal moves with matching battle and timing data. This option is experimental. The regular and boss versions are separate choices, even with the same name. Turning the option off keeps the current selection.
+
+A shared bullet affects all moves using it. Review those moves together. Conflicting edits to the same value block output. For standalone output, each edited timeline gets a small `.trpak`. KM Editor redirects its entry in `arc/data.trpfd` and leaves other files in their original packs. Restoring the original timeline removes its project-owned pack while preserving other edits.
 
 ## Scripted Boss Owners
 

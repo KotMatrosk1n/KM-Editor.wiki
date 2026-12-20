@@ -6,6 +6,10 @@ The Moves editor exposes PLA's own move data, including Agile and Strong Style s
 
 Validate a PLA 1.1.1 project, open Moves, select a move, and Start Editing. Change the available fields, Stage, then Review and Apply. Move names and descriptions belong to [Text](Legends-Arceus-Text-Editor), while learned moves belong to [Pokemon Data](Legends-Arceus-Pokemon-Editor).
 
+## Filter moves
+
+Choose **Filter** to narrow the list by type, category, power, accuracy, PP, priority, whether a move always hits, or support for Agile and Strong Style. Choose **Apply** in the dialog. Search and filters cover the full list before it is split into pages. **Show only available moves** stays checked because this game already lists only usable moves here.
+
 ## Fields And Meaning
 
 | Group | Supported fields |

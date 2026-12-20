@@ -13,6 +13,12 @@ Validate a writable Sword or Shield project. Plan any matching description chang
 3. Edit the enabled values, then stage the move.
 4. Review the staged update in [[Changes and Apply]].
 
+## Filter moves
+
+Choose **Filter** beside **Start Editing** or **Save to Session**. Set a type, category, power range, or accuracy range, then choose **Apply** in the dialog. **Reset filters** clears the choices in the dialog. Apply them to refresh the list. Filtering keeps unsaved edits. **Review Next Draft** can bring a hidden move back into view.
+
+In Sword, Shield, Scarlet, and Violet, you can also filter by PP, priority, target, flag, and whether the move always hits. **Show only available moves** and the **Available** count use the current game's `canUseMove` value and require a move ID above zero. That excludes the empty slot even in games that mark it as enabled.
+
 ## Example
 
 Changing a move from 80 to 90 power is a data edit to that move row. Its description does not update automatically, so any text that states the old power remains a separate [[Text Viewer]] edit. Changing a flag or secondary-effect value also cannot create runtime behavior that the battle engine does not already understand.

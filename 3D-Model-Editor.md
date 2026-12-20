@@ -1,6 +1,6 @@
 # 3D Model Editor
 
-The 3D Model Editor lets you inspect models and animations, recolor supported textures, edit supported materials, and restore original assets. It is the first entry under **Tools** for Sword, Shield, Scarlet, Violet, Legends Z-A, and Legends Arceus.
+Use the 3D Model Editor to reshape meshes, paint textures, adjust materials, edit motion, and compare the result with the original. It is the first entry under **Tools** for Sword, Shield, Scarlet, Violet, Legends Z-A, and Legends Arceus.
 
 ## How To Use It
 
@@ -15,6 +15,35 @@ Browsing, camera movement, playback, selection, and preview display modes do not
 The catalog includes Pokemon, Trainers, NPCs, Objects and props, Environment, and Other or unclassified entries when supported assets exist. A catalog entry identifies a loadable asset, not a complete assembly of every related character part or effect.
 
 In Sword and Shield, enabled forms from [Restore Missing Pokemon](Restore-Missing-Pokemon) appear in the Pokemon model picker when their compatible assets are present. Expand the species and select the form by name. Labels use the active project text and fall back to base text.
+
+## Keep a version before editing
+
+Open command search with **F3**. Save a local version before a large change. Use the comparison controls to view the original, a pinned reference, or two models together in a scene. Camera bookmarks, visibility sets, and preview poses help you compare the same view. The game controls the final scale, timing, lighting, and effects.
+
+Before staging, open **Validation**. It checks the model and tries an export in memory. Use the results to select affected vertices, inspect a material or texture, or jump to a frame. A local version preserves work for later. Stage supported edits, review them in **Changes**, and apply to write the mod.
+
+When importing a model package, choose the matching game and model. KM Editor replays the edits against the current files and compares the result with the package contents before offering the edits for review.
+
+## Meshes and bones
+
+Select vertices, edges, or faces with a box, circle, lasso, or edge loop. Protect areas you want to keep, then transform, snap, or sculpt the rest. Fitting a part to a surface can keep its faces, UVs, and weights. **Sync detail levels** carries position changes to matching material regions. Check the lower detail levels after removing faces or parts.
+
+The mesh layout and vertex data must agree before they can be written together. Keep a `.kmesh` project for work you want to resume. You can add a bone under an existing bone or start a new root in model space. Apply and reopen before assigning weights. To keep the game's skeleton, **Fit to game skeleton** applies joint offsets to the mesh and transfers helper weights to their parents.
+
+## Paint and materials
+
+Paint or project an image across UV seams, mirror strokes, or put color adjustments on a separate layer. Compare the original and changed pixels on each linked texture. Check which forms share a color map before adjusting variants. Each selected image gets one adjustment from its own original colors.
+
+You can bake curvature, ambient occlusion, and normals from the mesh. In Materials, pin a property or filter to changed values. You can paste compatible numeric properties across selected materials in the same file and undo the group together.
+
+## Edit an animation
+
+1. Choose the action and check which actions share its clip. To change just one, give the action its own copy of the motion and linked files. A shared clip keeps edits linked. Replacing a trigger keeps the previous action under a name starting with `Original_`.
+2. In **Dope sheet**, small ticks show original keys and diamonds show your edits. In **Curve X**, **Curve Y**, or **Curve Z**, the original curve and edit offsets use separate scales aligned by frame. Hiding the reference preserves your keys.
+3. Edit source keys, root motion, frame rate, or looping as needed. Copy matching bone curves to keep the destination timing, layers, and facial material keys. Linked tracks keep their frame range.
+4. Inspect ground contact for clipping, height, and sliding. Corrections go on separate layers. Scan animations and jump to flagged frames before staging. Save a `.kmanim` project to keep layers, contacts, and markers.
+
+Existing game events expose supported parameters. Preview sounds and timeline markers alone leave game events unchanged. Some attacks control their own effects and sounds.
 
 ## Legends Arceus
 
@@ -87,7 +116,7 @@ An eye can use separate eyelid and iris textures. Select the resource containing
 
 The texture inspector loads the selected full size source image and applies the current supported recolor rules. It provides RGBA channel views, a transparency checkerboard, zoom, pan, and UV overlays.
 
-PNG export writes the full resolution edited RGBA image. Channel isolation, UV lines, the checkerboard, and the 3D preview resolution setting are excluded from the exported image. UV lines show mesh coordinates, which may differ from the final coordinates used by a specialized game shader. PNG import and brush painting are not supported.
+PNG export writes the full resolution edited RGBA image. Channel isolation, UV lines, the checkerboard, and the 3D preview resolution setting are excluded from the exported image. UV lines show mesh coordinates, which may differ from the final coordinates used by a specialized game shader. To import a still PNG, choose an editable color texture and match its original dimensions. The limit is 24 MiB. A texture can have up to 32 layers, including one imported image. Importing again replaces that layer in place. Imported images can supply transparency. KM Editor rebuilds the smaller texture levels.
 
 ## Lighting, Resolution, And Caches
 
@@ -109,7 +138,7 @@ Supported fire materials use their source colors, textures, UV animation and lin
 
 ## Limits And Recovery
 
-Geometry, skeleton, and animation authoring are not included. Effects, morph targets, arbitrary assemblies of character parts, and some specialized materials remain unsupported or approximate. Picking tests visible triangles rather than transparent texels, so a transparent portion of a textured mesh may still be selected.
+Effects, morph targets, arbitrary assemblies of character parts, and some specialized materials remain unsupported or approximate. Picking tests visible triangles rather than transparent texels, so a transparent portion of a textured mesh may still be selected.
 
 Missing optional animations may leave supported geometry viewable with a warning. An unsupported model format or unavailable DX12 adapter can prevent the preview from loading. Check the selected game and source folders, then use **Reload catalog** after correcting them. See [[Error Codes And Diagnostics]] for reporting an unsupported asset.
 

@@ -8,6 +8,12 @@ It uses Scarlet and Violet move records directly. Move names and descriptions ar
 
 For a straightforward change, select a move, confirm its source layer and raw ID, edit the mapped mechanics, and stage it. The writer rebuilds the mapped record while preserving fields that the page does not expose.
 
+## Filter moves
+
+Choose **Filter** in either viewing or editing mode. Select a type, category, target, flag, or hit rule, or set ranges for power, accuracy, PP, and priority. Choose **Apply** in the dialog. To clear the choices, use **Reset filters** and apply again.
+
+**Show only available moves** requires an ID above zero and an enabled `canUseMove` value. Scarlet and Violet mark the empty slot as enabled, so the **Available** count excludes that slot. Your unsaved edits stay in the session even when a filter hides them.
+
 ## Editable Move Data
 
 Mapped fields include:

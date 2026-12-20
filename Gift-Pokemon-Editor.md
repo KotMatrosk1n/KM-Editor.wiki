@@ -41,6 +41,8 @@ KM Editor stages only mapped fields and preserves the source record's other data
 
 Use [Royal Gift and Mystery Gift](Royal-Gift-and-Mystery-Gift) for new badge rewards or custom code gifts.
 
+For an existing replacement, run **Sync starter scenes** on that slot, then review and apply. Check Hop's conversation after the first battle and Leon's introduction. Hop uses the new starter's name. Leon uses its name and primary type. The sync preserves custom dialogue, punctuation, line breaks, and text controls across the ten game languages.
+
 Starter species and form changes coordinate the outdoor choice and confirmation, the rival's choice, the remaining starter, and the first return home. **Sync starter scenes** updates recognized earlier table edits without changing their selected values. The selected slots are the ownership boundary; syncing one starter does not adopt another legacy replacement. Original script instruction positions and story slots remain intact. Holding and fist bump choreography are not redesigned.
 
 Each Sword and Shield gift has **Restore Vanilla** when one matching Base RomFS record exists. It stages a complete restoration of that gift, including stored fields outside the visible form. Recognized starter scene changes restore their linked presentation too. Other gifts and independent edits are preserved. Unused appended storage can remain after original behavior is restored, so restoration does not promise complete file byte identity.

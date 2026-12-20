@@ -14,6 +14,21 @@ The list starts at a larger height. Drag the divider beneath it to resize the li
 
 Donor and support folders remain saved until you change them. Preparation reuses a compatible existing donor cache. If one is unavailable, it prepares the required source data in a temporary session cache that is removed when the editor closes. Prepared restoration packages and project ownership are separate from that temporary cache.
 
+## Check an existing installation
+
+Identify a row by its sprite, number, and name. Check the form before changing it. **Check Integrity** can stage two repairs for installed forms. Review the proposed changes in **Changes** and apply them together if needed.
+
+* If a wild pokemon appears but contact never starts a battle, check for missing encounter behavior. The repair adds missing species and form pairs to `symbol_encount_mons_param.bin` using a similarly sized roaming pokemon with a positive collision radius. Existing movement and collision settings stay intact. An entry for Geodude does not cover Alolan Geodude.
+* If a cry sounds quiet, the repair compares it with native cries of the same kind and adjusts playback gain in `Common.bnk` by up to 8 dB. Recordings, pitch, muted layers, and custom volume overrides stay intact. Running the check again does not keep increasing the volume.
+
+New restorations include these adjustments where applicable. You can edit a generated encounter entry in **Behavior**. A customized entry remains a reference that you must resolve before removing the restoration.
+
+## Accept compatible files
+
+If another edit changed your restoration tables, choose **Start Editing**, open **File tracking**, and choose **Accept Current Files**. Review and apply the tracking update. When only tracking changes, the game files stay in place.
+
+KM Editor checks the table layout, row counts, and form mappings against the base game and enabled restorations. A learnset edit to `wazaoboe_total.bin` can also depend on `personal_total.bin`. Compatible changes such as custom learnsets or zero EV and EXP yields are preserved. Tracking cannot recreate missing restoration history from mod files alone. Review again if a file changes after review.
+
 ## Donor Selection And Regional Evolutions
 
 Registered restorations use the donor defined for that exact species and form. Hisuian Qwilfish, Sliggoo, and Goodra use the Scarlet and Violet donor folder. Set that folder even if another planned form of the species lists a different donor. Basculegion Female and Enamorus Therian Forme retain their own names and independently selectable entries. Preparation and update progress include the full form name.

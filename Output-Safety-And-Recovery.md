@@ -46,7 +46,7 @@ For example, a missing preserved copy prevents safe reconstruction, while a lock
 
 ## Ownership And Preservation
 
-KM Editor stores durable output metadata in a private application workspace separated by exact game and physical output location. History, ownership, checkpoints, and legacy Mod Merger records are not part of the installed mod payload. Existing metadata is migrated with its records preserved.
+KM Editor stores durable output metadata in a private application workspace separated by exact game and physical output location. History, ownership, checkpoints, and legacy Mod Merger records are not part of the installed mod payload. KM Editor migrates verified records and preserves unverifiable older records separately.
 
 App updates and source or support-folder changes do not lock existing output to its old configuration. Its history and checkpoints remain available when using the same game and Output Root. A managed file is not removed merely because its path once appeared in history: cleanup and restore still recheck the current file, reviewed revision, and requested operation under the output lock.
 
@@ -55,6 +55,14 @@ For example, if a managed file was replaced by another tool after the checkpoint
 Scarlet and Violet and Legends Z-A reviewed workflow output commits through one coordinated transaction, including multi-file and deletion-only plans. Durable committed or failed records preserve the evidence needed for recovery. Sword and Shield also coordinates writes through the shared output boundary; file ownership and reconstruction rules remain specific to each game.
 
 For example, a standalone data edit that also needs an archive descriptor is one reviewed output operation. The data file and descriptor are not separate successful applies. If promotion is interrupted, use the recovery state to finish, roll back, or reconcile the operation before writing again. Do not delete recovery metadata to make the blocker disappear.
+
+## Windows ownership and existing history
+
+Use the same Windows account when switching between normal and administrator launches. KM Editor creates private metadata under the individual account. For a group-owned ownership file, history file, checkpoint manifest, or recovery journal, it verifies the contents against a private record for that output, game, and document.
+
+Older group-owned records can lack this proof. KM Editor preserves an inactive workspace separately and starts new history. The mod files stay in place. Old unverified records cannot authorize removal or rollback. An unverified pending recovery still blocks Apply. Keep the workspace intact and generate a report from the error.
+
+If Windows permits replacement of a reviewed file but denies changes to its access rules, KM Editor can keep a private rollback copy. It checks the size and checksum against the reviewed file before continuing.
 
 ## Editing After Output Deletion Or Replacement
 

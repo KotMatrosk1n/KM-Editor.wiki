@@ -179,6 +179,7 @@
 * [[Text Viewer]]
 * [Trainer Pools](Legends-Z-A-Overview#trainer-identity-pools-and-fashion)
 * [Title Card](Legends-Z-A-Title-Card)
+* [Mystery Gift](Legends-Z-A-Mystery-Gift)
 
 ### Encounters And Pokemon Sources
 
@@ -189,10 +190,12 @@
 ### Main Missions
 
 * [Main Mission 20](Legends-Z-A-Main-Mission-20)
+* [Main Mission 35](Legends-Z-A-Main-Mission-35)
 
 ### Side Missions
 
 * [Side Mission 70](Legends-Z-A-Side-Mission-70)
+* [Side Missions 96 and 104](Legends-Z-A-Side-Missions-96-and-104)
 
 ### Economy
 

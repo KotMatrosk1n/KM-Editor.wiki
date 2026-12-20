@@ -87,6 +87,9 @@ Use [Trainer Whiteout](Trainer-Whiteout) for defeat handling, [Trainer Dynamax](
 | Control S/V TM availability or edit verified Pokedex habitat map cells | [Scarlet and Violet Overview](Scarlet-and-Violet-Overview) |
 | Swap Z-A trainer pool members or edit trainer identity and fashion data | [Legends Z-A Overview](Legends-Z-A-Overview) and [Legends Z-A Trainers Editor](Legends-Z-A-Trainers-Editor) |
 | Edit the opening cinematic lettering in Legends Z-A | [Title Card](Legends-Z-A-Title-Card) |
+| Set local rewards, story requirements, and event access in Legends Z-A | [Mystery Gift](Legends-Z-A-Mystery-Gift) |
+| Replace the guards at Lysandre Labs in Legends Z-A | [Main Mission 35](Legends-Z-A-Main-Mission-35) |
+| Match Fina's and Constance's parties to their scenes in Legends Z-A | [Side Missions 96 and 104](Legends-Z-A-Side-Missions-96-and-104) |
 | Change the cutscene species and forms at the Old Building in Legends Z-A | [Main Mission 20](Legends-Z-A-Main-Mission-20) |
 | Change which pokemon appear in the field in Legends Z-A Side Mission 70 | [Side Mission 70](Legends-Z-A-Side-Mission-70) |
 | Edit existing Z-A clothing prices or shop lineup references | [Fashion Catalog](Legends-Z-A-Fashion-Catalog) |

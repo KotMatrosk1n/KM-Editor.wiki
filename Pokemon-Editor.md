@@ -84,6 +84,18 @@ Personal, evolution, and learnset changes for one Pokemon can be staged together
 
 Related: [[Moves Editor]], [[Items Editor]], [[Wild Encounters Editor]], [[Sword and Shield Troubleshooting]]
 
+## Minimum levels for item evolutions
+
+Set a minimum level on **Use Item**, **Use Item Male**, **Use Item Female**, or **Use Item Wormhole**. A value of 0 removes the level restriction. Other conditions, including the item and gender, still apply.
+
+In an existing project, open **Check Integrity** in the pokemon editor. Check the source, target form, method, item, and minimum level in each row. This check includes staged changes, restored forms, and every branch, even if your search hides a species. Review and apply the repair if offered.
+
+The game stores the level in each evolution slot. The repair updates the shared check used by the Bag and the evolution in `exefs/main`. Applying just the repair leaves the evolution table intact. KM Editor recognizes an existing fix and stops if another patch conflicts.
+
+## Restored Mega learnsets
+
+**Sync Learnset** copies moves from the corresponding base form, including changes already saved to the session. Stage the base form's learnset first if you want to include new moves.
+
 ## Evolution Moves
 
 Learnset level **0** identifies a move learned on evolution. Enter 0 to set an evolution move; the writer converts it to the game's native marker while preserving unrelated row data. Adding or editing a row uses the same convention.
