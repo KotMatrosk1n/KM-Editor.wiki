@@ -486,6 +486,14 @@ Choose **Check Integrity**. Review the offered repairs in **Changes**, then choo
 
 Check Integrity uses the existing restoration data and original Base ExeFS. Fresh restorations and **Update Asset** include the repairs when applicable. You can apply staged [Royal Gift or Mystery Gift repairs](Royal-Gift-and-Mystery-Gift#repair-an-existing-receiver) in the same review.
 
+## Keeping edits when a form moves
+
+For example, restore Mega Raichu, change Alolan Raichu's learnset, and then restore Hisuian Zoroark. The editor keeps the edited learnset. You can also stage form edits, additions, and removals in one review.
+
+Adding a form can move an existing form to another row. The active copy supplies its stats, learnset, evolutions, and egg moves when the files match the recorded output. The editor records a checksum for an already edited original row. Removing the last restoration that needs the extra rows moves verified edits back to the original location.
+
+If both copies have different edits and the editor cannot verify which one to replace, it keeps both and blocks the operation. Check the resource, species, form, and row numbers in the conflict report before continuing. Occupied rows, missing files, and unexpected changes also require review.
+
 ## Recovery And Limits
 
 You can stage all 423 prepared entries in one batch and review and apply them together. Larger batches can take longer to stage, review, and write.

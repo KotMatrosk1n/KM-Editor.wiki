@@ -1,13 +1,13 @@
 # Legends Z-A Main Mission 35
 
-Change the three guards at Lysandre Labs in the overworld, cutscene, and battle. Each guard has its own species, form, and Alpha setting.
+Choose the guards shown in Lysandre Labs separately from the three pokemon players fight.
 
-1. Open **Main Missions**, choose **Main Mission 35**, and start editing.
-2. Select Aegislash or one of the two Honedge. Choose an available species and form.
-3. Set **Alpha** for that slot. For example, clear it on Aegislash to use a regular replacement and leave the other guards alone.
-4. Save to the session, review the affected records in [Changes](Changes-and-Apply), and apply. Reopen the mission to check all three slots.
+1. Under **Main Missions**, open **Main Mission 35** and start editing.
+2. Set the species, form, and Alpha status for Aegislash and the two Honedge in the field and cutscene.
+3. Set the battle choices separately. For example, leave Aegislash in the lab and change only its battle replacement to a regular, non-Alpha pokemon.
+4. Save to the session, review the affected records in [Changes](Changes-and-Apply), and apply. Reopen the mission to check both groups.
 
-## What changes together
+## Field records and battle slots
 
 The two Honedge normally share encounter data with pokemon on other maps. KM Editor gives each edited guard its own record to keep those encounters intact. The lab prompt uses the replacement's name in each supported game language. Custom dialogue that no longer matches the original line stays intact.
 

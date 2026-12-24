@@ -77,19 +77,22 @@ Use [Trainer Whiteout](Trainer-Whiteout) for defeat handling, [Trainer Dynamax](
 | Wild, static, gift, trade, rental, or raid Pokemon | Encounters And Pokemon Sources |
 | Shops, raid rewards, or starting inventory | Economy or Advanced Editors |
 | Supported spawner or object transforms, Pokemon positions, or item pickups | Placement |
-| Preview models and animations, edit materials, or recolor textures | [3D Model Editor](3D-Model-Editor) under Tools |
+| Edit meshes, rigging, materials, animation clips, and game events | [3D Model Editor](3D-Model-Editor) under Tools |
 | Browse and listen to game recordings | [Sound Studio](Sound-Studio) under Tools |
 | Edit Team Star boss stats, types, abilities, and ordinary moves | [Starmobiles Editor](Starmobiles-Editor) under Scarlet and Violet Editors |
 | Edit the pokemon in Team Star's original Star Barrages and rematches | [Star Barrage](Starmobiles-Editor#star-barrage-rosters) under Starmobiles |
 | Set in-game experience, level caps, or Scarlet and Violet wild spawn limits | [[Gameplay Settings]] |
 | Other executable behavior such as frame rate, limits, or special mechanics | Advanced Editors and [[ExeFS Patches]] |
+| Let players choose Gym Leaders or change Wild Area weather | [Dynamic Gym Leaders](Dynamic-Gym-Leaders) and [Weatherman](Weatherman) |
+| Set claim limits or update an existing Sword or Shield gift mod | [Royal Gift and Mystery Gift](Royal-Gift-and-Mystery-Gift) |
 | Plan a Max Lair route or edit Battle Cafe rewards | [[Dynamax Adventures]] and [Sword and Shield Overview](Sword-and-Shield-Overview) |
 | Control S/V TM availability or edit verified Pokedex habitat map cells | [Scarlet and Violet Overview](Scarlet-and-Violet-Overview) |
 | Swap Z-A trainer pool members or edit trainer identity and fashion data | [Legends Z-A Overview](Legends-Z-A-Overview) and [Legends Z-A Trainers Editor](Legends-Z-A-Trainers-Editor) |
 | Edit the opening cinematic lettering in Legends Z-A | [Title Card](Legends-Z-A-Title-Card) |
 | Set local rewards, story requirements, and event access in Legends Z-A | [Mystery Gift](Legends-Z-A-Mystery-Gift) |
 | Replace the guards at Lysandre Labs in Legends Z-A | [Main Mission 35](Legends-Z-A-Main-Mission-35) |
-| Match Fina's and Constance's parties to their scenes in Legends Z-A | [Side Missions 96 and 104](Legends-Z-A-Side-Missions-96-and-104) |
+| Change the scenes before the Ange fight | [Endgame Scenes](Legends-Z-A-Endgame-Scenes) |
+| Change side mission scenes independently of trainer teams | [Side Missions 96 and 104](Legends-Z-A-Side-Missions-96-and-104) and [Side Missions 103 and 111](Legends-Z-A-Side-Missions-103-and-111) |
 | Change the cutscene species and forms at the Old Building in Legends Z-A | [Main Mission 20](Legends-Z-A-Main-Mission-20) |
 | Change which pokemon appear in the field in Legends Z-A Side Mission 70 | [Side Mission 70](Legends-Z-A-Side-Mission-70) |
 | Edit existing Z-A clothing prices or shop lineup references | [Fashion Catalog](Legends-Z-A-Fashion-Catalog) |

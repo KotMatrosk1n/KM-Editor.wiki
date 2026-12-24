@@ -96,6 +96,8 @@ Use [Marnie Wyndon Boosts](Marnie-Wyndon-Boosts) for cheering outcomes in the Wy
 
 ## Restoration And World Tools
 
+[Dynamic Gym Leaders](Dynamic-Gym-Leaders) lets players choose their Gym Mission and opponent in two towns. [Weatherman](Weatherman) lets players change Wild Area weather at either entrance for a price and duration you set.
+
 Use [Royal Gift and Mystery Gift](Royal-Gift-and-Mystery-Gift) to create badge rewards or gifts with your own codes. [Disable Poke Jobs and Y Comm](Disable-Poke-Jobs-and-Y-Comm) covers the separate toggles for the terminal and field menus.
 
 [Restore Missing Pokemon](Restore-Missing-Pokemon) offers 298 regular species and forms and 91 Mega forms, all marked In testing. The catalog identifies which entries use your Scarlet and Violet, Legends Z-A, or Legends Arceus donor files. Use **Update Asset** to refresh an owned restoration or bring a supported external installation under KM Editor management.

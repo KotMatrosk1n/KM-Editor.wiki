@@ -1,23 +1,21 @@
 # Legends Z-A Side Missions 96 and 104
 
-Use these editors to keep the trainer's party and the pokemon that appear with her after battle in sync.
-
-| Side mission | Trainer | Editable battle slots | Slots shown after battle |
-| --- | --- | --- | --- |
-| 96 | Fina | 1 to 6 | 4, 5, and 6 |
-| 104 | Constance | 1 to 5 | 3, 4, and 5 |
+Choose the three pokemon shown after Fina's or Constance's battle. You can shorten or reorder the trainer's team and keep the same scene.
 
 1. Under **Side Missions**, open **Side Mission 96** or **Side Mission 104** and start editing.
-2. Choose a species and form for each slot you want to change. If you already edited a party in Trainers, use the scene sync option on any slot that differs.
-3. Check held items and moves in Trainers. For example, replacing Pinsir in slot 5 leaves its Mega Stone there.
-4. Save to the session, review the trainer and scene changes together in [Changes](Changes-and-Apply), and apply.
+2. Under **After the battle**, choose a species and form for each numbered slot. Check the third preview carefully.
+3. To change the battle as well, edit the party in [Trainers](Legends-Z-A-Trainers-Editor). You can stage both sets of changes together.
+4. Review the edits in [Changes](Changes-and-Apply), apply, and reopen the mission.
 
-## Party, scene, and dialogue
+| Side mission | Trainer | What the third slot controls |
+| --- | --- | --- |
+| 96 | Fina | The pokemon the artist hugs |
+| 104 | Constance | The pokemon named in the defeat and closing dialogue |
 
-The trainer party and scene actors are separate records. Each replacement keeps the slot's level, moves, and held item. The scene uses the matching party slots above and keeps the original positions and camera. Large replacements can overlap.
+## Scene records and dialogue
 
-In Side Mission 104, the lines where Constance names Pinsir use the replacement's localized name. Restoring Pinsir brings back the original wording. Custom lines that no longer match are preserved.
+The editor reads the three species and forms from the event script. Editing or restoring a scene leaves the trainer's team, levels, moves, and held items intact. Actor positions and camera angles remain fixed, so large replacements may overlap.
 
-KM Editor groups edits to shared files for review. If the source changes while the mission is open, reload it before making your selections again. You can revisit applied changes in **History**.
+In Side Mission 104, Constance can name a pokemon that never battled. KM Editor updates original lines and matching lines it previously generated. Custom lines stay intact.
 
-See also [Side Mission 70](Legends-Z-A-Side-Mission-70) and [Main Mission 35](Legends-Z-A-Main-Mission-35).
+See also [Side Missions 103 and 111](Legends-Z-A-Side-Missions-103-and-111) and [Main Mission 35](Legends-Z-A-Main-Mission-35).

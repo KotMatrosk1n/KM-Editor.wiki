@@ -138,15 +138,34 @@ An action's badges show when the controller can schedule that slot, not a guaran
 
 ## Follower Actions And Fixed-Perch Spawns
 
-Kakuna, Beedrill, and Banette clone placements use separate follower ownership rules. Kakuna and Beedrill expose their verified dedicated controller selectors. Banette clone actions mirror the five effective primary Rogue Mega Banette moves and remain read only on the clone; change those shared selectors from the primary encounter.
+Choose a species and form for each supporter in Wild Encounters. Open **Boss Actions** and set its three attacks. The four ordinary encounter moves do not control these attacks.
 
-The native Binacle followers in the Barbaracle boss battle expose three dedicated Normal-move controller selectors. The selectors are shared by both Binacle follower pools across Story, Simulation, Simulation 2, Rematch, and Rush. Their stored four-move encounter list does not control the scripted attacks and remains hidden. Replacements keep the existing targeting, timing, positioning, and choreography. The primary Barbaracle controller and arbitrary follower species replacement remain outside this ownership.
+| Battle | Independent slots | Original attacks |
+| --- | --- | --- |
+| Rogue Mega Beedrill | Kakuna | Harden, String Shot, Poison Sting |
+| Rogue Mega Beedrill | Beedrill | String Shot, Poison Sting, Pin Missile |
+| Rogue Mega Barbaracle | First Binacle group | Water Gun, Slash, Bulldoze |
+| Rogue Mega Barbaracle | Second Binacle group | Water Gun, Slash, Bulldoze |
+
+Both Binacle groups start with the same attacks. Each group has its own selectors. For example, replace both groups with Ariados and give one Flamethrower and the other Ice Beam. Each slot uses its chosen moves across battle modes, with its original timing and targeting.
+
+For an existing mod, apply a supporter edit to install the updated scripts. Review the spawners, move selectors, and model files in [Changes](Changes-and-Apply). Existing move edits carry over when the slots separate. The game identifies each group by its spawner. KM Editor builds missing `_follower.trpokecfg` files from the active model configurations and keeps existing files. Conflicting or incomplete supporter data blocks Apply.
+
+Banette clones still mirror the five effective moves of the primary Rogue Mega Banette. Edit those shared selectors on the primary encounter.
+
+### Rogue Mega positions
+
+In the second and sixth battles, slot 1 starts in the center, slot 2 on the left, and slot 3 on the right. To correct an existing team that overlaps with a small or medium lead, apply an edit to that team. Custom intros stay intact. Returning both teams to their original leads restores the original intro.
+
+### Fixed perches
 
 The special-spawn compatibility layer recognizes all four Squawkabilly plumage forms as safe fixed-perch replacements. When one of those forms occupies a supported perch, KM Editor preserves or restores the base perch action and tags. Other incompatible replacements lose only the verified physical attachment behavior and keep unrelated encounter and placement data.
 
 ## Temporary Partner Lucario
 
 The base Absol story fight exposes a separate **Temporary Partner Lucario** card for the player's level 28 battle partner. It can edit the fixed level, species, form, held item, gender, ability, nature, shiny mode, four moves, and IV settings stored on that exact partner row.
+
+The editor locates AZ's temporary Lucario by unique ID, group, and position within the group. Adding field records before that group leaves the partner available. Duplicate or misplaced records still block editing.
 
 This is not the level 50 Gift Lucario. The partner and gift use separate Pokemon rows, and changing or restoring one leaves the other unchanged. The partner card appears only when the exact Absol fight and partner identity can be verified.
 

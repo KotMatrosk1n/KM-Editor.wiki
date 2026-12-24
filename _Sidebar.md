@@ -96,6 +96,8 @@
 * [[Starting Items]]
 * [Game Options](Game-Options)
 * [Held Item Chance](Held-Item-Chance)
+* [Dynamic Gym Leaders](Dynamic-Gym-Leaders)
+* [Weatherman](Weatherman)
 * [[NPC Item Gift]]
 * [Royal Gift and Mystery Gift](Royal-Gift-and-Mystery-Gift)
 * [Disable Poke Jobs and Y Comm](Disable-Poke-Jobs-and-Y-Comm)
@@ -191,11 +193,13 @@
 
 * [Main Mission 20](Legends-Z-A-Main-Mission-20)
 * [Main Mission 35](Legends-Z-A-Main-Mission-35)
+* [Endgame Scenes](Legends-Z-A-Endgame-Scenes)
 
 ### Side Missions
 
 * [Side Mission 70](Legends-Z-A-Side-Mission-70)
 * [Side Missions 96 and 104](Legends-Z-A-Side-Missions-96-and-104)
+* [Side Missions 103 and 111](Legends-Z-A-Side-Missions-103-and-111)
 
 ### Economy
 

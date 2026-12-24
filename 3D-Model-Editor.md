@@ -26,9 +26,13 @@ When importing a model package, choose the matching game and model. KM Editor re
 
 ## Meshes and bones
 
-Select vertices, edges, or faces with a box, circle, lasso, or edge loop. Protect areas you want to keep, then transform, snap, or sculpt the rest. Fitting a part to a surface can keep its faces, UVs, and weights. **Sync detail levels** carries position changes to matching material regions. Check the lower detail levels after removing faces or parts.
+Use **Outliner** to find a mesh, material, texture, bone, or animation. Frame a selection, isolate it, or have the camera follow your next selection. In **Modeling**, press **G** to move, **R** to rotate, or **S** to scale.
 
-The mesh layout and vertex data must agree before they can be written together. Keep a `.kmesh` project for work you want to resume. You can add a bone under an existing bone or start a new root in model space. Apply and reopen before assigning weights. To keep the game's skeleton, **Fit to game skeleton** applies joint offsets to the mesh and transfers helper weights to their parents.
+Select vertices, edges, or faces with a box, circle, lasso, or edge loop. Use Knife or Loop Cut to divide a surface, inset or bevel faces, or reduce detail by grouping nearby vertices. Clay and Scrape respond to pen pressure. **Adaptive Detail** splits long edges beneath the brush and updates adjacent faces. For UVs, unwrap by angle, pin vertices before relaxing the rest, and stitch seams.
+
+**Replace Character** fits imported geometry to the current model. It matches shapes and materials, maps compatible weights to the game skeleton, and fills missing weights from nearby vertices on the original mesh. You can bring in missing bones with their weights or add a child to an existing bone. Original bones keep their order and parents.
+
+Stage added bones with the mesh that uses them. KM Editor checks that the pending skeleton contains the same additions, then reopens the package to verify the mesh and linked detail levels. **Sync detail levels** carries position edits to matching material regions. Check lower levels after removing faces or parts. Save a `.kmesh` project to resume work later.
 
 ## Paint and materials
 
@@ -43,7 +47,17 @@ You can bake curvature, ambient occlusion, and normals from the mesh. In Materia
 3. Edit source keys, root motion, frame rate, or looping as needed. Copy matching bone curves to keep the destination timing, layers, and facial material keys. Linked tracks keep their frame range.
 4. Inspect ground contact for clipping, height, and sliding. Corrections go on separate layers. Scan animations and jump to flagged frames before staging. Save a `.kmanim` project to keep layers, contacts, and markers.
 
-Existing game events expose supported parameters. Preview sounds and timeline markers alone leave game events unchanged. Some attacks control their own effects and sounds.
+### Blend clips and inspect the result
+
+In **Animation Tools**, combine clips or saved actions as strips. For example, keep a walk cycle, add a head turn, and limit the second strip to the neck branch. Repeat or reverse strips as needed. Pin a foot or aim a knee with a pole target before baking the controls and strips into editable layers. A saved animation project includes the actions used by its strips.
+
+**Check Encoded Motion** reopens the game animation and shows joint differences frame by frame. Missing channels, duplicate channels, or changed samples can stop encoding.
+
+### Time a game event
+
+Select a timeline marker to jump to its frame and open the matching controls. The **Game Event Timeline** lets you move or stretch a group, align it with a preview cue, or copy supported events to a compatible clip. Each copy keeps its original event reference. If one event falls outside the destination clip, the entire edit is rejected. System triggers cannot be duplicated.
+
+Audio waveforms, particle cues, and camera shots are preview references. To change timing in the game, move and stage the corresponding game events. Some attacks control their own effects and sounds.
 
 ## Legends Arceus
 
@@ -53,11 +67,13 @@ Resources resolve by full member path in the owning archive under `bin/archive/p
 
 For example, recoloring one supported body texture updates that archive member, not every Pokemon archive. The writer appends changed member payloads and retains unchanged compressed members and opaque data. Ambiguous catalog identities, loose model overrides, and changed archive directories prevent editing.
 
-The preview uses stored model scale. Encounter size, Alpha presentation, particles, and unsupported material animation channels are not simulated. Ordinary and special battle clips with the same name remain distinct choices. Mesh, rig, animation, and effect event authoring are unavailable.
+The preview uses stored model scale. Encounter size, Alpha presentation, particles, and unsupported material animation channels are not simulated. Ordinary and special battle clips with the same name remain distinct choices.
 
 ## Workspace And Playback
 
-The toolbar sits above the viewport. The inspector has **Parts**, **Materials**, **Textures**, and **Scene** tabs, with animation controls below the model. Scroll inside the active inspector tab to reach controls below the visible area. Narrow windows stack the controls.
+Resize the timeline and panels or switch between compact and comfortable controls. **Ctrl+Space** maximizes the viewport and restores the layout when pressed again. Panel sizes and visibility are saved locally for each workspace.
+
+Open a texture by its thumbnail. In **Changes**, you can revert one material property, a texture draft, or an independent mesh edit. Changes that depend on the same rig or import plan stay together.
 
 | Action | Purpose |
 | --- | --- |
@@ -134,7 +150,7 @@ For example, a replacement with a different body material and extra texture can 
 
 The preview accepts supported BGRA textures and bounded stored mip tails. Incomplete triangles can be omitted from the preview without rewriting geometry, repeated node labels retain valid bindings, and texture edits preserve dimensions, formats, mip layout and unrelated content. Invalid resource ranges remain errors.
 
-Supported fire materials use their source colors, textures, UV animation and linked coverage masks. An enabled emission map retains its authored intensity, including zero. A mask mesh contributes effect coverage rather than appearing as an opaque white shell. Fire shading and other specialized game effects remain approximate; this does not add geometry, skeleton or animation authoring.
+Supported fire materials use their source colors, textures, UV animation and linked coverage masks. An enabled emission map retains its authored intensity, including zero. A mask mesh contributes effect coverage rather than appearing as an opaque white shell. Lighting, fire shading, and specialized surface effects may look different in game.
 
 ## Limits And Recovery
 

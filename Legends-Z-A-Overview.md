@@ -42,8 +42,8 @@ A practical example is a TM move reassignment. The Items editor owns the item ro
 | Encounters | [Wild](Legends-Z-A-Wild-Encounters-Editor), [Gift](Legends-Z-A-Gift-Pokemon-Editor), [Trade](Legends-Z-A-Trade-Pokemon-Editor), [Static encounter boundary](Legends-Z-A-Static-Encounters-Editor) |
 | Opening cinematic | [Title Card](Legends-Z-A-Title-Card) |
 | Local rewards and event access | [Mystery Gift](Legends-Z-A-Mystery-Gift) |
-| Main Missions | [Main Mission 20](Legends-Z-A-Main-Mission-20), [Main Mission 35](Legends-Z-A-Main-Mission-35) |
-| Side Missions | [Side Mission 70](Legends-Z-A-Side-Mission-70), [Side Missions 96 and 104](Legends-Z-A-Side-Missions-96-and-104) |
+| Main Missions | [Main Mission 20](Legends-Z-A-Main-Mission-20), [Main Mission 35](Legends-Z-A-Main-Mission-35), [Endgame Scenes](Legends-Z-A-Endgame-Scenes) |
+| Side Missions | [Side Mission 70](Legends-Z-A-Side-Mission-70), [Side Missions 96 and 104](Legends-Z-A-Side-Missions-96-and-104), [Side Missions 103 and 111](Legends-Z-A-Side-Missions-103-and-111) |
 | World and economy | [Placement](Legends-Z-A-Placement-Editor), [Shops](Legends-Z-A-Shops-Editor), [[Text Viewer]] |
 | Trainer systems | [Trainer identity and parties](Legends-Z-A-Trainers-Editor), Trainer Pools |
 | Tools | [Game Dump](Legends-Z-A-Game-Dump), [Dump Importer](Legends-Z-A-Dump-Importer), [Mod Merger](Legends-Z-A-Mod-Merger), [Fashion Catalog](Legends-Z-A-Fashion-Catalog), [Game Tools](Game-Tools), [3D Model Editor](3D-Model-Editor), [Sound Studio](Sound-Studio), [[Settings]] |
@@ -63,9 +63,9 @@ Items can restore a selected record from verified vanilla data, while physical T
 
 Text Viewer independently selects any of 11 Z-A game-text languages and exposes all 427 DAT message tables in each language. Search and the 12 verified source categories cover the complete inventory through 500-row pages; English contains 76,810 editable lines. DAT values are writable, while paired TBL keys and source context remain read only. Writable rows still enter the normal Changes review; browsing another language does not change KM Editor's interface.
 
-Game Dump can export one explicit Z-A Text language or all 11 in one language-bearing output and uses the complete unpaged inventory. Its separate Scripted Bosses category exports 30 verified profiles: 27 primary boss controllers plus dedicated Kakuna, Beedrill, and Binacle follower profiles. The complete catalog contains 149 actions and 325 action-phase cells.
+Game Dump can export one explicit Z-A Text language or all 11 in one language-bearing output and uses the complete unpaged inventory. Its Scripted Bosses category includes 27 primary controllers and four supporter profiles. [Boss Actions](Legends-Z-A-Wild-Encounters-Editor#follower-actions-and-fixed-perch-spawns) gives each of the two Binacle groups its own three attacks.
 
-[Main Mission 35](Legends-Z-A-Main-Mission-35) keeps the three guards in sync across the lab, cutscene, and battle. [Side Missions 96 and 104](Legends-Z-A-Side-Missions-96-and-104) link Fina's and Constance's parties to the actors in their scenes.
+[Main Mission 35](Legends-Z-A-Main-Mission-35) separates the guards in the lab and cutscene from the battle. [Endgame Scenes](Legends-Z-A-Endgame-Scenes) changes appearances before the Ange fight. Edit the scenes in [Side Missions 96 and 104](Legends-Z-A-Side-Missions-96-and-104) and [Side Missions 103 and 111](Legends-Z-A-Side-Missions-103-and-111) independently of the teams in Trainers.
 
 [Main Mission 20](Legends-Z-A-Main-Mission-20) edits the species and form for all four supported cutscene slots at the Old Building. The dialogue uses the name of the pokemon that returns after the battles. The **Main Missions** section appears in the Legends Z-A workspace.
 

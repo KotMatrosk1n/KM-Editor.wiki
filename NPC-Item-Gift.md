@@ -15,6 +15,10 @@ Validate a writable Sword or Shield project. Confirm the NPC, gift instance, ver
 
 Use **Restore NPC Default** to return a mapped gift to its known vanilla item and amount.
 
+## Gym Leader rewards
+
+Apply [Dynamic Gym Leaders](Dynamic-Gym-Leaders) with **Player choice** first to list Bea, Allister, Gordie, and Melony in both games. You can then assign each leader a different item and quantity. Returning to **Original leaders** hides the other game's leaders and keeps all four assignments.
+
 ## Example
 
 For Leon's mapped starter-dependent reward, choose the desired supported item mapping in that one reward group and stage it before selecting another NPC. KM Editor updates the confirmed grant cells for the grouped branches; it does not treat the branches as unrelated free-form script edits.

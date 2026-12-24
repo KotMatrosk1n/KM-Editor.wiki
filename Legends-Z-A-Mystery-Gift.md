@@ -2,17 +2,20 @@
 
 Use **Mystery Gift** to offer local rewards or control access to Diancie, Mewtwo, and Mega Garchomp Z. To change gifts you receive from characters, see [in-game gifts](Legends-Z-A-Gift-Pokemon-Editor).
 
-Local delivery is experimental. It replaces the Internet and code options in Mystery Gift and requires matching Legends Z-A 2.0.2 RomFS and ExeFS. Back up your save first. Event access alone uses RomFS and is also available for ZA Recomp.
+Local delivery is experimental. It replaces the Internet and code options in Mystery Gift and requires matching Legends Z-A 2.0.2 RomFS and ExeFS. Back up your save first. Event access and the side mission story settings use RomFS. ZA Recomp supports these event edits without local delivery.
 
-## Make Diancie available after Main Mission 28
+## Offer Diancite after Main Mission 28 and open the mission after 42
 
-1. Open **Mystery Gift**, choose **Start Editing**, and select Diancie.
-2. Leave **Event access** on **Original** so the event still requires the gift.
-3. Under **Distribution**, select **Enable local gift**. Choose **Local list**, enter a unique code, or use both. A code takes 5 to 16 letters or digits, excluding `I` and `O`.
-4. Under **Story progress**, set **Available to claim** to **After Main Mission**. Choose mission 28 under **Mission to complete**.
-5. Save the changes to the session, review the output in [Changes](Changes-and-Apply), and apply it.
+1. Open **Mystery Gift**, select **Start Editing**, and choose Diancie.
+2. Leave **Event access** on **Original** so the mission requires the gift.
+3. Under **Distribution**, enable the local gift. Choose **Local list**, enter a unique code, or use both. Codes take 5 to 16 letters or digits, excluding `I` and `O`.
+4. Set **Available to claim** to **After Main Mission** and choose mission 28.
+5. Set **Side mission available** to **After Main Mission** and choose mission 42.
+6. Save to the session, review the output in [Changes](Changes-and-Apply), and apply.
 
-Repeat these steps for Mewtwo or Mega Garchomp Z if you want the same requirement. Each gift has its own setting. Until the player completes the mission, the gift stays hidden and the code cannot redeem it. The game checks progress again before delivery. Claiming a gift leaves the mission itself unchanged.
+Before mission 28 is complete, the list hides the gift and the code cannot redeem it. After 28, players can collect Diancite. To start the side mission, they must complete 42 and have the gift flag. Players who reach 42 first can still claim the gift afterward.
+
+Mewtwo has the same two controls. Existing projects retain each side mission's original story requirement until you change it. Mega Garchomp Z has a claim requirement and separate distortion conditions.
 
 ## Create a custom reward
 
@@ -24,15 +27,28 @@ Add a gift and choose a pokemon, items, clothing, or money. Set the title, rewar
 
 | Event access | Effect on a new start |
 | --- | --- |
-| Original | The game checks the gift flag. |
-| Open without gift | The player can start without claiming the gift. This does not award the items. |
-| Block new starts | The event stays closed even if the player has the gift flag. |
+| Original | The player must meet the story requirement and have the gift flag. |
+| Open without gift | The story requirement still applies. The player can start without the flag and claim the gift separately. Opening the mission gives no items. |
+| Block new starts | The player cannot start, even with the flag and the required mission complete. The gift remains claimable under its own rules. |
 
-These settings control new starts. They leave the claim requirement on the gift itself intact. Opening the Mega Garchomp Z distortion still requires the game's other story, DLC, and victory conditions. For ZA Recomp, only the event access settings are available.
+For example, if a player already started Diancie's mission, **Block new starts** lets that player finish it and receive its rewards. A player who only collected Diancite cannot begin it. Changing the setting later allows new starts again.
+
+The side mission selector updates the selected requirement in `ik_event/bin/quest/sub_quest.bin` and preserves unrelated quests. A mission cannot require its own completion or depend on another mission that requires it in return. Opening Mega Garchomp Z still respects the game's other story, DLC, and victory conditions.
 
 ## Claim IDs and file formats
 
-The library holds up to 128 entries. The list, code, and variants of one gift share a single claim per save. Disabling the gift or changing its mission requirement preserves past claims. Removing a gift reserves its ID. An ID shared with another mod or an official gift can prevent a claim.
+The library holds up to 128 entries. The list, code, and variants of one gift share a single claim per save. Changing a code, reward, or requirement does not clear the claim.
+
+| Action | What happens to the ID |
+| --- | --- |
+| Delete a new gift before its first Apply | The ID becomes available immediately. |
+| Apply a gift, even a disabled one | The project reserves its ID. |
+| Delete an applied gift and apply the removal | The project retires its ID to prevent accidental reuse. |
+| Release a retired ID and apply | The project can assign the number again. Saves keep their previous claims. |
+
+Open **Advanced ID Management**, check the available and retired counts, and confirm the retired number you want to release. Stage the release and apply it before reusing the number. Importing a library cannot release an ID.
+
+For example, reuse a retired ID if it only reached a disposable test save. If players already claimed a gift with that ID, use a fresh ID so they can claim the new reward too. A claim from another mod or an official gift with the same ID can also prevent redemption.
 
 * Export the library as JSON to keep distribution, mission requirements, and event flags. Importing a library replaces the draft and preserves reserved IDs.
 * Use an individual `.wa9` card to transfer just the reward. Set the distribution and progress rules in the receiving project.

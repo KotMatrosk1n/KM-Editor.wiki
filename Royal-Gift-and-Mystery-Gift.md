@@ -13,7 +13,9 @@ The two editors share a catalog. Only one receiving mode is active at a time, an
 
 ## Royal Gift
 
-Create a pool for each badge count from zero through eight. A player can claim one reward for their current count. Earlier pools are no longer available after earning another badge.
+The default is **one Royal Gift per save**. The current badge count selects the pool, from zero through eight. A player who claims at zero badges cannot claim again after beating Milo. The receiver checks all nine saved receipts, including claims made with older versions of your mod.
+
+Enable **Allow one gift at each badge count** to give players up to nine rewards on one save. Each badge count has its own receipt. Players who reach two badges without claiming at one badge have missed the one-badge pool.
 
 Each pool supports up to 14 Pokemon. A populated pool must total exactly 100 percent, and an entry can use up to two decimal places. A zero percent entry stays in the pool definition and is excluded from the draw. For example, a two badge pool with a 75 percent entry and a 25 percent entry draws one of those Pokemon when the player requests their reward at two badges.
 
@@ -27,9 +29,17 @@ Open the custom Mystery Gift entry to redeem a code offline. The official intern
 
 Turn on **Once per save** for a single claim. Claim history follows the gift's identity when you change its code, edit its Pokemon, or reorder the list. A deleted identity stays reserved. The catalog can allocate up to 200 code gift identities over its lifetime.
 
+## Moves for both gift modes
+
+Leave the special move blank to use up to four moves from the project's learnset for that species, form, and level. Eggs use level 1. Choosing a special move gives the pokemon **only that move**. If the learnset has no eligible moves, check the form, level, and learnset or choose a special move before staging.
+
 ## Repair An Existing Receiver
 
-Open either gift editor and choose **Check Integrity**. Review the repair in **Changes**, then choose **Apply**. This updates a recognized receiver for offline play and preserves badge pools, odds, codes, and saved claim history. When a restoration repair is also staged, you can review and apply both in the same plan.
+1. Open the gift editor for the installed mode and select **Start Editing**.
+2. Select **Check Integrity**. Review the receiver and gift card repair in **Changes**.
+3. Select **Review and Apply**. You can include a staged [restoration repair](Restore-Missing-Pokemon#repair-an-existing-restoration) in the same plan.
+
+The repair keeps pools, odds, codes, and saved claims. It updates future gifts. A pokemon already in a player's party or boxes keeps its existing moves. Mystery Gift still uses **Once per save** separately for each code.
 
 ## Output And Compatibility
 

@@ -28,9 +28,9 @@ Documentation, GitHub, Discord, Report an issue, and Full changelog open an exte
 
 ## Current Release Notes
 
-KM Editor 2.7.6 improves Royal Gift and restoration repairs in Sword and Shield, adds Star Barrage rosters to Scarlet and Violet, and lets you edit the opening Title Card in Legends Z-A.
+KM Editor 2.7.8 adds Gym Leader choices and Wild Area weather settings in Sword and Shield, separates gift and side mission requirements in Legends Z-A, and expands the 3D Model Editor across all six games.
 
-The developer card explains Royal Gift odds and links to the [Royal Gift and Mystery Gift guide](Royal-Gift-and-Mystery-Gift). See the [2.7.6 release notes](https://github.com/KotMatrosk1n/KM-Editor/releases/tag/v2.7.6) for the complete list.
+The developer card shows how to offer Diancite after Main Mission 28 and let the side mission start after Main Mission 42. See the [Mystery Gift guide](Legends-Z-A-Mystery-Gift) and the [2.7.8 release notes](https://github.com/KotMatrosk1n/KM-Editor/releases/tag/v2.7.8).
 
 Install Update can show confirmation and update diagnostics directly in the hub without opening a game first.
 

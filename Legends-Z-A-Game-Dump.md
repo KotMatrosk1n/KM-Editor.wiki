@@ -36,7 +36,7 @@ For example, change a supported level in a trainer's exported party `values`, ke
 
 Every available category offers editable YAML. Table categories also support their existing TSV, CSV, JSON or combined formats, and Text retains TXT and JSON exports. Each selected category receives its own folder, and the dump includes a manifest describing the files and any diagnostics.
 
-**Scripted Bosses** exports 30 verified profiles: 27 primary boss controllers and dedicated Kakuna, Beedrill, and Binacle follower controllers. The complete catalog contains 149 actions and 325 action-phase cells. The primary-boss scope remains 140 actions and 316 cells. Each nested profile describes Battle Stages, HP Phases, controller actions, selectors, Normal/Plus/Boss runtime variants, availability, and editability. JSON is the clearest format when you need to retain that nested relationship; tabular formats are useful for sorting projected rows.
+**Scripted Bosses** exports 31 profiles with 27 primary controllers and four supporter profiles. Kakuna, Beedrill, and the two Binacle groups each have three attacks. The complete catalog contains 152 actions and 328 action-phase cells. The primary-boss scope remains 140 actions and 316 cells. Each nested profile describes Battle Stages, HP Phases, controller actions, selectors, Normal/Plus/Boss runtime variants, availability, and editability. JSON is the clearest format when you need to retain that nested relationship; tabular formats are useful for sorting projected rows.
 
 ## Text Languages And Coverage
 

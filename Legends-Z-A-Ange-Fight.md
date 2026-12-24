@@ -4,6 +4,8 @@ Ange Fight is an advanced editor for the direct fight values used by the Ange en
 
 Ember uses the normal move system and is intentionally not part of this editor.
 
+To replace the pokemon shown before the fight, use [Endgame Scenes](Legends-Z-A-Endgame-Scenes).
+
 ## Quick Workflow
 
 1. Open **Advanced Editors > Ange Fight**.
